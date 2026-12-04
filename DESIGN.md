@@ -60,6 +60,53 @@ opening corrections afterward, in their reviewed cascade order.
 
 ## Focused checks
 
+### Approved mobile story navigation — December 4, 2026
+
+Owner reply “fine” approved Stitch project `8643902531629831640`, screen
+`11604d68616b4b23aa0850d27106f747`, with the corrected composition in
+`/private/var/folders/vy/_8rk6pcx6055dm_thx7gm8p40000gn/T/opencode/emberstage-mobile-navigation-review/separated-action/`
+(`BRIEF.md`, `REVIEW.md`, `review.html`). Those artifacts' pre-approval wording is
+historical. Generated substitute artwork/logo is not used; no design was repeated.
+
+At widths ≤600px the exact E + full Emberstage wordmark and direct Pricing/Account
+links share one quiet row, unchanged between opening and later scenes. Normal-scale
+masthead targets sit at y12–56 on 390px and y4–48 on 320px: E 25px, wordmark 17/15px,
+Pricing 56×44px, Account 64×44px, gap 8px. CSS accounts for safe-area insets; enlarged text
+may wrap/grow rather than clip. The desktop header is unchanged except removal of
+the redundant textual Downloads link.
+
+Mobile Download Desk uses the existing outline beneath the subtitle, 152×44px at
+normal scale with 24px separation. The absolute subtitle/action group leaves the
+original title center, artwork and camera geometry unchanged. It fades with the
+introduction, leaves the Tab order once fading begins and is hidden at 4.4s. Focus
+restores the legible introduction/cast and holds both autoplay and scroll seeking
+only for this opening action; other focused film controls retain scroll exploration.
+Deep links and static entry do not retain a ghost action. A mobile-only centered
+action returns as the footer's first full-width row, in normal flow after the
+runway, 24px before existing legal/account links. Destination remains `/downloads`.
+
+Accepted tradeoff: Download Desk is available during the opening and after the
+film, **not persistently during later scenes**. No Menu/dropdown, second normal-scale
+navigation row, floating CTA or overlay over Audio/Health is introduced. Approved
+short-phone lower caption/disclosure bands, six scenes, motion/reduced/static-entry,
+artwork and real availability/legal/account destinations are preserved.
+
+Mock-DOM/source checks pass for fade/Tab exclusion, mid-fade focus restoration,
+scoped scroll hold, reverse seek, resize, deep links, static entry and original
+scene invariants. Chrome checks on December 4 covered 390×844 and 320×568 openings,
+Audio/Health scenes, the 320px later-camera scene, and a 1440px desktop opening.
+No horizontal overflow was observed. Resizing across 600/601px switches the
+header and story actions without duplicates. Native Tab reaches the opening and
+footer actions; opening focus holds the story during scrolling, and the fading
+action leaves the Tab order. Reduced-motion keyboard entry hides the opening
+action and exposes the static scene controls. Both mobile footers fit with their
+existing account/legal links. Text-only enlargement to 200% of the changed
+navigation/actions wraps without clipping at 320px; this is not a full-page zoom
+or WCAG conformance test. Physical safe areas, no-JS browser behavior and screen
+readers remain unverified. Artwork, fonts, clock, legal/availability pages and
+deployment configuration are unchanged. This is a review-branch change, not a
+production deployment.
+
 ```sh
 node --check public/film-clock.js
 node --check public/film.js

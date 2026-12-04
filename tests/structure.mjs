@@ -18,4 +18,24 @@ for (const page of ['privacy', 'terms', 'pricing', 'downloads']) {
   }
 }
 assert(!files.some(file => /(^|\/)(?:\.env|\.git|\.wrangler|_worker\.js|_redirects|_headers)/.test(file)), 'Unexpected executable, configuration or private asset');
-console.log('Complete asset inventory and legal/availability link checks passed.');
+const html = readFileSync('public/index.html', 'utf8'), css = readFileSync('public/film.css', 'utf8');
+const header = html.match(/<header class="header">(.*?)<\/header>/s)[1];
+assert.match(header, /<span>Emberstage<\/span>/);
+assert.match(header, /src="emberstage-mark.svg"/);
+assert.deepEqual([...header.matchAll(/<a\b[^>]*>([^<]+)<\/a>/g)].map(match => match[1]), ['Pricing', 'Account', 'Download Desk']);
+assert(!/>Downloads<|>Menu<|<details\b/i.test(html), 'No duplicate Downloads or mobile menu');
+assert.match(html, /class="opening-details"><p>Scripture, songs, slides and video\. Together\.<\/p><a id="opening-download" class="desk-download opening-download" href="\/downloads">Download Desk<\/a>/);
+assert.match(html, /<\/main><\/div><footer class="site-footer"[^>]*><div class="footer-action"><a class="desk-download footer-download" href="\/downloads">Download Desk<\/a><\/div>/, 'Footer action follows the runway in normal flow');
+assert.match(css, /\.opening-download,\.footer-action\{display:none\}/, 'Mobile-only actions hidden on desktop');
+assert.match(css, /#film \.header \.desk-download\{display:none\}/, 'Header CTA hidden on mobile');
+assert.match(css, /#film \.header\{display:flex;flex-wrap:wrap;gap:0 8px;padding:calc\(12px \+ env\(safe-area-inset-top\)\)/);
+assert.match(css, /#film \.header\{padding-top:calc\(4px \+ env\(safe-area-inset-top\)\)\}/);
+assert.match(css, /#film \.site-navigation a\{font-size:13px;padding:0;min-width:64px;min-height:44px\}/);
+assert.match(css, /#film \.site-navigation a\[href="\/pricing"\]\{min-width:56px\}/);
+assert.match(css, /min-width:152px;min-height:44px;max-width:100%/);
+assert(!/#film\b[^{}]*\.brand span\{[^}]*clip-path/.test(css), 'Full mobile wordmark survives later short-phone macros');
+assert.match(css, /#film\[data-opening="false"\]:is\(\[data-focus="audio"\],\[data-focus="health"\]\) \.caption\{bottom:60px!important\}/);
+assert.match(css, /\.caption h1\{font-size:22px;line-height:1\.08;margin-bottom:6px\}/);
+assert.match(css, /\.caption>p:last-child\{font-size:13px;line-height:1\.4\}/);
+assert.match(css, /\.disclosure\{bottom:2px\}/);
+console.log('Complete asset inventory, legal/availability links and approved mobile navigation structure checks passed (source only, not rendered geometry).');
