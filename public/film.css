@@ -79,16 +79,8 @@ html.scroll-film #film{position:sticky;top:0;width:100%;height:100vh;height:100d
 @media(max-width:800px){.header{padding:18px 24px;gap:10px}.site-navigation{gap:0}.site-navigation a{padding:0 10px}.desk-download{padding:0 14px}.destination-header{padding:18px 24px}.destination-content{width:calc(100% - 48px);margin:48px auto}}
 @media(max-width:600px){.header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 20px}.header .brand{grid-column:1;grid-row:1;min-height:44px}.header .desk-download{grid-column:2;grid-row:1;font-size:12px;padding:0 12px}.site-navigation{grid-column:1 / -1;grid-row:2;justify-content:space-between;margin:0}.site-navigation a{padding:0 10px;font-size:13px}.playback{left:50%;bottom:40px;transform:translateX(-50%);white-space:nowrap}.playback button{padding:0 12px}.caption{bottom:104px}.destination-header{padding:12px 20px;flex-wrap:wrap;gap:4px 10px}.destination-header .brand{font-size:17px;min-height:44px}.destination-header .brand img{width:25px;height:25px}.back-link{font-size:12px;padding:0;justify-content:flex-start}.destination-content{width:calc(100% - 40px);margin:40px auto}.destination-content h1{max-width:none;text-align:left;margin:0 0 24px;font-size:34px}.destination-content p{font-size:16px}.plan-limits{display:block}.plan-limits li+li{margin-top:8px}}
 @media(prefers-reduced-motion:no-preference){.site-navigation a,.desk-download,.back-link,.destination-actions a{transition:color 150ms,background-color 150ms,border-color 150ms}}
-/* One compact short-phone treatment: exact E, essential routes and separate lower bands.
-   Download Desk retains /downloads while its duplicate text link is hidden. Camera unchanged. */
+/* Compact short-phone lower bands. Camera unchanged. */
 @media(max-width:600px) and (max-height:740px){
-  #film .header{grid-template-columns:25px minmax(0,1fr) auto;padding:4px 16px;gap:0 8px}
-  #film .header .brand{gap:0}
-  #film .header .brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  #film .site-navigation{grid-column:2;grid-row:1;justify-content:center}
-  #film .site-navigation a{font-size:12px;padding:0 6px}
-  #film .site-navigation a[href="/downloads"]{display:none}
-  #film .header .desk-download{grid-column:3;grid-row:1}
   #film .caption{width:calc(100% - 32px);bottom:78px}
   #film .caption-label{margin-bottom:4px}
   #film .caption h1{font-size:26px;line-height:1.12;margin-bottom:10px}
@@ -109,7 +101,9 @@ html.scroll-film #film{position:sticky;top:0;width:100%;height:100vh;height:100d
 .opening-intro[hidden]{display:none}
 .opening-intro h1{margin:0;max-width:none;font:600 76px/78px "IBM Plex Sans",sans-serif;letter-spacing:-.03em;color:#fff;text-wrap:initial}
 .opening-intro h1 span{display:block}
-.opening-intro p{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin:20px 0 0;width:calc(100% - 80px);max-width:520px;font-size:16px;line-height:24px;color:#d0ceca;text-wrap:balance}
+.opening-details{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:20px;width:calc(100% - 80px);max-width:520px}
+.opening-intro p{margin:0;font-size:16px;line-height:24px;color:#d0ceca;text-wrap:balance}
+.opening-download,.footer-action{display:none}
 #film .header{z-index:4}
 #film .caption,#film .disclosure,#film .scroll-cue{z-index:2}
 #film .caption{transition:none}
@@ -124,22 +118,30 @@ html.scroll-film #film{position:sticky;top:0;width:100%;height:100vh;height:100d
 html.film-reduced #film-runway{height:100svh}
 @media(max-width:1024px){.opening-intro h1{font-size:56px;line-height:60px}}
 @media(max-width:600px){
- #film .header{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:4px 8px!important;padding:12px 16px 0!important}
- #film .header .brand{grid-column:1!important;grid-row:1!important;gap:6px!important;min-height:44px}
- #film .header .brand span{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip-path:none!important;font-size:17px}
- #film .header .desk-download{grid-column:2!important;grid-row:1!important;font-size:12px;padding:0 12px;min-height:44px}
- #film .site-navigation{grid-column:1/-1!important;grid-row:2!important;justify-content:space-between!important;gap:0}
- #film .site-navigation a{display:inline-flex!important;font-size:13px!important;padding:0 10px!important}
+ /* Approved separated action: Stitch 11604d68616b4b23aa0850d27106f747. */
+ #film .header{display:flex;flex-wrap:wrap;gap:0 8px;padding:calc(12px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+ #film .header .brand{gap:6px;min-height:44px;min-width:0;max-width:100%}
+ #film .header .brand img{flex:none}
+ #film .header .brand span{font-size:17px;overflow-wrap:anywhere}
+ #film .header .desk-download{display:none}
+ #film .site-navigation{justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:0 0 0 auto}
+ #film .site-navigation a{font-size:13px;padding:0;min-width:64px;min-height:44px}
+ #film .site-navigation a[href="/pricing"]{min-width:56px}
  .opening-intro{padding:0 16px}.opening-intro h1{font-size:34px;line-height:38px}
- .opening-intro p{width:calc(100% - 32px);max-width:330px;margin-top:16px;font-size:14px;line-height:20px}
+ .opening-details{width:calc(100% - 32px);max-width:330px;margin-top:16px}
+ .opening-intro p{font-size:14px;line-height:20px}
+ .opening-download,.site-footer .footer-download{display:inline-flex;min-width:152px;min-height:44px;max-width:100%;padding:8px 18px;font-size:14px;white-space:normal;color:var(--paper)}
+ .opening-download{margin-top:24px;pointer-events:auto}
+ .site-footer{padding-top:24px}
+ .footer-action{display:flex;flex-basis:100%;justify-content:center}
  #film .caption{bottom:104px!important}
  #film .scroll-cue{font-size:11px;bottom:40px;min-height:44px;padding:0 6px}
  .story-options{top:108px}
 }
 @media(max-width:359px){
- #film .header{padding:10px 16px 0!important;gap:2px 6px!important}
+ #film .header{padding-top:calc(4px + env(safe-area-inset-top))}
  #film .header .brand span{font-size:15px}.opening-intro h1{font-size:28px;line-height:32px}
- .opening-intro p{margin-top:14px}
+ .opening-details{margin-top:14px}
  #film .caption{bottom:88px!important;width:calc(100% - 32px)}
  #film .caption h1{font-size:26px;line-height:1.12}
  #film .scroll-cue{bottom:28px;font-size:10px}
@@ -147,13 +149,8 @@ html.film-reduced #film-runway{height:100svh}
 @media(prefers-reduced-motion:reduce){
  #film-runway{height:100svh}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
-/* Short-phone macros retain the approved 52px post-opening header and lower bands. */
+/* Short-phone macros retain the same masthead and approved lower bands. */
 @media(max-width:359px) and (max-height:620px){
- #film[data-opening="false"] .header{grid-template-columns:25px minmax(0,1fr) auto!important;padding:4px 12px!important;gap:0 4px!important}
- #film[data-opening="false"] .header .brand span{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap}
- #film[data-opening="false"] .site-navigation{grid-column:2!important;grid-row:1!important;justify-content:space-between!important;margin:0;gap:0}
- #film[data-opening="false"] .site-navigation a{font-size:12px!important;padding:0 3px!important;min-width:44px;min-height:44px}
- #film[data-opening="false"] .header .desk-download{grid-column:3!important;grid-row:1!important;padding:0 8px;min-height:44px}
  #film[data-opening="false"] .story-options{top:56px}
  #film[data-opening="false"]:is([data-focus="audio"],[data-focus="health"]) .caption{bottom:60px!important}
  #film[data-opening="false"]:is([data-focus="audio"],[data-focus="health"]) .caption h1{font-size:22px;line-height:1.08;margin-bottom:6px}

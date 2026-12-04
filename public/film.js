@@ -196,6 +196,7 @@
   // The approved opening and native scroll input share this single transport.
   const clock = new EmberstageFilmClock();
   const intro = $("opening-intro"), cast = $("opening-cast"), taskCaption = document.querySelector(".caption");
+  const openingDownload = $("opening-download");
   const hold = $("story-hold"), announcement = $("user-announcement");
   const now = () => performance.now();
   let lastScroll = scrollY;
@@ -206,10 +207,13 @@
     time = clock.authored;
     render(time);
     const p = clock.time;
+    const openingHasFocus = document.activeElement === openingDownload;
     const titleOpacity = 1 - ease(clamp((p - 3.5) / 0.9, 0, 1));
-    intro.style.opacity = String(titleOpacity);
-    intro.hidden = p >= 4.4;
-    cast.style.opacity = String(1 - ease(clamp((p - 3.5) / 1.5, 0, 1)));
+    intro.style.opacity = String(openingHasFocus ? 1 : titleOpacity);
+    intro.hidden = p >= 4.4 && !openingHasFocus;
+    // A fading action leaves the Tab order; existing focus keeps its promise legible.
+    openingDownload.tabIndex = openingHasFocus || p <= 3.5 ? 0 : -1;
+    cast.style.opacity = String(openingHasFocus ? 1 : 1 - ease(clamp((p - 3.5) / 1.5, 0, 1)));
     const taskHasFocus = taskCaption.contains(document.activeElement);
     taskCaption.style.opacity = String(taskHasFocus ? 1 : ease(clamp((p - 4.7) / 0.3, 0, 1)));
     taskCaption.setAttribute("aria-hidden", String(p < 5 && !taskHasFocus));
@@ -225,7 +229,7 @@
   function onScroll() {
     const delta = scrollY - lastScroll; lastScroll = scrollY;
     // A page/footer anchor remains ordinary navigation, not a movie seek gesture.
-    if (Math.abs(delta) <= innerHeight * 1.5 && !reduced) clock.scroll(delta, now());
+    if (Math.abs(delta) <= innerHeight * 1.5 && !reduced && document.activeElement !== openingDownload) clock.scroll(delta, now());
     paint();
   }
   function seekChapter(i, announce = false) {

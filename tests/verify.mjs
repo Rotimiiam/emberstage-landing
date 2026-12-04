@@ -41,7 +41,8 @@ const links=new Set(['/pricing','/downloads','/privacy','/terms','https://accoun
 const resources=[...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(m=>m[1]).filter(x=>!links.has(x));
 resources.push(...[...css.matchAll(/url\("([^"#]+)"\)/g)].map(m=>m[1]),...[...filmSource.matchAll(/src="([^"]+)"/g)].map(m=>m[1]));
 for(const name of new Set(resources))assert(fs.existsSync(path.join(base,name.split('?')[0])),`Missing local asset ${name}`);
-for(const name of ['film.css','film.js','film-clock.js'])assert(html.includes(`${name}?v=20261203-whole-service`),'Production cache suffix');
+for(const name of ['film.css','film.js'])assert(html.includes(`${name}?v=20261204-mobile-story-navigation`),'Changed runtime cache suffix');
+assert(html.includes('film-clock.js?v=20261203-whole-service'),'Unchanged clock cache suffix');
 const image=fs.readFileSync(path.join(base,'booth-detail.webp'));
 assert.equal(image.length,558070);assert.equal(createHash('sha256').update(image).digest('hex'),'152fe377b3f2b8b3195d9095f38aa3c4e7e09931016cb3671973c90aa7ecfd0f');
 
@@ -58,21 +59,42 @@ for(const gate of ['held','focused','hidden','offscreen','reduced']){
 clock.seek(10,n);assert.equal(clock.scroll(100000,n),12);clock.scroll(-100000,n);assert.equal(clock.time,10);
 clock.seek(44.99,n);clock.tick(n+=500);clock.tick(n+=50);assert.equal(clock.time,45);clock.tick(n+=60000);assert.equal(clock.time,45);
 
-function harness(source,{reduced=false,hash=''}={}){
+function harness(source,{reduced=false,hash='',width=1440,height=900}={}){
  let now=0,raf=null,io=null;const events={},docEvents={},nodes={};
  class Element{
-  constructor(id){this.id=id;this.style={};this.dataset={};this.textContent='';this.innerHTML='';this.hidden=false;this.disabled=false;this.checked=false;this.clientWidth=1440;this.clientHeight=900;this.attrs={};this.events={};this.classes=new Set();this.classList={add:x=>this.classes.add(x),remove:x=>this.classes.delete(x),toggle:(x,b)=>b?this.classes.add(x):this.classes.delete(x),contains:x=>this.classes.has(x)};}
+  constructor(id){this.id=id;this.style={};this.dataset={};this.textContent='';this.innerHTML='';this.hidden=false;this.disabled=false;this.checked=false;this.tabIndex=0;this.clientWidth=width;this.clientHeight=height;this.attrs={};this.events={};this.classes=new Set();this.classList={add:x=>this.classes.add(x),remove:x=>this.classes.delete(x),toggle:(x,b)=>b?this.classes.add(x):this.classes.delete(x),contains:x=>this.classes.has(x)};}
   addEventListener(type,fn){(this.events[type]??=[]).push(fn);}
   setAttribute(k,v){this.attrs[k]=v;}
-  contains(element){return element===this||(this.id==='film'&&element&&element.id!=='outside')||(['caption','feature-navigation'].includes(this.id)&&element&&['previous','next'].includes(element.id));}
+  contains(element){return element===this||(this.id==='film'&&element&&!['outside','footer-download'].includes(element.id))||(this.id==='opening-intro'&&element?.id==='opening-download')||(['caption','feature-navigation'].includes(this.id)&&element&&['previous','next'].includes(element.id));}
   focus(){document.activeElement=this;get('film').emit('focusin');}
   emit(type,overrides={}){const event={target:this,defaultPrevented:false,preventDefault(){this.defaultPrevented=true;},...overrides};for(const fn of this.events[type]??[])fn(event);return event;}
  }
  const get=id=>nodes[id]??=new Element(id);const query={matches:reduced,addEventListener:(type,fn)=>query.onchange=fn};
  const document={hidden:false,activeElement:get('outside'),documentElement:get('html'),getElementById:get,querySelector:()=>get('caption'),addEventListener:(type,fn)=>(docEvents[type]??=[]).push(fn)};
- const ctx={document,innerWidth:1440,innerHeight:900,scrollY:0,location:{hash},performance:{now:()=>now},matchMedia:()=>query,addEventListener:(type,fn)=>(events[type]??=[]).push(fn),queueMicrotask:fn=>fn(),requestAnimationFrame:fn=>raf=fn,IntersectionObserver:class{constructor(fn){io=fn;}observe(){}},history:{pushState:(_,__,fragment)=>ctx.location.hash=fragment},scrollTo:()=>{throw Error('Native scroll must not be hijacked');}};
+ const ctx={document,innerWidth:width,innerHeight:height,scrollY:0,location:{hash},performance:{now:()=>now},matchMedia:()=>query,addEventListener:(type,fn)=>(events[type]??=[]).push(fn),queueMicrotask:fn=>fn(),requestAnimationFrame:fn=>raf=fn,IntersectionObserver:class{constructor(fn){io=fn;}observe(){}},history:{pushState:(_,__,fragment)=>ctx.location.hash=fragment},scrollTo:()=>{throw Error('Native scroll must not be hijacked');}};
  ctx.window=ctx;vm.createContext(ctx);vm.runInContext(clockSource,ctx);vm.runInContext(source,ctx);
- return{ctx,get,advance(ms){now+=ms;const fn=raf;if(fn)fn(now);},event(type){for(const fn of events[type]??[])fn();},visibility(hidden){document.hidden=hidden;for(const fn of docEvents.visibilitychange??[])fn();},intersection(visible){io([{isIntersecting:visible}]);},scroll(delta){ctx.scrollY+=delta;for(const fn of events.scroll??[])fn();},focus(id){document.activeElement=get(id);get('film').emit(id==='outside'?'focusout':'focusin');},reduced(value){query.matches=value;query.onchange();},inspect:()=>ctx.emberstageFilm.inspect()};
+ return{ctx,get,advance(ms){now+=ms;const fn=raf;if(fn)fn(now);},event(type){for(const fn of events[type]??[])fn();},visibility(hidden){document.hidden=hidden;for(const fn of docEvents.visibilitychange??[])fn();},intersection(visible){io([{isIntersecting:visible}]);},scroll(delta){ctx.scrollY+=delta;for(const fn of events.scroll??[])fn();},focus(id){document.activeElement=get(id);get('film').emit(['outside','footer-download'].includes(id)?'focusout':'focusin');},resize(w,h){ctx.innerWidth=get('film').clientWidth=w;ctx.innerHeight=get('film').clientHeight=h;for(const fn of events.resize??[])fn();},reduced(value){query.matches=value;query.onchange();},inspect:()=>ctx.emberstageFilm.inspect()};
+}
+for(const [width,height] of [[320,568],[390,844]]){
+ const opening=harness(filmSource,{width,height});opening.advance(0);
+ assert.equal(opening.get('opening-intro').hidden,false);assert.equal(opening.get('opening-download').tabIndex,0);
+ for(let i=0;i<71;i++)opening.advance(50);
+ assert.ok(Number(opening.get('opening-intro').style.opacity)<1);assert.equal(opening.get('opening-download').tabIndex,-1,'Fading action is not a Tab stop');
+ opening.focus('opening-download');const focused=opening.inspect().playhead,artwork=opening.get('world').style.transform;
+ assert.equal(opening.get('opening-intro').style.opacity,'1');assert.equal(opening.get('opening-cast').style.opacity,'1','Mid-fade focus restores legible opening');
+ opening.advance(60000);opening.scroll(400);opening.scroll(-200);
+ assert.equal(opening.inspect().playhead,focused,'Opening CTA focus holds autoplay and manual scroll seeks');
+ assert.equal(opening.get('world').style.transform,artwork);assert.equal(opening.get('opening-intro').hidden,false);assert.equal(opening.ctx.document.activeElement.id,'opening-download');
+ opening.focus('footer-download');assert.equal(opening.get('opening-download').tabIndex,-1);assert.equal(opening.inspect().blocked,false,'Footer focus releases the film focus gate');
+ opening.scroll(400);assert.ok(opening.inspect().playhead>=4.4);assert.equal(opening.get('opening-intro').hidden,true);assert.equal(opening.get('opening-download').tabIndex,-1);
+ opening.resize(1440,900);opening.resize(width,height);assert.equal(opening.get('opening-intro').hidden,true,'Resize does not resurrect an expired CTA');
+ opening.scroll(-400);assert.ok(opening.inspect().playhead<4.4);opening.scroll(-400);
+ assert.equal(opening.get('opening-intro').hidden,false);assert.equal(opening.get('opening-download').tabIndex,0,'Reverse seek restores the opening action');
+ opening.focus('story-hold');const before=opening.inspect().playhead;opening.scroll(200);assert.ok(opening.inspect().playhead>before,'Other film focus still permits native scroll seeking');
+ const fading=harness(filmSource,{width,height});fading.advance(0);for(let i=0;i<89;i++)fading.advance(50);assert.equal(fading.get('opening-intro').hidden,true);assert.equal(fading.get('opening-download').tabIndex,-1);
+}
+for(const hash of ['#camera','#verse','#media','#song','#captions','#stream']){
+ const linked=harness(filmSource,{hash,width:390,height:844});assert.equal(linked.get('opening-intro').hidden,true);assert.equal(linked.get('opening-download').tabIndex,-1,'No deep-link ghost CTA');
 }
 const app=harness(filmSource);app.advance(0);for(let i=0;i<100;i++)app.advance(50);
 assert.ok(Math.abs(app.inspect().playhead-5)<1e-8);assert.equal(app.get('film').dataset.preview,'waiting');assert.equal(app.get('film').dataset.program,'waiting','No hidden intro CUT/feed');
@@ -94,6 +116,7 @@ for(const reduced of [false,true]){
  assert.equal(staticApp.get('static-scene-entry').emit('click',{metaKey:true}).defaultPrevented,false);
  const entry=staticApp.get('static-scene-entry').emit('click');assert.equal(entry.defaultPrevented,true);assert.equal(staticApp.ctx.location.hash,'#camera');
  assert.equal(staticApp.inspect().held,true);assert.equal(staticApp.get('story-hold').checked,true);assert.equal(staticApp.inspect().authored,3.5);assert.equal(staticApp.get('feature-navigation').hidden,false);
+ assert.equal(staticApp.get('opening-intro').hidden,true);assert.equal(staticApp.get('opening-download').tabIndex,-1,'Static entry has no ghost CTA');
  staticApp.focus('next');for(let i=0;i<6;i++){
   assert.equal(staticApp.inspect().chapter,chapters[i]);assert.equal(staticApp.inspect().authored,times[i]);const saved=staticApp.inspect().playhead;staticApp.advance(60000);assert.equal(staticApp.inspect().playhead,saved);
   if(i<5){assert.equal(staticApp.get('next').disabled,false);staticApp.get('next').emit('click');}
@@ -114,4 +137,4 @@ for(const t of [0,6,13,19,26,33,40]){at(t);assert.equal(renderer.get('air-state'
 at(0);assert.equal(renderer.get('film').dataset.meterL,'0.0000');at(8);assert.ok(Number(renderer.get('film').dataset.meterL)>0);
 at(33);assert.ok(renderer.get('cue-result').textContent.includes('Simulated readings'));assert.equal(renderer.get('output-db').textContent,'n/a');
 assert(!/addEventListener\("(?:wheel|touchmove|keydown|pointerdown)"/.test(filmSource));assert(!/\b(?:fetch|AudioContext|getUserMedia|WebSocket)\s*\(/.test(filmSource));
-console.log('PASS: production metadata/assets/cache paths; no review section/bottom row; 5s intro +0.5x one clock; native boost/reverse/quiet/cap; persistent focus/hold; hidden/offscreen/reduced resume; keyboard static entry and all six normal/reduced chapters; original CUT/Start/OFF AIR/planned-song/telemetry. Browser pixels, actual keyboard/scroll and accessibility conformance are not verified.');
+console.log('PASS: production metadata/assets/cache paths; mobile intro CTA fade/Tab exclusion, focused autoplay/scroll hold, reverse seek/resize/deep-link/static entry; no review section/bottom row; 5s intro +0.5x one clock; native boost/reverse/quiet/cap; persistent focus/hold; hidden/offscreen/reduced resume; keyboard static entry and all six normal/reduced chapters; original CUT/Start/OFF AIR/planned-song/telemetry. Browser pixels, actual keyboard/scroll and accessibility conformance are not verified.');
