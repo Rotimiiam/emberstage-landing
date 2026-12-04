@@ -18,7 +18,8 @@ Cloudflare's existing Direct Upload project cannot acquire native Git integratio
 - `Pages` serializes deployments, rejects stale main commits, verifies the destination, uploads, then checks the deployment manifest and both domains.
 - Main changes to public assets, build/test code, dependencies or the Pages workflow deploy automatically only when repository variable `PRODUCTION_DEPLOY_ENABLED` is `true`.
 - `CLOUDFLARE_API_TOKEN` is stored only as an encrypted Actions secret. Its account-level Pages Edit scope is **not project-isolated**; it has no DNS permission. Credentials are exposed only to deploy/check steps, never PR checks or dependency installation.
-- Manual `Pages` dispatch defaults to `preview`, a first-migration preservation gate. Production dispatch also requires the enable variable. No pull-request deployment receives secrets.
+- Manual `Pages` dispatch defaults to `preview`, a first-migration preservation gate, not an ongoing preview service: it deliberately refuses after production leaves the migration baseline. Production dispatch also requires the enable variable. No pull-request deployment receives secrets.
+- Main requires the `Validate` check and rejects force pushes/deletion. Repository administrators retain their normal bypass; workflow deployment checks still run.
 
 ## Migration provenance
 
@@ -35,4 +36,4 @@ Approved designs and known browser/accessibility limitations remain documented i
 3. Use the existing project's **Manage deployment → Rollback** action. Do not create a replacement project or edit DNS. Verify both domains and their legal/download routes.
 4. Reconcile source to the intended deployed version and run checks before re-enabling automation.
 
-First production activation and acceptance are recorded separately in migration evidence after preview verification.
+Production activation is recorded in `migration/2026-12-04.json`. Automatic deployment is enabled. The first production run used verified source `a693b21845cc706d8bcfa82baf8063db67c80dca`; it changed only index.html in the existing 29-file deployment.

@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-04",
+  "repository": "Rotimiiam/emberstage-landing",
+  "sourceCommit": "a693b21845cc706d8bcfa82baf8063db67c80dca",
+  "account": "f21a69cc332850946af3ef0eda93a2b2",
+  "project": "emberstage",
+  "previousProduction": "be197b56-01d4-45b8-b6f8-6ed6ddc34914",
+  "preview": "f582994a-60cc-4ed6-894c-3df71ed405f7",
+  "production": "fb6b3606-679b-4514-96ef-8358e5b480bb",
+  "checks": {
+    "validateRun": 47363982136,
+    "previewRun": 47364184454,
+    "productionRun": 47364948444,
+    "conclusion": "success",
+    "manifestPaths": 29,
+    "unchangedAssetHashes": 28,
+    "changedPaths": ["/index.html"],
+    "indexPagesHash": "ab2777fde6235115d41bd531d09bc797",
+    "domains": ["emberstage.live", "www.emberstage.live"],
+    "verifiedRoutesOnBothDomains": ["/", "/privacy", "/terms", "/pricing", "/downloads", "/native-logo.png"],
+    "legacyHtmlRedirectsVerified": true,
+    "previewKeyboardHoldAndStaticEntry": true,
+    "liveBrokenImages": 0,
+    "liveHorizontalOverflow": false
+  },
+  "automaticDeploymentEnabled": true,
+  "firstProductionTrigger": "workflow_dispatch",
+  "mainProtection": {
+    "requiredCheck": "Validate",
+    "strict": true,
+    "forcePushes": false,
+    "deletion": false,
+    "administratorBypass": true
+  },
+  "preserved": ["DNS", "custom domains", "legal pages", "availability pages", "story CSS and JavaScript", "native Desk", "account portal and relay"],
+  "limitations": ["Actual WhatsApp cache/card refresh not tested", "No new physical-phone, cross-engine or WCAG conformance claim", "Pages API credential is account-scoped, not project-isolated", "First production was manually dispatched through CI; push-trigger deployment is configured but not separately exercised"],
+  "rollback": "Disable production variable and Pages workflow; reconcile in-flight runs; roll back the existing Pages deployment; never create a replacement project or alter DNS. See README.md."
+}
