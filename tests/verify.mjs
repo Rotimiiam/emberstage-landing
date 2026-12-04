@@ -1,0 +1,117 @@
+// Focused source/mock-DOM checks. No browser, native device, network or cloud execution.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
+const base=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../public'), read=name=>fs.readFileSync(path.join(base,name),'utf8');
+const html=read('index.html'),css=read('film.css'),filmSource=read('film.js'),clockSource=read('film-clock.js');
+assert(!/story-reading|approval.pending|\breview\b|noindex|View this static scene|story-options-link|scroll-cue/i.test(html),'No shipped review section/copy or visible bottom options row');
+assert.match(html,/<link rel="canonical" href="https:\/\/emberstage.live\/">/);
+assert.match(html,/<title>Emberstage — One desk. Every part of your service.<\/title>/);
+const head=html.slice(0,html.indexOf('</head>'));
+const social=new Map([...head.matchAll(/<meta property="([^"]+)" content="([^"]*)">/g)].map(match=>[match[1],match[2]]));
+assert.equal(social.get('og:type'),'website');
+assert.equal(social.get('og:url'),'https://emberstage.live/');
+assert.equal(social.get('og:title'),head.match(/<title>([^<]+)<\/title>/)[1]);
+assert.equal(social.get('og:description'),head.match(/<meta name="description" content="([^"]+)">/)[1]);
+assert.equal(social.get('og:image'),'https://emberstage.live/native-logo.png');
+assert.equal(social.get('og:image:type'),'image/png');
+assert.ok(social.get('og:image:alt')?.includes('Emberstage'));
+const socialImage=fs.readFileSync(path.join(base,'native-logo.png'));
+assert.equal(socialImage.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+assert.equal(Number(social.get('og:image:width')),socialImage.readUInt32BE(16));
+assert.equal(Number(social.get('og:image:height')),socialImage.readUInt32BE(20));
+assert.equal(createHash('sha256').update(socialImage).digest('hex'),'c2bb6419e55e799675ee2ebaf047da114a1a233edc5d29a69a7062c10a48f4c1');
+assert.match(html,/id="static-scene-entry" href="#camera">Explore the six scenes without motion/);
+assert.match(html,/aria-live="off"/);assert.match(html,/id="user-announcement" role="status" aria-live="polite"/);
+assert.match(css,/\.story-options:focus-within/);assert.match(css,/html\.film-reduced #film-runway\{height:100svh\}/);
+assert(!/id="(?:pause|play|replay)"/.test(html));
+assert.equal((html.match(/class="monitor-plane"/g)||[]).length,1);
+assert.match(css,/left:180.5px;top:145.5px;width:127px;height:77.5px/);
+assert.match(css,/font:600 76px\/78px "IBM Plex Sans"/);
+assert.match(html,/<\/main><\/div><footer class="site-footer"/,'Only legitimate footer follows film');
+for(const route of ['pricing','downloads']){
+ assert.match(html,new RegExp(`href="/${route}"`));
+ const page=read(route+'.html');assert(!/<script\b|<form\b|releases\/download|checkout\//i.test(page));
+ assert.match(page,/href="film\.css\?v=20261203-nav"/,'Availability page cache reference unchanged');
+}
+const links=new Set(['/pricing','/downloads','/privacy','/terms','https://account.emberstage.live/app','https://emberstage.live/']);
+const resources=[...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(m=>m[1]).filter(x=>!links.has(x));
+resources.push(...[...css.matchAll(/url\("([^"#]+)"\)/g)].map(m=>m[1]),...[...filmSource.matchAll(/src="([^"]+)"/g)].map(m=>m[1]));
+for(const name of new Set(resources))assert(fs.existsSync(path.join(base,name.split('?')[0])),`Missing local asset ${name}`);
+for(const name of ['film.css','film.js','film-clock.js'])assert(html.includes(`${name}?v=20261203-whole-service`),'Production cache suffix');
+const image=fs.readFileSync(path.join(base,'booth-detail.webp'));
+assert.equal(image.length,558070);assert.equal(createHash('sha256').update(image).digest('hex'),'152fe377b3f2b8b3195d9095f38aa3c4e7e09931016cb3671973c90aa7ecfd0f');
+
+const context=vm.createContext({});vm.runInContext(clockSource,context);
+const clock=new context.EmberstageFilmClock();let n=0;clock.tick(n);
+for(let i=0;i<100;i++)clock.tick(n+=50);assert.ok(Math.abs(clock.time-5)<1e-8);assert.ok(Math.abs(clock.authored)<1e-8);
+for(let i=0;i<40;i++)clock.tick(n+=50);assert.ok(Math.abs(clock.time-6)<1e-8,'0.5x idle baseline');
+clock.scroll(400,n);assert.ok(Math.abs(clock.time-7.875)<1e-8);clock.scroll(-200,n);assert.ok(Math.abs(clock.time-6.9375)<1e-8);
+const quiet=clock.time;for(let i=0;i<7;i++)clock.tick(n+=50);assert.equal(clock.time,quiet);clock.tick(n+=50);assert.ok(Math.abs(clock.time-quiet-.025)<1e-8);
+for(const gate of ['held','focused','hidden','offscreen','reduced']){
+ clock.setGate(gate,true);const before=clock.time;clock.tick(n+=60000);assert.equal(clock.time,before);
+ clock.setGate(gate,false);clock.tick(n+=10000);assert.equal(clock.time,before,'No catch-up on '+gate+' resume');clock.tick(n+=50);assert.ok(Math.abs(clock.time-before-.025)<1e-8);
+}
+clock.seek(10,n);assert.equal(clock.scroll(100000,n),12);clock.scroll(-100000,n);assert.equal(clock.time,10);
+clock.seek(44.99,n);clock.tick(n+=500);clock.tick(n+=50);assert.equal(clock.time,45);clock.tick(n+=60000);assert.equal(clock.time,45);
+
+function harness(source,{reduced=false,hash=''}={}){
+ let now=0,raf=null,io=null;const events={},docEvents={},nodes={};
+ class Element{
+  constructor(id){this.id=id;this.style={};this.dataset={};this.textContent='';this.innerHTML='';this.hidden=false;this.disabled=false;this.checked=false;this.clientWidth=1440;this.clientHeight=900;this.attrs={};this.events={};this.classes=new Set();this.classList={add:x=>this.classes.add(x),remove:x=>this.classes.delete(x),toggle:(x,b)=>b?this.classes.add(x):this.classes.delete(x),contains:x=>this.classes.has(x)};}
+  addEventListener(type,fn){(this.events[type]??=[]).push(fn);}
+  setAttribute(k,v){this.attrs[k]=v;}
+  contains(element){return element===this||(this.id==='film'&&element&&element.id!=='outside')||(['caption','feature-navigation'].includes(this.id)&&element&&['previous','next'].includes(element.id));}
+  focus(){document.activeElement=this;get('film').emit('focusin');}
+  emit(type,overrides={}){const event={target:this,defaultPrevented:false,preventDefault(){this.defaultPrevented=true;},...overrides};for(const fn of this.events[type]??[])fn(event);return event;}
+ }
+ const get=id=>nodes[id]??=new Element(id);const query={matches:reduced,addEventListener:(type,fn)=>query.onchange=fn};
+ const document={hidden:false,activeElement:get('outside'),documentElement:get('html'),getElementById:get,querySelector:()=>get('caption'),addEventListener:(type,fn)=>(docEvents[type]??=[]).push(fn)};
+ const ctx={document,innerWidth:1440,innerHeight:900,scrollY:0,location:{hash},performance:{now:()=>now},matchMedia:()=>query,addEventListener:(type,fn)=>(events[type]??=[]).push(fn),queueMicrotask:fn=>fn(),requestAnimationFrame:fn=>raf=fn,IntersectionObserver:class{constructor(fn){io=fn;}observe(){}},history:{pushState:(_,__,fragment)=>ctx.location.hash=fragment},scrollTo:()=>{throw Error('Native scroll must not be hijacked');}};
+ ctx.window=ctx;vm.createContext(ctx);vm.runInContext(clockSource,ctx);vm.runInContext(source,ctx);
+ return{ctx,get,advance(ms){now+=ms;const fn=raf;if(fn)fn(now);},event(type){for(const fn of events[type]??[])fn();},visibility(hidden){document.hidden=hidden;for(const fn of docEvents.visibilitychange??[])fn();},intersection(visible){io([{isIntersecting:visible}]);},scroll(delta){ctx.scrollY+=delta;for(const fn of events.scroll??[])fn();},focus(id){document.activeElement=get(id);get('film').emit(id==='outside'?'focusout':'focusin');},reduced(value){query.matches=value;query.onchange();},inspect:()=>ctx.emberstageFilm.inspect()};
+}
+const app=harness(filmSource);app.advance(0);for(let i=0;i<100;i++)app.advance(50);
+assert.ok(Math.abs(app.inspect().playhead-5)<1e-8);assert.equal(app.get('film').dataset.preview,'waiting');assert.equal(app.get('film').dataset.program,'waiting','No hidden intro CUT/feed');
+for(let i=0;i<40;i++)app.advance(50);assert.ok(Math.abs(app.inspect().authored-1)<1e-8);
+app.scroll(400);assert.ok(app.inspect().authored>2.8);assert.equal(app.get('film').dataset.preview,'phone');assert.equal(app.get('film').dataset.program,'waiting');app.scroll(-200);assert.ok(app.inspect().authored<2);
+const focused=app.inspect().playhead;app.focus('story-hold');app.advance(10000);assert.equal(app.inspect().playhead,focused);
+app.get('story-hold').checked=true;app.get('story-hold').emit('change');app.focus('outside');app.advance(10000);assert.equal(app.inspect().held,true);assert.equal(app.inspect().playhead,focused);
+app.get('story-hold').checked=false;app.get('story-hold').emit('change');app.advance(10000);assert.equal(app.inspect().playhead,focused);app.advance(50);assert.ok(app.inspect().playhead>focused);
+for(const mode of ['hidden','offscreen','reduced']){
+ const before=app.inspect().playhead;if(mode==='hidden')app.visibility(true);if(mode==='offscreen')app.intersection(false);if(mode==='reduced')app.reduced(true);
+ app.advance(60000);assert.equal(app.inspect().playhead,before);
+ if(mode==='hidden')app.visibility(false);if(mode==='offscreen')app.intersection(true);if(mode==='reduced')app.reduced(false);
+ app.advance(10000);assert.equal(app.inspect().playhead,before);
+}
+const chapters=['camera','verse','media','song','captions','stream'],times=[3.5,10.7,16,23.7,30.5,37];
+for(const reduced of [false,true]){
+ const staticApp=harness(filmSource,{reduced});staticApp.advance(0);staticApp.focus('story-hold');
+ assert.equal(staticApp.inspect().playhead,0);assert.equal(staticApp.get('feature-navigation').hidden,true);
+ assert.equal(staticApp.get('static-scene-entry').emit('click',{metaKey:true}).defaultPrevented,false);
+ const entry=staticApp.get('static-scene-entry').emit('click');assert.equal(entry.defaultPrevented,true);assert.equal(staticApp.ctx.location.hash,'#camera');
+ assert.equal(staticApp.inspect().held,true);assert.equal(staticApp.get('story-hold').checked,true);assert.equal(staticApp.inspect().authored,3.5);assert.equal(staticApp.get('feature-navigation').hidden,false);
+ staticApp.focus('next');for(let i=0;i<6;i++){
+  assert.equal(staticApp.inspect().chapter,chapters[i]);assert.equal(staticApp.inspect().authored,times[i]);const saved=staticApp.inspect().playhead;staticApp.advance(60000);assert.equal(staticApp.inspect().playhead,saved);
+  if(i<5){assert.equal(staticApp.get('next').disabled,false);staticApp.get('next').emit('click');}
+ }
+ assert.equal(staticApp.get('next').disabled,true);assert.equal(staticApp.get('air-state').textContent,'OFF AIR');
+ for(let i=4;i>=0;i--){staticApp.get('previous').emit('click');assert.equal(staticApp.inspect().authored,times[i]);}assert.equal(staticApp.get('previous').disabled,true);
+ assert.equal(staticApp.ctx.document.activeElement.id,'next','Chapter navigation never moves focus');
+ if(!reduced){for(let i=0;i<5;i++)staticApp.scroll(-400);assert.equal(staticApp.inspect().playhead,0);assert.equal(staticApp.get('caption').attrs['aria-hidden'],'false');}
+}
+const prefix=filmSource.slice(0,filmSource.indexOf('  // The approved opening'));
+const renderer=harness(prefix+'window.testRender=t=>{time=t;render(t);};})();');const at=t=>{renderer.ctx.testRender(t);return renderer.get('film').dataset;};
+for(const[t,pvw,pgm]of [[0,'waiting','waiting'],[2.6,'phone','waiting'],[4.699,'phone','waiting'],[4.7,'phone','phone'],[9.7,'verse','phone'],[11.7,'verse','verse'],[15.2,'media','verse'],[17.3,'media','media'],[23.1,'song','media'],[24.8,'song','song']]){const state=at(t);assert.equal(state.preview,pvw);assert.equal(state.program,pgm);assert.equal(renderer.get('air-state').textContent,'OFF AIR');}
+at(4.7);assert.ok(renderer.get('cut').classes.has('pressed'));at(14.5);assert.ok(renderer.get('selected-media').classes.has('selected'));
+at(19.7);assert.ok(renderer.get('song-row').classes.has('selected'));assert.equal(renderer.get('eyebrow').textContent,'Planned · song follow');
+assert.equal(at(29.199).captions,'false');assert.equal(at(29.2).captions,'true');assert.equal(at(36.299).streaming,'false');assert.equal(renderer.get('output-db').textContent,'n/a');
+assert.equal(at(36.3).streaming,'true');assert.equal(renderer.get('start').textContent,'STOP STREAM');assert.equal(renderer.get('air-state').textContent,'OFF AIR');
+for(const t of [0,6,13,19,26,33,40]){at(t);assert.equal(renderer.get('air-state').textContent,'OFF AIR');assert.equal(renderer.get('film').dataset.gainDb,'0.0');}
+at(0);assert.equal(renderer.get('film').dataset.meterL,'0.0000');at(8);assert.ok(Number(renderer.get('film').dataset.meterL)>0);
+at(33);assert.ok(renderer.get('cue-result').textContent.includes('Simulated readings'));assert.equal(renderer.get('output-db').textContent,'n/a');
+assert(!/addEventListener\("(?:wheel|touchmove|keydown|pointerdown)"/.test(filmSource));assert(!/\b(?:fetch|AudioContext|getUserMedia|WebSocket)\s*\(/.test(filmSource));
+console.log('PASS: production metadata/assets/cache paths; no review section/bottom row; 5s intro +0.5x one clock; native boost/reverse/quiet/cap; persistent focus/hold; hidden/offscreen/reduced resume; keyboard static entry and all six normal/reduced chapters; original CUT/Start/OFF AIR/planned-song/telemetry. Browser pixels, actual keyboard/scroll and accessibility conformance are not verified.');

@@ -1,0 +1,11 @@
+{
+  "name": "emberstage-landing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/verify.mjs && node tests/structure.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "engines": { "node": ">=24" },
+  "devDependencies": { "wrangler": "4.171.0" }
+}
