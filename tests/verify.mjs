@@ -9,7 +9,7 @@ const base=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../public'
 const html=read('index.html'),css=read('film.css'),filmSource=read('film.js'),clockSource=read('film-clock.js');
 assert(!/story-reading|approval.pending|\breview\b|noindex|View this static scene|story-options-link|scroll-cue/i.test(html),'No shipped review section/copy or visible bottom options row');
 assert.match(html,/<link rel="canonical" href="https:\/\/emberstage.live\/">/);
-assert.match(html,/<title>Emberstage — One desk. Every part of your service.<\/title>/);
+assert.match(html,/<title>Emberstage — Live streaming and production for streamers<\/title>/);
 const head=html.slice(0,html.indexOf('</head>'));
 const social=new Map([...head.matchAll(/<meta property="([^"]+)" content="([^"]*)">/g)].map(match=>[match[1],match[2]]));
 assert.equal(social.get('og:type'),'website');
