@@ -30,7 +30,7 @@ if (mode === 'preflight') {
   const details = await request(`/deployments/${deployment.id}`);
   assert.equal(details.environment, mode === 'main' ? 'production' : 'preview');
   assert.equal(details.uses_functions, false);
-  assert.deepEqual(Object.keys(details.files).sort(), JSON.parse(readFileSync('assets.json')).map(name => '/' + name).sort());
+  assert.deepEqual(Object.keys(details.files).sort(), JSON.parse(readFileSync('assets.json')).map(name => '/' + name).concat('/version.json').sort());
   if (mode === 'migration-preview') {
     const baseline = JSON.parse(readFileSync('migration/baseline.json'));
     assert.equal(project.canonical_deployment.id, baseline.deployment, 'Live baseline changed during migration');
