@@ -6,15 +6,21 @@ for (const file of files) {
   assert(existsSync(`public/${file}`), `Missing ${file}`);
   assert(lstatSync(`public/${file}`).isFile(), `Not a regular file: ${file}`);
 }
-for (const page of ['privacy', 'terms', 'pricing', 'downloads']) {
+for (const page of ['privacy', 'terms', 'pricing', 'downloads', 'docs/index', 'docs/desk-quickstart', 'docs/portal-guide']) {
   const text = readFileSync(`public/${page}.html`, 'utf8');
   assert.match(text, /<!doctype html>/i);
   assert.match(text, /<h1\b/i);
+  const dir = page.includes('/') ? page.slice(0, page.lastIndexOf('/')).split('/') : [];
   for (const match of text.matchAll(/(?:src|href)="([^"#]+)"/g)) {
     const url = match[1].split(/[?#]/)[0];
     if (/^(https?:|mailto:|tel:|\/\/)/.test(url)) continue;
-    const local = url.replace(/^\//, '') || 'index.html';
-    assert(files.includes(local) || files.includes(`${local}.html`), `${page}: missing local resource ${url}`);
+    const parts = url.startsWith('/') ? [] : [...dir];
+    for (const seg of (url.startsWith('/') ? url.slice(1).split('/') : url.split('/'))) {
+      if (seg === '..') parts.pop();
+      else if (seg && seg !== '.') parts.push(seg);
+    }
+    const local = parts.join('/') || 'index.html';
+    assert(files.includes(local) || files.includes(`${local}.html`) || files.includes(`${local}/index.html`), `${page}: missing local resource ${url}`);
   }
 }
 assert(!files.some(file => /(^|\/)(?:\.env|\.git|\.wrangler|_worker\.js|_redirects|_headers)/.test(file)), 'Unexpected executable, configuration or private asset');
@@ -22,7 +28,7 @@ const html = readFileSync('public/index.html', 'utf8'), css = readFileSync('publ
 const header = html.match(/<header class="header">(.*?)<\/header>/s)[1];
 assert.match(header, /<span>Emberstage<\/span>/);
 assert.match(header, /src="emberstage-mark.svg"/);
-assert.deepEqual([...header.matchAll(/<a\b[^>]*>([^<]+)<\/a>/g)].map(match => match[1]), ['Pricing', 'Account', 'Download Desk']);
+assert.deepEqual([...header.matchAll(/<a\b[^>]*>([^<]+)<\/a>/g)].map(match => match[1]), ['Pricing', 'Docs', 'Account', 'Download Desk']);
 assert(!/>Downloads<|>Menu<|<details\b/i.test(html), 'No duplicate Downloads or mobile menu');
 assert.match(html, /class="opening-details"><p>Scripture, songs, slides and video\. Together\.<\/p><a id="opening-download" class="desk-download opening-download" href="\/downloads">Download Desk<\/a>/);
 assert.match(html, /<\/main><\/div><footer class="site-footer"[^>]*><div class="footer-action"><a class="desk-download footer-download" href="\/downloads">Download Desk<\/a><\/div>/, 'Footer action follows the runway in normal flow');

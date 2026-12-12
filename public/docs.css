@@ -1,0 +1,195 @@
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("IBMPlexSans.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("JetBrainsMono-Regular.ttf") format("truetype");
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("JetBrainsMono-Bold.ttf") format("truetype");
+  font-weight: 600 800;
+  font-display: swap;
+}
+/* Downloads and docs pages, following the approved Stitch screens
+   "Downloads" (07a86c84ce8c46568626cafd48e425d6) and
+   "Docs" (72528b525fca4e8cb3ca40731fee185f), project 8643902531629831640.
+   Colours are the film landing tokens (--ink/#fff9ef/#ff7a37). */
+:root {
+  color-scheme: dark;
+  --ink: #0a0b0b;
+  --paper: #fff9ef;
+  --muted: #bcb7ae;
+  --ember: #ff7a37;
+  --warn: #ff6b5e;
+  --card: #14171b;
+  --card-high: #1b2026;
+  --line: #262b31;
+  --line-high: #353a40;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: var(--paper); font: 15px/24px "IBM Plex Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: 3px; }
+a:hover { color: var(--ember); }
+a:focus-visible { outline: 2px solid var(--ember); outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.skip-link { position: absolute; top: -100px; left: 16px; padding: 10px 18px; background: var(--ember); color: var(--ink); z-index: 10; }
+.skip-link:focus { top: 12px; color: var(--ink); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Header (screens show Pricing · Docs · Account · Download Desk) */
+.site-header { border-bottom: 1px solid var(--line); }
+.header-inner { max-width: 1280px; margin: auto; padding: 0 32px; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
+.brand { display: flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; font-weight: 700; font-size: 20px; letter-spacing: -.01em; }
+.brand img { width: 28px; height: 28px; object-fit: contain; }
+.primary-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; font-size: 15px; }
+.primary-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; }
+.primary-nav a:hover { color: var(--paper); }
+.primary-nav a[aria-current="page"] { color: var(--ember); border-bottom: 2px solid var(--ember); }
+.primary-nav .nav-cta { padding: 0 16px; border: 1px solid var(--line-high); border-radius: 4px; color: var(--paper); font-size: 14px; font-weight: 600; }
+.primary-nav .nav-cta:hover { border-color: var(--paper); color: var(--paper); }
+.primary-nav .nav-cta[aria-current="page"] { border-color: var(--ember); color: var(--ember); }
+
+/* Footer (screens show the positioning sentence left, Docs/Downloads/Privacy/Terms right) */
+.site-footer { border-top: 1px solid var(--line); }
+.footer-inner { max-width: 1280px; margin: auto; padding: 24px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.footer-note { margin: 0; font-size: 13px; color: var(--muted); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--muted); }
+.footer-links a:hover { color: var(--paper); }
+.footer-links a[aria-current="page"] { color: var(--ember); }
+
+/* Shared page layout */
+.wrap { max-width: 1280px; margin: auto; padding: 64px 32px; }
+.eyebrow { margin: 0 0 16px; font: 700 10px/12px "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--ember); }
+h1 { font-size: 44px; line-height: 52px; letter-spacing: -.025em; font-weight: 700; margin: 0 0 20px; text-wrap: balance; }
+.lead { max-width: 900px; margin: 0; font-size: 18px; line-height: 28px; color: var(--muted); }
+.arrow-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ember); text-decoration: none; font-weight: 500; }
+.arrow-link:hover { color: var(--paper); }
+
+/* Downloads */
+.banner { margin-top: 48px; padding: 24px 28px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--ember); border-radius: 4px; }
+.banner h2 { margin: 0 0 8px; font-size: 20px; line-height: 28px; font-weight: 600; }
+.banner p { margin: 0; max-width: 1024px; color: var(--muted); }
+.section-row { margin-top: 56px; padding-bottom: 16px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.section-row .section-title { font: 700 10px/12px "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.section-row .section-note { margin: 0; font-size: 13px; color: var(--muted); }
+.cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 24px; }
+.platform-card { display: flex; flex-direction: column; justify-content: space-between; padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.platform-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.platform-head h3 { margin: 0; font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: -.015em; }
+.badge { flex: none; padding: 4px 8px; border: 1px solid var(--line-high); border-radius: 4px; font: 700 10px/12px "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.platform-card p { margin: 0 0 24px; font-size: 13px; line-height: 20px; color: var(--muted); }
+.meta-box { padding: 16px; border: 1px dashed var(--line-high); border-radius: 4px; display: grid; gap: 12px; }
+.meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.meta-row .meta-key { font: 700 10px/12px "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.meta-row .meta-value { font: 500 11px/16px "JetBrains Mono", monospace; color: var(--muted); text-align: right; }
+.separator { margin: 64px 0; display: flex; align-items: center; gap: 16px; }
+.separator::before, .separator::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.separator span { font: 700 10px/12px "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.obs-panel { padding: 32px; background: var(--card-high); border: 1px solid var(--line-high); border-radius: 4px; }
+.obs-panel .panel-intro { max-width: 768px; margin-bottom: 32px; }
+.obs-panel h2 { margin: 0 0 12px; font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: -.015em; }
+.obs-panel p { margin: 0; color: var(--muted); }
+.obs-rows { border-top: 1px solid var(--line-high); border-bottom: 1px solid var(--line-high); }
+.obs-row { padding: 16px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
+.obs-row + .obs-row { border-top: 1px solid var(--line-high); }
+.obs-id { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.obs-platform { min-width: 112px; font-size: 20px; line-height: 28px; font-weight: 600; }
+.obs-file { font: 500 14px/20px "JetBrains Mono", monospace; color: var(--muted); overflow-wrap: anywhere; }
+.obs-action { display: flex; align-items: center; gap: 24px; margin-left: auto; }
+.obs-version { font: 500 11px/16px "JetBrains Mono", monospace; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line-high); border-radius: 4px; color: var(--paper); font-size: 14px; font-weight: 600; text-decoration: none; }
+.btn:hover { border-color: var(--paper); color: var(--paper); }
+.obs-footnote { margin-top: 20px; font-size: 13px; }
+.obs-footnote a { color: var(--muted); }
+.cards-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 56px; }
+.help-card { display: flex; flex-direction: column; justify-content: space-between; padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.help-card h3 { margin: 0 0 8px; font-size: 20px; line-height: 28px; font-weight: 600; }
+.help-card p { margin: 0 0 16px; color: var(--muted); }
+
+/* Docs landing */
+.cards-2.guides { margin-top: 40px; }
+.guide-card { display: flex; flex-direction: column; justify-content: space-between; padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.guide-card h2 { margin: 0 0 8px; font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: -.015em; }
+.guide-card .guide-summary { margin: 0 0 24px; color: var(--muted); }
+.toc-list { margin: 0 0 24px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.toc-list li { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 0; border-bottom: 1px solid var(--line); font: 500 11px/16px "JetBrains Mono", monospace; color: var(--muted); }
+.toc-list .toc-num { color: var(--paper); }
+
+/* Article pages: main column (~720px) + on-this-page rail (~260px) */
+.article-layout { display: flex; align-items: flex-start; justify-content: space-between; gap: 64px; }
+.article-main { width: 100%; max-width: 720px; min-width: 0; }
+.article-rail { flex: none; width: 260px; position: sticky; top: 24px; }
+.rail-card { padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.rail-title { margin: 0 0 16px; font: 700 10px/12px "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.rail-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.rail-list a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 0; font: 500 11px/16px "JetBrains Mono", monospace; color: var(--muted); text-decoration: none; }
+.rail-list a:hover { color: var(--paper); }
+.back-to-docs { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 16px; font: 500 11px/16px "JetBrains Mono", monospace; color: var(--muted); text-decoration: none; }
+.back-to-docs:hover { color: var(--paper); }
+.article-main p { color: var(--muted); margin: 0 0 16px; }
+.article-main p strong, .article-main li strong { color: var(--paper); font-weight: 600; }
+.article-main ul, .article-main ol.doc-list { margin: 0 0 16px; padding-left: 20px; color: var(--muted); display: grid; gap: 8px; }
+.article-main li::marker { color: var(--ember); }
+.doc-section { margin-bottom: 48px; scroll-margin-top: 24px; }
+.doc-section > h2 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 16px; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -.01em; color: var(--paper); }
+.doc-section > h2 .index { font: 500 11px/16px "JetBrains Mono", monospace; letter-spacing: .05em; color: var(--ember); }
+.doc-subhead { margin: 24px 0 12px; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--paper); }
+.doc-steps { margin: 0 0 24px; padding: 0; list-style: none; display: grid; gap: 16px; counter-reset: step; }
+.doc-steps li { display: flex; align-items: flex-start; gap: 16px; }
+.doc-steps li::before { counter-increment: step; content: counter(step) "."; flex: none; padding-top: 2px; font: 500 14px/20px "JetBrains Mono", monospace; color: var(--paper); }
+.doc-steps p { margin: 0; }
+.callout { margin: 0 0 24px; padding: 16px 24px; background: var(--card); border: 1px solid var(--line); border-left: 2px solid var(--ember); border-radius: 4px; }
+.callout p { margin: 0; }
+.callout .callout-label { margin-bottom: 4px; font: 700 10px/12px "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--ember); }
+.callout-warning { border-left-color: var(--warn); }
+.callout-warning .callout-label { color: var(--warn); }
+.doc-table { width: 100%; margin: 0 0 24px; border-collapse: collapse; font-size: 14px; line-height: 21px; }
+.doc-table th, .doc-table td { padding: 10px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; color: var(--muted); }
+.doc-table th { color: var(--paper); font-weight: 600; background: var(--card); }
+.doc-table td strong { color: var(--paper); }
+.figure-slot { margin: 0 0 24px; }
+.slot-frame { aspect-ratio: 16 / 9; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.slot-inner { height: 100%; padding: 24px; border: 1px dashed #ff7a3799; border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; }
+.slot-label { margin: 0; font: 700 10px/12px "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--ember); }
+.slot-desc { margin: 0; max-width: 460px; font: 500 11px/16px "JetBrains Mono", monospace; color: var(--paper); }
+.slot-note { margin: 0; font: 500 11px/16px "JetBrains Mono", monospace; color: var(--muted); }
+.figure-slot figcaption { margin-top: 8px; font-size: 13px; line-height: 20px; color: var(--muted); }
+.prev-next { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+.back-center { margin-bottom: 16px; text-align: center; }
+.back-center a { display: inline-flex; align-items: center; min-height: 44px; font: 500 11px/16px "JetBrains Mono", monospace; color: var(--muted); text-decoration: none; }
+.back-center a:hover { color: var(--paper); }
+.pn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.pn-card { display: flex; align-items: center; min-height: 44px; padding: 16px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 4px; font: 500 11px/16px "JetBrains Mono", monospace; color: var(--muted); text-decoration: none; }
+.pn-card:hover { border-color: var(--line-high); color: var(--paper); }
+.pn-card.next { text-align: right; justify-content: flex-end; }
+
+/* Responsive stacking per the approved Docs screen annotation */
+@media (max-width: 1024px) {
+  .article-layout { flex-direction: column; gap: 32px; }
+  .article-rail { order: -1; width: 100%; position: static; }
+  .rail-list { grid-template-columns: repeat(2, 1fr); column-gap: 24px; }
+}
+@media (max-width: 767px) {
+  .cards-3, .cards-2, .pn-grid { grid-template-columns: 1fr; }
+  .pn-card.next { text-align: left; justify-content: flex-start; }
+  .obs-panel { padding: 24px; }
+  .obs-action { margin-left: 0; }
+}
+@media (max-width: 600px) {
+  .wrap { padding: 48px 20px; }
+  .header-inner { padding: 0 20px; }
+  .primary-nav { gap: 8px 20px; font-size: 14px; }
+  .footer-inner { padding: 24px 20px; }
+  h1 { font-size: 32px; line-height: 38px; letter-spacing: -.02em; }
+  .lead { font-size: 16px; line-height: 24px; }
+  .rail-list { grid-template-columns: 1fr; }
+  .slot-inner { padding: 16px; }
+  .doc-table { display: block; overflow-x: auto; }
+}

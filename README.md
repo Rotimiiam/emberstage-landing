@@ -8,7 +8,7 @@ The native app remains in `Rotimiiam/emberstage-desk`; the account portal and re
 
 Use Node 24, then `npm ci`, `npm test`, and `npm run build`. Serve `dist/` with any static server. The build has no network fetches, app framework or runtime dependencies. Wrangler is pinned for CI deployment only.
 
-`public/` contains all 29 deployed files, including legal and availability pages and historical screenshots. `assets.json` is the explicit publication allowlist; update it deliberately with any addition/removal. Root documentation, tests, configuration and secrets are never published. `public/README.md` is a legacy public asset retained byte-for-byte for migration preservation, not current operational instructions.
+`public/` contains all 33 deployed files, including legal, availability and docs pages and historical screenshots. `assets.json` is the explicit publication allowlist; update it deliberately with any addition/removal. Root documentation, tests, configuration and secrets are never published. `public/README.md` is a legacy public asset retained byte-for-byte for migration preservation, not current operational instructions.
 
 ## Automatic deployment
 

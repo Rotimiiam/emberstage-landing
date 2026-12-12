@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Desk Quickstart — Emberstage Docs</title>
+  <meta name="description" content="Desk Quickstart: install and first launch, permissions, the window, sources and cameras, canvas locks, Scripture, songs and slides, audio, streaming and recording, agents, and the settings map.">
+  <link rel="canonical" href="https://emberstage.live/docs/desk-quickstart">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../docs.css?v=20261212">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Emberstage home">
+        <img src="../emberstage-mark.svg" width="28" height="28" alt="">
+        <span>Emberstage</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="/pricing">Pricing</a>
+        <a href="/docs" aria-current="page">Docs</a>
+        <a href="https://account.emberstage.live/app">Account</a>
+        <a class="nav-cta" href="/downloads">Download Desk</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <div class="article-layout">
+        <article class="article-main">
+          <a class="back-to-docs" href="/docs">← All docs</a>
+          <p class="eyebrow">Desk Quickstart</p>
+          <h1>The Desk, in order</h1>
+          <p>Emberstage Desk is a native live-streaming and production app for streamers — cameras, Scripture, songs, slides, audio and agents in one desk (the Desk app plus the account portal). It is built first for churches today and generalises to any streamer over time. Desk installers are not yet published; this guide describes the current development build, not a public download.</p>
+
+          <section class="doc-section" id="install-permissions">
+            <h2><span class="index">01</span> Install, first launch and permissions</h2>
+            <p>Desk opens to an empty, off-air desk. Loading or restoring a saved desk never activates a camera, microphone, screen capture, recording or stream — a device only starts when you explicitly connect it.</p>
+            <p>On first launch, Desk shows one central <strong>Capture Permissions</strong> setup screen after an explicit action, instead of asking per source:</p>
+            <ul>
+              <li><strong>Camera / video</strong> — allows video input only when you explicitly connect a camera source.</li>
+              <li><strong>Microphone / audio</strong> — allows audio mixer and speech input only when you explicitly connect a microphone.</li>
+              <li><strong>Screen / window capture</strong> — allows a display or window feed only when you initiate capture.</li>
+            </ul>
+            <figure class="figure-slot">
+              <div class="slot-frame" role="img" aria-label="Screenshot needed: first launch Capture Permissions setup screen in its unasked amber state, with Not now and Continue setup visible">
+                <div class="slot-inner">
+                  <p class="slot-label">Screenshot needed</p>
+                  <p class="slot-desc">§1 First launch — Capture Permissions setup screen, unasked (amber) state, with Not now / Continue setup visible; plus the Privacy &amp; Permissions recovery card with a denied row</p>
+                  <p class="slot-note">Retake · fresh capture at the current build — do not reuse earlier captures</p>
+                </div>
+              </div>
+              <figcaption>Figure 1 — The first-launch Capture Permissions setup screen. No capture starts until you connect a source yourself.</figcaption>
+            </figure>
+            <p>Each row shows the current OS status. <strong>Continue setup</strong> requests the permissions; <strong>Not now</strong> skips without repeated prompts. Granting permission never starts capture by itself: a source that previously failed because permission was missing retries automatically, anything else still needs you to press <strong>Connect</strong>. If access is denied or revoked, change it in your OS privacy settings, then recover from <strong>Settings &gt; Privacy &amp; Permissions</strong> — the one central recovery surface. Platform limits are shown truthfully in that screen (for example, Linux/Wayland screen sharing may need approval per portal session).</p>
+            <div class="callout callout-warning">
+              <p class="callout-label">Warning</p>
+              <p>Choosing <strong>Not now</strong> is safe — Desk skips setup without repeated prompts. You can finish setup any time in Settings &gt; Privacy &amp; Permissions, the central recovery surface.</p>
+            </div>
+          </section>
+
+          <section class="doc-section" id="the-window">
+            <h2><span class="index">02</span> The window</h2>
+            <p>Desk opens on one window. <strong>Preview</strong> is off-air and operator-only — where you prepare what comes next. <strong>Program</strong> is what your audience sees, and the on-air mark lives only on Program. Nothing goes live until you take it there yourself.</p>
+            <figure class="figure-slot">
+              <div class="slot-frame" role="img" aria-label="Screenshot needed: full Desk console at idle with Preview and Program monitors and the Cut and Fade bar visible">
+                <div class="slot-inner">
+                  <p class="slot-label">Screenshot needed</p>
+                  <p class="slot-desc">§2 Window — full console at idle, Preview/Program and Cut/Fade bar visible, Audio dock across the bottom</p>
+                  <p class="slot-note">Retake · fresh capture at the current build — do not reuse the November capture</p>
+                </div>
+              </div>
+              <figcaption>Figure 2 — The Desk window at idle. Preview on the left, Program on the right, the transition bar between them.</figcaption>
+            </figure>
+            <ol class="doc-steps">
+              <li><p><strong>Preview and Program</strong> are modest side-by-side 16:9 monitors at the top of the mixer column. Preview is off-air and operator-only; Program is what goes out.</p></li>
+              <li><p>Under the frames: <strong>Cut</strong>, <strong>Fade</strong> and the Fade length control. A cut lands on the next frame. Fade is short (6–15 frames, default 8) — there is no third transition and no timeline.</p></li>
+              <li><p>The <strong>Media/sources grid</strong> under the transition bar is the mixer's source list. <strong>Bible, Songs and Text</strong> sit beside the mixer. <strong>Filters</strong> and <strong>stream status</strong> sit on the right. The <strong>Audio dock runs across the bottom</strong>, and the columns run down to it — no sidebar on the left.</p></li>
+              <li><p>Docks are movable: drag a dock by its title to reorder or undock it into its own window, and drag splitters to resize columns. Layout is runtime state, not a saved scene.</p></li>
+            </ol>
+          </section>
+
+          <section class="doc-section" id="sources-cameras">
+            <h2><span class="index">03</span> Sources and cameras</h2>
+            <p>There is exactly one camera mixer, with five closed source kinds: <strong>Camera, Screen, Image, Video file, Incoming stream</strong>. Media files (images, PDF/PPTX slides, video files) are <em>added</em>; cameras, screens and microphones are <em>connected</em>.</p>
+            <figure class="figure-slot">
+              <div class="slot-frame" role="img" aria-label="Screenshot needed: Add Source dialog with Camera kind selected and the discovered-cameras list with Connect">
+                <div class="slot-inner">
+                  <p class="slot-label">Screenshot needed</p>
+                  <p class="slot-desc">§3 Sources — Add Source dialog, Camera kind, discovered-cameras list with Connect; plus a phone wireless source row if shootable, else the honest empty state</p>
+                  <p class="slot-note">Retake · fresh capture at the current build</p>
+                </div>
+              </div>
+              <figcaption>Figure 3 — Adding a camera source. Cameras are connected; media files are added.</figcaption>
+            </figure>
+            <ul>
+              <li><strong>Camera:</strong> choose from cameras the OS lists (USB/UVC, Continuity Camera or another virtual-camera app appear as ordinary native cameras). Press <strong>Connect</strong> to start that camera. Crop is a filter on the source — it frames the shot and has no timeline.</li>
+              <li><strong>Screen:</strong> connect a display/window feed only when you initiate capture.</li>
+              <li><strong>Phone camera:</strong> a phone joining over the church LAN appears as a wireless source, labelled wireless because it will not match a cable. Phone lenses (where the phone reports them) are chosen per connected session only — there is no saved lens preference, and no lens can be picked before the phone connects.</li>
+              <li><strong>PTZ:</strong> Device settings take an explicit Sony VISCA-over-IP address/port. Configuring sends nothing; the pad issues bounded movement/zoom/preset commands, and displayed state updates only on confirmed commands.</li>
+              <li>A video source may carry an <strong>audio tap</strong>; microphones themselves are audio inputs in the mixer and Audio settings, never entries in the video Sources list.</li>
+            </ul>
+          </section>
+
+          <section class="doc-section" id="canvas-layers-locks">
+            <h2><span class="index">04</span> Canvas, layers and locks</h2>
+            <p>Desk has <strong>no scene model</strong>. A <em>church look</em> is only a Scripture reference + Text pair — recalling it restores exactly those two fields, on Preview, until you cut. It never changes fonts, colours, songs, cameras or media. Saved window/dock arrangements are separate <em>profiles</em>, not scenes and not looks.</p>
+            <p>On the canvas you can place and layer sources in Preview (position, fit — contain/cover/stretch — and a crop frame), reorder them, and hide/show them.</p>
+            <figure class="figure-slot">
+              <div class="slot-frame" role="img" aria-label="Screenshot needed: Preview canvas with one locked layer showing its gold edge and lock badge, and the Layers row lock control">
+                <div class="slot-inner">
+                  <p class="slot-label">Screenshot needed</p>
+                  <p class="slot-desc">§4 Canvas lock — Preview canvas with one locked layer (gold edge + lock badge) and the Layers row lock control</p>
+                  <p class="slot-note">Retake · fresh capture at the current build</p>
+                </div>
+              </div>
+              <figcaption>Figure 4 — Video &amp; Canvas with a locked layer. The gold edge and lock badge show the layer is pinned in place.</figcaption>
+            </figure>
+            <p><strong>Lock behaviour:</strong> locking a layer pins its geometry — position, fit and crop frame can no longer be changed, and locked layers show a gold edge and lock badge on the canvas. Locking is geometry-only: visibility and layer order still respond, and Program is never edited by locking. Unlock from the layer row or the canvas bar to free the geometry again.</p>
+          </section>
+
+          <section class="doc-section" id="scripture-songs-slides">
+            <h2><span class="index">05</span> Scripture, songs, slides and import</h2>
+            <h3 class="doc-subhead">Scripture (cue deck)</h3>
+            <p>Type or browse a reference, then <strong>PREV / NEXT</strong> to step, <strong>TO PVW</strong> to stage the resolved verse on Preview only, or <strong>TAKE LIVE</strong> to cut the staged verse to Program. An edited-but-unresolved query is refused by TAKE LIVE rather than taking a stale verse. Text position (TOP/MID/LOWER) and size live in Settings. The bundled KJV text is complete; other translations show as not loaded until you import an authorised local dataset — automatic matching only ever resolves against text actually loaded.</p>
+            <figure class="figure-slot">
+              <div class="slot-frame" role="img" aria-label="Screenshot needed: Scripture cue deck with a resolved verse staged on Preview, TO PVW and TAKE LIVE visible">
+                <div class="slot-inner">
+                  <p class="slot-label">Screenshot needed</p>
+                  <p class="slot-desc">§5 Scripture — cue deck with a resolved verse staged on Preview, TO PVW / TAKE LIVE visible</p>
+                  <p class="slot-note">Retake · fresh capture at the current build</p>
+                </div>
+              </div>
+              <figcaption>Figure 5 — The Scripture cue deck with a verse staged on Preview. TAKE LIVE is what puts it on Program.</figcaption>
+            </figure>
+            <h3 class="doc-subhead">Auto Verse (optional)</h3>
+            <p>If you explicitly enable AUTO VERSE with a bound microphone, detected verses are pushed to both Preview and Program by Cut (next frame), without starting a stream or recording. This is the one automatic exception: manual search, spoken commands and manual re-staging of a detection always stay on Preview until you press TAKE LIVE (or Cut). Auto Verse is off by default; enabling it without a connected microphone opens Audio settings instead of pretending to listen. Captions are a separate explicit control with selectable font/placement.</p>
+            <h3 class="doc-subhead">Songs</h3>
+            <p>Songs go to Preview; a cut puts them on Program. The song library lives in <strong>Settings &gt; Songs</strong>; lyrics are operator-typed or imported text — there is no bundled licensed lyric library and no automatic song-following is claimed in this guide.</p>
+            <h3 class="doc-subhead">Slides and media import</h3>
+            <p>Media import accepts bounded static PDF/PPTX documents, images and video files. Slide documents browse up to 80 page thumbnails and stage page changes on Preview; Cut transfers the selected page to Program, and recording/projector/managed output use that same page. Unsupported presentation content fails closed with a visible message — it is never shown as a blank page — and substituted fonts show a warning. PiP uses page 0.</p>
+            <figure class="figure-slot">
+              <div class="slot-frame" role="img" aria-label="Screenshot needed: slides browser with the page grid and one unsupported-format failure message">
+                <div class="slot-inner">
+                  <p class="slot-label">Screenshot needed</p>
+                  <p class="slot-desc">§5 Slides — slide browser with page grid + one unsupported-format failure message, if shootable without fabricated content</p>
+                  <p class="slot-note">Retake · fresh capture at the current build</p>
+                </div>
+              </div>
+              <figcaption>Figure 6 — The slides browser with its page grid. Unsupported content fails closed with a visible message, never a blank page.</figcaption>
+            </figure>
+          </section>
+
+          <section class="doc-section" id="audio">
+            <h2><span class="index">06</span> Audio</h2>
+            <p>The Audio dock across the bottom holds one channel per logical input (pulpit mic, desk mic, clip, …) with <strong>Mute / Solo / headphone Monitor</strong>, gain and a live meter. Meters show real signal or <code>n/a</code> for unconnected channels — never fabricated levels. Add input belongs in the mixer / Audio settings: a microphone is not a video source.</p>
+            <div class="callout">
+              <p class="callout-label">Tip</p>
+              <p>A meter reading <code>n/a</code> means no channel is connected there. That is normal — it is not a fault, and levels are never fabricated.</p>
+            </div>
+            <figure class="figure-slot">
+              <div class="slot-frame" role="img" aria-label="Screenshot needed: audio mixer channel with Mute, Solo and Monitor controls and a meter, one channel showing n/a">
+                <div class="slot-inner">
+                  <p class="slot-label">Screenshot needed</p>
+                  <p class="slot-desc">§6 Audio — mixer channel with Mute/Solo/Monitor + meter, one channel n/a; monitor in its off state. No fabricated levels</p>
+                  <p class="slot-note">Retake · fresh capture at the current build</p>
+                </div>
+              </div>
+              <figcaption>Figure 7 — The Audio dock. An <code>n/a</code> meter means that channel is not connected.</figcaption>
+            </figure>
+            <p>Monitoring is <strong>off by default</strong> and starts only from the explicit headphone button; launching, loading a desk, showing a meter or starting speech never starts monitoring. Gain, mute, solo and monitor state survive meter-layout changes (vertical/horizontal, session-only orientation).</p>
+          </section>
+
+          <section class="doc-section" id="stream-record">
+            <h2><span class="index">07</span> Streaming and recording basics</h2>
+            <ul>
+              <li><strong>Program Go is local.</strong> Pressing Go lights the local Program lamp; it does not by itself start a published stream. A managed <strong>START STREAM</strong> performs one account admission and publishes the same Program picture; <strong>Check stream status</strong> and <strong>Stop stream</strong> live in Stream settings. Ingest URLs, keys and provider setup stay out of ordinary operator UI — sign in through the Emberstage account flow.</li>
+              <li>Transport is RTMP or verified RTMPS (certificate-verified, no plaintext fallback). A bad, missing or mismatched certificate fails before any stream data is sent.</li>
+              <li><strong>Recording</strong> writes the composed Program (picture + mixed audio) to an MP4 in a folder you pick in Settings. You choose an existing absolute folder, never a filename: Desk generates a UTC timestamped filename, never overwrites an existing file, and never starts recording merely by loading settings. Current native encoding: macOS records MP4; Windows/Linux recording is not yet available in this build and fails closed with a clear message.</li>
+              <li><strong>Projector/presentation output</strong> shows the composed Program (including Scripture, songs, PiP and captions) on a display you select — it is an output of Program, not a copy of the Desk window.</li>
+            </ul>
+            <figure class="figure-slot">
+              <div class="slot-frame" role="img" aria-label="Screenshot needed: Stream settings with Check stream status and Stop stream visible">
+                <div class="slot-inner">
+                  <p class="slot-label">Screenshot needed</p>
+                  <p class="slot-desc">§7 Stream/record — Stream settings with Check stream status / Stop stream; recording folder picker (existing folder only) if shootable</p>
+                  <p class="slot-note">Retake · fresh capture at the current build</p>
+                </div>
+              </div>
+              <figcaption>Figure 8 — Stream settings, where Check stream status and Stop stream live. Program Go alone does not start a published stream.</figcaption>
+            </figure>
+          </section>
+
+          <section class="doc-section" id="agents-mcp">
+            <h2><span class="index">08</span> Agents / MCP (opt-in)</h2>
+            <p>Agents are <strong>off by default</strong>. Enable them in Settings (<strong>Enable Agents</strong>); enabling the listener does not approve any client. The first request shows an approval card — <strong>Allow until revoke</strong> grants one bearer until you revoke, disable or quit. Agents can cue sources/slides/songs/Bible to Preview, cut, fade and toggle the local Go lamp under your approval; they never start devices, recording or broadcasting, and they never receive ingest keys, provider tokens or account credentials. <strong>Disable Agents / Revoke</strong> in Settings closes the listener immediately.</p>
+          </section>
+
+          <section class="doc-section" id="settings-map">
+            <h2><span class="index">09</span> Settings map</h2>
+            <table class="doc-table">
+              <thead><tr><th scope="col">Section (sidebar caption)</th><th scope="col">What it holds</th></tr></thead>
+              <tbody>
+                <tr><td><strong>General</strong></td><td>Theme (chrome palette), Scripture position/size, looks list, diagnostics placeholder</td></tr>
+                <tr><td><strong>Stream</strong></td><td>Account/sign-in status, plan, Check stream status, Stop stream</td></tr>
+                <tr><td><strong>Output &amp; Encoding</strong></td><td>Output tabs (Streaming, Recording, Audio tracks, Replay buffer), encoder/format choices</td></tr>
+                <tr><td><strong>Audio</strong></td><td>Input device selection, gain, mute, monitor, output format</td></tr>
+                <tr><td><strong>Video &amp; Canvas</strong></td><td>Canvas/fit defaults, layer placement defaults</td></tr>
+                <tr><td><strong>Hotkeys</strong></td><td>Keyboard shortcuts</td></tr>
+                <tr><td><strong>Capture &amp; PTZ</strong></td><td>Connected devices, PTZ VISCA address/port and presets</td></tr>
+                <tr><td><strong>Privacy &amp; Permissions</strong></td><td>Permission status rows, Request capture permissions, Open OS Privacy Settings</td></tr>
+                <tr><td><strong>Church &amp; Presentation</strong></td><td>Church/presentation text fields, song count note, Clips/show-hide notes</td></tr>
+                <tr><td><strong>Songs</strong></td><td>Song library only (add/edit/remove imported songs)</td></tr>
+                <tr><td><strong>Open docks</strong></td><td>Show/hide and reattach each dock</td></tr>
+              </tbody>
+            </table>
+            <p>Search filters the section list. A saved look is recalled from General; there is deliberately no scenes section.</p>
+          </section>
+
+          <section class="doc-section" id="not-available">
+            <h2><span class="index">10</span> Not available in this build</h2>
+            <p>Public Desk installers are not yet published. Camera rooms over the hosted relay, public ingest and managed checkout flows are not available to enable from Desk, and this guide does not instruct enabling them. Feature parity across macOS, Windows and Linux is still being completed per platform; where a platform build cannot do something yet, Desk says so in the UI rather than pretending.</p>
+            <p>Next, set up your workspace, devices and destinations in the <a href="/docs/portal-guide">Portal Guide</a>.</p>
+          </section>
+
+          <nav class="prev-next" aria-label="Guide navigation">
+            <div class="back-center"><a href="/docs">Back to all docs</a></div>
+            <div class="pn-grid">
+              <a class="pn-card" href="/docs">← Previous · All docs — Guides for Emberstage</a>
+              <a class="pn-card next" href="/docs/portal-guide">Next · Portal Guide →</a>
+            </div>
+          </nav>
+        </article>
+        <aside class="article-rail">
+          <div class="rail-card">
+            <p class="rail-title">On this page</p>
+            <nav aria-label="On this page">
+              <ol class="rail-list">
+                <li><a href="#install-permissions"><span>01</span><span>Install &amp; permissions</span></a></li>
+                <li><a href="#the-window"><span>02</span><span>The window</span></a></li>
+                <li><a href="#sources-cameras"><span>03</span><span>Sources &amp; cameras</span></a></li>
+                <li><a href="#canvas-layers-locks"><span>04</span><span>Canvas, layers &amp; locks</span></a></li>
+                <li><a href="#scripture-songs-slides"><span>05</span><span>Scripture, songs &amp; slides</span></a></li>
+                <li><a href="#audio"><span>06</span><span>Audio</span></a></li>
+                <li><a href="#stream-record"><span>07</span><span>Stream &amp; record</span></a></li>
+                <li><a href="#agents-mcp"><span>08</span><span>Agents / MCP (opt-in)</span></a></li>
+                <li><a href="#settings-map"><span>09</span><span>Settings map</span></a></li>
+                <li><a href="#not-available"><span>10</span><span>Not available in this build</span></a></li>
+              </ol>
+            </nav>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">Emberstage — live streaming and production for streamers. Built first for churches.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/docs" aria-current="page">Docs</a>
+        <a href="/downloads">Downloads</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

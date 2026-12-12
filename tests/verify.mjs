@@ -32,12 +32,24 @@ assert.equal((html.match(/class="monitor-plane"/g)||[]).length,1);
 assert.match(css,/left:180.5px;top:145.5px;width:127px;height:77.5px/);
 assert.match(css,/font:600 76px\/78px "IBM Plex Sans"/);
 assert.match(html,/<\/main><\/div><footer class="site-footer"/,'Only legitimate footer follows film');
-for(const route of ['pricing','downloads']){
- assert.match(html,new RegExp(`href="/${route}"`));
- const page=read(route+'.html');assert(!/<script\b|<form\b|releases\/download|checkout\//i.test(page));
- assert.match(page,/href="film\.css\?v=20261203-nav"/,'Availability page cache reference unchanged');
+assert.match(html,/href="\/pricing"/);assert.match(html,/href="\/downloads"/);assert.match(html,/href="\/docs"/);
+const pricing=read('pricing.html');assert(!/<script\b|<form\b|releases\/download|checkout\//i.test(pricing));
+assert.match(pricing,/href="film\.css\?v=20261203-nav"/,'Availability page cache reference unchanged');
+// Downloads (approved Stitch 07a86c84ce8c46568626cafd48e425d6): Desk installers are
+// unpublished, so no Desk download/checkout/script/form may ship there. The separate
+// OBS plugin product's verified GitHub Releases links are the only release-download hrefs.
+const downloads=read('downloads.html');
+assert(!/<script\b|<form\b|checkout\//i.test(downloads),'Downloads page must not ship script, form or checkout');
+assert.match(downloads,/Desk installers not yet published/);
+const obsDownloads=['https://github.com/Rotimiiam/emberstage/releases/download/v0.1.0-beta.9/Emberstage-Setup.exe','https://github.com/Rotimiiam/emberstage/releases/download/v0.1.0-beta.9/Emberstage-macOS.dmg','https://github.com/Rotimiiam/emberstage/releases/download/v0.1.0-beta.9/Emberstage-Linux.tar.gz'];
+assert.deepEqual([...downloads.matchAll(/href="(https:\/\/github\.com\/[^"]*\/releases\/download\/[^"]*)"/g)].map(match=>match[1]),obsDownloads,'Only the three verified OBS plugin release links may appear on Downloads');
+assert(!/support@emberstage\.live/.test(downloads),'Unverified support alias must not ship');
+assert.match(downloads,/href="docs\.css\?v=20261212"/,'Downloads page stylesheet');
+for(const guide of ['docs/index.html','docs/desk-quickstart.html','docs/portal-guide.html']){
+ const page=read(guide);assert(!/<script\b|<form\b|support@emberstage\.live/i.test(page),`${guide} must not ship script, form or the unverified support alias`);
+ assert.match(page,/href="(?:\.\.\/)?docs\.css\?v=20261212"/,`${guide} stylesheet`);
 }
-const links=new Set(['/pricing','/downloads','/privacy','/terms','https://account.emberstage.live/app','https://emberstage.live/']);
+const links=new Set(['/pricing','/downloads','/docs','/privacy','/terms','https://account.emberstage.live/app','https://emberstage.live/']);
 const resources=[...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(m=>m[1]).filter(x=>!links.has(x));
 resources.push(...[...css.matchAll(/url\("([^"#]+)"\)/g)].map(m=>m[1]),...[...filmSource.matchAll(/src="([^"]+)"/g)].map(m=>m[1]));
 for(const name of new Set(resources))assert(fs.existsSync(path.join(base,name.split('?')[0])),`Missing local asset ${name}`);
