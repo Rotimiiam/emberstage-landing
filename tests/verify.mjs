@@ -43,7 +43,7 @@ assert(!/<script\b|<form\b|checkout\//i.test(downloads),'Downloads page must not
 assert.match(downloads,/Desk installers not yet published/);
 const obsDownloads=['https://github.com/Rotimiiam/emberstage/releases/download/v0.1.0-beta.9/Emberstage-Setup.exe','https://github.com/Rotimiiam/emberstage/releases/download/v0.1.0-beta.9/Emberstage-macOS.dmg','https://github.com/Rotimiiam/emberstage/releases/download/v0.1.0-beta.9/Emberstage-Linux.tar.gz'];
 assert.deepEqual([...downloads.matchAll(/href="(https:\/\/github\.com\/[^"]*\/releases\/download\/[^"]*)"/g)].map(match=>match[1]),obsDownloads,'Only the three verified OBS plugin release links may appear on Downloads');
-assert(!/support@emberstage\.live/.test(downloads),'Unverified support alias must not ship');
+assert.match(downloads,/href="mailto:support@emberstage\.live"/,'Verified support alias must ship on Downloads');
 assert.match(downloads,/href="docs\.css\?v=20261212"/,'Downloads page stylesheet');
 for(const guide of ['docs/index.html','docs/desk-quickstart.html','docs/portal-guide.html']){
  const page=read(guide);assert(!/<script\b|<form\b|support@emberstage\.live/i.test(page),`${guide} must not ship script, form or the unverified support alias`);
