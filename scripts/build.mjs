@@ -1,4 +1,4 @@
-import {readFile, readdir, lstat, mkdir, copyFile, rm} from 'node:fs/promises';
+import {readFile, readdir, lstat, mkdir, copyFile, rm, writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 
@@ -31,4 +31,13 @@ for (const name of files) {
   await mkdir(path.dirname(path.join('dist', name)), {recursive: true});
   await copyFile(path.join('public', name), path.join('dist', name));
 }
+// Landing version = deploy commit SHA. Emitted only into dist/ (never into
+// public/, which stays the hand-curated allowlist); served as /version.json.
+const version = {
+  app: 'emberstage-landing',
+  sha: process.env.GITHUB_SHA || 'dev',
+  builtAt: new Date().toISOString(),
+  assets: files.length,
+};
+await writeFile(path.join('dist', 'version.json'), JSON.stringify(version, null, 2) + '\n');
 console.log(`Built ${files.length} static assets; no network or runtime configuration.`);

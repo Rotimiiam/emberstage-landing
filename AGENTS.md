@@ -13,3 +13,9 @@ This repository owns only the marketing site at emberstage.live and www.embersta
 - Do not merge a change that lowers a file's or module's Code Health without an explicit written reason (tested tradeoff, platform requirement, or owner approval).
 - New code should land at or above the repository's current median health; prefer small cohesive modules over growing a low-scoring file.
 - Report exactly which files were measured and their scores. A clean CodeScene result never replaces functional tests, security review, or platform parity checks.
+
+## Versioning
+
+- The landing has no hand-bumped version. Its version is the deploy commit SHA: `scripts/build.mjs` emits `dist/version.json` (`{app, sha, builtAt, assets}`) on every build, served as `/version.json` once deployed (`sha` is `GITHUB_SHA` in CI, `"dev"` locally). Every push to `main` is therefore a new landing version via CI — never edit a version number by hand, and never put `version.json` in `public/`.
+- All Emberstage apps are pre-1.0 beta until the public 1.0 launch; the same bump-in-same-commit rule applies to Desk (`Cargo.toml` `[workspace.package]` in `emberstage-desk`) and Portal (`server/package.json` in `emberstage`), which have their own bump scripts documented in those repos' AGENTS.md.
+- `public/downloads.html` links only to the OBS plugin's own GitHub Releases (a separate, plugin-owned version scheme — see `site/version.json` in the portal repo). Desk installers are not yet published; do not add Desk download links until they are. Camera APK links/versioning belong to the camera rebuild lane.
