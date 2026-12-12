@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Emberstage Plugins — Free for Emberstage Desk</title>
+<meta name="description" content="Plugins for Emberstage Desk: MCP servers, WASM plugins and content packs, with honest trust badges. Example-fixture store preview — downloads open with store launch.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#plugins">Skip to plugins</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Emberstage Plugins home">
+      <span class="brand-mark" aria-hidden="true"><img src="assets/emberstage-mark.svg" alt=""></span>
+      <span>Emberstage <em>Plugins</em></span>
+    </a>
+    <nav class="primary-nav" aria-label="Store">
+      <a href="https://emberstage.live/docs">Docs</a>
+      <a href="plugin.html#publish">Publish a plugin</a>
+      <a href="https://account.emberstage.live/app">Account</a>
+    </nav>
+  </div>
+</header>
+
+<main id="plugins">
+  <section class="hero wrap">
+    <p class="eyebrow">Plugins.emberstage.live — Free for Emberstage Desk</p>
+    <h1>Make the stream yours.</h1>
+    <p class="lede">Tools, timers, looks and overlays for Emberstage Desk. Honest badges on every plugin — code plugins ask your approval in Desk before they run.</p>
+
+    <form class="search-box" role="search" onsubmit="return false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+      <label class="sr-only" for="plugin-search">Search plugins</label>
+      <input id="plugin-search" type="search" placeholder="Search plugins…" autocomplete="off">
+    </form>
+
+    <div class="chips" id="category-chips" role="group" aria-label="Filter by category">
+      <button type="button" class="chip" data-category="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-category="MCP SERVER" aria-pressed="false">MCP servers</button>
+      <button type="button" class="chip" data-category="WASM" aria-pressed="false">WASM</button>
+      <button type="button" class="chip" data-category="CONTENT PACK" aria-pressed="false">Content packs</button>
+      <button type="button" class="chip" data-category="Countdown" aria-pressed="false">Countdown</button>
+      <button type="button" class="chip" data-category="GFX" aria-pressed="false">GFX</button>
+      <button type="button" class="chip" data-category="Overlays" aria-pressed="false">Overlays</button>
+      <button type="button" class="chip" data-category="Scripture" aria-pressed="false">Scripture</button>
+    </div>
+    <p class="result-note" id="result-note" role="status" aria-live="polite">Showing 2 example plugins.</p>
+  </section>
+
+  <section class="wrap" aria-label="Plugins">
+    <div class="grid" id="plugin-grid">
+      <article class="card plugin-card" data-type="MCP SERVER" data-tags="Countdown">
+        <div>
+          <div class="card-head">
+            <div class="avatar" aria-hidden="true">CC</div>
+            <div>
+              <h2><a href="plugin.html?id=acme.countdown-clock">Service Countdown Clock</a></h2>
+              <p class="byline">
+                <span>Acme Media Team</span>
+                <span class="badge badge-verified">✓ Verified</span>
+                <span class="badge badge-example">Example fixture</span>
+              </p>
+            </div>
+          </div>
+          <p class="card-type code">MCP server</p>
+          <p class="card-desc">A live countdown that drives a lower-third graphic and clears at zero.</p>
+        </div>
+        <div class="card-foot">
+          <span class="version">v1.1.0</span>
+          <a class="btn small" href="plugin.html?id=acme.countdown-clock">Install</a>
+        </div>
+      </article>
+
+      <article class="card plugin-card" data-type="CONTENT PACK" data-tags="GFX Overlays">
+        <div>
+          <div class="card-head">
+            <div class="avatar" aria-hidden="true">SG</div>
+            <div>
+              <h2><a href="plugin.html?id=emberstage.sunday-gold-pack">Sunday Gold Pack</a></h2>
+              <p class="byline">
+                <span>Emberstage</span>
+                <span class="badge badge-official">Official</span>
+                <span class="badge badge-example">Example fixture</span>
+              </p>
+            </div>
+          </div>
+          <p class="card-type pack">Content pack</p>
+          <p class="card-desc">A warm gold broadcast look with matching lower-thirds for Sunday services.</p>
+        </div>
+        <div class="card-foot">
+          <span class="version">v2.3.1</span>
+          <a class="btn small" href="plugin.html?id=emberstage.sunday-gold-pack">Install</a>
+        </div>
+      </article>
+    </div>
+    <p class="no-results" id="no-results" hidden>No plugins match that search. Try another word or category.</p>
+  </section>
+
+  <section class="trust wrap" aria-labelledby="trust-heading">
+    <h2 id="trust-heading">How trust works here</h2>
+    <div class="trust-grid">
+      <div class="trust-card">
+        <span class="badge badge-official">Official</span>
+        <p>Made by Emberstage, signed with the Emberstage plugin key.</p>
+      </div>
+      <div class="trust-card">
+        <span class="badge badge-verified">✓ Verified</span>
+        <p>The publisher is known to us and their key is countersigned.</p>
+      </div>
+      <div class="trust-card">
+        <span class="badge badge-example">Community</span>
+        <p>Signed by its author. Not reviewed by Emberstage.</p>
+      </div>
+    </div>
+    <div class="honesty">
+      <p>Installing an MCP or WASM plugin runs a program on your computer — check the publisher and what it asks for before you install. Content packs are data only: no code runs.</p>
+      <p class="sub">This preview lists two example fixtures only. Downloads open with store launch.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-note">© 2026 Emberstage Plugins. All rights reserved.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="https://emberstage.live/docs">Docs</a>
+      <a href="plugin.html#publish">Publish a plugin</a>
+      <a href="https://emberstage.live/privacy">Privacy</a>
+      <a href="https://emberstage.live/terms">Terms</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.plugin-card');
+  var searchInput = document.getElementById('plugin-search');
+  var note = document.getElementById('result-note');
+  var empty = document.getElementById('no-results');
+  var activeCategory = 'all';
+
+  function filterCards() {
+    var query = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function (card) {
+      var type = card.getAttribute('data-type') || '';
+      var tags = (card.getAttribute('data-tags') || '').split(' ');
+      var text = card.textContent.toLowerCase();
+      var matchesCategory = activeCategory === 'all' || type === activeCategory || tags.indexOf(activeCategory) !== -1;
+      var matchesSearch = !query || text.indexOf(query) !== -1;
+      var show = matchesCategory && matchesSearch;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    empty.hidden = visible !== 0;
+    note.textContent = visible === 1 ? 'Showing 1 example plugin.' : 'Showing ' + visible + ' example plugins.';
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      activeCategory = chip.getAttribute('data-category');
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      filterCards();
+    });
+  });
+  searchInput.addEventListener('input', filterCards);
+})();
+</script>
+</body>
+</html>

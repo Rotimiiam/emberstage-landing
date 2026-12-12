@@ -1,0 +1,49 @@
+{
+  "format": "emberstage-plugin-index",
+  "version": 1,
+  "generatedAt": "2026-12-12T00:00:00Z",
+  "fixture": true,
+  "note": "EXAMPLE FIXTURE ONLY — not a live registry. Two example plugins from the approved design mocks (Stitch 9129a9fc0d534efe8d7d194d57baa313 / 51f78ec3e8ae4aaf8dce2b0d47b52f1c). Phase 3 will generate the real signed index; see README.md. index.json.sig beside this file is a placeholder and does NOT verify.",
+  "plugins": [
+    {
+      "id": "acme.countdown-clock",
+      "name": "Service Countdown Clock",
+      "publisher": "Acme Media Team",
+      "publisherId": "acme.example",
+      "type": "mcp-server",
+      "trust": "verified",
+      "summary": "A live countdown that drives a lower-third graphic and clears at zero.",
+      "latestVersion": "1.1.0",
+      "versions": [
+        { "version": "1.1.0", "releasedAt": "2025-02-14" },
+        { "version": "1.0.0", "releasedAt": "2025-01-19" },
+        { "version": "0.9.0", "releasedAt": "2024-12-03" }
+      ],
+      "license": "MIT",
+      "tags": ["timer", "gfx", "countdown"],
+      "minDeskVersion": "0.2.0",
+      "packageUrlPlaceholder": "https://plugins.emberstage.live/packages/acme.countdown-clock/1.1.0/acme.countdown-clock-1.1.0.emberstage-plugin",
+      "fixture": true
+    },
+    {
+      "id": "emberstage.sunday-gold-pack",
+      "name": "Sunday Gold Pack",
+      "publisher": "Emberstage",
+      "publisherId": "emberstage",
+      "type": "content-pack",
+      "trust": "official",
+      "summary": "A warm gold broadcast look with matching lower-thirds for Sunday services.",
+      "latestVersion": "2.3.1",
+      "versions": [
+        { "version": "2.3.1", "releasedAt": "2025-03-02" },
+        { "version": "2.3.0", "releasedAt": "2025-02-08" },
+        { "version": "2.2.0", "releasedAt": "2025-01-11" }
+      ],
+      "license": "MIT",
+      "tags": ["gfx", "overlays"],
+      "minDeskVersion": "0.2.0",
+      "packageUrlPlaceholder": "https://plugins.emberstage.live/packages/emberstage.sunday-gold-pack/2.3.1/emberstage.sunday-gold-pack-2.3.1.emberstage-plugin",
+      "fixture": true
+    }
+  ]
+}
