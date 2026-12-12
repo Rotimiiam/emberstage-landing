@@ -17,7 +17,13 @@ export async function inventory(directory, prefix = '') {
 assert.equal(new Set(files).size, files.length, 'Duplicate asset');
 assert(files.every(name => /^[a-zA-Z0-9_.\/-]+$/.test(name) && !name.startsWith('/') && !name.split('/').includes('..')), 'Unsafe asset path');
 assert.deepEqual(await inventory('public'), [...files].sort(), 'Update assets.json deliberately when adding or removing public files');
-for (const lang of ['es', 'fr', 'pt', 'de', 'ar']) for (const page of ['pricing', 'downloads', 'docs/index', 'docs/desk-quickstart', 'docs/portal-guide', 'privacy', 'terms']) {
+// Derived from locales/<lang>/meta.json presence (W5a generalization).
+const derivedLangs = [];
+for (const entry of await readdir('locales', {withFileTypes: true})) {
+  if (!entry.isDirectory() || entry.name === 'en') continue;
+  try { await lstat(`locales/${entry.name}/meta.json`); derivedLangs.push(entry.name); } catch {}
+}
+for (const lang of derivedLangs) for (const page of ['pricing', 'downloads', 'docs/index', 'docs/desk-quickstart', 'docs/portal-guide', 'privacy', 'terms']) {
   const name = `${lang}/${page}.html`;
   assert(files.includes(name), `Missing generated locale page ${name} in assets.json`);
   const text = await readFile(path.join('public', name), 'utf8');

@@ -51,8 +51,10 @@ for(const guide of ['docs/index.html','docs/desk-quickstart.html','docs/portal-g
 }
 // Localization W1/W2: generated locale trees (AI-draft beta, strings-first dir=ltr).
 const localeBase=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../locales');
-const localeLangs=['es','fr','pt','de','ar'];
-const localeLabels=['English','Español','Français','Português','Deutsch','العربية'];
+// Derived from locales/<lang>/meta.json presence (W5a generalization): adding
+// a locale directory automatically extends parity/hreflang/switcher checks.
+const localeLangs=fs.readdirSync(localeBase,{withFileTypes:true}).filter(e=>e.isDirectory()&&e.name!=='en'&&fs.existsSync(path.join(localeBase,e.name,'meta.json'))).map(e=>e.name).sort();
+const localeLabels=['English',...localeLangs.map(lang=>JSON.parse(fs.readFileSync(path.join(localeBase,lang,'meta.json'),'utf8')).nativeLabel)];
 const tokensOf=value=>(value.match(/\{[^}]+\}/g)??[]).sort().join(',');
 const codeBlocksOf=text=>[...text.matchAll(/<code\b[^>]*>[\s\S]*?<\/code>|<pre\b[^>]*>[\s\S]*?<\/pre>/gi)].map(m=>m[0]);
 const localePageSpecs=[

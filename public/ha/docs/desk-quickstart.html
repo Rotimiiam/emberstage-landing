@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ha" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Farkon Desk — Emberstage Docs</title>
+  <meta name="description" content="Farkon Desk: girkawa da ƙaddamarwa ta farko, izini, tagar, majiyoyi da kyamarori, kulle-kullen canvas, Littafi Mai Tsarki, waƙoƙi da zane-zane, sauti, watsawa da rikodi, wakilai, da taswirar saituna.">
+  <link rel="canonical" href="https://emberstage.live/ha/docs/desk-quickstart">
+  <link rel="alternate" hreflang="en" href="https://emberstage.live/docs/desk-quickstart">
+  <link rel="alternate" hreflang="es" href="https://emberstage.live/es/docs/desk-quickstart">
+  <link rel="alternate" hreflang="fr" href="https://emberstage.live/fr/docs/desk-quickstart">
+  <link rel="alternate" hreflang="pt" href="https://emberstage.live/pt/docs/desk-quickstart">
+  <link rel="alternate" hreflang="de" href="https://emberstage.live/de/docs/desk-quickstart">
+  <link rel="alternate" hreflang="ar" href="https://emberstage.live/ar/docs/desk-quickstart">
+  <link rel="alternate" hreflang="ha" href="https://emberstage.live/ha/docs/desk-quickstart">
+  <link rel="alternate" hreflang="ig" href="https://emberstage.live/ig/docs/desk-quickstart">
+  <link rel="alternate" hreflang="yo" href="https://emberstage.live/yo/docs/desk-quickstart">
+  <link rel="alternate" hreflang="x-default" href="https://emberstage.live/docs/desk-quickstart">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs.css?v=20261212">
+</head>
+<body>
+  <a class="skip-link" href="#main">Tsallake zuwa abun ciki</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Gidan Emberstage">
+        <img src="/emberstage-mark.svg" width="28" height="28" alt="">
+        <span>Emberstage</span>
+      </a>
+      <nav class="primary-nav" aria-label="Babba">
+        <a href="/ha/pricing">Farashi</a>
+        <a href="/ha/docs" aria-current="page">Jagorori</a>
+        <a href="https://account.emberstage.live/app">Asusu</a>
+        <a class="nav-cta" href="/ha/downloads">Sauke Desk</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <div class="article-layout">
+        <article class="article-main">
+          <a class="back-to-docs" href="/ha/docs">← Duk jagorori</a>
+          <p class="eyebrow">Farkon Desk</p>
+          <h1>Desk, cikin tsari</h1>
+          <p>Emberstage Desk manhaja ce ta asali ta watsa kai tsaye da samarwa ga masu watsawa — kyamarori, Littafi Mai Tsarki, waƙoƙi, zane-zane, sauti da wakilai a tebur ɗaya (manhajar Desk tare da portal ɗin asusu). An gina shi na farko don majami'u a yau kuma yana faɗaɗa zuwa ga kowane mai watsawa a hankali. Ba a buga masu girka Desk ba tukuna; wannan jagora yana bayyana ginin ci gaba na yanzu, ba saukewar jama'a ba.</p>
+
+          <section class="doc-section" id="install-permissions">
+            <h2><span class="index">01</span> Girkawa, ƙaddamarwa ta farko da izini</h2>
+            <p>Desk yana buɗewa zuwa tebur mara komai, wanda bai kan iska ba. Lodawa ko maido da tebur da aka ajiye ba ya taɓa kunna kyamara, makirufo, kama allo, rikodi ko watsawa — na'ura tana farawa ne kawai lokacin da ka haɗa ta a sarari.</p>
+            <p>A ƙaddamarwa ta farko, Desk yana nuna allon saitin <strong>Capture Permissions</strong> ɗaya na tsakiya bayan mataki na sarari, maimakon tambaya ga kowace majiya:</p>
+            <ul>
+              <li><strong>Camera / video</strong> — yana ba da sahalewar shigarwar bidiyo ne kawai lokacin da ka haɗa majiyar kyamara a sarari.</li>
+              <li><strong>Microphone / audio</strong> — yana ba da sahalewar mahaɗan sauti da shigarwar magana ne kawai lokacin da ka haɗa makirufo a sarari.</li>
+              <li><strong>Screen / window capture</strong> — yana ba da sahalewar ciyarwar allo/tagar ne kawai lokacin da ka fara kama.</li>
+            </ul>
+            <figure class="figure-slot">
+              <div class="slot-frame slot-shot">
+                <img src="/docs/shots/desk-01-permissions.png" width="1600" height="1023" alt="Allon Sirri da Izini na Saituna yana nuna an ba Camera da Microphone izini, ba a ba ciyarwar allo/tagar izini ba, tare da maɓallan Request capture permissions da Open OS Privacy Settings" loading="lazy" decoding="async">
+              </div>
+              <figcaption>Hoto 1 — Allon dawo da Sirri &amp; Izini a Saituna: Camera da Microphone suna nuna An ba izini, kamun allo yana nuna Ba a ba izini ba. Ba da izini ba ya fara kama da kansa ba har yaushe.</figcaption>
+            </figure>
+            <p>Kowace layi tana nuna matsayin OS na yanzu. <strong>Continue setup</strong> tana neman izinonin; <strong>Not now</strong> tana tsallakewa ba tare da maimaita tambayoyi ba. Ba da izini ba ya fara kama da kansa ba har yaushe: majiyar da ta yi ƙasa a baya saboda rashin izini tana sake gwadawa da kanta, kowane abin dabam har yanzu yana buƙatar ka danna <strong>Connect</strong>. Idan an ƙi izini ko an cire shi, canza shi a saitunan sirrin OS ɗinka, sannan ka dawo da shi daga <strong>Settings &gt; Privacy &amp; Permissions</strong> — saman dawo da tsakiya guda. Ana nuna iyakokin dandamali da gaske a wannan allo (misali, rabawar allo a Linux/Wayland na iya buƙatar amincewa ga kowane zaman portal).</p>
+            <div class="callout callout-warning">
+              <p class="callout-label">Gargadi</p>
+              <p>Zaɓin <strong>Not now</strong> lafiya ne — Desk tana tsallake saiti ba tare da maimaita tambayoyi ba. Za ka iya ƙarasa saitin a kowane lokaci a cikin Settings &gt; Privacy &amp; Permissions, saman dawo da tsakiya.</p>
+            </div>
+          </section>
+
+          <section class="doc-section" id="the-window">
+            <h2><span class="index">02</span> Tagar</h2>
+            <p>Desk tana buɗewa a cikin taga guda. <strong>Preview</strong> bai kan iska ba kuma na mai aiki ne kawai — inda ka shirya abin da ke zuwa. <strong>Program</strong> shi ne abin da masu kallonsa ke gani, kuma alamar kan-isaka tana kan Program ne kawai. Ba abin da zai je kai tsaye har sai ka kai shi can da kanka.</p>
+            <figure class="figure-slot">
+              <div class="slot-frame slot-shot">
+                <img src="/docs/shots/desk-02-main-idle.png" width="1600" height="880" alt="Tagar Desk a yanayin tsayawa tana nuna masu sa ido na Preview da Program, Sauyawa da Cut da Auto, Media, Majiyoyi, Sauti da Littafi Mai Tsarki, OFF AIR, tare da majiyoyin da aka ajiye a tsayawa" loading="lazy" decoding="async">
+              </div>
+              <figcaption>Hoto 2 — Tagar Desk a yanayin tsayawa. Preview a hagu, Program a dama, mashigar sauyawa a tsakani.</figcaption>
+            </figure>
+            <ol class="doc-steps">
+              <li><p><strong>Preview da Program</strong> ƙananan masu sa ido na 16:9 ne gefe-da-gefe a saman ginshiƙin mahaɗa. Preview bai kan iska ba kuma na mai aiki ne kawai; Program shi ne abin da ke fita.</p></li>
+              <li><p>A ƙarƙashin firam ɗin: <strong>Cut</strong>, <strong>Fade</strong> da sarrafa tsawon Fade. Cut tana sauka a firam na gaba. Fade gajere ne (firamoji 6–15, na asali 8) — babu sauyawa ta uku kuma babu layin lokaci.</p></li>
+              <li><p><strong>Grid ɗin media/majiyoyi</strong> a ƙarƙashin mashigar sauyawa shine jerin majiyoyin mahaɗa. <strong>Bible, Songs da Text</strong> suna gefe da mahaɗa. <strong>Filters</strong> da <strong>matayin watsawa</strong> suna a dama. <strong>Dokar Sauti tana wucewa a ƙasan ƙasa</strong>, ginshiƙan kuma suna zaizaye zuwa gare ta — babu gefen hagu.</p></li>
+              <li><p>Ana iya motsa dokoki: ja doka ta take don sake tsara ko cire ta zuwa tagar nata, kuma ja masu raba don sake girman ginshiƙa. Tsarin yanayin lokaci ne na aiki, ba wurin da aka ajiye ba.</p></li>
+            </ol>
+          </section>
+
+          <section class="doc-section" id="sources-cameras">
+            <h2><span class="index">03</span> Majiyoyi da kyamarori</h2>
+            <p>Akwai mahaɗar kyamara guda ɗaya ne, tare da nau'ikan majiya guda biyar da aka rufe: <strong>Camera, Screen, Image, Video file, Incoming stream</strong>. Ana <em>ƙara</em> fayilolin media (hotuna, zane-zanen PDF/PPTX, fayilolin bidiyo); ana <em>haɗa</em> kyamarori, allon allo da makirufo.</p>
+            <figure class="figure-slot">
+              <div class="slot-frame slot-shot">
+                <img src="/docs/shots/desk-03-add-source.png" width="1400" height="972" alt="Akwatin Ƙara Majiya tare da Camera zaɓaɓɓe, yana jera kyamarorin da aka gano Iriun Camera, OBS Virtual Camera da FaceTime HD Camera, maɓallin Haɗa, da bayanin Babu majiyar da ke farawa har sai Connect; babu kyamarar da aka haɗa a wannan hoto" loading="lazy" decoding="async">
+              </div>
+              <figcaption>Hoto 3 — Ƙara majiyar kyamara: akwatin yana jera kyamarorin da aka gano kuma ba ya fara komai har sai ka danna Connect. An ɗauki wannan hoton ne tare da akwatin a buɗe kawai — ba a haɗa kyamara ba. Ana haɗa kyamarori; ana ƙara fayilolin media.</figcaption>
+            </figure>
+            <ul>
+              <li><strong>Camera:</strong> zaɓi daga kyamarorin da OS ta jera (USB/UVC, Continuity Camera ko wata manhajar kyamara ta kama-karya suna bayyana a matsayin kyamarori asali na yau da kullun). Danna <strong>Connect</strong> don fara wannan kyamarar. Crop tace ne a kan majiya — yana ƙayyade hoton kuma babu layin lokaci.</li>
+              <li><strong>Screen:</strong> haɗa ciyarwar allo/taga ne kawai lokacin da ka fara kama.</li>
+              <li><strong>Phone camera:</strong> wayar da ta shigo ta hanyar LAN ɗin coci tana bayyana a matsayin majiya mara waya, an yi mata lakabi da mara waya saboda ba za ta daidaita da kebul ba. Ana zaɓar ruwan katangar waya (indai wayar ta ba da rahotonsu) ga kowane zaman haɗa ne kawai — babu zaɓin ruwan katanga da aka ajiye, kuma ba za a iya zaɓar ruwan katanga ba kafin wayar ta haɗa.</li>
+              <li><strong>PTZ:</strong> Saitunan na'ura suna ɗaukar adireshi/port Sony VISCA-over-IP a sarari. Saitawa ba ta aika komai ba; pad ɗin yana fitar da umarni na motsi/zoom/preset masu iyaka, kuma matsayin da aka nuna yana sabuntawa ne kawai a kan umarni da aka tabbatar.</li>
+              <li>Majiyar bidiyo na iya ɗaukar <strong>telon sauti</strong>; makirufo da kansu shigarwar sauti ne a cikin mahaɗa da Saitunan Sauti, ba jerin bidiyoyin Majiyoyi ba ne har abada.</li>
+            </ul>
+          </section>
+
+          <section class="doc-section" id="canvas-layers-locks">
+            <h2><span class="index">04</span> Canvas, matakai da kulle-kulle</h2>
+            <p>Desk ba ta da <strong>samfurin wuri</strong>. <em>Yanayin coci</em> shaida ne na Littafi Mai Tsarki + nau'i na Text kawai — tunas da shi yana maido da waɗannan filayen biyu daidai, a kan Preview, har sai ka yanke. Ba ya taɓa canza harmuna, launuka, waƙoƙi, kyamarori ko media. Tsarin taga/dokar da aka ajiye <em>bayanan</em> daban ne, ba wurare ba ne kuma ba yanayin ba ne.</p>
+            <p>A canvas za ka iya sanya majiyoyi ka sa su a matakai a Preview (matsayi, dacewa — contain/cover/stretch — da firam ɗin yanke), ka sake tsara su, ka ɓoye/nuna su.</p>
+            <figure class="figure-slot">
+              <div class="slot-frame slot-shot">
+                <img src="/docs/shots/desk-lock-badge.png" width="1220" height="1240" alt="Mai sa ido na Preview a sama da jerin Majiyoyi inda katin majiyar FaceTime HD Camera ke nuna alamar LOCKED da alamar kulle, tare da majiyar a tsayawa" loading="lazy" decoding="async">
+              </div>
+              <figcaption>Hoto 4 — Majiya da aka kulle a cikin jerin Majiyoyi: alamar LOCKED da alamar kulle a katin FaceTime HD Camera. Majiyar Preview a tsayawa take (hoton baƙi), don haka ana nuna kulle a katin majiya, ba a matsayin gefen canvas ba.</figcaption>
+            </figure>
+            <p><strong>Halayyar kulle:</strong> kulle mataki yana manne da tsarinsa — ba za a iya canza matsayi, dacewa da firam ɗin yanke ba, matakan da aka kulle kuma suna nuna gefen zinari da alamar kulle a canvas. Kulle ga tsara ne kawai: ganuwa da tsarin matakai har yanzu suna amsawa, kuma Program ba a gyara shi ta hanyar kulle ba har abada. Buɗe daga layin mataki ko mashigar canvas don sake 'yanta tsarin.</p>
+          </section>
+
+          <section class="doc-section" id="scripture-songs-slides">
+            <h2><span class="index">05</span> Littafi Mai Tsarki, waƙoƙi, zane-zane da shigo da su</h2>
+            <h3 class="doc-subhead">Littafi Mai Tsarki (kwat ɗin shaida)</h3>
+            <p>Rubuta ko bincika shaida, sannan <strong>PREV / NEXT</strong> don mataki, <strong>TO PVW</strong> don ajiye ayar da aka warware a Preview kawai, ko <strong>TAKE LIVE</strong> don yanke ayar da aka ajiye zuwa Program. Tambayar da aka gyara amma ba a warware ba TAKE LIVE tana ƙi ɗaukanta maimakon ayar da ta tsufa. Matsayin rubutu (TOP/MID/LOWER) da girma suna cikin Saituna. Rubutun KJV da ke cikinsa cikakke ne; sauran fassharori suna bayyana a matsayin ba a loda su ba har sai ka shigo da bayanan gida masu izini — daidaita na atomatik koyaushe yana warwarewa ne kawai da rubutun da aka loda da gaske.</p>
+            <figure class="figure-slot">
+              <div class="slot-frame slot-shot">
+                <img src="/docs/shots/desk-05-scripture-render.png" width="1600" height="947" alt="Desk tare da kwat ɗin shaida na Littafi Mai Tsarki yana nuna Yohanna 3:16 a ajiye a Preview, ayar da aka nuna a kan dubawar kai tsaye ta FaceTime HD Camera, tare da TO PVW da TAKE LIVE a bayyane" loading="lazy" decoding="async">
+              </div>
+              <figcaption>Hoto 5 — Kwat ɗin shaida na Littafi Mai Tsarki tare da ayar da aka ajiye a Preview. TAKE LIVE shi ne abin da ke sanya ta a kan Program.</figcaption>
+            </figure>
+            <h3 class="doc-subhead">Auto Verse (na zaɓi)</h3>
+            <p>Idan ka kunna AUTO VERSE a sarari tare da makirufo da aka ɗaure, ayarorin da aka gano ana tura su zuwa Preview da Program ta hanyar Cut (firam na gaba), ba tare da fara watsawa ko rikodi ba. Wannan shi ne keɓantawar atomatik guda ɗaya: binciken hannu, umarnin magana da sake ajiye ganowar da hannu koyaushe suna zama a Preview har sai ka danna TAKE LIVE (ko Cut). Auto Verse a kashe yake a asali; kunna shi ba tare da makirufo da aka haɗa ba yana buɗe Saitunan Sauti maimakon yin kamar yana sauraro. Take-take sarrafa ce ta sarari daban tare da harmun/zama da za a zaɓa.</p>
+            <h3 class="doc-subhead">Waƙoƙi</h3>
+            <p>Waƙoƙi suna zuwa Preview; yanke yana sanya su a Program. Laburaren waƙoƙi yana cikin <strong>Settings &gt; Songs</strong>; waƙoƙin rubutu ne da mai aiki ya rubuta ko shigo da su — babu laburare na waƙoƙi masu lasisi a cikinsa kuma ba a da'awar bin waƙa na atomatik a wannan jagora.</p>
+            <h3 class="doc-subhead">Zane-zane da shigo da media</h3>
+            <p>Shigo da media yana karɓar takardun PDF/PPTX masu iyaka, hotuna da fayilolin bidiyo. Takardun zane-zane suna bincika zuwa ƙananan hotunan shafi 80 kuma suna ajiye canjin shafi a Preview; Cut tana canja wurin shafin da aka zaɓa zuwa Program, kuma rikodi/projector/fitarwa da aka sarrafa suna amfani da shafi guda. Abubuwan gabatarwar da ba a goya musu baya suna ƙasa a sarari tare da saƙo da ake iya gani — ba a taɓa nuna su a matsayin shafi mara komai ba — harmunan da aka maye gurbin suna nuna gargadi. PiP yana amfani da shafi na 0.</p>
+            <figure class="figure-slot">
+              <div class="slot-frame slot-shot">
+                <img src="/docs/shots/desk-05-slides-browser.png" width="1600" height="880" alt="Akwatin Browsing Zane-zane yana nuna grid ɗin ƙananan hotunan zane-zane 10 tare da shafi na 1 zaɓaɓɓe, da zane-zanen farko a ajiye a Preview a bayan akwatin" loading="lazy" decoding="async">
+              </div>
+              <figcaption>Hoto 6 — Mai bincika zane-zane tare da grid ɗin shafukansa da shafin da aka zaɓa a ajiye a Preview.</figcaption>
+            </figure>
+          </section>
+
+          <section class="doc-section" id="audio">
+            <h2><span class="index">06</span> Sauti</h2>
+            <p>Dokar Sauti a ƙasan ƙasa tana ɗauke da tashar ɗaya ga kowane shigarwar ma'ana (makirufon minbari, makirufon tebur, ɗan faifan, …) tare da <strong>Mute / Solo / headphone Monitor</strong>, gain da mita mai rai. Mita suna nuna siginar gaske ko <code>n/a</code> don tashoshin da ba a haɗa ba — ba a taɓa ƙirƙirar matakan ba. Ƙara shigarwa ya kamata ta kasance a cikin mahaɗa / Saitunan Sauti: makirufo ba majiyar bidiyo ba ne.</p>
+            <div class="callout">
+              <p class="callout-label">Nasiha</p>
+              <p>Mita da ke karanta <code>n/a</code> yana nufin babu tashar da aka haɗa a can. Wannan al'ada ce — ba laifi ba ne, kuma ba a taɓa ƙirƙirar matakan ba.</p>
+            </div>
+            <figure class="figure-slot">
+              <div class="slot-frame slot-shot">
+                <img src="/docs/shots/desk-06-mixer.png" width="348" height="624" alt="Kusa-kusancin Dokar Sauti yana nuna tashar ɗaya tare da mashigar mita mai rai, STREAM OUTPUT n/a, da 0.0 dB, tare da mai sa ido (bel kunne) a kashe" loading="lazy" decoding="async">
+              </div>
+              <figcaption>Hoto 7 — Dokar Sauti: mita mai rai a tashar buɗeɗɗiya, tare da STREAM OUTPUT <code>n/a</code> (ba a haɗa watsawa ba). Mita suna nuna siginar gaske ko <code>n/a</code> — ba a taɓa ƙirƙirar matakan ba.</figcaption>
+            </figure>
+            <p>Sauraro <strong>a kashe yake a asali</strong> kuma yana farawa ne kawai daga maɓallin bel kunne na sarari; ƙaddamarwa, lodawa tebur, nuna mita ko fara magana ba ya fara sauraro ba har abada. Gain, kashewa, solo da matsayin mai sa ido suna tsira daga canjin tsarin mita (a tsaye/a kwance, yanayin zaman guda kawai).</p>
+          </section>
+
+          <section class="doc-section" id="stream-record">
+            <h2><span class="index">07</span> Abubuwan farko na watsawa da rikodi</h2>
+            <ul>
+              <li><strong>Program Go na gida ne.</strong> Danna Go yana kunna fitilar Program ta gida; ba ya da kansa ya fara watsawar da aka buga. <strong>START STREAM</strong> da aka sarrafa tana yin shigarwar asusu guda ɗaya kuma tana buga hoton Program guda. <strong>Check stream status</strong> da <strong>Stop stream</strong> suna cikin Saitunan Watsawa. URLs ɗin shiga, makullai da saitin mai bayarwa suna kasancewa a wajen UI ɗin mai aiki na yau da kullun — shiga ta hanyar asusun Emberstage.</li>
+              <li>Sufuri RTMP ne ko RTMPS da aka tabbatar (an tabbatar da takardar shaidar, ba komawa ga filin fili ba). Takardar shaida mara kyau, ɓatacce ko mara dacewa tana ƙasa kafin a aika bayanan watsawa.</li>
+              <li><strong>Rikodi</strong> yana rubuta Program da aka haɗa (hoto + sauti haɗe) zuwa MP4 a cikin babban fayil ɗin da ka zaɓa a Saituna. Ka zaɓi babban fayil ɗin da ke akwai gabaɗaya, ba sunan fayil ba har abada: Desk tana samar da sunan fayil ɗin da lokacin UTC, ba ta taɓa rubuta a kan fayil ɗin da ke akwai ba, kuma ba ta fara rikodi ta hanyar lodawa saituna ba har abada. Ƙayyadadden ƙayyadaddun asali na yanzu: macOS tana yin rikodin MP4; rikodin Windows/Linux bai samuwa ba tukuna a wannan gini kuma yana ƙasa a sarari tare da saƙo.</li>
+              <li><strong>Fitarwar projector/gabatarwa</strong> tana nuna Program da aka haɗa (ciki har da Littafi Mai Tsarki, waƙoƙi, PiP da take) a allo da ka zaɓa — fitarwa ce ta Program, ba kwafen tagar Desk ba.</li>
+            </ul>
+            <figure class="figure-slot">
+              <div class="slot-frame slot-shot">
+                <img src="/docs/shots/desk-07-stream-settings.png" width="1600" height="1023" alt="Saitunan Watsawa suna nuna sashe na Asusun Emberstage tare da maɓallan Check stream status da Stop stream da fom ɗin shiga, ba tare da nuna makullan watsawa ba" loading="lazy" decoding="async">
+              </div>
+              <figcaption>Hoto 8 — Saitunan Watsawa, inda Check stream status da Stop stream ke zaune. Program Go da kansa ba ya fara watsawar da aka buga.</figcaption>
+            </figure>
+          </section>
+
+          <section class="doc-section" id="agents-mcp">
+            <h2><span class="index">08</span> Wakilai / MCP (na zaɓi)</h2>
+            <p>Wakilai <strong>a kashe suke a asali</strong>. Kunna su a Saituna (<strong>Enable Agents</strong>); kunna mai sauraro ba ya amince da kowane abokin ciniki ba. Buƙata ta farko tana nuna katin amincewa — <strong>Allow until revoke</strong> tana ba da mai ɗauke guda ɗaya har sai ka cire, ka kashe ko ka fita. Wakilai za su iya jagorantar majiyoyi/zane-zane/waƙoƙi/Bible zuwa Preview, yanke, fade da canza fitilar Go ta gida a ƙarƙashin amincewarka; ba su taɓa fara na'urori, rikodi ko watsawa ba, kuma ba su taɓa karɓar makullan shiga, alamar masu bayarwa ko bayanan asusu ba. <strong>Disable Agents / Revoke</strong> a Saituna yana rufe mai sauraro nan take.</p>
+          </section>
+
+          <section class="doc-section" id="settings-map">
+            <h2><span class="index">09</span> Taswirar saituna</h2>
+            <table class="doc-table">
+              <thead><tr><th scope="col">Sashe (rubutun gefe)</th><th scope="col">Abin da ke cikinsa</th></tr></thead>
+              <tbody>
+                <tr><td><strong>General</strong></td><td>Jigo (palet ɗin chrome), matsayin/girman Littafi Mai Tsarki, jerin yanayin, wurin gwajin bincike</td></tr>
+                <tr><td><strong>Stream</strong></td><td>Matsayin asusu/shiga, shiri, Check stream status, Stop stream</td></tr>
+                <tr><td><strong>Output &amp; Encoding</strong></td><td>Shafukan fitarwa (Streaming, Recording, Audio tracks, Replay buffer), zaɓin mãfadi/fom</td></tr>
+                <tr><td><strong>Audio</strong></td><td>Zaɓin na'urar shiga, gain, kashewa, mai sa ido, fom ɗin fitarwa</td></tr>
+                <tr><td><strong>Video &amp; Canvas</strong></td><td>Asalin canvas/dacewa, asalin sanya matakai</td></tr>
+                <tr><td><strong>Hotkeys</strong></td><td>Gajerun hanyoyi na madannai</td></tr>
+                <tr><td><strong>Capture &amp; PTZ</strong></td><td>Na'urorin da aka haɗa, adireshi/port na PTZ VISCA da saitin farko</td></tr>
+                <tr><td><strong>Privacy &amp; Permissions</strong></td><td>Lalolin matsayin izini, Request capture permissions, Open OS Privacy Settings</td></tr>
+                <tr><td><strong>Church &amp; Presentation</strong></td><td>Filayen rubutu na coci/gabatarwa, bayanin adadin waƙoƙi, bayanan faifan/nuna-ɓoye</td></tr>
+                <tr><td><strong>Songs</strong></td><td>Laburaren waƙoƙi kawai (ƙara/gyara/cire waƙoƙin da aka shigo da su)</td></tr>
+                <tr><td><strong>Open docks</strong></td><td>Nuna/ɓoye da sake haɗa kowace doka</td></tr>
+              </tbody>
+            </table>
+            <p>Bincike yana tace jerin sassan. Ana tunas da yanayin da aka ajiye daga General; ba a yi sashe na wurare da gangan ba.</p>
+          </section>
+
+          <section class="doc-section" id="not-available">
+            <h2><span class="index">10</span> Ba ya samuwa a wannan gini</h2>
+            <p>Ba a buga masu girka Desk na jama'a ba tukuna. Ɗakunan kyamara ta hanyar relay ɗin da aka karɓa, shigarwar jama'a da hanyoyin biyan kuɗi da aka sarrafa ba su samuwa don kunna su daga Desk ba, kuma wannan jagora ba ya koya kunna su. Har yanzu ana ƙarasa daidaiton fasali a macOS, Windows da Linux ga kowane dandamali; inda ginin dandamali bai iya yin komai ba tukuna, Desk tana faɗa a UI maimakon yin kamar.</p>
+            <p>Na gaba, saita wurin aikinka, na'urorinka da wuraren zuwa a cikin <a href="/ha/docs/portal-guide">Jagoran Portal</a>.</p>
+          </section>
+
+          <nav class="prev-next" aria-label="Kewayawar jagora">
+            <div class="back-center"><a href="/ha/docs">Koma duk jagorori</a></div>
+            <div class="pn-grid">
+              <a class="pn-card" href="/ha/docs">← Na baya · Duk jagorori — Jagorori don Emberstage</a>
+              <a class="pn-card next" href="/ha/docs/portal-guide">Na gaba · Jagoran Portal →</a>
+            </div>
+          </nav>
+        </article>
+        <aside class="article-rail">
+          <div class="rail-card">
+            <input type="checkbox" class="toc-toggle" id="toc-desk-quickstart">
+            <label class="toc-label rail-title" for="toc-desk-quickstart">A wannan shafin</label>
+            <nav aria-label="A wannan shafin">
+              <ol class="rail-list">
+                <li><a href="#install-permissions"><span>01</span><span>Girkawa &amp; izini</span></a></li>
+                <li><a href="#the-window"><span>02</span><span>Tagar</span></a></li>
+                <li><a href="#sources-cameras"><span>03</span><span>Majiyoyi &amp; kyamarori</span></a></li>
+                <li><a href="#canvas-layers-locks"><span>04</span><span>Canvas, matakai &amp; kulle-kulle</span></a></li>
+                <li><a href="#scripture-songs-slides"><span>05</span><span>Littafi Mai Tsarki, waƙoƙi &amp; zane-zane</span></a></li>
+                <li><a href="#audio"><span>06</span><span>Sauti</span></a></li>
+                <li><a href="#stream-record"><span>07</span><span>Watsawa &amp; rikodi</span></a></li>
+                <li><a href="#agents-mcp"><span>08</span><span>Wakilai / MCP (na zaɓi)</span></a></li>
+                <li><a href="#settings-map"><span>09</span><span>Taswirar saituna</span></a></li>
+                <li><a href="#not-available"><span>10</span><span>Ba ya samuwa a wannan gini</span></a></li>
+              </ol>
+            </nav>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">Emberstage — watsa kai tsaye da samarwa ga masu watsawa. An gina shi na farko don majami'u.</p>
+      <nav class="footer-links" aria-label="Ƙafa">
+        <a href="/ha/docs" aria-current="page">Jagorori</a>
+        <a href="/ha/downloads">Saukewa</a>
+        <a href="/ha/privacy">Sirri</a>
+        <a href="/ha/terms">Sharuɗɗa</a>
+      </nav>
+      <nav class="locale-switcher" aria-label="Language"><a hreflang="en" href="/docs/desk-quickstart">English</a><a hreflang="es" href="/es/docs/desk-quickstart">Español</a><a hreflang="fr" href="/fr/docs/desk-quickstart">Français</a><a hreflang="pt" href="/pt/docs/desk-quickstart">Português</a><a hreflang="de" href="/de/docs/desk-quickstart">Deutsch</a><a hreflang="ar" href="/ar/docs/desk-quickstart">العربية</a><a hreflang="ha" href="/ha/docs/desk-quickstart">Hausa</a><a hreflang="ig" href="/ig/docs/desk-quickstart">Igbo</a><a hreflang="yo" href="/yo/docs/desk-quickstart">Yorùbá</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

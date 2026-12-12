@@ -45,7 +45,7 @@
 // to /... (docs shots: shots/x.png -> /docs/shots/x.png, ../docs.css ->
 // /docs.css). Arabic ships strings-first with dir="ltr" (see
 // locales/<lang>/meta.json); RTL layout is a later wave.
-import {readFile, mkdir, writeFile, access} from 'node:fs/promises';
+import {readFile, mkdir, writeFile, access, readdir} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -268,6 +268,14 @@ const langs = [];
 for (const lang of ORDER.slice(1)) {
   if (await exists(`locales/${lang}/meta.json`)) langs.push(lang);
 }
+// Generalized discovery (W5a): any further locales/<lang>/meta.json present on
+// disk joins the build after the preferred ORDER above, alphabetically, so
+// adding a locale never requires editing this script or drifting hreflang.
+for (const entry of (await readdir(path.join(root, 'locales'), {withFileTypes: true})).filter(e => e.isDirectory()).map(e => e.name).sort()) {
+  if (entry === 'en' || langs.includes(entry)) continue;
+  if (await exists(`locales/${entry}/meta.json`)) langs.push(entry);
+}
+for (const lang of langs) if (!ORDER.includes(lang)) ORDER.push(lang);
 if (!langs.length) throw new Error('No locale meta.json files found under locales/<lang>/');
 
 let generated = 0;
