@@ -1,0 +1,18 @@
+{
+  "meta.title": "Tarifs du streaming géré — Emberstage",
+  "meta.description": "Streaming géré Emberstage Pro : ₦3,000 par mois, 3 appareils, 3 destinations et 1 diffusion active. Le paiement n'est pas encore disponible.",
+  "nav.back": "Retour à la présentation",
+  "eyebrow": "Streaming géré",
+  "heading": "Tarifs",
+  "plan.name": "Emberstage Pro",
+  "plan.pricePeriod": "/ mois",
+  "plan.limitDevices": "3 appareils",
+  "plan.limitDestinations": "3 destinations",
+  "plan.limitBroadcast": "1 diffusion active",
+  "plan.note": "Ce plan concerne le service de streaming géré, et non un achat ou une licence Desk.",
+  "plan.availability": "Le paiement n'est pas encore disponible.",
+  "plan.cta": "Ouvrir le compte",
+  "footer.ariaLabel": "Liens Emberstage",
+  "footer.privacy": "Confidentialité",
+  "footer.terms": "Conditions"
+}

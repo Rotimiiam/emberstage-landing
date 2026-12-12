@@ -49,6 +49,40 @@ for(const guide of ['docs/index.html','docs/desk-quickstart.html','docs/portal-g
  const page=read(guide);assert(!/<script\b|<form\b|support@emberstage\.live/i.test(page),`${guide} must not ship script, form or the unverified support alias`);
  assert.match(page,/href="(?:\.\.\/)?docs\.css\?v=20261212"/,`${guide} stylesheet`);
 }
+// Localization W1: generated locale trees for pricing/downloads (AI-draft beta).
+const localeBase=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../locales');
+const localeLangs=['es','fr','pt','de','ar'];
+const localeLabels=['English','Español','Français','Português','Deutsch','العربية'];
+const tokensOf=value=>(value.match(/\{[a-z]+\}/g)??[]).sort().join(',');
+for(const page of ['pricing','downloads']){
+ const enDict=JSON.parse(fs.readFileSync(path.join(localeBase,'en',`${page}.json`),'utf8'));
+ const source=read(`${page}.html`);
+ const used=[...new Set([...source.matchAll(/data-i18n(?:-[a-z-]+)?="([^"]+)"/g)].map(m=>m[1]))].sort();
+ assert.deepEqual(used,Object.keys(enDict).sort(),`${page}: en.json must match template data-i18n keys exactly`);
+ assert.match(source,/hreflang="x-default"/,`${page}: EN hreflang block incl. x-default`);
+ for(const label of localeLabels)assert.ok(source.includes(`>${label}<`),`${page}: EN switcher label ${label}`);
+ for(const lang of localeLangs){
+  const meta=JSON.parse(fs.readFileSync(path.join(localeBase,lang,'meta.json'),'utf8'));
+  assert.equal(meta.beta,true,`${lang} stays beta (AI draft) until native review`);
+  assert.equal(meta.dir,'ltr',`${lang} ships LTR layout in W1`);
+  const dict=JSON.parse(fs.readFileSync(path.join(localeBase,lang,`${page}.json`),'utf8'));
+  assert.deepEqual(Object.keys(dict).sort(),Object.keys(enDict).sort(),`${lang}/${page}: key parity with en`);
+  for(const key of Object.keys(enDict))assert.equal(tokensOf(dict[key]),tokensOf(enDict[key]),`${lang}/${page}: placeholders for ${key}`);
+  const text=read(`${lang}/${page}.html`);
+  assert(!/<script\b|<form\b/i.test(text),`${lang}/${page} must stay script/form-free`);
+  assert(!/data-i18n/.test(text),`${lang}/${page} must not ship data-i18n attributes`);
+  assert(!/paystack/i.test(text),`${lang}/${page} must not leak payment-processor names`);
+  assert.match(text,new RegExp(`<html lang="${lang}" dir="ltr">`),`${lang}/${page} lang/dir`);
+  assert.match(text,new RegExp(`<link rel="canonical" href="https://emberstage\\.live/${lang}/${page}">`),`${lang}/${page} canonical`);
+  for(const alt of ['en',...localeLangs,'x-default'])assert.match(text,new RegExp(`<link rel="alternate" hreflang="${alt}" `),`${lang}/${page} hreflang ${alt}`);
+  for(const label of localeLabels)assert.ok(text.includes(`>${label}<`),`${lang}/${page} switcher label ${label}`);
+ }
+}
+// First-visit redirect lives only in the index film code and is beta-gated.
+assert.match(filmSource,/BETA_LOCALES/);
+assert.match(filmSource,/es_lang=/);
+assert.match(filmSource,/location\.pathname !== '\/'/);
+assert.match(filmSource,/location\.replace\(`\/\$\{detected\}\/`\)/);
 const links=new Set(['/pricing','/downloads','/docs','/privacy','/terms','https://account.emberstage.live/app','https://emberstage.live/']);
 const resources=[...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(m=>m[1]).filter(x=>!links.has(x));
 resources.push(...[...css.matchAll(/url\("([^"#]+)"\)/g)].map(m=>m[1]),...[...filmSource.matchAll(/src="([^"]+)"/g)].map(m=>m[1]));

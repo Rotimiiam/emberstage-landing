@@ -6,13 +6,15 @@ for (const file of files) {
   assert(existsSync(`public/${file}`), `Missing ${file}`);
   assert(lstatSync(`public/${file}`).isFile(), `Not a regular file: ${file}`);
 }
-for (const page of ['privacy', 'terms', 'pricing', 'downloads', 'docs/index', 'docs/desk-quickstart', 'docs/portal-guide']) {
+const localePages = ['es', 'fr', 'pt', 'de', 'ar'].flatMap(lang => [`${lang}/pricing`, `${lang}/downloads`]);
+for (const page of ['privacy', 'terms', 'pricing', 'downloads', 'docs/index', 'docs/desk-quickstart', 'docs/portal-guide', ...localePages]) {
   const text = readFileSync(`public/${page}.html`, 'utf8');
   assert.match(text, /<!doctype html>/i);
   assert.match(text, /<h1\b/i);
   const dir = page.includes('/') ? page.slice(0, page.lastIndexOf('/')).split('/') : [];
   for (const match of text.matchAll(/(?:src|href)="([^"#]+)"/g)) {
     const url = match[1].split(/[?#]/)[0];
+    if (!url) continue;
     if (/^(https?:|mailto:|tel:|\/\/)/.test(url)) continue;
     const parts = url.startsWith('/') ? [] : [...dir];
     for (const seg of (url.startsWith('/') ? url.slice(1).split('/') : url.split('/'))) {
