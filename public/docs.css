@@ -161,6 +161,8 @@ h1 { font-size: 44px; line-height: 52px; letter-spacing: -.025em; font-weight: 7
 .slot-desc { margin: 0; max-width: 460px; font: 500 11px/16px "JetBrains Mono", monospace; color: var(--paper); }
 .slot-note { margin: 0; font: 500 11px/16px "JetBrains Mono", monospace; color: var(--muted); }
 .figure-slot figcaption { margin-top: 8px; font-size: 13px; line-height: 20px; color: var(--muted); }
+.slot-frame.slot-shot { aspect-ratio: auto; }
+.slot-frame.slot-shot img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 2px; }
 .prev-next { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
 .back-center { margin-bottom: 16px; text-align: center; }
 .back-center a { display: inline-flex; align-items: center; min-height: 44px; font: 500 11px/16px "JetBrains Mono", monospace; color: var(--muted); text-decoration: none; }

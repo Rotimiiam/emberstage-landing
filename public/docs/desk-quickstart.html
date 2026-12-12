@@ -45,14 +45,10 @@
               <li><strong>Screen / window capture</strong> — allows a display or window feed only when you initiate capture.</li>
             </ul>
             <figure class="figure-slot">
-              <div class="slot-frame" role="img" aria-label="Screenshot needed: first launch Capture Permissions setup screen in its unasked amber state, with Not now and Continue setup visible">
-                <div class="slot-inner">
-                  <p class="slot-label">Screenshot needed</p>
-                  <p class="slot-desc">§1 First launch — Capture Permissions setup screen, unasked (amber) state, with Not now / Continue setup visible; plus the Privacy &amp; Permissions recovery card with a denied row</p>
-                  <p class="slot-note">Retake · fresh capture at the current build — do not reuse earlier captures</p>
-                </div>
+              <div class="slot-frame slot-shot">
+                <img src="shots/desk-01-permissions.png" width="1600" height="1023" alt="Settings Privacy and Permissions screen showing Camera and Microphone granted, Screen or window capture not granted, with Request capture permissions and Open OS Privacy Settings buttons" loading="lazy" decoding="async">
               </div>
-              <figcaption>Figure 1 — The first-launch Capture Permissions setup screen. No capture starts until you connect a source yourself.</figcaption>
+              <figcaption>Figure 1 — The Privacy &amp; Permissions recovery screen in Settings: Camera and Microphone show Granted, screen capture shows Not granted. Granting permission never starts capture by itself.</figcaption>
             </figure>
             <p>Each row shows the current OS status. <strong>Continue setup</strong> requests the permissions; <strong>Not now</strong> skips without repeated prompts. Granting permission never starts capture by itself: a source that previously failed because permission was missing retries automatically, anything else still needs you to press <strong>Connect</strong>. If access is denied or revoked, change it in your OS privacy settings, then recover from <strong>Settings &gt; Privacy &amp; Permissions</strong> — the one central recovery surface. Platform limits are shown truthfully in that screen (for example, Linux/Wayland screen sharing may need approval per portal session).</p>
             <div class="callout callout-warning">
@@ -65,12 +61,8 @@
             <h2><span class="index">02</span> The window</h2>
             <p>Desk opens on one window. <strong>Preview</strong> is off-air and operator-only — where you prepare what comes next. <strong>Program</strong> is what your audience sees, and the on-air mark lives only on Program. Nothing goes live until you take it there yourself.</p>
             <figure class="figure-slot">
-              <div class="slot-frame" role="img" aria-label="Screenshot needed: full Desk console at idle with Preview and Program monitors and the Cut and Fade bar visible">
-                <div class="slot-inner">
-                  <p class="slot-label">Screenshot needed</p>
-                  <p class="slot-desc">§2 Window — full console at idle, Preview/Program and Cut/Fade bar visible, Audio dock across the bottom</p>
-                  <p class="slot-note">Retake · fresh capture at the current build — do not reuse the November capture</p>
-                </div>
+              <div class="slot-frame slot-shot">
+                <img src="shots/desk-02-main-idle.png" width="1600" height="880" alt="Desk window at idle showing Preview and Program monitors, Transitions with Cut and Auto, Media, Sources, Audio and Scripture docks, OFF AIR, with saved sources paused" loading="lazy" decoding="async">
               </div>
               <figcaption>Figure 2 — The Desk window at idle. Preview on the left, Program on the right, the transition bar between them.</figcaption>
             </figure>
@@ -86,14 +78,10 @@
             <h2><span class="index">03</span> Sources and cameras</h2>
             <p>There is exactly one camera mixer, with five closed source kinds: <strong>Camera, Screen, Image, Video file, Incoming stream</strong>. Media files (images, PDF/PPTX slides, video files) are <em>added</em>; cameras, screens and microphones are <em>connected</em>.</p>
             <figure class="figure-slot">
-              <div class="slot-frame" role="img" aria-label="Screenshot needed: Add Source dialog with Camera kind selected and the discovered-cameras list with Connect">
-                <div class="slot-inner">
-                  <p class="slot-label">Screenshot needed</p>
-                  <p class="slot-desc">§3 Sources — Add Source dialog, Camera kind, discovered-cameras list with Connect; plus a phone wireless source row if shootable, else the honest empty state</p>
-                  <p class="slot-note">Retake · fresh capture at the current build</p>
-                </div>
+              <div class="slot-frame slot-shot">
+                <img src="shots/desk-03-add-source.png" width="1400" height="972" alt="Add Source dialog with Camera selected, listing discovered Iriun Camera, OBS Virtual Camera and FaceTime HD Camera, a Connect button, and the note No source starts until Connect; no camera is connected in this shot" loading="lazy" decoding="async">
               </div>
-              <figcaption>Figure 3 — Adding a camera source. Cameras are connected; media files are added.</figcaption>
+              <figcaption>Figure 3 — Adding a camera source: the dialog lists discovered cameras and starts nothing until you press Connect. This shot was taken with the dialog open only — no camera was connected. Cameras are connected; media files are added.</figcaption>
             </figure>
             <ul>
               <li><strong>Camera:</strong> choose from cameras the OS lists (USB/UVC, Continuity Camera or another virtual-camera app appear as ordinary native cameras). Press <strong>Connect</strong> to start that camera. Crop is a filter on the source — it frames the shot and has no timeline.</li>
@@ -109,14 +97,10 @@
             <p>Desk has <strong>no scene model</strong>. A <em>church look</em> is only a Scripture reference + Text pair — recalling it restores exactly those two fields, on Preview, until you cut. It never changes fonts, colours, songs, cameras or media. Saved window/dock arrangements are separate <em>profiles</em>, not scenes and not looks.</p>
             <p>On the canvas you can place and layer sources in Preview (position, fit — contain/cover/stretch — and a crop frame), reorder them, and hide/show them.</p>
             <figure class="figure-slot">
-              <div class="slot-frame" role="img" aria-label="Screenshot needed: Preview canvas with one locked layer showing its gold edge and lock badge, and the Layers row lock control">
-                <div class="slot-inner">
-                  <p class="slot-label">Screenshot needed</p>
-                  <p class="slot-desc">§4 Canvas lock — Preview canvas with one locked layer (gold edge + lock badge) and the Layers row lock control</p>
-                  <p class="slot-note">Retake · fresh capture at the current build</p>
-                </div>
+              <div class="slot-frame slot-shot">
+                <img src="shots/desk-lock-badge.png" width="1220" height="1240" alt="Preview monitor above a Sources list where the FaceTime HD Camera source card shows a LOCKED badge and lock icon, with the source paused" loading="lazy" decoding="async">
               </div>
-              <figcaption>Figure 4 — Video &amp; Canvas with a locked layer. The gold edge and lock badge show the layer is pinned in place.</figcaption>
+              <figcaption>Figure 4 — A locked source in the Sources list: the LOCKED badge and lock icon on the FaceTime HD Camera card. The Preview source is paused (black picture), so the lock is shown on the source card, not as a canvas edge.</figcaption>
             </figure>
             <p><strong>Lock behaviour:</strong> locking a layer pins its geometry — position, fit and crop frame can no longer be changed, and locked layers show a gold edge and lock badge on the canvas. Locking is geometry-only: visibility and layer order still respond, and Program is never edited by locking. Unlock from the layer row or the canvas bar to free the geometry again.</p>
           </section>
@@ -161,14 +145,10 @@
               <p>A meter reading <code>n/a</code> means no channel is connected there. That is normal — it is not a fault, and levels are never fabricated.</p>
             </div>
             <figure class="figure-slot">
-              <div class="slot-frame" role="img" aria-label="Screenshot needed: audio mixer channel with Mute, Solo and Monitor controls and a meter, one channel showing n/a">
-                <div class="slot-inner">
-                  <p class="slot-label">Screenshot needed</p>
-                  <p class="slot-desc">§6 Audio — mixer channel with Mute/Solo/Monitor + meter, one channel n/a; monitor in its off state. No fabricated levels</p>
-                  <p class="slot-note">Retake · fresh capture at the current build</p>
-                </div>
+              <div class="slot-frame slot-shot">
+                <img src="shots/desk-06-mixer.png" width="348" height="624" alt="Audio dock close-up showing one channel with live meter bars, STREAM OUTPUT n/a, and 0.0 dB, with monitor (headphones) off" loading="lazy" decoding="async">
               </div>
-              <figcaption>Figure 7 — The Audio dock. An <code>n/a</code> meter means that channel is not connected.</figcaption>
+              <figcaption>Figure 7 — The Audio dock: a live meter on the open channel, with STREAM OUTPUT <code>n/a</code> (no stream connected). Meters show real signal or <code>n/a</code> — never fabricated levels.</figcaption>
             </figure>
             <p>Monitoring is <strong>off by default</strong> and starts only from the explicit headphone button; launching, loading a desk, showing a meter or starting speech never starts monitoring. Gain, mute, solo and monitor state survive meter-layout changes (vertical/horizontal, session-only orientation).</p>
           </section>
