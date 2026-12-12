@@ -1,12 +1,12 @@
 // Build-time locale generator (Localization W1/W2, static Cloudflare Pages).
 // Reads the English source pages in public/ (keyed with data-i18n attributes)
 // plus locales/<lang>/<page>.json string tables and writes COMMITTED generated
-// pages to public/<lang>/<page>.html. scripts/build.mjs then copies them via
-// the assets.json allowlist unchanged. Re-run this script after editing any
+// pages to public/<lang>/... scripts/build.mjs then copies them via the
+// assets.json allowlist unchanged. Re-run this script after editing any
 // en.json or keyed template, then commit the regenerated files together.
 //
 // Conventions:
-//   data-i18n="key"            element text (placeholders: {arrow} {link})
+//   data-i18n="key"            element text (placeholders below)
 //   data-i18n-title="key"      <title> text
 //   data-i18n-meta="key"       content="..." of the <meta> carrying the attr
 //                              (meta description, og:title, og:description...)
@@ -15,17 +15,36 @@
 // All data-i18n* (and data-locale-switcher) attributes are stripped from
 // generated output, so locale pages stay pure script-free static HTML.
 //
+// Mixed-content placeholders (must match English exactly; tokensOf parity):
+//   {arrow}                 the <span aria-hidden="true">→</span> (verbatim)
+//   {link}...{endlink}      the single inline <a> with translated link text;
+//                           a bare {link} keeps the whole original anchor
+//                           (W1 back-compat). Multiple anchors in one string
+//                           use numbered {link1}...{endlink1}, {link2}...
+//   {strong1}...{endstrong1}, {em1}...{endem1}, {time1}...{endtime1}
+//                           inline element with translated inner text; the
+//                           original opening tag (attributes) is restored.
+//                           Numbering follows document order per tag type.
+//   {code1}...{endcode1}, {span1}...{endspan1}
+//                           restored VERBATIM from the English template —
+//                           the translated inner text is discarded, so
+//                           <code> contents (and index/number spans) are
+//                           byte-identical in every locale. Never put
+//                           data-i18n on <code>/<pre> itself.
+//
 // Missing keys fall back to English with a printed warning. Run with
 // --strict (or LOCALES_STRICT=1) to fail the build on any warning; CI should
 // use strict mode before promoting a locale out of beta.
 //
-// Scope notes (W1): only pricing/downloads are generated, so only links to
-// those pages are locale-prefixed (/pricing -> /<lang>/pricing). Links to
-// not-yet-localized pages (/, /docs, /privacy, /terms) stay at the root
-// English URLs until their waves land. Relative asset hrefs/srcs are re-rooted
-// to /... so they resolve from the locale tree. Arabic ships strings-first
-// with dir="ltr" this wave (see locales/<lang>/meta.json); RTL layout is a
-// later wave.
+// Scope notes (W2): pricing, downloads, the three docs guides, privacy and
+// terms are generated. Internal links to generated pages are locale-prefixed
+// (/docs/portal-guide -> /<lang>/docs/portal-guide, .html suffix preserved).
+// The home page (/) and its film.js-injected copy are NOT localized this
+// wave, so brand/home links stay at the root English URL. Relative asset
+// hrefs/srcs are resolved against the English source directory and re-rooted
+// to /... (docs shots: shots/x.png -> /docs/shots/x.png, ../docs.css ->
+// /docs.css). Arabic ships strings-first with dir="ltr" (see
+// locales/<lang>/meta.json); RTL layout is a later wave.
 import {readFile, mkdir, writeFile, access} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -33,8 +52,22 @@ import {fileURLToPath} from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // Order matters: hreflang alternates are emitted in this order, en first.
 const ORDER = ['en', 'es', 'fr', 'pt', 'de', 'ar'];
-const PAGES = ['pricing', 'downloads'];
-const PREFIX_PAGES = new Set(PAGES);
+// dict:    locales/<lang>/<dict>.json string table name
+// source:  English template under public/
+// canonical: clean URL path (no leading/trailing slash) of the English page
+// sourceDir: directory segments of the source under public/ (for resolving
+//            relative asset/link URLs before re-rooting)
+const PAGES = [
+  {dict: 'pricing', source: 'pricing.html', canonical: 'pricing', sourceDir: []},
+  {dict: 'downloads', source: 'downloads.html', canonical: 'downloads', sourceDir: []},
+  {dict: 'docs-index', source: 'docs/index.html', canonical: 'docs', sourceDir: ['docs']},
+  {dict: 'docs-desk-quickstart', source: 'docs/desk-quickstart.html', canonical: 'docs/desk-quickstart', sourceDir: ['docs']},
+  {dict: 'docs-portal-guide', source: 'docs/portal-guide.html', canonical: 'docs/portal-guide', sourceDir: ['docs']},
+  {dict: 'privacy', source: 'privacy.html', canonical: 'privacy', sourceDir: []},
+  {dict: 'terms', source: 'terms.html', canonical: 'terms', sourceDir: []},
+];
+const outRel = (page, lang) => path.join(lang, ...page.source.split('/'));
+const LOCALIZED_PATHS = new Set(PAGES.map(page => page.canonical));
 const BASE = 'https://emberstage.live';
 const strict = process.argv.includes('--strict') || process.env.LOCALES_STRICT === '1';
 const warnings = [];
@@ -43,7 +76,7 @@ const readJson = async rel => JSON.parse(await readFile(path.join(root, rel), 'u
 const exists = async rel => { try { await access(path.join(root, rel)); return true; } catch { return false; } };
 const escapeText = value => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const escapeAttr = value => escapeText(value).replace(/"/g, '&quot;');
-const tokensOf = value => (value.match(/\{[a-z]+\}/g) ?? []).sort().join(',');
+const tokensOf = value => (value.match(/\{[^}]+\}/g) ?? []).sort().join(',');
 
 function lookup(langDict, enDict, key, where) {
   const en = enDict[key];
@@ -57,26 +90,132 @@ function lookup(langDict, enDict, key, where) {
   return local;
 }
 
-// Restore preserved inner markup ({arrow} span, {link} anchor) the template
-// carried, so mixed-content strings keep their links/arrows in translation.
-function restorePlaceholders(escaped, inner, where, key) {
-  const arrow = inner.match(/<span aria-hidden="true">[\s\S]*?<\/span>/)?.[0];
-  const link = inner.match(/<a\b[^>]*>[\s\S]*?<\/a>/)?.[0];
-  let out = escaped.replace('{arrow}', () => arrow ?? '').replace('{link}', () => link ?? '');
-  if (arrow && !escaped.includes('{arrow}')) { warnings.push(`${where}: key "${key}" drops {arrow}, appended`); out += arrow; }
-  if (link && !escaped.includes('{link}')) { warnings.push(`${where}: key "${key}" drops {link}, appended`); out += link; }
+// Restore preserved inner markup the template carried, so mixed-content
+// strings keep their links/arrows/emphasis in translation. {codeN} and
+// {spanN} contents are restored verbatim from English (never translated);
+// {strongN}/{emN}/{timeN} keep the translated text inside the original tag;
+// {link} pairs keep translated link text inside the original anchor.
+const VERBATIM_TYPES = new Set(['code', 'span']);
+const NUMBERED_TYPES = ['code', 'span', 'time', 'em', 'strong'];
+
+function restoreAnchors(out, inner, state) {
+  const {warn, appends} = state;
+  const anchors = [...inner.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)].map(match => ({
+    full: match[0],
+    open: match[0].slice(0, match[0].indexOf('>') + 1),
+  }));
+  for (const [index, anchor] of anchors.entries()) {
+    const numbered = new RegExp(`\\{link${index + 1}\\}([\\s\\S]*?)\\{endlink${index + 1}\\}`);
+    const barePair = /\{link\}([\s\S]*?)\{endlink\}/;
+    if (numbered.test(out)) {
+      out = out.replace(numbered, (m, text) => anchor.open + text + '</a>');
+    } else if (anchors.length === 1 && barePair.test(out)) {
+      out = out.replace(barePair, (m, text) => anchor.open + text + '</a>');
+    } else if (out.includes('{link}')) {
+      // Bare {link}: whole original anchor (W1 strings keep English link text).
+      out = out.replace('{link}', () => anchor.full);
+    } else {
+      warn(`drops {link${anchors.length > 1 ? index + 1 : ''}}, appended`);
+      appends.push(anchor.full);
+    }
+  }
   return out;
 }
 
-const pageUrl = (lang, page) => lang === 'en' ? `${BASE}/${page}` : `${BASE}/${lang}/${page}`;
+function restoreNumberedType(out, inner, type, state) {
+  const {warn, appends} = state;
+  const originals = [...inner.matchAll(new RegExp(`<${type}\\b[^>]*>([\\s\\S]*?)</${type}>`, 'g'))]
+    .map(match => ({full: match[0], open: match[0].slice(0, match[0].indexOf('>') + 1)}))
+    // The {arrow} span is restored by the arrow rule, not {spanN}.
+    .filter(original => !(type === 'span' && original.open.includes('aria-hidden')));
+  for (const [index, original] of originals.entries()) {
+    const n = index + 1;
+    const token = new RegExp(`\\{${type}${n}\\}([\\s\\S]*?)\\{end${type}${n}\\}`);
+    if (token.test(out)) {
+      out = out.replace(token, (m, text) =>
+        VERBATIM_TYPES.has(type) ? original.full : original.open + text + `</${type}>`);
+    } else {
+      warn(`drops {${type}${n}}, appended`);
+      appends.push(original.full);
+    }
+  }
+  return out;
+}
 
-function generate(page, lang, meta, source, langDict, enDict) {
-  const where = `${lang}/${page}`;
-  const valueFor = key => lookup(langDict, enDict, key, where);
-  let html = source;
+function restorePlaceholders(escaped, inner, where, key) {
+  const warn = message => warnings.push(`${where}: key "${key}" ${message}`);
+  const appends = [];
+  let out = escaped;
 
-  html = html.replace(/<html lang="en">/, meta.dir ? `<html lang="${lang}" dir="${meta.dir}">` : `<html lang="${lang}">`);
+  const arrow = inner.match(/<span aria-hidden="true">[\s\S]*?<\/span>/)?.[0];
+  if (arrow) {
+    if (out.includes('{arrow}')) out = out.replaceAll('{arrow}', () => arrow);
+    else { warn('drops {arrow}, appended'); appends.push(arrow); }
+  }
 
+  const state = {warn, appends};
+  out = restoreAnchors(out, inner, state);
+  for (const type of NUMBERED_TYPES) out = restoreNumberedType(out, inner, type, state);
+
+  return out + appends.join('');
+}
+
+const pageUrl = (lang, page) => lang === 'en' ? `${BASE}/${page.canonical}` : `${BASE}/${lang}/${page.canonical}`;
+
+// Resolve one href/src value from a generated page: scheme/fragment URLs are
+// untouched; links to generated pages get the locale prefix; everything else
+// is resolved against the English source directory and re-rooted at /.
+function splitUrlSuffix(value) {
+  const suffixAt = value.search(/[?#]/);
+  return suffixAt === -1
+    ? {urlPath: value, suffix: ''}
+    : {urlPath: value.slice(0, suffixAt), suffix: value.slice(suffixAt)};
+}
+
+function urlSegments(urlPath, sourceDir) {
+  const segments = urlPath.startsWith('/') ? [] : [...sourceDir];
+  for (const seg of urlPath.split('/')) {
+    if (seg === '..') segments.pop();
+    else if (seg && seg !== '.') segments.push(seg);
+  }
+  return segments;
+}
+
+function resolveUrl(value, lang, sourceDir) {
+  if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(value)) return value;
+  const {urlPath, suffix} = splitUrlSuffix(value);
+  const joined = urlSegments(urlPath, sourceDir).join('/');
+  if (!joined) return '/' + suffix;
+  const hadHtml = joined.endsWith('.html');
+  const clean = hadHtml ? joined.slice(0, -'.html'.length) : joined;
+  if (LOCALIZED_PATHS.has(clean)) return `/${lang}/${clean}${hadHtml ? '.html' : ''}${suffix}`;
+  return `/${joined}${suffix}`;
+}
+
+// Canonical + hreflang alternates (all locales + x-default=en).
+function applyCanonical(html, page, lang) {
+  const alternates = [...ORDER, 'x-default'].map(code => {
+    const target = code === 'x-default' ? 'en' : code;
+    return `<link rel="alternate" hreflang="${code}" href="${pageUrl(target, page)}">`;
+  });
+  return html
+    .replace(new RegExp(`(<link rel="canonical" href=")${BASE}/${page.canonical}(">)`), `$1${pageUrl(lang, page)}$2`)
+    .replace(/[ \t]*<link rel="alternate" hreflang="[^"]+" href="[^"]*">\n/g, '')
+    .replace(/^([ \t]*)<link rel="canonical"[^>]*>$/m, (line, indent) => line + '\n' + alternates.map(a => indent + a).join('\n'));
+}
+
+// Internal links to generated pages get the locale prefix; relative assets
+// are re-rooted at /. Switcher links (data-locale-switcher) already carry
+// absolute locale paths and are exempt. Absolute/scheme/fragment URLs
+// (canonical, hreflang, external, mailto) pass through resolveUrl intact.
+function applyLinkResolution(html, page, lang) {
+  return html.replace(/<[^>]+>/g, tag => {
+    if (tag.includes('data-locale-switcher')) return tag;
+    return tag.replace(/\b(href|src)="([^"]*)"/gi, (m, attr, value) => `${attr}="${resolveUrl(value, lang, page.sourceDir)}"`);
+  });
+}
+
+function applyPatternSubstitutions(html, valueFor, where) {
   html = html.replace(/<title[^>]*\bdata-i18n-title="([^"]+)"[^>]*>([\s\S]*?)<\/title>/gi, (m, key) => {
     const value = valueFor(key);
     return value === null ? m : m.replace(/>([\s\S]*)<\/title>$/, `>${escapeText(value)}</title>`);
@@ -102,26 +241,20 @@ function generate(page, lang, meta, source, langDict, enDict) {
     const close = `</${_el}>`;
     return open + restorePlaceholders(escapeText(value), inner, where, key) + close;
   });
+  return html;
+}
 
-  // Canonical + hreflang alternates (all locales + x-default=en).
-  html = html.replace(new RegExp(`(<link rel="canonical" href=")${BASE}/${page}(">)`), `$1${pageUrl(lang, page)}$2`);
-  html = html.replace(/[ \t]*<link rel="alternate" hreflang="[^"]+" href="[^"]*">\n/g, '');
-  const alternates = [...ORDER, 'x-default'].map(code => {
-    const target = code === 'x-default' ? 'en' : code;
-    return `<link rel="alternate" hreflang="${code}" href="${pageUrl(target, page)}">`;
-  });
-  html = html.replace(/^([ \t]*)<link rel="canonical"[^>]*>$/m, (line, indent) => line + '\n' + alternates.map(a => indent + a).join('\n'));
+function generate({page, lang, meta, source, langDict, enDict}) {
+  const where = `${lang}/${page.dict}`;
+  const valueFor = key => lookup(langDict, enDict, key, where);
+  let html = source;
 
-  // Internal links to generated pages get the locale prefix; switcher links
-  // (data-locale-switcher) already carry absolute locale paths and are exempt.
-  html = html.replace(/<a\b[^>]*>/gi, tag => {
-    if (tag.includes('data-locale-switcher')) return tag;
-    return tag.replace(/href="\/([a-z]+)([?#][^"]*)?"/g, (m, target, suffix) =>
-      PREFIX_PAGES.has(target) ? `href="/${lang}/${target}${suffix ?? ''}"` : m);
-  });
+  html = html.replace(/<html lang="en">/, meta.dir ? `<html lang="${lang}" dir="${meta.dir}">` : `<html lang="${lang}">`);
 
-  // Relative assets stay at the root: film.css -> /film.css, img src likewise.
-  html = html.replace(/\b(href|src)="(?!(?:[a-z][a-z0-9+.-]*:|\/|#))([^"]+)"/gi, '$1="/$2"');
+  html = applyPatternSubstitutions(html, valueFor, where);
+
+  html = applyCanonical(html, page, lang);
+  html = applyLinkResolution(html, page, lang);
 
   html = html.replace(/\sdata-i18n(?:-[a-z-]+)?="[^"]*"/g, '').replace(/\sdata-locale-switcher(?=[\s>])/g, '');
 
@@ -139,17 +272,17 @@ if (!langs.length) throw new Error('No locale meta.json files found under locale
 
 let generated = 0;
 for (const page of PAGES) {
-  const source = await readFile(path.join(root, 'public', `${page}.html`), 'utf8');
-  const enDict = await readJson(`locales/en/${page}.json`);
+  const source = await readFile(path.join(root, 'public', page.source), 'utf8');
+  const enDict = await readJson(`locales/en/${page.dict}.json`);
   for (const lang of langs) {
     const meta = await readJson(`locales/${lang}/meta.json`);
-    const langDict = await readJson(`locales/${lang}/${page}.json`);
-    const html = generate(page, lang, meta, source, langDict, enDict);
-    const out = path.join(root, 'public', lang, `${page}.html`);
+    const langDict = await readJson(`locales/${lang}/${page.dict}.json`);
+    const html = generate({page, lang, meta, source, langDict, enDict});
+    const out = path.join(root, 'public', outRel(page, lang));
     await mkdir(path.dirname(out), {recursive: true});
     await writeFile(out, html);
     generated++;
-    console.log(`${lang}/${page}.html (${Object.keys(enDict).length} keys${meta.beta ? ', beta' : ''})`);
+    console.log(`${lang}/${page.source} -> ${outRel(page, lang)} (${Object.keys(enDict).length} keys${meta.beta ? ', beta' : ''})`);
   }
 }
 

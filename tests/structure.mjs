@@ -6,7 +6,7 @@ for (const file of files) {
   assert(existsSync(`public/${file}`), `Missing ${file}`);
   assert(lstatSync(`public/${file}`).isFile(), `Not a regular file: ${file}`);
 }
-const localePages = ['es', 'fr', 'pt', 'de', 'ar'].flatMap(lang => [`${lang}/pricing`, `${lang}/downloads`]);
+const localePages = ['es', 'fr', 'pt', 'de', 'ar'].flatMap(lang => [`${lang}/pricing`, `${lang}/downloads`, `${lang}/docs/index`, `${lang}/docs/desk-quickstart`, `${lang}/docs/portal-guide`, `${lang}/privacy`, `${lang}/terms`]);
 for (const page of ['privacy', 'terms', 'pricing', 'downloads', 'docs/index', 'docs/desk-quickstart', 'docs/portal-guide', ...localePages]) {
   const text = readFileSync(`public/${page}.html`, 'utf8');
   assert.match(text, /<!doctype html>/i);

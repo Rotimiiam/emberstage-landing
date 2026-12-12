@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Guía rápida de Desk — Documentación de Emberstage</title>
+  <meta name="description" content="Guía rápida de Desk: instalación y primer inicio, permisos, la ventana, fuentes y cámaras, bloqueos del lienzo, Escrituras, canciones y diapositivas, audio, transmisión y grabación, agentes y el mapa de ajustes.">
+  <link rel="canonical" href="https://emberstage.live/es/docs/desk-quickstart">
+  <link rel="alternate" hreflang="en" href="https://emberstage.live/docs/desk-quickstart">
+  <link rel="alternate" hreflang="es" href="https://emberstage.live/es/docs/desk-quickstart">
+  <link rel="alternate" hreflang="fr" href="https://emberstage.live/fr/docs/desk-quickstart">
+  <link rel="alternate" hreflang="pt" href="https://emberstage.live/pt/docs/desk-quickstart">
+  <link rel="alternate" hreflang="de" href="https://emberstage.live/de/docs/desk-quickstart">
+  <link rel="alternate" hreflang="ar" href="https://emberstage.live/ar/docs/desk-quickstart">
+  <link rel="alternate" hreflang="x-default" href="https://emberstage.live/docs/desk-quickstart">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs.css?v=20261212">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Inicio de Emberstage">
+        <img src="/emberstage-mark.svg" width="28" height="28" alt="">
+        <span>Emberstage</span>
+      </a>
+      <nav class="primary-nav" aria-label="Navegación principal">
+        <a href="/es/pricing">Precios</a>
+        <a href="/es/docs" aria-current="page">Documentación</a>
+        <a href="https://account.emberstage.live/app">Cuenta</a>
+        <a class="nav-cta" href="/es/downloads">Descargar Desk</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <div class="article-layout">
+        <article class="article-main">
+          <a class="back-to-docs" href="/es/docs">← Toda la documentación</a>
+          <p class="eyebrow">Guía rápida de Desk</p>
+          <h1>Desk, en orden</h1>
+          <p>Emberstage Desk es una aplicación nativa de transmisión en vivo y producción para streamers — cámaras, Escrituras, canciones, diapositivas, audio y agentes en un solo escritorio (la aplicación Desk más el portal de la cuenta). Está creada primero para iglesias hoy y se generaliza a cualquier streamer con el tiempo. Los instaladores de Desk aún no están publicados; esta guía describe la compilación de desarrollo actual, no una descarga pública.</p>
+
+          <section class="doc-section" id="install-permissions">
+            <h2><span class="index">01</span> Instalación, primer inicio y permisos</h2>
+            <p>Desk se abre en un escritorio vacío y fuera del aire. Cargar o restaurar un escritorio guardado nunca activa una cámara, un micrófono, una captura de pantalla, una grabación o una transmisión — un dispositivo solo se inicia cuando lo conectas explícitamente.</p>
+            <p>En el primer inicio, Desk muestra una sola pantalla central de configuración <strong>Capture Permissions</strong> tras una acción explícita, en lugar de preguntar por cada fuente:</p>
+            <ul>
+              <li><strong>Cámara / video</strong> — permite la entrada de video solo cuando conectas explícitamente una fuente de cámara.</li>
+              <li><strong>Micrófono / audio</strong> — permite la entrada de audio del mezclador y de voz solo cuando conectas explícitamente un micrófono.</li>
+              <li><strong>Captura de pantalla / ventana</strong> — permite una pantalla o ventana solo cuando inicias la captura.</li>
+            </ul>
+            <figure class="figure-slot">
+              <div class="slot-frame slot-shot">
+                <img src="/docs/shots/desk-01-permissions.png" width="1600" height="1023" alt="Pantalla de ajustes de Privacidad y Permisos que muestra Cámara y Micrófono concedidos, Captura de pantalla o ventana no concedida, con los botones Request capture permissions y Open OS Privacy Settings" loading="lazy" decoding="async">
+              </div>
+              <figcaption>Figura 1 — La pantalla de recuperación de Privacidad y Permisos en Ajustes: Cámara y Micrófono muestran Concedido, la captura de pantalla muestra No concedido. Conceder un permiso nunca inicia la captura por sí solo.</figcaption>
+            </figure>
+            <p>Cada fila muestra el estado actual del sistema operativo. <strong>Continue setup</strong> solicita los permisos; <strong>Not now</strong> los omite sin avisos repetidos. Conceder un permiso nunca inicia la captura por sí solo: una fuente que antes falló porque faltaba un permiso reintenta automáticamente; cualquier otra cosa sigue necesitando que pulses <strong>Connect</strong>. Si el acceso se deniega o se revoca, cámbialo en los ajustes de privacidad de tu sistema operativo y luego recupéralo desde <strong>Settings &gt; Privacy &amp; Permissions</strong> — la única superficie central de recuperación. Los límites de la plataforma se muestran con veracidad en esa pantalla (por ejemplo, compartir pantalla en Linux/Wayland puede requerir aprobación por sesión del portal).</p>
+            <div class="callout callout-warning">
+              <p class="callout-label">Advertencia</p>
+              <p>Elegir <strong>Not now</strong> es seguro — Desk omite la configuración sin avisos repetidos. Puedes terminar la configuración en cualquier momento en Settings &gt; Privacy &amp; Permissions, la superficie central de recuperación.</p>
+            </div>
+          </section>
+
+          <section class="doc-section" id="the-window">
+            <h2><span class="index">02</span> La ventana</h2>
+            <p>Desk se abre en una sola ventana. <strong>Vista previa</strong> está fuera del aire y es solo para el operador — donde preparas lo que viene después. <strong>Programa</strong> es lo que ve tu audiencia, y la marca al aire vive solo en Programa. Nada sale en directo hasta que tú mismo lo llevas allí.</p>
+            <figure class="figure-slot">
+              <div class="slot-frame slot-shot">
+                <img src="/docs/shots/desk-02-main-idle.png" width="1600" height="880" alt="Ventana de Desk en reposo que muestra los monitores Vista previa y Programa, Transiciones con Cut y Auto, y los paneles Media, Fuentes, Audio y Escrituras, OFF AIR, con las fuentes guardadas en pausa" loading="lazy" decoding="async">
+              </div>
+              <figcaption>Figura 2 — La ventana de Desk en reposo. Vista previa a la izquierda, Programa a la derecha, la barra de transición entre ellos.</figcaption>
+            </figure>
+            <ol class="doc-steps">
+              <li><p><strong>Vista previa y Programa</strong> son monitores modestos 16:9 lado a lado en la parte superior de la columna del mezclador. Vista previa está fuera del aire y es solo para el operador; Programa es lo que sale.</p></li>
+              <li><p>Debajo de los marcos: <strong>Cut</strong>, <strong>Fade</strong> y el control de duración de Fade. Un corte pasa al siguiente fotograma. Fade dura poco (6–15 fotogramas, 8 por defecto) — no hay una tercera transición ni una línea de tiempo.</p></li>
+              <li><p>La <strong>cuadrícula de medios/fuentes</strong> bajo la barra de transición es la lista de fuentes del mezclador. <strong>Bible, Songs y Text</strong> están junto al mezclador. <strong>Filters</strong> y el <strong>estado de la transmisión</strong> están a la derecha. El <strong>panel de audio recorre la parte inferior</strong>, y las columnas llegan hasta él — sin barra lateral a la izquierda.</p></li>
+              <li><p>Los paneles son móviles: arrastra un panel por su título para reordenarlo o desacoplarlo en su propia ventana, y arrastra los divisores para cambiar el ancho de las columnas. La disposición es estado en tiempo de ejecución, no una escena guardada.</p></li>
+            </ol>
+          </section>
+
+          <section class="doc-section" id="sources-cameras">
+            <h2><span class="index">03</span> Fuentes y cámaras</h2>
+            <p>Hay exactamente un mezclador de cámaras, con cinco tipos cerrados de fuente: <strong>Cámara, Pantalla, Imagen, Archivo de video, Transmisión entrante</strong>. Los archivos multimedia (imágenes, diapositivas PDF/PPTX, archivos de video) se <em>añaden</em>; las cámaras, pantallas y micrófonos se <em>conectan</em>.</p>
+            <figure class="figure-slot">
+              <div class="slot-frame slot-shot">
+                <img src="/docs/shots/desk-03-add-source.png" width="1400" height="972" alt="Diálogo Añadir fuente con Cámara seleccionada, que enumera las cámaras descubiertas Iriun Camera, OBS Virtual Camera y FaceTime HD Camera, un botón Connect, y la nota No source starts until Connect; en esta captura no hay ninguna cámara conectada" loading="lazy" decoding="async">
+              </div>
+              <figcaption>Figura 3 — Añadir una fuente de cámara: el diálogo enumera las cámaras descubiertas y no inicia nada hasta que pulses Connect. Esta captura se hizo solo con el diálogo abierto — no se conectó ninguna cámara. Las cámaras se conectan; los archivos multimedia se añaden.</figcaption>
+            </figure>
+            <ul>
+              <li><strong>Cámara:</strong> elige entre las cámaras que enumera el sistema operativo (USB/UVC, Continuity Camera u otra app de cámara virtual aparecen como cámaras nativas ordinarias). Pulsa <strong>Connect</strong> para iniciar esa cámara. El recorte es un filtro de la fuente — encuadra la toma y no tiene línea de tiempo.</li>
+              <li><strong>Pantalla:</strong> conecta una pantalla o ventana solo cuando inicias la captura.</li>
+              <li><strong>Cámara del teléfono:</strong> un teléfono que se une por la red local de la iglesia aparece como fuente inalámbrica, etiquetada como inalámbrica porque no coincidirá con un cable. Las lentes del teléfono (cuando el teléfono las informa) se eligen por sesión conectada solamente — no hay una preferencia de lente guardada, y ninguna lente puede elegirse antes de que el teléfono se conecte.</li>
+              <li><strong>PTZ:</strong> los ajustes del dispositivo aceptan una dirección/puerto explícito de Sony VISCA-over-IP. Configurar no envía nada; el panel emite comandos acotados de movimiento/zoom/preajustes, y el estado mostrado solo se actualiza con comandos confirmados.</li>
+              <li>Una fuente de video puede llevar una <strong>derivación de audio</strong>; los micrófonos en sí son entradas de audio en el mezclador y en los ajustes de Audio, nunca entradas en la lista de Fuentes de video.</li>
+            </ul>
+          </section>
+
+          <section class="doc-section" id="canvas-layers-locks">
+            <h2><span class="index">04</span> Lienzo, capas y bloqueos</h2>
+            <p>Desk <strong>no tiene modelo de escenas</strong>. Un <em>aspecto de iglesia</em> es solo un par de referencia bíblica + Texto — recordarlo restaura exactamente esos dos campos, en Vista previa, hasta que hagas un corte. Nunca cambia fuentes, colores, canciones, cámaras ni medios. Las disposiciones guardadas de ventana/paneles son <em>perfiles</em> separados, no escenas ni aspectos.</p>
+            <p>En el lienzo puedes colocar y superponer fuentes en Vista previa (posición, ajuste — contener/cubrir/estirar — y un marco de recorte), reordenarlas y ocultarlas/mostrarlas.</p>
+            <figure class="figure-slot">
+              <div class="slot-frame slot-shot">
+                <img src="/docs/shots/desk-lock-badge.png" width="1220" height="1240" alt="Monitor de Vista previa sobre una lista de Fuentes donde la tarjeta de la fuente FaceTime HD Camera muestra una insignia LOCKED y el icono de candado, con la fuente en pausa" loading="lazy" decoding="async">
+              </div>
+              <figcaption>Figura 4 — Una fuente bloqueada en la lista de Fuentes: la insignia LOCKED y el icono de candado en la tarjeta de FaceTime HD Camera. La fuente de Vista previa está en pausa (imagen negra), así que el bloqueo se muestra en la tarjeta de la fuente, no como un borde del lienzo.</figcaption>
+            </figure>
+            <p><strong>Comportamiento del bloqueo:</strong> bloquear una capa fija su geometría — la posición, el ajuste y el marco de recorte ya no pueden cambiarse, y las capas bloqueadas muestran un borde dorado y una insignia de candado en el lienzo. El bloqueo es solo de geometría: la visibilidad y el orden de capas siguen respondiendo, y Programa nunca se edita al bloquear. Desbloquea desde la fila de la capa o la barra del lienzo para liberar la geometría de nuevo.</p>
+          </section>
+
+          <section class="doc-section" id="scripture-songs-slides">
+            <h2><span class="index">05</span> Escrituras, canciones, diapositivas e importación</h2>
+            <h3 class="doc-subhead">Escrituras (mazo de referencias)</h3>
+            <p>Escribe o busca una referencia y luego <strong>PREV / NEXT</strong> para avanzar, <strong>TO PVW</strong> para preparar el versículo resuelto solo en Vista previa, o <strong>TAKE LIVE</strong> para cortar el versículo preparado a Programa. Una consulta editada pero sin resolver es rechazada por TAKE LIVE en lugar de tomar un versículo obsoleto. La posición del texto (TOP/MID/LOWER) y su tamaño viven en Ajustes. El texto KJV incluido está completo; otras traducciones aparecen como no cargadas hasta que importas un conjunto de datos local autorizado — la coincidencia automática solo resuelve contra texto realmente cargado.</p>
+            <figure class="figure-slot">
+              <div class="slot-frame slot-shot">
+                <img src="/docs/shots/desk-05-scripture-render.png" width="1600" height="947" alt="Desk con el mazo de referencias de Escrituras que muestra Juan 3:16 preparado en Vista previa, el versículo renderizado sobre la vista previa en vivo de FaceTime HD Camera, con TO PVW y TAKE LIVE visibles" loading="lazy" decoding="async">
+              </div>
+              <figcaption>Figura 5 — El mazo de referencias de Escrituras con un versículo preparado en Vista previa. TAKE LIVE es lo que lo pone en Programa.</figcaption>
+            </figure>
+            <h3 class="doc-subhead">Versículo automático (opcional)</h3>
+            <p>Si habilitas explícitamente AUTO VERSE con un micrófono vinculado, los versículos detectados se envían a Vista previa y a Programa mediante Corte (siguiente fotograma), sin iniciar una transmisión ni una grabación. Esta es la única excepción automática: la búsqueda manual, los comandos hablados y la repreparación manual de una detección siempre permanecen en Vista previa hasta que pulses TAKE LIVE (o Corte). Versículo automático está desactivado por defecto; habilitarlo sin un micrófono conectado abre los ajustes de Audio en lugar de fingir que escucha. Los subtítulos son un control explícito separado con fuente/posición seleccionables.</p>
+            <h3 class="doc-subhead">Canciones</h3>
+            <p>Las canciones van a Vista previa; un corte las pone en Programa. La biblioteca de canciones vive en <strong>Settings &gt; Songs</strong>; las letras son texto tecleado por el operador o importado — no hay una biblioteca de letras con licencia incluida ni se afirma en esta guía ningún seguimiento automático de canciones.</p>
+            <h3 class="doc-subhead">Diapositivas e importación de medios</h3>
+            <p>La importación de medios acepta documentos estáticos acotados PDF/PPTX, imágenes y archivos de video. Los documentos de diapositivas exploran hasta 80 miniaturas de página y preparan los cambios de página en Vista previa; Corte transfiere la página seleccionada a Programa, y la grabación/salida de proyector/gestionada usa esa misma página. El contenido de presentación no compatible falla de forma segura con un mensaje visible — nunca se muestra como una página en blanco — y las fuentes sustituidas muestran una advertencia. PiP usa la página 0.</p>
+            <figure class="figure-slot">
+              <div class="slot-frame slot-shot">
+                <img src="/docs/shots/desk-05-slides-browser.png" width="1600" height="880" alt="Diálogo Explorar diapositivas que muestra una cuadrícula de 10 miniaturas de diapositivas con la página 1 seleccionada, y la primera diapositiva preparada en Vista previa detrás del diálogo" loading="lazy" decoding="async">
+              </div>
+              <figcaption>Figura 6 — El explorador de diapositivas con su cuadrícula de páginas y la página seleccionada preparada en Vista previa.</figcaption>
+            </figure>
+          </section>
+
+          <section class="doc-section" id="audio">
+            <h2><span class="index">06</span> Audio</h2>
+            <p>El panel de Audio en la parte inferior contiene un canal por entrada lógica (micrófono del púlpito, micrófono del escritorio, clip, …) con <strong>Mute / Solo / monitor de auriculares</strong>, ganancia y un medidor en vivo. Los medidores muestran señal real o <code>n/a</code> para canales no conectados — nunca niveles fabricados. Añadir una entrada pertenece al mezclador / ajustes de Audio: un micrófono no es una fuente de video.</p>
+            <div class="callout">
+              <p class="callout-label">Consejo</p>
+              <p>Un medidor que lee <code>n/a</code> significa que no hay ningún canal conectado ahí. Eso es normal — no es un fallo, y los niveles nunca se fabrican.</p>
+            </div>
+            <figure class="figure-slot">
+              <div class="slot-frame slot-shot">
+                <img src="/docs/shots/desk-06-mixer.png" width="348" height="624" alt="Primer plano del panel de Audio que muestra un canal con barras de medidor en vivo, STREAM OUTPUT n/a, y 0.0 dB, con el monitor (auriculares) desactivado" loading="lazy" decoding="async">
+              </div>
+              <figcaption>Figura 7 — El panel de Audio: un medidor en vivo en el canal abierto, con STREAM OUTPUT <code>n/a</code> (sin transmisión conectada). Los medidores muestran señal real o <code>n/a</code> — nunca niveles fabricados.</figcaption>
+            </figure>
+            <p>La monitorización está <strong>desactivada por defecto</strong> y solo se inicia desde el botón explícito de auriculares; iniciar, cargar un escritorio, mostrar un medidor o iniciar la voz nunca activa la monitorización. La ganancia, el silenciamiento, el solo y el estado del monitor sobreviven a los cambios de disposición del medidor (orientación vertical/horizontal, solo de sesión).</p>
+          </section>
+
+          <section class="doc-section" id="stream-record">
+            <h2><span class="index">07</span> Conceptos básicos de transmisión y grabación</h2>
+            <ul>
+              <li><strong>Program Go es local.</strong> Pulsar Go enciende la lámpara local de Programa; por sí solo no inicia una transmisión publicada. Un <strong>START STREAM</strong> gestionado realiza una admisión de cuenta y publica la misma imagen de Programa; <strong>Check stream status</strong> y <strong>Stop stream</strong> viven en los ajustes de Transmisión. Las URL de ingesta, las claves y la configuración del proveedor quedan fuera de la interfaz ordinaria del operador — inicia sesión mediante el flujo de cuenta de Emberstage.</li>
+              <li>El transporte es RTMP o RTMPS verificado (verificado por certificado, sin retorno a texto plano). Un certificado malo, ausente o no coincidente falla antes de que se envíe ningún dato de transmisión.</li>
+              <li><strong>Grabación</strong> escribe el Programa compuesto (imagen + audio mezclado) en un MP4 en una carpeta que eliges en Ajustes. Eliges una carpeta absoluta existente, nunca un nombre de archivo: Desk genera un nombre de archivo con marca de tiempo UTC, nunca sobrescribe un archivo existente y nunca inicia la grabación solo por cargar los ajustes. Codificación nativa actual: macOS graba MP4; la grabación en Windows/Linux aún no está disponible en esta compilación y falla de forma segura con un mensaje claro.</li>
+              <li>La <strong>salida de proyector/presentación</strong> muestra el Programa compuesto (incluidas Escrituras, canciones, PiP y subtítulos) en una pantalla que seleccionas — es una salida de Programa, no una copia de la ventana de Desk.</li>
+            </ul>
+            <figure class="figure-slot">
+              <div class="slot-frame slot-shot">
+                <img src="/docs/shots/desk-07-stream-settings.png" width="1600" height="1023" alt="Ajustes de Transmisión que muestran la sección Cuenta de Emberstage con los botones Check stream status y Stop stream y el formulario de inicio de sesión, sin claves de transmisión mostradas" loading="lazy" decoding="async">
+              </div>
+              <figcaption>Figura 8 — Ajustes de Transmisión, donde viven Check stream status y Stop stream. Program Go solo no inicia una transmisión publicada.</figcaption>
+            </figure>
+          </section>
+
+          <section class="doc-section" id="agents-mcp">
+            <h2><span class="index">08</span> Agentes / MCP (opcional)</h2>
+            <p>Los agentes están <strong>desactivados por defecto</strong>. Actívalos en Ajustes (<strong>Enable Agents</strong>); activar el listener no aprueba ningún cliente. La primera solicitud muestra una tarjeta de aprobación — <strong>Allow until revoke</strong> concede un bearer hasta que lo revoques, lo desactives o salgas. Los agentes pueden preparar fuentes/diapositivas/canciones/Biblia en Vista previa, cortar, atenuar y alternar la lámpara local Go con tu aprobación; nunca inician dispositivos, grabación ni transmisión, y nunca reciben claves de ingesta, tokens de proveedor ni credenciales de la cuenta. <strong>Disable Agents / Revoke</strong> en Ajustes cierra el listener inmediatamente.</p>
+          </section>
+
+          <section class="doc-section" id="settings-map">
+            <h2><span class="index">09</span> Mapa de ajustes</h2>
+            <table class="doc-table">
+              <thead><tr><th scope="col">Sección (leyenda de la barra lateral)</th><th scope="col">Qué contiene</th></tr></thead>
+              <tbody>
+                <tr><td><strong>General</strong></td><td>Tema (paleta del marco), posición/tamaño de las Escrituras, lista de aspectos, marcador de diagnóstico</td></tr>
+                <tr><td><strong>Stream</strong></td><td>Estado de la cuenta/inicio de sesión, plan, Check stream status, Stop stream</td></tr>
+                <tr><td><strong>Output &amp; Encoding</strong></td><td>Pestañas de salida (Streaming, Recording, Audio tracks, Replay buffer), opciones de codificador/formato</td></tr>
+                <tr><td><strong>Audio</strong></td><td>Selección del dispositivo de entrada, ganancia, mute, monitor, formato de salida</td></tr>
+                <tr><td><strong>Video &amp; Canvas</strong></td><td>Valores predeterminados de lienzo/ajuste, valores predeterminados de colocación de capas</td></tr>
+                <tr><td><strong>Hotkeys</strong></td><td>Atajos de teclado</td></tr>
+                <tr><td><strong>Capture &amp; PTZ</strong></td><td>Dispositivos conectados, dirección/puerto VISCA de PTZ y preajustes</td></tr>
+                <tr><td><strong>Privacy &amp; Permissions</strong></td><td>Filas de estado de permisos, Request capture permissions, Open OS Privacy Settings</td></tr>
+                <tr><td><strong>Church &amp; Presentation</strong></td><td>Campos de texto de iglesia/presentación, nota del recuento de canciones, notas de Clips/mostrar-ocultar</td></tr>
+                <tr><td><strong>Songs</strong></td><td>Solo la biblioteca de canciones (añadir/editar/eliminar canciones importadas)</td></tr>
+                <tr><td><strong>Open docks</strong></td><td>Mostrar/ocultar y volver a acoplar cada panel</td></tr>
+              </tbody>
+            </table>
+            <p>La búsqueda filtra la lista de secciones. Un aspecto guardado se recuerda desde General; deliberadamente no hay una sección de escenas.</p>
+          </section>
+
+          <section class="doc-section" id="not-available">
+            <h2><span class="index">10</span> No disponible en esta compilación</h2>
+            <p>Los instaladores públicos de Desk aún no están publicados. Las salas de cámara a través del relay alojado, la ingesta pública y los flujos de pago gestionado no están disponibles para activarse desde Desk, y esta guía no instruye activarlos. La paridad de funciones entre macOS, Windows y Linux aún se está completando por plataforma; cuando una compilación de plataforma aún no puede hacer algo, Desk lo dice en la interfaz en lugar de fingir lo contrario.</p>
+            <p>A continuación, configura tu espacio de trabajo, dispositivos y destinos en la <a href="/es/docs/portal-guide">Guía del Portal</a>.</p>
+          </section>
+
+          <nav class="prev-next" aria-label="Navegación de la guía">
+            <div class="back-center"><a href="/es/docs">Volver a toda la documentación</a></div>
+            <div class="pn-grid">
+              <a class="pn-card" href="/es/docs">← Anterior · Toda la documentación — Guías de Emberstage</a>
+              <a class="pn-card next" href="/es/docs/portal-guide">Siguiente · Guía del Portal →</a>
+            </div>
+          </nav>
+        </article>
+        <aside class="article-rail">
+          <div class="rail-card">
+            <input type="checkbox" class="toc-toggle" id="toc-desk-quickstart">
+            <label class="toc-label rail-title" for="toc-desk-quickstart">En esta página</label>
+            <nav aria-label="En esta página">
+              <ol class="rail-list">
+                <li><a href="#install-permissions"><span>01</span><span>Instalación y permisos</span></a></li>
+                <li><a href="#the-window"><span>02</span><span>La ventana</span></a></li>
+                <li><a href="#sources-cameras"><span>03</span><span>Fuentes y cámaras</span></a></li>
+                <li><a href="#canvas-layers-locks"><span>04</span><span>Lienzo, capas y bloqueos</span></a></li>
+                <li><a href="#scripture-songs-slides"><span>05</span><span>Escrituras, canciones y diapositivas</span></a></li>
+                <li><a href="#audio"><span>06</span><span>Audio</span></a></li>
+                <li><a href="#stream-record"><span>07</span><span>Transmitir y grabar</span></a></li>
+                <li><a href="#agents-mcp"><span>08</span><span>Agentes / MCP (opcional)</span></a></li>
+                <li><a href="#settings-map"><span>09</span><span>Mapa de ajustes</span></a></li>
+                <li><a href="#not-available"><span>10</span><span>No disponible en esta compilación</span></a></li>
+              </ol>
+            </nav>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">Emberstage — transmisión y producción en vivo para streamers. Creada primero para iglesias.</p>
+      <nav class="footer-links" aria-label="Pie de página">
+        <a href="/es/docs" aria-current="page">Documentación</a>
+        <a href="/es/downloads">Descargas</a>
+        <a href="/es/privacy">Privacidad</a>
+        <a href="/es/terms">Términos</a>
+      </nav>
+      <nav class="locale-switcher" aria-label="Language"><a hreflang="en" href="/docs/desk-quickstart">English</a><a hreflang="es" href="/es/docs/desk-quickstart">Español</a><a hreflang="fr" href="/fr/docs/desk-quickstart">Français</a><a hreflang="pt" href="/pt/docs/desk-quickstart">Português</a><a hreflang="de" href="/de/docs/desk-quickstart">Deutsch</a><a hreflang="ar" href="/ar/docs/desk-quickstart">العربية</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -17,7 +17,7 @@ export async function inventory(directory, prefix = '') {
 assert.equal(new Set(files).size, files.length, 'Duplicate asset');
 assert(files.every(name => /^[a-zA-Z0-9_.\/-]+$/.test(name) && !name.startsWith('/') && !name.split('/').includes('..')), 'Unsafe asset path');
 assert.deepEqual(await inventory('public'), [...files].sort(), 'Update assets.json deliberately when adding or removing public files');
-for (const lang of ['es', 'fr', 'pt', 'de', 'ar']) for (const page of ['pricing', 'downloads']) {
+for (const lang of ['es', 'fr', 'pt', 'de', 'ar']) for (const page of ['pricing', 'downloads', 'docs/index', 'docs/desk-quickstart', 'docs/portal-guide', 'privacy', 'terms']) {
   const name = `${lang}/${page}.html`;
   assert(files.includes(name), `Missing generated locale page ${name} in assets.json`);
   const text = await readFile(path.join('public', name), 'utf8');

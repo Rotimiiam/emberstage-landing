@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Guide du Portail — Documentation Emberstage</title>
+  <meta name="description" content="Guide du Portail : connexion, membres et rôles de l'espace de travail, appareils et appairage, chaînes et destinations, bases du test et du direct, aperçu entrant, clips, abonnement et facturation, et sécurité du compte.">
+  <link rel="canonical" href="https://emberstage.live/fr/docs/portal-guide">
+  <link rel="alternate" hreflang="en" href="https://emberstage.live/docs/portal-guide">
+  <link rel="alternate" hreflang="es" href="https://emberstage.live/es/docs/portal-guide">
+  <link rel="alternate" hreflang="fr" href="https://emberstage.live/fr/docs/portal-guide">
+  <link rel="alternate" hreflang="pt" href="https://emberstage.live/pt/docs/portal-guide">
+  <link rel="alternate" hreflang="de" href="https://emberstage.live/de/docs/portal-guide">
+  <link rel="alternate" hreflang="ar" href="https://emberstage.live/ar/docs/portal-guide">
+  <link rel="alternate" hreflang="x-default" href="https://emberstage.live/docs/portal-guide">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs.css?v=20261212">
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Accueil Emberstage">
+        <img src="/emberstage-mark.svg" width="28" height="28" alt="">
+        <span>Emberstage</span>
+      </a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <a href="/fr/pricing">Tarifs</a>
+        <a href="/fr/docs" aria-current="page">Documentation</a>
+        <a href="https://account.emberstage.live/app">Compte</a>
+        <a class="nav-cta" href="/fr/downloads">Télécharger Desk</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <div class="article-layout">
+        <article class="article-main">
+          <a class="back-to-docs" href="/fr/docs">← Toute la documentation</a>
+          <p class="eyebrow">Portail du compte</p>
+          <h1>Guide du Portail</h1>
+          <p>Le portail gère votre espace de travail, vos appareils et vos destinations depuis un seul compte. Desk et le portail sont des produits distincts : le portail appaire les appareils et approuve les destinations ; Desk effectue le travail de production en direct.</p>
+
+          <section class="doc-section" id="sign-in">
+            <h2><span class="index">01</span> Se connecter</h2>
+            <p>La connexion propose <strong>Continue with Google</strong> et <strong>Continue with Facebook</strong>, une option <strong>Email me a sign-in link</strong> (un lien de connexion envoyé à votre adresse e-mail), et un formulaire e-mail et mot de passe — <strong>Email Address</strong> et <strong>Password</strong> avec <strong>Sign In</strong>. Si vous n'avez pas encore de compte, <strong>Create an account</strong> se trouve sur le même écran. Il n'existe aucune connexion par compte Twitch — les connexions de <em>diffusion</em> Twitch, YouTube et Facebook sont gérées séparément sous Chaînes et ne vous connectent jamais à votre compte Emberstage. Se connecter avec Google ou Facebook crée votre compte et votre espace de travail ensemble à la première connexion ; les comptes ne sont jamais liés automatiquement par un e-mail concordant — la liaison a lieu explicitement dans les réglages du compte.</p>
+            <figure class="figure-slot">
+              <div class="slot-frame slot-shot">
+                <img src="/docs/shots/portal-01-signin.png" width="1400" height="900" alt="Écran de connexion Emberstage avec les boutons Continue with Google et Continue with Facebook, un bouton Email me a sign-in link, les champs Email Address et Password avec un bouton Sign In, et un lien Create an account" loading="lazy" decoding="async">
+              </div>
+              <figcaption>Figure 1 — Connexion en production : Continue with Google, Continue with Facebook, Email me a sign-in link, ou e-mail et mot de passe. Les connexions de diffusion ne connectent jamais.</figcaption>
+            </figure>
+          </section>
+
+          <section class="doc-section" id="members-roles">
+            <h2><span class="index">02</span> Espace de travail, membres et rôles</h2>
+            <p>Votre espace de travail contient vos membres, appareils, destinations et abonnement. La puce d'en-tête affiche toujours le nom et l'abonnement de l'espace de travail actif. Les espaces de travail sont créés par la transaction d'inscription — il n'existe aucune action distincte de « créer un autre espace de travail ».</p>
+            <p>Il existe trois rôles, avec des périmètres fixes affichés sur le formulaire d'invitation :</p>
+            <table class="doc-table">
+              <thead><tr><th scope="col">Rôle</th><th scope="col">Peut faire</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Owner</strong></td><td>Gère les membres, la facturation, les appareils et les flux. Le propriétaire ne peut pas être retiré et n'est jamais proposé comme choix d'invitation.</td></tr>
+                <tr><td><strong>Operator</strong></td><td>Gère les appareils et les flux. Les membres et la facturation restent en lecture seule.</td></tr>
+                <tr><td><strong>Finance</strong></td><td>Gère la facturation. Les membres et les appareils restent en lecture seule.</td></tr>
+              </tbody>
+            </table>
+            <p>Les invitations sont envoyées à une adresse e-mail et expirent ; l'ouverture du lien d'invitation seule ne l'accepte pas — vous la lisez et l'acceptez explicitement. Seuls les propriétaires gèrent les membres. Les opérateurs peuvent consulter l'utilisation, les limites et l'expiration de l'abonnement, mais les actions de facturation elles-mêmes restent en lecture seule pour les opérateurs.</p>
+            <figure class="figure-slot">
+              <div class="slot-frame slot-shot">
+                <img src="/docs/shots/portal-02-members.png" width="1600" height="1000" alt="Liste des membres de l'espace de travail montrant un membre propriétaire actif qui ne peut pas être retiré, la ligne de résumé des rôles, et un bouton Invite member" loading="lazy" decoding="async">
+              </div>
+              <figcaption>Figure 2 — La liste des membres avec le propriétaire (qui ne peut pas être retiré) et la ligne de résumé des rôles ; Invite member se trouve en dessous. Le propriétaire n'est jamais proposé comme choix d'invitation.</figcaption>
+            </figure>
+          </section>
+
+          <section class="doc-section" id="devices-pairing">
+            <h2><span class="index">03</span> Appareils, appairage et soin de la clé d'ingestion</h2>
+            <p>Dans <strong>Devices</strong>, générez un code d'appairage à usage unique (valide 10 minutes) et saisissez-le côté Desk/OBS pour appairer cet appareil à cet espace de travail. Consultez les appareils appairés ici et révoquez tout appareil auquel vous ne faites plus confiance.</p>
+            <p>Un appareil appairé fonctionne alors avec une clé de contribution (ingestion) réutilisable. Traitez cette clé comme un mot de passe : elle vous est montrée lorsque vous la configurez ou la renouvelez, stockée sur le serveur uniquement sous forme de hachage plus ses quatre derniers caractères, et jamais partagée avec d'autres membres ni collée dans des discussions. <strong>Rotate key</strong> émet une nouvelle clé et invalide l'ancienne — renouvelez immédiatement si une clé a pu être exposée, puis reconnectez l'appareil. Tant qu'un appareil n'est pas appairé et n'a pas de clé, il affiche <strong>Set up OBS</strong> à la place. Les jetons d'appareil ne donnent jamais accès à l'administration de l'espace de travail : les membres, la facturation et la configuration des fournisseurs exigent toujours votre session de connexion web.</p>
+            <div class="callout callout-warning">
+              <p class="callout-label">Attention</p>
+              <p>Traitez la clé de contribution de votre appareil comme un mot de passe — ne la partagez jamais avec d'autres membres et ne la collez jamais dans des discussions, et renouvelez-la immédiatement si elle a pu être exposée, puis reconnectez l'appareil.</p>
+            </div>
+            <figure class="figure-slot">
+              <div class="slot-frame slot-shot">
+                <img src="/docs/shots/portal-03-devices.png" width="1600" height="1000" alt="Vue Appareils montrant Sanctuary PC comme En attente, en attente du premier appairage du dock sans encore de clé OBS, les contrôles Set up key et Revoke, et STREAM KEY lisant Not set yet — No OBS stream key generated yet, avec l'identifiant de l'appareil masqué" loading="lazy" decoding="async">
+              </div>
+              <figcaption>Figure 3 — La vue Appareils avec un appareil en attente sans encore de clé : STREAM KEY affiche « Not set yet ». Les codes d'appairage sont à usage unique et valides 10 minutes ; les clés se renouvellent, ne se partagent jamais.</figcaption>
+            </figure>
+          </section>
+
+          <section class="doc-section" id="channels-destinations">
+            <h2><span class="index">04</span> Chaînes et destinations</h2>
+            <p><strong>Channels</strong> liste chaque destination de l'espace de travail — YouTube, Facebook et RTMP personnalisé — chacune sous forme de carte avec son statut de connexion et d'approbation. Sélectionnez les destinations d'une diffusion ; le passage en direct automatique est par destination, et une fois qu'OBS/Desk commence à diffuser, Emberstage relaie automatiquement vers chaque destination activée et chaque diffusion approuvée.</p>
+            <ul>
+              <li><strong>YouTube :</strong> terminez la configuration en choisissant ou en créant la diffusion vers laquelle passer en direct. Une destination en état « setup-required » a besoin de cette sélection au préalable.</li>
+              <li><strong>Facebook :</strong> les diffusions depuis un profil personnel utilisent par défaut <strong>Only Me</strong> jusqu'à ce que la confidentialité soit modifiée sur Facebook lui-même ; vérifiez-le avant un service public.</li>
+              <li><strong>RTMP personnalisé :</strong> ajoutez votre propre destination RTMP depuis la page Chaînes (<strong>Add custom RTMP destination</strong>) lorsque vous n'utilisez pas de fournisseur connecté.</li>
+            </ul>
+            <p>Chaque carte rend compte de l'état du relais, du fait que la destination reçoit, et du statut de la diffusion — lisez ces trois éléments séparément ; ce n'est pas le même signal.</p>
+            <figure class="figure-slot">
+              <div class="slot-frame slot-shot">
+                <img src="/docs/shots/portal-04-channels.png" width="1600" height="1000" alt="Page Chaînes et Destinations affichant Your channels — None connected, avec des cartes YouTube, Twitch et Facebook lisant Not connected, chacune avec un bouton Connect, et une option Add custom RTMP destination" loading="lazy" decoding="async">
+              </div>
+              <figcaption>Figure 4 — Chaînes sans rien de connecté pour l'instant : les cartes YouTube, Twitch et Facebook affichent « Not connected », avec Connect sur chacune. Une fois connectées, chaque carte rend compte séparément de l'état du relais, de l'état de réception et du statut de la diffusion.</figcaption>
+            </figure>
+          </section>
+
+          <section class="doc-section" id="test-live-basics">
+            <h2><span class="index">05</span> Bases du test et du direct</h2>
+            <p>Avant un service : confirmez que l'appareil s'affiche appairé, que chaque destination s'affiche prête/approuvée, et que le passage en direct automatique est activé pour les destinations que vous comptez utiliser. Une destination sans encore de signal affiche <strong>Standby</strong> (« approved. No signal yet ») ; <strong>Live</strong> n'apparaît que lorsque la destination elle-même signale sa diffusion comme en direct. Si une carte indique « Connection needs attention », reconnectez-la depuis Chaînes ; si elle indique « Choose a broadcast », terminez la sélection YouTube ci-dessus. Rien dans le portail ne démarre votre encodeur pour vous — appuyer sur Start dans Desk/OBS est ce qui envoie le flux.</p>
+          </section>
+
+          <section class="doc-section" id="incoming-preview">
+            <h2><span class="index">06</span> Aperçu entrant — moniteur uniquement</h2>
+            <p>La page <strong>Livestreaming</strong> affiche un <strong>Incoming preview</strong> : un moniteur privé de l'espace de travail du flux d'encodeur admis, étiqueté comme tel. Recevoir des images ici signifie que le moniteur peut voir votre flux — cela ne signifie <strong>pas</strong> qu'une destination YouTube ou Facebook soit en direct. Le caractère en direct des destinations n'est que ce que rendent compte les cartes de Chaîne, et l'aperçu fonctionne indépendamment de la publication.</p>
+            <div class="callout">
+              <p class="callout-label">Astuce</p>
+              <p>Recevoir des images dans l'aperçu entrant ne signifie pas qu'une destination soit en direct — consultez les cartes de Chaîne pour cela. L'aperçu est un moniteur privé uniquement, et il fonctionne indépendamment de la publication.</p>
+            </div>
+            <p>Les contrôles d'aperçu (lecture/pause, mute, volume, plein écran) n'affectent que ce moniteur du navigateur, jamais l'audio sortant de votre programme. L'audio d'aperçu démarre en mute. Si l'aperçu n'est pas activé pour votre espace de travail, le lecteur affiche « Preview unavailable » au lieu d'une image. Attendez-vous à quelques secondes de délai HLS ; c'est un moniteur, et non un retour de confiance.</p>
+            <figure class="figure-slot">
+              <div class="slot-frame slot-shot">
+                <img src="/docs/shots/portal-06-preview-idle.png" width="1600" height="1000" alt="Panneau Aperçu entrant de la page Livestreaming affichant Preview unavailable — Incoming preview is not available for this workspace" loading="lazy" decoding="async">
+              </div>
+              <figcaption>Figure 5 — Aperçu entrant indisponible : « Preview unavailable — Incoming preview is not available for this workspace ».</figcaption>
+            </figure>
+            <figure class="figure-slot">
+              <div class="slot-frame slot-shot">
+                <img src="/docs/shots/portal-06-preview-live.png" width="1600" height="1133" alt="Panneau Aperçu entrant lisant une mire de test couleur, étiqueté Receiving video, avec les contrôles Pause preview, Unmute preview, Preview volume et Fullscreen preview" loading="lazy" decoding="async">
+              </div>
+              <figcaption>Figure 6 — Aperçu entrant en lecture sur le moniteur du portail (mire de test affichée). Moniteur uniquement : les images d'aperçu ne signifient pas que les destinations soient en direct.</figcaption>
+            </figure>
+          </section>
+
+          <section class="doc-section" id="clips-inbox">
+            <h2><span class="index">07</span> Boîte de réception des clips</h2>
+            <p>Les clips publiés depuis Desk apparaissent dans la boîte <strong>Clips</strong> de l'espace de travail sous forme d'archive en lecture seule (titre, appareil source, durée, score, date). Les métadonnées des clips sont disponibles pour les propriétaires et les opérateurs ; les autres rôles voient une note le disant. Une boîte vide affiche « No clips published yet. Clips appear here after you publish metadata from Emberstage Desk ». Ouvrez <strong>Details</strong> sur une ligne pour l'enregistrement de ce clip.</p>
+            <figure class="figure-slot">
+              <div class="slot-frame slot-shot">
+                <img src="/docs/shots/portal-07-clips-populated.png" width="1600" height="1000" alt="Boîte Clips de l'espace de travail affichant 1 published, une archive en lecture seule, avec une ligne de clip publié montrant son titre, sa durée, son score et sa date, et un bouton Details" loading="lazy" decoding="async">
+                <img src="/docs/shots/portal-07-clips-detail.png" width="1600" height="1000" alt="Boîte de dialogue des détails du clip montrant l'enregistrement de métadonnées du clip : titre, score, durée, appareil, heure de publication, publié par, motifs et transcription" loading="lazy" decoding="async">
+              </div>
+              <figcaption>Figure 7 — Un clip publié dans la boîte Clips (ci-dessus) ; Details ouvre son enregistrement de métadonnées (ci-dessous).</figcaption>
+            </figure>
+            <figure class="figure-slot">
+              <div class="slot-frame slot-shot">
+                <img src="/docs/shots/portal-09-clips.png" width="1600" height="1000" alt="Boîte Clips de l'espace de travail affichant 0 published, une archive en lecture seule, avec le texte d'état vide No clips published yet. Clips appear here after you publish metadata from Emberstage Desk" loading="lazy" decoding="async">
+              </div>
+              <figcaption>Figure 8 — La boîte Clips vide : « No clips published yet ».</figcaption>
+            </figure>
+          </section>
+
+          <section class="doc-section" id="plan-billing">
+            <h2><span class="index">08</span> Abonnement et facturation</h2>
+            <p>La vue Espace de travail affiche votre abonnement, vos limites et l'état de l'abonnement. Les actions de facturation sont réservées aux propriétaires et aux membres Finance ; les opérateurs voient l'utilisation et l'expiration en lecture seule. Gardez la connexion, le statut et l'arrêt disponibles même après l'expiration du temps payé — vos réglages, membres et enregistrements d'appareils sont conservés pour une réactivation, et seules les nouvelles diffusions payées cessent d'être admises. Ce guide ne décrit pas les mécanismes de paiement.</p>
+          </section>
+
+          <section class="doc-section" id="security-sessions">
+            <h2><span class="index">09</span> Sécurité du compte et sessions</h2>
+            <p>La vue Espace de travail inclut une section <strong>Account security / Account sessions</strong>. Les sessions du framework durent 24 heures et peuvent être révoquées côté serveur ; déconnectez-vous sur les appareils partagés ou empruntés lorsque vous terminez. Ne partagez jamais la clé de contribution de votre appareil ni aucun code de connexion avec une autre personne — les codes d'appairage sont à usage unique et expirent au bout de 10 minutes par conception.</p>
+            <p><strong>Note sur l'enrôlement à deux facteurs :</strong> la <em>configuration et l'enrôlement à deux facteurs ne sont pas encore disponibles</em> pour les nouvelles inscriptions. Si votre compte était déjà enrôlé, vous conservez la vérification par code d'authentificateur et par code de sauvegarde à la connexion (l'étape « Two-factor verification » avec <strong>Verify and sign in</strong> / <strong>Use a backup code</strong>). Si vous ne vous êtes pas encore enrôlé, il n'y a encore rien à enrôler — ne suivez pas d'instructions non autorisées pour l'activer.</p>
+            <figure class="figure-slot">
+              <div class="slot-frame slot-shot">
+                <img src="/docs/shots/portal-07-security.png" width="1600" height="1000" alt="Carte Account security Account sessions de l'Espace de travail montrant une session de navigateur avec ses heures de création et d'expiration et les contrôles Use this session et Revoke ; aucun jeton ni clé n'est affiché" loading="lazy" decoding="async">
+              </div>
+              <figcaption>Figure 9 — Sessions du compte dans la vue Espace de travail. Déconnectez-vous sur les appareils partagés ou empruntés lorsque vous terminez.</figcaption>
+            </figure>
+          </section>
+
+          <section class="doc-section" id="not-available">
+            <h2><span class="index">10</span> Non disponible ici</h2>
+            <p>La connexion avec Twitch n'est pas disponible (Twitch est une destination uniquement). L'enrôlement dans les salles caméra et l'ingestion publique ne sont pas disponibles depuis le portail, et ce guide n'instruit pas de les activer.</p>
+            <p>Lorsque vous êtes prêt pour le côté production, continuez avec le <a href="/fr/docs/desk-quickstart">Guide rapide Desk</a>.</p>
+          </section>
+
+          <nav class="prev-next" aria-label="Navigation du guide">
+            <div class="back-center"><a href="/fr/docs">Retour à toute la documentation</a></div>
+            <div class="pn-grid">
+              <a class="pn-card" href="/fr/docs/desk-quickstart">← Précédent · Guide rapide Desk</a>
+              <a class="pn-card next" href="/fr/docs">Suivant · Toute la documentation →</a>
+            </div>
+          </nav>
+        </article>
+        <aside class="article-rail">
+          <div class="rail-card">
+            <input type="checkbox" class="toc-toggle" id="toc-portal-guide">
+            <label class="toc-label rail-title" for="toc-portal-guide">Sur cette page</label>
+            <nav aria-label="Sur cette page">
+              <ol class="rail-list">
+                <li><a href="#sign-in"><span>01</span><span>Se connecter</span></a></li>
+                <li><a href="#members-roles"><span>02</span><span>Espace de travail, membres et rôles</span></a></li>
+                <li><a href="#devices-pairing"><span>03</span><span>Appareils, appairage et clés</span></a></li>
+                <li><a href="#channels-destinations"><span>04</span><span>Chaînes et destinations</span></a></li>
+                <li><a href="#test-live-basics"><span>05</span><span>Bases du test et du direct</span></a></li>
+                <li><a href="#incoming-preview"><span>06</span><span>Aperçu entrant (moniteur uniquement)</span></a></li>
+                <li><a href="#clips-inbox"><span>07</span><span>Boîte de réception des clips</span></a></li>
+                <li><a href="#plan-billing"><span>08</span><span>Abonnement et facturation</span></a></li>
+                <li><a href="#security-sessions"><span>09</span><span>Sécurité et sessions</span></a></li>
+                <li><a href="#not-available"><span>10</span><span>Non disponible ici</span></a></li>
+              </ol>
+            </nav>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">Emberstage — diffusion et production en direct pour les streamers. Conçu d'abord pour les églises.</p>
+      <nav class="footer-links" aria-label="Pied de page">
+        <a href="/fr/docs" aria-current="page">Documentation</a>
+        <a href="/fr/downloads">Téléchargements</a>
+        <a href="/fr/privacy">Confidentialité</a>
+        <a href="/fr/terms">Conditions</a>
+      </nav>
+      <nav class="locale-switcher" aria-label="Language"><a hreflang="en" href="/docs/portal-guide">English</a><a hreflang="es" href="/es/docs/portal-guide">Español</a><a hreflang="fr" href="/fr/docs/portal-guide">Français</a><a hreflang="pt" href="/pt/docs/portal-guide">Português</a><a hreflang="de" href="/de/docs/portal-guide">Deutsch</a><a hreflang="ar" href="/ar/docs/portal-guide">العربية</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -49,18 +49,31 @@ for(const guide of ['docs/index.html','docs/desk-quickstart.html','docs/portal-g
  const page=read(guide);assert(!/<script\b|<form\b|support@emberstage\.live/i.test(page),`${guide} must not ship script, form or the unverified support alias`);
  assert.match(page,/href="(?:\.\.\/)?docs\.css\?v=20261212"/,`${guide} stylesheet`);
 }
-// Localization W1: generated locale trees for pricing/downloads (AI-draft beta).
+// Localization W1/W2: generated locale trees (AI-draft beta, strings-first dir=ltr).
 const localeBase=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../locales');
 const localeLangs=['es','fr','pt','de','ar'];
 const localeLabels=['English','Español','Français','Português','Deutsch','العربية'];
-const tokensOf=value=>(value.match(/\{[a-z]+\}/g)??[]).sort().join(',');
-for(const page of ['pricing','downloads']){
+const tokensOf=value=>(value.match(/\{[^}]+\}/g)??[]).sort().join(',');
+const codeBlocksOf=text=>[...text.matchAll(/<code\b[^>]*>[\s\S]*?<\/code>|<pre\b[^>]*>[\s\S]*?<\/pre>/gi)].map(m=>m[0]);
+const localePageSpecs=[
+ {dict:'pricing',source:'pricing.html',canonical:'pricing',out:'pricing.html'},
+ {dict:'downloads',source:'downloads.html',canonical:'downloads',out:'downloads.html'},
+ {dict:'docs-index',source:'docs/index.html',canonical:'docs',out:'docs/index.html'},
+ {dict:'docs-desk-quickstart',source:'docs/desk-quickstart.html',canonical:'docs/desk-quickstart',out:'docs/desk-quickstart.html'},
+ {dict:'docs-portal-guide',source:'docs/portal-guide.html',canonical:'docs/portal-guide',out:'docs/portal-guide.html'},
+ {dict:'privacy',source:'privacy.html',canonical:'privacy',out:'privacy.html'},
+ {dict:'terms',source:'terms.html',canonical:'terms',out:'terms.html'},
+];
+for(const spec of localePageSpecs){
+ const page=spec.dict;
  const enDict=JSON.parse(fs.readFileSync(path.join(localeBase,'en',`${page}.json`),'utf8'));
- const source=read(`${page}.html`);
+ const source=read(spec.source);
  const used=[...new Set([...source.matchAll(/data-i18n(?:-[a-z-]+)?="([^"]+)"/g)].map(m=>m[1]))].sort();
  assert.deepEqual(used,Object.keys(enDict).sort(),`${page}: en.json must match template data-i18n keys exactly`);
  assert.match(source,/hreflang="x-default"/,`${page}: EN hreflang block incl. x-default`);
+ assert.match(source,new RegExp(`<link rel="canonical" href="https://emberstage\\.live/${spec.canonical}">`),`${page}: EN canonical`);
  for(const label of localeLabels)assert.ok(source.includes(`>${label}<`),`${page}: EN switcher label ${label}`);
+ const enCodeBlocks=codeBlocksOf(source);
  for(const lang of localeLangs){
   const meta=JSON.parse(fs.readFileSync(path.join(localeBase,lang,'meta.json'),'utf8'));
   assert.equal(meta.beta,true,`${lang} stays beta (AI draft) until native review`);
@@ -68,14 +81,24 @@ for(const page of ['pricing','downloads']){
   const dict=JSON.parse(fs.readFileSync(path.join(localeBase,lang,`${page}.json`),'utf8'));
   assert.deepEqual(Object.keys(dict).sort(),Object.keys(enDict).sort(),`${lang}/${page}: key parity with en`);
   for(const key of Object.keys(enDict))assert.equal(tokensOf(dict[key]),tokensOf(enDict[key]),`${lang}/${page}: placeholders for ${key}`);
-  const text=read(`${lang}/${page}.html`);
+  const text=read(`${lang}/${spec.out}`);
   assert(!/<script\b|<form\b/i.test(text),`${lang}/${page} must stay script/form-free`);
+  if(spec.canonical.startsWith('docs'))assert(!/support@emberstage\.live/i.test(text),`${lang}/${page} must not ship the support alias`);
   assert(!/data-i18n/.test(text),`${lang}/${page} must not ship data-i18n attributes`);
   assert(!/paystack/i.test(text),`${lang}/${page} must not leak payment-processor names`);
+  assert.deepEqual(codeBlocksOf(text),enCodeBlocks,`${lang}/${page}: <code>/<pre> contents must be byte-identical to EN`);
+  assert.equal((text.match(/<html lang="/g)||[]).length,1,`${lang}/${page} single html element`);
   assert.match(text,new RegExp(`<html lang="${lang}" dir="ltr">`),`${lang}/${page} lang/dir`);
-  assert.match(text,new RegExp(`<link rel="canonical" href="https://emberstage\\.live/${lang}/${page}">`),`${lang}/${page} canonical`);
-  for(const alt of ['en',...localeLangs,'x-default'])assert.match(text,new RegExp(`<link rel="alternate" hreflang="${alt}" `),`${lang}/${page} hreflang ${alt}`);
+  assert.match(text,new RegExp(`<link rel="canonical" href="https://emberstage\\.live/${lang}/${spec.canonical}">`),`${lang}/${page} canonical`);
+  for(const alt of ['en',...localeLangs,'x-default']){
+   const target=alt==='x-default'?'en':alt;
+   assert.match(text,new RegExp(`<link rel="alternate" hreflang="${alt}" href="https://emberstage\\.live/${target==='en'?'':target+'/'}${spec.canonical}">`),`${lang}/${page} hreflang ${alt}`);
+  }
   for(const label of localeLabels)assert.ok(text.includes(`>${label}<`),`${lang}/${page} switcher label ${label}`);
+  for(const code of ['en',...localeLangs]){
+   const href=code==='en'?`/${spec.canonical}`:`/${code}/${spec.canonical}`;
+   assert.ok(text.includes(`href="${href}"`),`${lang}/${page} switcher href ${href}`);
+  }
  }
 }
 // First-visit redirect lives only in the index film code and is beta-gated.
