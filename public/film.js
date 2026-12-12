@@ -1,4 +1,28 @@
 "use strict";
+// First-visit locale redirect (Localization W1, landing index only).
+// BETA_LOCALES mirrors locales/<lang>/meta.json "beta": true — beta locales are
+// AI drafts pending native review and are NOT auto-redirected to yet. When a
+// locale is promoted, flip its meta.json beta to false AND remove it here.
+// Explicit choice always wins: the es_lang cookie is set when a locale
+// switcher link is clicked (delegation below), and "en" stops redirects.
+(() => {
+  const SUPPORTED = ['es', 'fr', 'pt', 'de', 'ar'];
+  const BETA_LOCALES = {es:true, fr:true, pt:true, de:true, ar:true};
+  const cookieValue = name => {
+    const match = String(document.cookie ?? '').match(new RegExp(`(?:^|; )${name}=([^;]*)`));
+    return match ? decodeURIComponent(match[1]) : '';
+  };
+  document.addEventListener('click', event => {
+    const link = event.target?.closest?.('a[href]');
+    const match = link?.getAttribute?.('href')?.match(/^\/(es|fr|pt|de|ar)(?:\/|$)/);
+    if (match) document.cookie = `es_lang=${match[1]}; path=/; max-age=31536000; SameSite=Lax`;
+  });
+  if (typeof navigator === 'undefined' || !Array.isArray(navigator.languages)) return;
+  if (typeof location === 'undefined' || location.pathname !== '/') return;
+  if (cookieValue('es_lang')) return;
+  const detected = navigator.languages.map(tag => String(tag).toLowerCase().split('-')[0]).find(code => SUPPORTED.includes(code));
+  if (detected && !BETA_LOCALES[detected] && typeof location.replace === 'function') location.replace(`/${detected}/`);
+})();
 (() => {
   // Illustration only. One playhead owns the room, Desk actions and simulated readouts.
   const ROOM=Object.freeze({width:512,height:382,monitor:{x:181,y:147,width:126,height:75},desk:{width:1280,height:704,scaleX:126/1280,scaleY:75/704}});
