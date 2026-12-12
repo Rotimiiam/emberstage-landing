@@ -15,7 +15,7 @@ no new dependencies (Node stdlib only).
 | `fr` Français | pricing, downloads, docs-index, docs-desk-quickstart, docs-portal-guide, privacy, terms | AI draft — **beta** |
 | `pt` Português | pricing, downloads, docs-index, docs-desk-quickstart, docs-portal-guide, privacy, terms | AI draft — **beta** |
 | `de` Deutsch | pricing, downloads, docs-index, docs-desk-quickstart, docs-portal-guide, privacy, terms | AI draft — **beta** |
-| `ar` العربية | pricing, downloads, docs-index, docs-desk-quickstart, docs-portal-guide, privacy, terms | AI draft — **beta**, strings-first `dir="ltr"` (RTL layout is a later wave) |
+| `ar` العربية | pricing, downloads, docs-index, docs-desk-quickstart, docs-portal-guide, privacy, terms | AI draft — **beta**, `dir="rtl"` (logical-property CSS; bundled Noto Sans Arabic) |
 
 The home page (`/`) is not localized yet: its copy is injected by `film.js`
 and is a separate wave. Docs/privacy/terms strings keep literal UI strings

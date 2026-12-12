@@ -43,8 +43,9 @@
 // wave, so brand/home links stay at the root English URL. Relative asset
 // hrefs/srcs are resolved against the English source directory and re-rooted
 // to /... (docs shots: shots/x.png -> /docs/shots/x.png, ../docs.css ->
-// /docs.css). Arabic ships strings-first with dir="ltr" (see
-// locales/<lang>/meta.json); RTL layout is a later wave.
+// /docs.css). Direction comes from locales/<lang>/meta.json `dir` and is
+// emitted on <html>: Arabic ships dir="rtl" with logical-property CSS in
+// docs.css/legal.css/film.css (LTR pages render identically).
 import {readFile, mkdir, writeFile, access, readdir} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';

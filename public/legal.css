@@ -16,6 +16,32 @@
   font-weight: 600 800;
   font-display: swap;
 }
+/* Bundled fallback faces (see docs.css): Noto Sans covers Yoruba/Hausa/Igbo
+   glyphs Plex/Mono lack; Noto Sans Arabic covers Arabic script on ar pages. */
+@font-face {
+  font-family: "Noto Sans";
+  src: url("NotoSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans";
+  src: url("NotoSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Arabic";
+  src: url("NotoSansArabic-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Arabic";
+  src: url("NotoSansArabic-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
 /* Legal document chrome, following the approved Stitch screen
    "Emberstage — Privacy Policy" (project 8643902531629831640). */
 :root {
@@ -30,11 +56,16 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--page); color: var(--text); font: 15px/24px "IBM Plex Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--page); color: var(--text); font: 15px/24px "IBM Plex Sans", "Noto Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+/* Arabic pages (dir="rtl"): bundled Arabic face joins the stack after Plex. */
+html[lang="ar"] body { font-family: "IBM Plex Sans", "Noto Sans", "Noto Sans Arabic", sans-serif; }
+/* Code/LTR tokens stay LTR; emails/phones stay isolated inside RTL prose. */
+code, pre, kbd { direction: ltr; text-align: left; unicode-bidi: isolate; }
+a[href^="mailto:"], a[href^="tel:"] { unicode-bidi: isolate; }
 a { color: inherit; text-underline-offset: 3px; }
 a:hover { color: var(--ember); }
 a:focus-visible, summary:focus-visible { outline: 3px solid var(--ember); outline-offset: 4px; }
-.skip-link { position: absolute; top: -100px; left: 16px; padding: 10px 18px; background: var(--ember); color: var(--page); z-index: 10; }
+.skip-link { position: absolute; top: -100px; inset-inline-start: 16px; padding: 10px 18px; background: var(--ember); color: var(--page); z-index: 10; }
 .skip-link:focus { top: 12px; }
 .site-header { border-bottom: 1px solid var(--line); }
 .header-inner { max-width: 1280px; margin: auto; padding: 0 32px; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
@@ -46,19 +77,19 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--ember); outlin
 .mobile-menu { display: none; }
 .document { max-width: 768px; margin: auto; padding: 96px 32px; }
 .back { margin-bottom: 40px; }
-.back a { display: inline-flex; align-items: center; gap: 8px; font: 500 11px/16px "JetBrains Mono", monospace; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+.back a { display: inline-flex; align-items: center; gap: 8px; font: 500 11px/16px "JetBrains Mono", "Noto Sans", "Noto Sans Arabic", monospace; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
 .back a:hover { color: var(--ember); }
 .document-heading { margin-bottom: 56px; padding-bottom: 40px; border-bottom: 1px solid var(--line); }
 h1 { font-size: 44px; line-height: 52px; letter-spacing: -.025em; font-weight: 700; margin: 0 0 16px; }
-.updated { margin: 0; font: 700 10px/12px "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.updated { margin: 0; font: 700 10px/12px "JetBrains Mono", "Noto Sans", "Noto Sans Arabic", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .document-body section { margin-bottom: 48px; }
 .document-body section:last-child { margin-bottom: 0; }
 h2 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 16px; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -.01em; }
-h2 .index { font: 500 11px/16px "JetBrains Mono", monospace; letter-spacing: .05em; color: var(--ember); }
+h2 .index { font: 500 11px/16px "JetBrains Mono", "Noto Sans", "Noto Sans Arabic", monospace; letter-spacing: .05em; color: var(--ember); }
 p { margin: 0 0 16px; color: var(--muted); line-height: 24px; }
 p:last-child { margin-bottom: 0; }
 p a { color: var(--text); }
-ul { margin: 0 0 16px; padding: 0 0 0 16px; border-left: 1px solid var(--line); list-style: none; }
+ul { margin: 0 0 16px; padding: 0; padding-inline-start: 16px; border-inline-start: 1px solid var(--line); list-style: none; }
 li { margin: 0 0 12px; color: var(--muted); line-height: 24px; }
 li:last-child { margin-bottom: 0; }
 li strong { color: var(--text); font-weight: 500; }
@@ -71,7 +102,7 @@ li strong { color: var(--text); font-weight: 500; }
 @media (max-width: 768px) {
   .header-inner { padding: 0 16px; }
   .header-links { display: none; }
-  .mobile-menu { display: block; margin-left: auto; }
+  .mobile-menu { display: block; margin-inline-start: auto; }
   .mobile-menu summary { min-height: 44px; padding: 8px; cursor: pointer; font-size: 13px; }
   .mobile-menu nav a { display: block; min-height: 44px; padding: 8px; text-decoration: none; }
   .document { padding: 64px 24px; }

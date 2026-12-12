@@ -49,7 +49,9 @@ for(const guide of ['docs/index.html','docs/desk-quickstart.html','docs/portal-g
  const page=read(guide);assert(!/<script\b|<form\b|support@emberstage\.live/i.test(page),`${guide} must not ship script, form or the unverified support alias`);
  assert.match(page,/href="(?:\.\.\/)?docs\.css\?v=20261212"/,`${guide} stylesheet`);
 }
-// Localization W1/W2: generated locale trees (AI-draft beta, strings-first dir=ltr).
+// Localization W1/W2 + RTL wave: generated locale trees (AI-draft beta;
+// ar ships dir="rtl", all other locales dir="ltr"; EN sources carry no dir
+// attribute, i.e. the LTR default).
 const localeBase=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../locales');
 // Derived from locales/<lang>/meta.json presence (W5a generalization): adding
 // a locale directory automatically extends parity/hreflang/switcher checks.
@@ -73,13 +75,16 @@ for(const spec of localePageSpecs){
  const used=[...new Set([...source.matchAll(/data-i18n(?:-[a-z-]+)?="([^"]+)"/g)].map(m=>m[1]))].sort();
  assert.deepEqual(used,Object.keys(enDict).sort(),`${page}: en.json must match template data-i18n keys exactly`);
  assert.match(source,/hreflang="x-default"/,`${page}: EN hreflang block incl. x-default`);
+  assert.match(source,/<html lang="en">/,`${page}: EN html lang=en with no dir attribute (LTR default)`);
+  assert(!/<html[^>]*\bdir="rtl"/.test(source),`${page}: EN must not ship dir=rtl`);
  assert.match(source,new RegExp(`<link rel="canonical" href="https://emberstage\\.live/${spec.canonical}">`),`${page}: EN canonical`);
  for(const label of localeLabels)assert.ok(source.includes(`>${label}<`),`${page}: EN switcher label ${label}`);
  const enCodeBlocks=codeBlocksOf(source);
  for(const lang of localeLangs){
   const meta=JSON.parse(fs.readFileSync(path.join(localeBase,lang,'meta.json'),'utf8'));
   assert.equal(meta.beta,true,`${lang} stays beta (AI draft) until native review`);
-  assert.equal(meta.dir,'ltr',`${lang} ships LTR layout in W1`);
+  // RTL wave (intentional flip): ar is RTL, every other locale stays LTR.
+   assert.equal(meta.dir,lang==='ar'?'rtl':'ltr',`${lang} layout direction from meta.json`);
   const dict=JSON.parse(fs.readFileSync(path.join(localeBase,lang,`${page}.json`),'utf8'));
   assert.deepEqual(Object.keys(dict).sort(),Object.keys(enDict).sort(),`${lang}/${page}: key parity with en`);
   for(const key of Object.keys(enDict))assert.equal(tokensOf(dict[key]),tokensOf(enDict[key]),`${lang}/${page}: placeholders for ${key}`);
@@ -90,7 +95,7 @@ for(const spec of localePageSpecs){
   assert(!/paystack/i.test(text),`${lang}/${page} must not leak payment-processor names`);
   assert.deepEqual(codeBlocksOf(text),enCodeBlocks,`${lang}/${page}: <code>/<pre> contents must be byte-identical to EN`);
   assert.equal((text.match(/<html lang="/g)||[]).length,1,`${lang}/${page} single html element`);
-  assert.match(text,new RegExp(`<html lang="${lang}" dir="ltr">`),`${lang}/${page} lang/dir`);
+  assert.match(text,new RegExp(`<html lang="${lang}" dir="${meta.dir}">`),`${lang}/${page} lang/dir`);
   assert.match(text,new RegExp(`<link rel="canonical" href="https://emberstage\\.live/${lang}/${spec.canonical}">`),`${lang}/${page} canonical`);
   for(const alt of ['en',...localeLangs,'x-default']){
    const target=alt==='x-default'?'en':alt;

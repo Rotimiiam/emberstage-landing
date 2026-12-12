@@ -23,13 +23,17 @@ for (const entry of await readdir('locales', {withFileTypes: true})) {
   if (!entry.isDirectory() || entry.name === 'en') continue;
   try { await lstat(`locales/${entry.name}/meta.json`); derivedLangs.push(entry.name); } catch {}
 }
-for (const lang of derivedLangs) for (const page of ['pricing', 'downloads', 'docs/index', 'docs/desk-quickstart', 'docs/portal-guide', 'privacy', 'terms']) {
-  const name = `${lang}/${page}.html`;
-  assert(files.includes(name), `Missing generated locale page ${name} in assets.json`);
-  const text = await readFile(path.join('public', name), 'utf8');
-  assert(!/<script\b|<form\b/i.test(text), `${name} must stay script/form-free`);
-  assert(!/data-i18n/.test(text), `${name} must not ship data-i18n attributes`);
-  assert(text.includes(`<html lang="${lang}"`), `${name} missing lang="${lang}"`);
+for (const lang of derivedLangs) {
+  const meta = JSON.parse(await readFile(path.join('locales', lang, 'meta.json'), 'utf8'));
+  for (const page of ['pricing', 'downloads', 'docs/index', 'docs/desk-quickstart', 'docs/portal-guide', 'privacy', 'terms']) {
+    const name = `${lang}/${page}.html`;
+    assert(files.includes(name), `Missing generated locale page ${name} in assets.json`);
+    const text = await readFile(path.join('public', name), 'utf8');
+    assert(!/<script\b|<form\b/i.test(text), `${name} must stay script/form-free`);
+    assert(!/data-i18n/.test(text), `${name} must not ship data-i18n attributes`);
+    assert(text.includes(`<html lang="${lang}"`), `${name} missing lang="${lang}"`);
+    assert(text.includes(`dir="${meta.dir}"`), `${name} missing dir="${meta.dir}" from locales/${lang}/meta.json`);
+  }
 }
 assert(!(await lstat('public')).isSymbolicLink());
 await rm('dist', {recursive: true, force: true});
