@@ -39,11 +39,13 @@ assert.match(pricing,/href="film\.css\?v=20261203-nav"/,'Availability page cache
 // v0.2.0 is published via GitHub Releases on this repo; macOS/Linux Desk installers
 // remain unpublished. No checkout/script/form may ship there. The Desk Windows
 // release link plus the separate OBS plugin product's verified GitHub Releases
-// links are the only release-download hrefs (document order).
+// links are the only release-download hrefs (document order). OBS links point
+// at the obs-v0.1.0-beta.8 mirror on this repo (beta.8 is the published
+// upstream build; beta.9 rebuild pending upstream CI run 49085208344).
 const downloads=read('downloads.html');
 assert(!/<script\b|<form\b|checkout\//i.test(downloads),'Downloads page must not ship script, form or checkout');
 assert.match(downloads,/Desk for Windows is available now/);
-const releaseDownloads=['https://github.com/Rotimiiam/emberstage-landing/releases/download/desk-windows-v0.2.0/EmberstageDesk-Windows-0.2.0.zip','https://github.com/Rotimiiam/emberstage/releases/download/v0.1.0-beta.9/Emberstage-Setup.exe','https://github.com/Rotimiiam/emberstage/releases/download/v0.1.0-beta.9/Emberstage-macOS.dmg','https://github.com/Rotimiiam/emberstage/releases/download/v0.1.0-beta.9/Emberstage-Linux.tar.gz'];
+const releaseDownloads=['https://github.com/Rotimiiam/emberstage-landing/releases/download/desk-windows-v0.2.0/EmberstageDesk-Windows-0.2.0.zip','https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-Setup.exe','https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-macOS.dmg','https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-Linux.tar.gz'];
 assert.deepEqual([...downloads.matchAll(/href="(https:\/\/github\.com\/[^"]*\/releases\/download\/[^"]*)"/g)].map(match=>match[1]),releaseDownloads,'Only the verified Desk Windows and three OBS plugin release links may appear on Downloads');
 assert.match(downloads,/href="mailto:support@emberstage\.live"/,'Verified support alias must ship on Downloads');
 assert.match(downloads,/href="docs\.css\?v=20261212"/,'Downloads page stylesheet');
