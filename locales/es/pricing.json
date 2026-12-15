@@ -1,6 +1,6 @@
 {
   "meta.title": "Precios de streaming gestionado — Emberstage",
-  "meta.description": "Streaming gestionado Emberstage Pro: ₦3,000 al mes, 3 dispositivos, 3 destinos y 1 transmisión activa. El pago todavía no está disponible.",
+  "meta.description": "Streaming gestionado Emberstage Pro: ₦5,000 (Nigeria), $10 (América) o $11 (Europa) al mes: 3 dispositivos, 3 destinos y 1 transmisión activa. La configuración gratuita incluye 1 dispositivo y 1 destino.",
   "nav.back": "Volver al recorrido",
   "eyebrow": "Streaming gestionado",
   "heading": "Precios",
@@ -10,9 +10,10 @@
   "plan.limitDestinations": "3 destinos",
   "plan.limitBroadcast": "1 transmisión activa",
   "plan.note": "Este plan corresponde al servicio de streaming gestionado, no a una compra ni licencia de Desk.",
-  "plan.availability": "El pago todavía no está disponible.",
+  "plan.availability": "Empieza gratis para emparejar 1 dispositivo y configurar 1 destino. Actualiza a Emberstage Pro en tu cuenta cuando estés listo para transmitir en vivo.",
   "plan.cta": "Abrir cuenta",
   "footer.ariaLabel": "Enlaces de Emberstage",
   "footer.privacy": "Privacidad",
-  "footer.terms": "Términos"
+  "footer.terms": "Términos",
+  "plan.regional": "Tarifas mensuales por región: Nigeria ₦5,000 / mes · América $10 / mes · Europa $11 / mes."
 }

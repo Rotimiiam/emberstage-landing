@@ -1,6 +1,6 @@
 {
   "meta.title": "Farashin watsa kai tsaye da aka sarrafa — Emberstage",
-  "meta.description": "Emberstage Pro watsawa da aka sarrafa: ₦3,000 kowace wata, na'urori 3, wuraren zuwa 3 da watsawa mai rai 1. Biyan kuɗi ta hanyar checkout bai samu ba tukuna.",
+  "meta.description": "Emberstage Pro watsawa da aka sarrafa: ₦5,000 (Najeriya), $10 (Amurka), ko $11 (Turai) kowace wata — na'urori 3, wuraren zuwa 3 da watsawa mai rai 1. Saita kyauta yana haɗa na'ura 1 da wurin zuwa 1.",
   "nav.back": "Koma ga jagora",
   "eyebrow": "Watsawa da aka sarrafa",
   "heading": "Farashi",
@@ -10,9 +10,10 @@
   "plan.limitDestinations": "Wuraren zuwa 3",
   "plan.limitBroadcast": "Watsawa mai rai 1",
   "plan.note": "Wannan shirin na hidimar watsawa da aka sarrafa ne, ba siyarwar Desk ko lasisi ba.",
-  "plan.availability": "Biyan kuɗi ta hanyar checkout bai samu ba tukuna.",
+  "plan.availability": "Fara kyauta don haɗa na'ura 1 da saita wurin zuwa 1. Haɓaka zuwa Emberstage Pro a cikin asusunka lokacin da kake shirye don watsawa kai tsaye.",
   "plan.cta": "Buɗe asusu",
   "footer.ariaLabel": "Haɗin Emberstage",
   "footer.privacy": "Sirri",
-  "footer.terms": "Sharuɗɗa"
+  "footer.terms": "Sharuɗɗa",
+  "plan.regional": "Farashin wata-wata na yanki: Najeriya ₦5,000 / wata · Amurka $10 / wata · Turai $11 / wata."
 }
