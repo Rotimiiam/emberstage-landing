@@ -27,6 +27,7 @@ for (const page of ['privacy', 'terms', 'pricing', 'downloads', 'docs/index', 'd
     assert(files.includes(local) || files.includes(`${local}.html`) || files.includes(`${local}/index.html`), `${page}: missing local resource ${url}`);
   }
 }
+assert(!files.some(file => /\.ttf$/i.test(file)), 'Uncompressed .ttf fonts must not ship in assets.json');
 assert(!files.some(file => /(^|\/)(?:\.env|\.git|\.wrangler|_worker\.js|_redirects|_headers)/.test(file)), 'Unexpected executable, configuration or private asset');
 const html = readFileSync('public/index.html', 'utf8'), css = readFileSync('public/film.css', 'utf8');
 const header = html.match(/<header class="header">(.*?)<\/header>/s)[1];
