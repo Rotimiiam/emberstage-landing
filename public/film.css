@@ -165,3 +165,16 @@ html.film-reduced #film-runway{height:100svh}
  #film[data-opening="false"]:is([data-focus="audio"],[data-focus="health"]) .scroll-cue{bottom:16px}
  #film[data-opening="false"]:is([data-focus="audio"],[data-focus="health"]) .disclosure{bottom:2px}
 }
+/* Pricing comparison layout (Starter Free + Emberstage Pro regional rates). */
+.destination-content.pricing-page{width:min(880px,calc(100% - 76px))}
+.pricing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:8px}
+.pricing-card{display:flex;flex-direction:column;padding:28px;border:1px solid #fff9ef26;border-radius:8px;background:#ffffff06}
+.pricing-card-pro{border-color:#f0b88d66;background:#f0b88d0a}
+.pricing-card .plan-price{margin:0 0 14px}
+.pricing-card .plan-summary{font-size:15px;line-height:1.5;color:var(--muted);margin:0 0 20px}
+.plan-regional-rates{list-style:none;margin:0 0 20px;padding:12px 14px;border:1px solid #fff9ef1a;border-radius:6px;background:#0a0b0b66;display:grid;gap:6px;font-size:14px;line-height:1.4;color:var(--paper)}
+.pricing-card .plan-limits{display:grid;gap:8px;margin:0 0 24px;font-size:15px}
+.pricing-card .destination-actions{margin-top:auto}
+.pricing-card .destination-actions a.cta-pro{border-color:#f0b88d;background:#f0b88d22;color:var(--paper);font-weight:600}
+.destination-content .pricing-note{margin-top:24px;font-size:15px;line-height:1.6;color:var(--muted)}
+@media(max-width:740px){.destination-content.pricing-page{width:calc(100% - 40px)}.pricing-grid{grid-template-columns:1fr}}
