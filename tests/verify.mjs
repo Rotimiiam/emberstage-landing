@@ -121,7 +121,9 @@ const links=new Set(['/pricing','/downloads','/docs','/privacy','/terms','https:
 const resources=[...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(m=>m[1]).filter(x=>!links.has(x));
 resources.push(...[...css.matchAll(/url\("([^"#]+)"\)/g)].map(m=>m[1]),...[...filmSource.matchAll(/src="([^"]+)"/g)].map(m=>m[1]));
 for(const name of new Set(resources))assert(fs.existsSync(path.join(base,name.split('?')[0])),`Missing local asset ${name}`);
-for(const name of ['film.css','film.js'])assert(html.includes(`${name}?v=20261204-mobile-story-navigation`),'Changed runtime cache suffix');
+assert(html.includes('film.css?v=20261204-mobile-story-navigation'),'Unchanged stylesheet cache suffix');
+assert(html.includes('film.js?v=20261216-film-lifecycle'),'Changed film script cache suffix');
+assert(!html.includes('film.js?v=20261204-mobile-story-navigation'),'Stale film script cache suffix must not ship');
 assert(html.includes('film-clock.js?v=20261203-whole-service'),'Unchanged clock cache suffix');
 const image=fs.readFileSync(path.join(base,'booth-detail.webp'));
 assert.equal(image.length,558070);assert.equal(createHash('sha256').update(image).digest('hex'),'152fe377b3f2b8b3195d9095f38aa3c4e7e09931016cb3671973c90aa7ecfd0f');
@@ -139,13 +141,16 @@ for(const gate of ['held','focused','hidden','offscreen','reduced']){
 clock.seek(10,n);assert.equal(clock.scroll(100000,n),12);clock.scroll(-100000,n);assert.equal(clock.time,10);
 clock.seek(44.99,n);clock.tick(n+=500);clock.tick(n+=50);assert.equal(clock.time,45);clock.tick(n+=60000);assert.equal(clock.time,45);
 
+function mockContains(owner,element){
+ return element===owner||(owner.id==='film'&&element&&!['outside','footer-download'].includes(element.id))||(owner.id==='opening-intro'&&element?.id==='opening-download')||(['caption','feature-navigation'].includes(owner.id)&&element&&['previous','next'].includes(element.id));
+}
 function harness(source,{reduced=false,hash='',width=1440,height=900}={}){
  let now=0,raf=null,io=null;const events={},docEvents={},nodes={};
  class Element{
   constructor(id){this.id=id;this.style={};this.dataset={};this.textContent='';this.innerHTML='';this.hidden=false;this.disabled=false;this.checked=false;this.tabIndex=0;this.clientWidth=width;this.clientHeight=height;this.attrs={};this.events={};this.classes=new Set();this.classList={add:x=>this.classes.add(x),remove:x=>this.classes.delete(x),toggle:(x,b)=>b?this.classes.add(x):this.classes.delete(x),contains:x=>this.classes.has(x)};}
   addEventListener(type,fn){(this.events[type]??=[]).push(fn);}
   setAttribute(k,v){this.attrs[k]=v;}
-  contains(element){return element===this||(this.id==='film'&&element&&!['outside','footer-download'].includes(element.id))||(this.id==='opening-intro'&&element?.id==='opening-download')||(['caption','feature-navigation'].includes(this.id)&&element&&['previous','next'].includes(element.id));}
+  contains(element){return mockContains(this,element);}
   focus(){document.activeElement=this;get('film').emit('focusin');}
   emit(type,overrides={}){const event={target:this,defaultPrevented:false,preventDefault(){this.defaultPrevented=true;},...overrides};for(const fn of this.events[type]??[])fn(event);return event;}
  }
@@ -219,7 +224,7 @@ at(33);assert.ok(renderer.get('cue-result').textContent.includes('Simulated read
 assert(!/addEventListener\("(?:wheel|touchmove|keydown|pointerdown)"/.test(filmSource));assert(!/\b(?:fetch|AudioContext|getUserMedia|WebSocket)\s*\(/.test(filmSource));
 
 function perfHarness(source,{reduced=false,hash='',width=1440,height=900,withCancel=true}={}){
- let now=0,nextId=1,pending=new Map(),io=null,rafCount=0,cancelCount=0,layoutReads=0,w=width,h=height;
+ let now=0,nextId=1,pending=new Map(),io=null,ro=null,rafCount=0,cancelCount=0,layoutReads=0,w=width,h=height;
  const datasetWrites=[],events={},docEvents={},nodes={};
  class Element{
   constructor(id){
@@ -233,12 +238,12 @@ function perfHarness(source,{reduced=false,hash='',width=1440,height=900,withCan
   get clientHeight(){if(this.id==='film')layoutReads++;return h;}
   addEventListener(type,fn){(this.events[type]??=[]).push(fn);}
   setAttribute(k,v){this.attrs[k]=v;}
-  contains(element){return element===this||(this.id==='film'&&element&&!['outside','footer-download'].includes(element.id))||(this.id==='opening-intro'&&element?.id==='opening-download')||(['caption','feature-navigation'].includes(this.id)&&element&&['previous','next'].includes(element.id));}
+  contains(element){return mockContains(this,element);}
   emit(type,overrides={}){const event={target:this,defaultPrevented:false,preventDefault(){this.defaultPrevented=true;},...overrides};for(const fn of this.events[type]??[])fn(event);return event;}
  }
  const get=id=>nodes[id]??=new Element(id);const query={matches:reduced,addEventListener:(type,fn)=>query.onchange=fn};
  const document={hidden:false,activeElement:get('outside'),documentElement:get('html'),getElementById:get,querySelector:()=>get('caption'),addEventListener:(type,fn)=>(docEvents[type]??=[]).push(fn)};
- const ctx={document,innerWidth:w,innerHeight:h,scrollY:0,location:{hash},performance:{now:()=>now},matchMedia:()=>query,addEventListener:(type,fn)=>(events[type]??=[]).push(fn),queueMicrotask:fn=>fn(),requestAnimationFrame:fn=>{rafCount++;const id=nextId++;pending.set(id,fn);return id;},IntersectionObserver:class{constructor(fn){io=fn;}observe(){}},history:{pushState:(_,__,fragment)=>ctx.location.hash=fragment},scrollTo:()=>{throw Error('Native scroll must not be hijacked');}};
+ const ctx={document,innerWidth:w,innerHeight:h,scrollY:0,location:{hash},performance:{now:()=>now},matchMedia:()=>query,addEventListener:(type,fn)=>(events[type]??=[]).push(fn),queueMicrotask:fn=>fn(),requestAnimationFrame:fn=>{rafCount++;const id=nextId++;pending.set(id,fn);return id;},IntersectionObserver:class{constructor(fn){io=fn;}observe(){}},ResizeObserver:class{constructor(fn){ro=fn;}observe(){}},history:{pushState:(_,__,fragment)=>ctx.location.hash=fragment},scrollTo:()=>{throw Error('Native scroll must not be hijacked');}};
  if(withCancel)ctx.cancelAnimationFrame=id=>{if(pending.delete(id))cancelCount++;};
  ctx.window=ctx;vm.createContext(ctx);vm.runInContext(clockSource,ctx);vm.runInContext(source,ctx);
  return{
@@ -253,6 +258,7 @@ function perfHarness(source,{reduced=false,hash='',width=1440,height=900,withCan
   focus(id){document.activeElement=get(id);get('film').emit(['outside','footer-download'].includes(id)?'focusout':'focusin');},
   resize(nw,nh){w=nw;h=nh;ctx.innerWidth=nw;ctx.innerHeight=nh;for(const fn of events.resize??[])fn();},
   setDims(nw,nh){w=nw;h=nh;ctx.innerWidth=nw;ctx.innerHeight=nh;},
+   elementResize(nw,nh){w=nw;h=nh;ctx.innerWidth=nw;ctx.innerHeight=nh;if(ro)ro([{contentRect:{width:nw,height:nh}}]);},
   reduced(value){query.matches=value;query.onchange();},
   inspect:()=>ctx.emberstageFilm.inspect()
  };
@@ -347,5 +353,52 @@ function perfHarness(source,{reduced=false,hash='',width=1440,height=900,withCan
  const readsAfterLayout=zeroInit.metrics().layoutReads;
  for(let i=0;i<20;i++)zeroInit.advance(50);
  assert.equal(zeroInit.metrics().layoutReads,readsAfterLayout,'Layout reads stop once non-zero dimensions are cached');
+}
+// Lifecycle regressions: valid cached geometry must refresh on pageshow and on
+// element-only size changes (no window resize), once per change rather than per
+// frame; and a queued callback that could not be cancelled must not reschedule
+// a duplicate loop after a quick hide/show.
+{
+ const restored=perfHarness(filmSource);
+ restored.advance(0);
+ const beforeTransform=restored.get('world').style.transform;
+ const readsBeforePageshow=restored.metrics().layoutReads;
+ restored.setDims(390,844);
+ restored.event('pageshow');
+ assert.equal(restored.metrics().layoutReads,readsBeforePageshow+2,'pageshow refreshes cached geometry once');
+ assert.notEqual(restored.get('world').style.transform,beforeTransform,'pageshow repaints world with restored geometry');
+ assert.ok(!/NaN|Infinity/.test(restored.get('world').style.transform),'pageshow geometry stays finite');
+ const readsAfterPageshow=restored.metrics().layoutReads;
+ restored.advance(50);restored.advance(50);
+ assert.equal(restored.metrics().layoutReads,readsAfterPageshow,'No per-frame layout reads after pageshow refresh');
+
+ const elSized=perfHarness(filmSource);
+ elSized.advance(0);
+ const elBefore=elSized.get('world').style.transform;
+ const readsBeforeElement=elSized.metrics().layoutReads;
+ elSized.elementResize(390,844);
+ assert.equal(elSized.metrics().layoutReads,readsBeforeElement+2,'Element resize refreshes cached geometry once');
+ assert.notEqual(elSized.get('world').style.transform,elBefore,'Element resize repaints world with new geometry');
+ const readsAfterElement=elSized.metrics().layoutReads;
+ elSized.advance(50);
+ assert.equal(elSized.metrics().layoutReads,readsAfterElement,'No per-frame layout reads after element resize');
+
+ const noCancel=perfHarness(filmSource,{withCancel:false});
+ noCancel.advance(0);noCancel.advance(50);
+ noCancel.visibility(true);
+ noCancel.visibility(false);
+ const rafBeforeBatch=noCancel.metrics().rafCount;
+ noCancel.advance(50);
+ assert.equal(noCancel.metrics().rafCount,rafBeforeBatch+1,'Stale callback does not reschedule a duplicate loop');
+ assert.equal(noCancel.metrics().pendingCount,1,'Exactly one rAF loop remains after quick hide/show without cancel');
+ const rafBeforeSecond=noCancel.metrics().rafCount;
+ noCancel.advance(50);
+ assert.equal(noCancel.metrics().rafCount,rafBeforeSecond+1,'Single loop reschedules once per frame without cancel');
+ assert.equal(noCancel.metrics().pendingCount,1);
+ noCancel.visibility(true);
+ const rafWhileBlocked=noCancel.metrics().rafCount;
+ noCancel.advance(50);
+ assert.equal(noCancel.metrics().rafCount,rafWhileBlocked,'Stale callback while blocked does not reschedule');
+ assert.equal(noCancel.metrics().pendingCount,0);
 }
 console.log('PASS: production metadata/assets/cache paths; mobile intro CTA fade/Tab exclusion, focused autoplay/scroll hold, reverse seek/resize/deep-link/static entry; no review section/bottom row; 5s intro +0.5x one clock; native boost/reverse/quiet/cap; persistent focus/hold; hidden/offscreen/reduced resume; keyboard static entry and all six normal/reduced chapters; original CUT/Start/OFF AIR/planned-song/telemetry; idle rAF stop/resume, zero per-frame layout reads, dirty-checked dataset writes, single scroll paint. Browser pixels, actual keyboard/scroll and accessibility conformance are not verified.');

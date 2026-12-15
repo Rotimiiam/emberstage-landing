@@ -102,20 +102,22 @@
   const stage='<img class="stage" src="stage-original.jpg" alt="">';
   const views={waiting:'<div class="picture-copy"><small>Preview / Program</small>Ready when you are.</div>',phone:stage,verse:'<div class="picture-copy"><small>John 3:16 · KJV</small>For God so loved<br>the world…</div>',media:'<div class="picture-copy"><small>Sunday service</small>A place<br>for everyone.</div>',song:'<div class="picture-copy"><small>A new morning</small>Let the morning<br>bring us hope.</div>'};
   function chapterAt(t){let n=0;starts.forEach((s,i)=>{if(t>=s)n=i});return n;}
+  function shotIndexAt(t){let i=0;while(i<shots.length-2&&t>=shots[i+1][0])i++;return i;}
+  // Only authored Audio macros need extra portrait clearance after removing the gutter.
+  function shotFocalY(shot,portrait,h){return portrait?(shot[5]??shot[2])-(shot[5]!==undefined&&h>740?1.2:0):shot[2];}
+  function shotVisibleWidth(shot,portrait,w,h){return portrait&&h<=620&&shot[5]!==undefined?Math.max(shot[4],w/9.8):shot[portrait?4:3];}
+  function focusNameAt(t){return t>=33&&t<35.5?"health":(t>=7.5&&t<9.7)||(t>=20.6&&t<23.1)?"audio":"desk";}
   function camera(t){
-    let i=0;while(i<shots.length-2&&t>=shots[i+1][0])i++;
+    const i=shotIndexAt(t);
     if(!filmWidth||!filmHeight)syncViewport();
     const portrait=viewportWidth<=600,a=shots[i],b=shots[i+1],p=ease(clamp((t-a[0])/(b[0]-a[0]),0,1));
     const w=filmWidth,h=filmHeight;
-    // Only authored Audio macros need extra portrait clearance after removing the gutter.
-    const focalY=shot=>portrait?(shot[5]??shot[2])-(shot[5]!==undefined&&h>740?1.2:0):shot[2];
-    const visibleWidth=shot=>portrait&&h<=620&&shot[5]!==undefined?Math.max(shot[4],w/9.8):shot[portrait?4:3];
-    const x=lerp(a[1],b[1],p),y=lerp(focalY(a),focalY(b),p),visible=lerp(visibleWidth(a),visibleWidth(b),p);
+    const x=lerp(a[1],b[1],p),y=lerp(shotFocalY(a,portrait,h),shotFocalY(b,portrait,h),p),visible=lerp(shotVisibleWidth(a,portrait,w,h),shotVisibleWidth(b,portrait,w,h),p);
     const s=Math.max(w/visible,w/ROOM.width,h/ROOM.height);
     const tx=clamp(w*.5-x*s,w-ROOM.width*s,0),ty=clamp(h*(portrait?.35:.43)-y*s,h-ROOM.height*s,0);
     const transform=`translate(${tx.toFixed(3)}px,${ty.toFixed(3)}px) scale(${s.toFixed(5)})`;
     if(transform!==lastWorldTransform){lastWorldTransform=transform;world.style.transform=transform;}
-    setDataset("focus",t>=33&&t<35.5?"health":(t>=7.5&&t<9.7)||(t>=20.6&&t<23.1)?"audio":"desk");
+    setDataset("focus",focusNameAt(t));
   }
   function inputLevel(t,right=false){
     let value=0;
@@ -160,13 +162,9 @@
     if(m.display!==vis){m.display=vis;m.raw.style.display=vis;} // Current raw boundary never interpolates.
     return amount;
   }
-  function readouts(t){
-    const state=meterState(t,false),[l,r]=state.raw,started=t>=36.3;
-    const la=paintMeter("meter-l",state.display[0],l),ra=paintMeter("meter-r",state.display[1],r);
-    const clipped=currentClip(state.raw);
-    if(clipped!==lastClip){lastClip=clipped;meterWell.classList.toggle("clip",clipped);}
-    setDataset("meterL",la.toFixed(4));setDataset("meterR",ra.toFixed(4));setDataset("gainDb","0.0");
-    setDataset("meterDisplayL",state.display[0].toFixed(4));setDataset("meterDisplayR",state.display[1].toFixed(4));
+  function paintStreamOutput(t,display,raw){
+    const [la,ra]=display,[l,r]=raw;
+    const started=t>=36.3;
     // The stream strip is never animated before Start. Even here all output data is illustrative.
     const out=started?Math.max(la,ra):0;
     const outWidth=(out*100).toFixed(3)+"%";
@@ -174,6 +172,8 @@
     const outDbText=!started?"n/a":Math.max(l,r)<.001?"—":String(Math.round(20*Math.log10(Math.max(l,r))));
     if(outDbText!==lastOutDb){lastOutDb=outDbText;outputDb.textContent=outDbText;}
     setDataset("streamOutput",started?"simulated":"n/a");
+  }
+  function paintCpuAndClock(t){
     const second=Math.min(40,Math.floor(t));
     if(second!==lastCpu){
       const cpu=cpuSamples[second].toFixed(1).replace(/\.0$/,"")+"%";
@@ -181,58 +181,99 @@
     }
     if(second!==lastSecond){const clock="00:"+String(second).padStart(2,"0");sessionClock.textContent=clock;statusSession.textContent=clock;lastSecond=second;}
   }
-  function renderScreen(t){
-    const preview=t<2.6?"waiting":t<9.7?"phone":t<15.2?"verse":t<23.1?"media":"song";
-    const program=t<4.7?"waiting":t<11.7?"phone":t<17.3?"verse":t<24.8?"media":"song";
-    const captionOn=t>=29.2,started=t>=36.3;
-    const names={waiting:"Waiting",phone:"Phone camera",verse:"John 3:16",media:"Service slide",song:"A new morning"};
-    let input,result;
-    if(t<6){input="Wireless phone camera";result=t<2.6?"Feed arriving…":t<4.7?"Phone picture cued in Preview":"Operator CUT · phone on Program";}
-    else if(t<13){input=t<7.2?"Spoken: “John…”":"Spoken: “John three sixteen”";result=t<8?"Recognizing spoken reference…":t<9.7?"Recognized: John 3:16":t<11.7?"John 3:16 → Preview · awaiting operator CUT":"Operator CUT · John 3:16 on Program";}
-    else if(t<19){input="Selected Media: A place for everyone";result=t<14.5?"Operator selects the service slide":t<15.2?"Media slide selected":t<17.3?"Selected slide → Preview":"Operator CUT · slide on Program";}
-    else if(t<26){input=t<19.7?"Planned · select A new morning":t<20.2?"Planned · selected song held ready":"Planned · sung: “Let the morning bring us hope”";result=t<23.1?"Matching the selected song’s sung line":t<24.8?"Matched lyric → Preview · awaiting operator CUT":"Operator CUT · matched lyric on Program";}
-    else if(t<33){input=t<27.5?"Spoken: “Welcome…”":"Spoken: “Welcome. There’s a place for you here.”";result=t<29.2?"Operator enables the caption overlay":"Captions over Program · picture unchanged";}
-    else{input=started?"Stream started by depicted operator":"Program ready · stream stopped";result="Simulated readings · not live measurements";}
-    const sig=[preview,program,captionOn,started,input,result].join("|");
-    if(sig!==lastScreen){
-      $("preview-picture").innerHTML=views[preview];$("program-picture").innerHTML=views[program]+(captionOn?'<div class="lower-caption">Welcome. There’s a place for you here.</div>':"");
-      for(const [id,kind] of [["preview-picture",preview],["program-picture",program]])$(id).className=`picture ${["verse","media","song"].includes(kind)?kind+"-card":""}`;
-      $("preview-kind").textContent=names[preview];$("preview-foot").textContent=names[preview]+" · Preview";$("program-kind").textContent=names[program]+" · Program";
-      $("cue-input").textContent=input;$("cue-result").textContent=result;
-      // Native air_lamp follows Intent::Go, NOT CUT or stream state. No Go action is depicted.
-      $("air-state").textContent="OFF AIR";
-      $("stream-state").textContent=started?"STREAM LIVE":"STREAM OFF";
-      $("health-state").textContent=started?"STREAMING":"OFF";
-      $("status-enc").textContent=started?"STREAMING":"OFF";
-      $("status-rate").textContent=started?"warming up":"off";
-      $("status-skipped").textContent=started?"warming up":"off";
-      $("start").textContent=started?"STOP STREAM":"START STREAM";
-      $("phone-state").textContent=t>=2.6?"connected":"standby";
-      $("selected-media").classList.toggle("selected",t>=14.5);
-      $("phone-source").classList.toggle("selected",preview==="phone");
-      $("song-row").classList.toggle("selected",t>=19.7);
-      $("captions-switch").classList.toggle("selected",captionOn);
-      $("scripture-tab").classList.toggle("active",t>=6&&t<19);
-      $("songs-tab").classList.toggle("active",t>=19&&t<26);
-      lastScreen=sig;
-    }
+  function readouts(t){
+    const state=meterState(t,false),[l,r]=state.raw;
+    const la=paintMeter("meter-l",state.display[0],l),ra=paintMeter("meter-r",state.display[1],r);
+    const clipped=currentClip(state.raw);
+    if(clipped!==lastClip){lastClip=clipped;meterWell.classList.toggle("clip",clipped);}
+    setDataset("meterL",la.toFixed(4));setDataset("meterR",ra.toFixed(4));setDataset("gainDb","0.0");
+    setDataset("meterDisplayL",state.display[0].toFixed(4));setDataset("meterDisplayR",state.display[1].toFixed(4));
+    paintStreamOutput(t,[la,ra],[l,r]);
+    paintCpuAndClock(t);
+  }
+  const screenNames={waiting:"Waiting",phone:"Phone camera",verse:"John 3:16",media:"Service slide",song:"A new morning"};
+  const busNames=["waiting","phone","verse","media","song"];
+  const previewEnds=[2.6,9.7,15.2,23.1,Infinity],programEnds=[4.7,11.7,17.3,24.8,Infinity];
+  function busNameAt(ends,t){return busNames[ends.findIndex(until=>t<until)];}
+  // Authored cue copy by chapter segment; each list ends at Infinity.
+  const cueSegments=[
+    {until:6,input:[[Infinity,"Wireless phone camera"]],result:[[2.6,"Feed arriving…"],[4.7,"Phone picture cued in Preview"],[Infinity,"Operator CUT · phone on Program"]]},
+    {until:13,input:[[7.2,"Spoken: “John…”"],[Infinity,"Spoken: “John three sixteen”"]],result:[[8,"Recognizing spoken reference…"],[9.7,"Recognized: John 3:16"],[11.7,"John 3:16 → Preview · awaiting operator CUT"],[Infinity,"Operator CUT · John 3:16 on Program"]]},
+    {until:19,input:[[Infinity,"Selected Media: A place for everyone"]],result:[[14.5,"Operator selects the service slide"],[15.2,"Media slide selected"],[17.3,"Selected slide → Preview"],[Infinity,"Operator CUT · slide on Program"]]},
+    {until:26,input:[[19.7,"Planned · select A new morning"],[20.2,"Planned · selected song held ready"],[Infinity,"Planned · sung: “Let the morning bring us hope”"]],result:[[23.1,"Matching the selected song’s sung line"],[24.8,"Matched lyric → Preview · awaiting operator CUT"],[Infinity,"Operator CUT · matched lyric on Program"]]},
+    {until:33,input:[[27.5,"Spoken: “Welcome…”"],[Infinity,"Spoken: “Welcome. There’s a place for you here.”"]],result:[[29.2,"Operator enables the caption overlay"],[Infinity,"Captions over Program · picture unchanged"]]},
+    {until:Infinity,input:[[36.3,"Program ready · stream stopped"],[Infinity,"Stream started by depicted operator"]],result:[[Infinity,"Simulated readings · not live measurements"]]}
+  ];
+  function cueTextAt(entries,t){return entries.find(([until])=>t<until)[1];}
+  function screenState(t){
+    const segment=cueSegments.find(({until})=>t<until);
+    return {t,preview:busNameAt(previewEnds,t),program:busNameAt(programEnds,t),captionOn:t>=29.2,started:t>=36.3,input:cueTextAt(segment.input,t),result:cueTextAt(segment.result,t)};
+  }
+  function paintBuses({preview,program,captionOn}){
+    $("preview-picture").innerHTML=views[preview];$("program-picture").innerHTML=views[program]+(captionOn?'<div class="lower-caption">Welcome. There’s a place for you here.</div>':"");
+    for(const [id,kind] of [["preview-picture",preview],["program-picture",program]])$(id).className=`picture ${["verse","media","song"].includes(kind)?kind+"-card":""}`;
+    $("preview-kind").textContent=screenNames[preview];$("preview-foot").textContent=screenNames[preview]+" · Preview";$("program-kind").textContent=screenNames[program]+" · Program";
+  }
+  function paintCueStatus({t,started,input,result}){
+    $("cue-input").textContent=input;$("cue-result").textContent=result;
+    // Native air_lamp follows Intent::Go, NOT CUT or stream state. No Go action is depicted.
+    $("air-state").textContent="OFF AIR";
+    $("stream-state").textContent=started?"STREAM LIVE":"STREAM OFF";
+    $("health-state").textContent=started?"STREAMING":"OFF";
+    $("status-enc").textContent=started?"STREAMING":"OFF";
+    $("status-rate").textContent=started?"warming up":"off";
+    $("status-skipped").textContent=started?"warming up":"off";
+    $("start").textContent=started?"STOP STREAM":"START STREAM";
+    $("phone-state").textContent=t>=2.6?"connected":"standby";
+  }
+  function paintSelections({t,preview,captionOn}){
+    $("selected-media").classList.toggle("selected",t>=14.5);
+    $("phone-source").classList.toggle("selected",preview==="phone");
+    $("song-row").classList.toggle("selected",t>=19.7);
+    $("captions-switch").classList.toggle("selected",captionOn);
+    $("scripture-tab").classList.toggle("active",t>=6&&t<19);
+    $("songs-tab").classList.toggle("active",t>=19&&t<26);
+  }
+  function paintScreen(state){
+    const sig=[state.preview,state.program,state.captionOn,state.started,state.input,state.result].join("|");
+    if(sig===lastScreen)return;
+    paintBuses(state);
+    paintCueStatus(state);
+    paintSelections(state);
+    lastScreen=sig;
+  }
+  function paintPointerMotion(t){
     const action=actions.find(a=>t>=a.at&&t<=a.end);
-    let nextPressed=null;
-    if(action&&!reduced){
-      const p=ease(clamp((t-action.at)/(action.click-action.at),0,1));
-      const x=lerp(action.x-70,action.x,p),y=lerp(action.y+52,action.y,p),clicked=t>=action.click&&t<action.click+.24;
-      const opacity=t>action.end-.3?String((action.end-t)/.3):"1";
-      if(opacity!==lastPointerOpacity){lastPointerOpacity=opacity;operatorPointer.style.opacity=opacity;}
-      const transform=`translate(${x}px,${y}px) scale(${clicked?.88:1})`;
-      if(transform!==lastPointerTransform){lastPointerTransform=transform;operatorPointer.style.transform=transform;}
-      if(clicked)nextPressed=action.id;
-    }else if(lastPointerOpacity!=="0"){lastPointerOpacity="0";operatorPointer.style.opacity="0";}
-    if(nextPressed!==lastPressed){
-      if(lastPressed)actionEls[lastPressed].classList.remove("pressed");
-      if(nextPressed)actionEls[nextPressed].classList.add("pressed");
-      lastPressed=nextPressed;
+    if(!action||reduced){
+      if(lastPointerOpacity!=="0"){lastPointerOpacity="0";operatorPointer.style.opacity="0";}
+      return null;
     }
-    setDataset("preview",preview);setDataset("program",program);setDataset("streaming",String(started));setDataset("captions",String(captionOn));
+    const clicked=t>=action.click&&t<action.click+.24;
+    paintPointerPosition(action,t,clicked);
+    return clicked?action.id:null;
+  }
+  function paintPointerPosition(action,t,clicked){
+    const p=ease(clamp((t-action.at)/(action.click-action.at),0,1));
+    const x=lerp(action.x-70,action.x,p),y=lerp(action.y+52,action.y,p);
+    const opacity=t>action.end-.3?String((action.end-t)/.3):"1";
+    if(opacity!==lastPointerOpacity){lastPointerOpacity=opacity;operatorPointer.style.opacity=opacity;}
+    const transform=`translate(${x}px,${y}px) scale(${clicked?.88:1})`;
+    if(transform!==lastPointerTransform){lastPointerTransform=transform;operatorPointer.style.transform=transform;}
+  }
+  function paintPressed(nextPressed){
+    if(nextPressed===lastPressed)return;
+    if(lastPressed)actionEls[lastPressed].classList.remove("pressed");
+    if(nextPressed)actionEls[nextPressed].classList.add("pressed");
+    lastPressed=nextPressed;
+  }
+  function paintPointer(t){
+    paintPressed(paintPointerMotion(t));
+  }
+  function renderScreen(t){
+    const state=screenState(t);
+    paintScreen(state);
+    paintPointer(t);
+    setDataset("preview",state.preview);setDataset("program",state.program);setDataset("streaming",String(state.started));setDataset("captions",String(state.captionOn));
   }
   function render(t){
     camera(t);renderScreen(t);readouts(t);
@@ -253,23 +294,30 @@
   const openingDownload = $("opening-download");
   const hold = $("story-hold"), announcement = $("user-announcement");
   const now = () => performance.now();
-  let lastScroll = scrollY, painted = -1, rafId = null;
+  let lastScroll = scrollY, painted = -1, rafId = null, rafGeneration = 0;
   let lastIntroOpacity = "", lastCastOpacity = "", lastCaptionOpacity = "", lastCaptionAriaHidden = "", lastFilmReduced = null;
   clock.setGate("reduced", reduced);
   clock.setGate("hidden", document.hidden);
 
+  function scheduleFrame() {
+    const generation = ++rafGeneration;
+    rafId = requestAnimationFrame(timestamp => frame(timestamp, generation));
+  }
+  function cancelFrame() {
+    if (rafId === null) return;
+    if (typeof cancelAnimationFrame === "function") cancelAnimationFrame(rafId);
+    rafId = null;
+    // Invalidate a queued callback that could not be cancelled (no
+    // cancelAnimationFrame): on a quick hide/show it must not tick or
+    // reschedule alongside its replacement.
+    rafGeneration++;
+  }
   function syncLoop() {
     if (!clock.blocked && clock.time < clock.end) {
-      if (rafId === null) rafId = requestAnimationFrame(frame);
-    } else if (rafId !== null) {
-      if (typeof cancelAnimationFrame === "function") cancelAnimationFrame(rafId);
-      rafId = null;
-    }
+      if (rafId === null) scheduleFrame();
+    } else cancelFrame();
   }
-  function paint() {
-    time = clock.authored;
-    render(time);
-    const p = clock.time;
+  function paintIntroChrome(p) {
     const openingHasFocus = document.activeElement === openingDownload;
     const introOpacity = String(openingHasFocus ? 1 : 1 - ease(clamp((p - 3.5) / 0.9, 0, 1)));
     if (introOpacity !== lastIntroOpacity) { lastIntroOpacity = introOpacity; intro.style.opacity = introOpacity; }
@@ -278,8 +326,13 @@
     // A fading action leaves the Tab order; existing focus keeps its promise legible.
     const dlTabIndex = openingHasFocus || p <= 3.5 ? 0 : -1;
     if (openingDownload.tabIndex !== dlTabIndex) openingDownload.tabIndex = dlTabIndex;
+    paintCastFade(p, openingHasFocus);
+  }
+  function paintCastFade(p, openingHasFocus) {
     const castOpacity = String(openingHasFocus ? 1 : 1 - ease(clamp((p - 3.5) / 1.5, 0, 1)));
     if (castOpacity !== lastCastOpacity) { lastCastOpacity = castOpacity; cast.style.opacity = castOpacity; }
+  }
+  function paintCaptionChrome(p) {
     const taskHasFocus = taskCaption.contains(document.activeElement);
     const captionOpacity = String(taskHasFocus ? 1 : ease(clamp((p - 4.7) / 0.3, 0, 1)));
     if (captionOpacity !== lastCaptionOpacity) { lastCaptionOpacity = captionOpacity; taskCaption.style.opacity = captionOpacity; }
@@ -288,6 +341,13 @@
     // Never hide a focused task arrow, including a deliberate reverse seek into the opening.
     const navHidden = p < 5 && !navigation.contains(document.activeElement) || navigation.hidden;
     if (navigation.hidden !== navHidden) navigation.hidden = navHidden;
+  }
+  function paint() {
+    time = clock.authored;
+    render(time);
+    const p = clock.time;
+    paintIntroChrome(p);
+    paintCaptionChrome(p);
     setDataset("playhead", p.toFixed(3));
     setDataset("playing", String(!clock.blocked && p < clock.end));
     setDataset("userHeld", String(clock.held));
@@ -296,11 +356,14 @@
     painted = p;
   }
   function updateGate(name, value) { clock.setGate(name, value); syncLoop(); }
+  function canScrollSeek(delta) {
+    // A page/footer anchor remains ordinary navigation, not a movie seek gesture.
+    return Math.abs(delta) <= innerHeight * 1.5 && !reduced && document.activeElement !== openingDownload;
+  }
   function onScroll() {
     const delta = scrollY - lastScroll; lastScroll = scrollY;
     const prevTime = clock.time;
-    // A page/footer anchor remains ordinary navigation, not a movie seek gesture.
-    if (Math.abs(delta) <= innerHeight * 1.5 && !reduced && document.activeElement !== openingDownload) clock.scroll(delta, now());
+    if (canScrollSeek(delta)) clock.scroll(delta, now());
     if (clock.time !== prevTime || painted !== clock.time) paint();
     syncLoop();
   }
@@ -312,16 +375,22 @@
     syncLoop();
     if (announce) announcement.textContent = captionCues.find(c => c[0] >= starts[i])[1] + ". " + headlineEl.textContent;
   }
+  function canNavigateTo(target) {
+    return target >= 0 && target < chapters.length && !navigation.hidden;
+  }
   function navigateChapter(delta) {
     const target = chapterAt(clock.authored) + delta;
-    if (target < 0 || target >= chapters.length || navigation.hidden) return;
+    if (!canNavigateTo(target)) return;
     history.pushState(null, "", "#" + chapters[target]);
     seekChapter(target, true);
   }
   previous.addEventListener("click", () => navigateChapter(-1));
   next.addEventListener("click", () => navigateChapter(1));
+  function isModifiedClick(event) {
+    return event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || (event.button ?? 0) !== 0;
+  }
   $("static-scene-entry").addEventListener("click", event => {
-    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || (event.button ?? 0) !== 0) return;
+    if (isModifiedClick(event)) return;
     // Explicit static entry replaces the prototype's removed below-film summaries.
     event.preventDefault();
     hold.checked = true; updateGate("held", true);
@@ -347,6 +416,17 @@
     updateGate("offscreen", !entries[0].isIntersecting); lastScroll = scrollY; paint();
   }, { threshold: 0 });
   observer.observe(film);
+  // Element-only size changes (no window resize) refresh the cached geometry
+  // once per change; frames keep using the cache with no layout reads.
+  if (typeof ResizeObserver === "function") {
+    const sizeObserver = new ResizeObserver(() => {
+      const prevWidth = viewportWidth, prevFilmWidth = filmWidth, prevFilmHeight = filmHeight;
+      syncViewport();
+      if (viewportWidth === prevWidth && filmWidth === prevFilmWidth && filmHeight === prevFilmHeight) return;
+      lastScroll = scrollY; paint();
+    });
+    sizeObserver.observe(film);
+  }
   query.addEventListener("change", () => {
     reduced = query.matches; updateGate("reduced", reduced);
     lastScroll = scrollY; paint();
@@ -357,15 +437,15 @@
   }
   addEventListener("popstate", restoreFragment);
   addEventListener("hashchange", restoreFragment);
-  addEventListener("pageshow", () => { clock.last = null; lastScroll = scrollY; paint(); syncLoop(); });
+  addEventListener("pageshow", () => { clock.last = null; syncViewport(); lastScroll = scrollY; paint(); syncLoop(); });
   // Read-only diagnostics; no secondary clock or transport control.
   window.emberstageFilm = Object.freeze({ inspect: () => ({
     playhead: clock.time, authored: clock.authored, blocked: clock.blocked,
     held: clock.held, reduced: clock.reduced, hidden: clock.hidden, offscreen: clock.offscreen,
     chapter: chapters[chapterAt(clock.authored)], rate: clock.time < 5 ? 1 : 0.5
   }) });
-  function frame(timestamp) {
-    if (rafId === null) return;
+  function frame(timestamp, generation) {
+    if (rafId === null || generation !== rafGeneration) return;
     rafId = null;
     clock.tick(timestamp);
     if (painted !== clock.time) paint();
