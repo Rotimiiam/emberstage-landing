@@ -83,23 +83,39 @@
   const cpuSamples=[12.4,12.4,12.8,13.1,13.1,12.7,13.2,14.1,14.8,14.3,13.8,13.5,13.2,12.9,13.1,13.6,13.6,13.4,13.1,14.2,15.3,16.1,16.4,15.9,15.6,15.1,14.7,14.9,15.3,15.1,14.8,14.4,14.2,14.7,15.2,15.6,16.3,16.9,16.5,16.1,15.8];
   const $=id=>document.getElementById(id), film=$("film"), runway=$("film-runway"), world=$("world"), query=matchMedia("(prefers-reduced-motion: reduce)");
   const navigation=$("feature-navigation"),previous=$("previous"),next=$("next");
+  const meterWell=$("meter-well"),outputLevel=$("output-level"),outputDb=$("output-db");
+  const healthCpu=$("health-cpu"),statusCpu=$("status-cpu"),sessionClock=$("session-clock"),statusSession=$("status-session");
+  const operatorPointer=$("operator"),eyebrowEl=$("eyebrow"),headlineEl=$("headline"),sublineEl=$("subline"),accessibleSceneEl=$("accessible-scene");
+  const meterEls={
+    "meter-l":{bar:$("meter-l"),raw:$("meter-raw-l"),clip:"",bottom:"",display:""},
+    "meter-r":{bar:$("meter-r"),raw:$("meter-raw-r"),clip:"",bottom:"",display:""}
+  };
+  const actionEls={cut:$("cut"),"selected-media":$("selected-media"),"song-row":$("song-row"),"captions-switch":$("captions-switch"),start:$("start")};
+  const datasetCache=Object.create(null);
+  function setDataset(key,value){if(datasetCache[key]!==value){datasetCache[key]=value;film.dataset[key]=value;}}
+  let viewportWidth=0,filmWidth=0,filmHeight=0;
+  function syncViewport(){viewportWidth=innerWidth;filmWidth=film.clientWidth;filmHeight=film.clientHeight;}
+  syncViewport();
   let reduced=query.matches,time=0,scrollTime=0,lastCaption=-1,lastChapter=-1,lastScreen="",lastCpu=-1,lastSecond=-1;
+  let lastWorldTransform="",lastClip=null,lastOutWidth="",lastOutDb="",lastPressed=null,lastPointerOpacity="",lastPointerTransform="";
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=p=>p*p*(3-2*p),lerp=(a,b,p)=>a+(b-a)*p;
   const stage='<img class="stage" src="stage-original.jpg" alt="">';
   const views={waiting:'<div class="picture-copy"><small>Preview / Program</small>Ready when you are.</div>',phone:stage,verse:'<div class="picture-copy"><small>John 3:16 · KJV</small>For God so loved<br>the world…</div>',media:'<div class="picture-copy"><small>Sunday service</small>A place<br>for everyone.</div>',song:'<div class="picture-copy"><small>A new morning</small>Let the morning<br>bring us hope.</div>'};
   function chapterAt(t){let n=0;starts.forEach((s,i)=>{if(t>=s)n=i});return n;}
   function camera(t){
     let i=0;while(i<shots.length-2&&t>=shots[i+1][0])i++;
-    const portrait=innerWidth<=600,a=shots[i],b=shots[i+1],p=ease(clamp((t-a[0])/(b[0]-a[0]),0,1));
-    const w=film.clientWidth,h=film.clientHeight;
+    if(!filmWidth||!filmHeight)syncViewport();
+    const portrait=viewportWidth<=600,a=shots[i],b=shots[i+1],p=ease(clamp((t-a[0])/(b[0]-a[0]),0,1));
+    const w=filmWidth,h=filmHeight;
     // Only authored Audio macros need extra portrait clearance after removing the gutter.
     const focalY=shot=>portrait?(shot[5]??shot[2])-(shot[5]!==undefined&&h>740?1.2:0):shot[2];
     const visibleWidth=shot=>portrait&&h<=620&&shot[5]!==undefined?Math.max(shot[4],w/9.8):shot[portrait?4:3];
     const x=lerp(a[1],b[1],p),y=lerp(focalY(a),focalY(b),p),visible=lerp(visibleWidth(a),visibleWidth(b),p);
     const s=Math.max(w/visible,w/ROOM.width,h/ROOM.height);
     const tx=clamp(w*.5-x*s,w-ROOM.width*s,0),ty=clamp(h*(portrait?.35:.43)-y*s,h-ROOM.height*s,0);
-    world.style.transform=`translate(${tx.toFixed(3)}px,${ty.toFixed(3)}px) scale(${s.toFixed(5)})`;
-    film.dataset.focus=t>=33&&t<35.5?"health":(t>=7.5&&t<9.7)||(t>=20.6&&t<23.1)?"audio":"desk";
+    const transform=`translate(${tx.toFixed(3)}px,${ty.toFixed(3)}px) scale(${s.toFixed(5)})`;
+    if(transform!==lastWorldTransform){lastWorldTransform=transform;world.style.transform=transform;}
+    setDataset("focus",t>=33&&t<35.5?"health":(t>=7.5&&t<9.7)||(t>=20.6&&t<23.1)?"audio":"desk");
   }
   function inputLevel(t,right=false){
     let value=0;
@@ -135,29 +151,35 @@
   }
   function currentClip(raw){return raw.some(peak=>Number.isFinite(peak)&&peak>=1);}
   function paintMeter(id,display,raw){
-    const amount=meterAmount(raw),boundary=$(id.replace("meter-","meter-raw-"));
-    $(id).style.clipPath=`inset(${((1-display)*100).toFixed(3)}% 0 0 0)`;
-    boundary.style.bottom=(amount*100).toFixed(3)+"%";
-    boundary.style.display=amount>0?"block":"none"; // Current raw boundary never interpolates.
+    const amount=meterAmount(raw),m=meterEls[id];
+    const clip=`inset(${((1-display)*100).toFixed(3)}% 0 0 0)`;
+    if(m.clip!==clip){m.clip=clip;m.bar.style.clipPath=clip;}
+    const bottom=(amount*100).toFixed(3)+"%";
+    if(m.bottom!==bottom){m.bottom=bottom;m.raw.style.bottom=bottom;}
+    const vis=amount>0?"block":"none";
+    if(m.display!==vis){m.display=vis;m.raw.style.display=vis;} // Current raw boundary never interpolates.
     return amount;
   }
   function readouts(t){
     const state=meterState(t,false),[l,r]=state.raw,started=t>=36.3;
     const la=paintMeter("meter-l",state.display[0],l),ra=paintMeter("meter-r",state.display[1],r);
-    $("meter-well").classList.toggle("clip",currentClip(state.raw));
-    film.dataset.meterL=la.toFixed(4);film.dataset.meterR=ra.toFixed(4);film.dataset.gainDb="0.0";
-    film.dataset.meterDisplayL=state.display[0].toFixed(4);film.dataset.meterDisplayR=state.display[1].toFixed(4);
+    const clipped=currentClip(state.raw);
+    if(clipped!==lastClip){lastClip=clipped;meterWell.classList.toggle("clip",clipped);}
+    setDataset("meterL",la.toFixed(4));setDataset("meterR",ra.toFixed(4));setDataset("gainDb","0.0");
+    setDataset("meterDisplayL",state.display[0].toFixed(4));setDataset("meterDisplayR",state.display[1].toFixed(4));
     // The stream strip is never animated before Start. Even here all output data is illustrative.
     const out=started?Math.max(la,ra):0;
-    $("output-level").style.width=(out*100).toFixed(3)+"%";
-    $("output-db").textContent=!started?"n/a":Math.max(l,r)<.001?"—":String(Math.round(20*Math.log10(Math.max(l,r))));
-    film.dataset.streamOutput=started?"simulated":"n/a";
+    const outWidth=(out*100).toFixed(3)+"%";
+    if(outWidth!==lastOutWidth){lastOutWidth=outWidth;outputLevel.style.width=outWidth;}
+    const outDbText=!started?"n/a":Math.max(l,r)<.001?"—":String(Math.round(20*Math.log10(Math.max(l,r))));
+    if(outDbText!==lastOutDb){lastOutDb=outDbText;outputDb.textContent=outDbText;}
+    setDataset("streamOutput",started?"simulated":"n/a");
     const second=Math.min(40,Math.floor(t));
     if(second!==lastCpu){
       const cpu=cpuSamples[second].toFixed(1).replace(/\.0$/,"")+"%";
-      $("health-cpu").textContent=cpu;$("status-cpu").textContent=cpu;film.dataset.cpu=cpu;lastCpu=second;
+      healthCpu.textContent=cpu;statusCpu.textContent=cpu;setDataset("cpu",cpu);lastCpu=second;
     }
-    if(second!==lastSecond){const clock="00:"+String(second).padStart(2,"0");$("session-clock").textContent=clock;$("status-session").textContent=clock;lastSecond=second;}
+    if(second!==lastSecond){const clock="00:"+String(second).padStart(2,"0");sessionClock.textContent=clock;statusSession.textContent=clock;lastSecond=second;}
   }
   function renderScreen(t){
     const preview=t<2.6?"waiting":t<9.7?"phone":t<15.2?"verse":t<23.1?"media":"song";
@@ -194,28 +216,36 @@
       $("songs-tab").classList.toggle("active",t>=19&&t<26);
       lastScreen=sig;
     }
-    const action=actions.find(a=>t>=a.at&&t<=a.end),pointer=$("operator");
-    ["cut","selected-media","song-row","captions-switch","start"].forEach(id=>$(id).classList.remove("pressed"));
+    const action=actions.find(a=>t>=a.at&&t<=a.end);
+    let nextPressed=null;
     if(action&&!reduced){
       const p=ease(clamp((t-action.at)/(action.click-action.at),0,1));
       const x=lerp(action.x-70,action.x,p),y=lerp(action.y+52,action.y,p),clicked=t>=action.click&&t<action.click+.24;
-      pointer.style.opacity=t>action.end-.3?String((action.end-t)/.3):"1";
-      pointer.style.transform=`translate(${x}px,${y}px) scale(${clicked?.88:1})`;
-      if(clicked)$(action.id).classList.add("pressed");
-    }else pointer.style.opacity="0";
-    film.dataset.preview=preview;film.dataset.program=program;film.dataset.streaming=String(started);film.dataset.captions=String(captionOn);
+      const opacity=t>action.end-.3?String((action.end-t)/.3):"1";
+      if(opacity!==lastPointerOpacity){lastPointerOpacity=opacity;operatorPointer.style.opacity=opacity;}
+      const transform=`translate(${x}px,${y}px) scale(${clicked?.88:1})`;
+      if(transform!==lastPointerTransform){lastPointerTransform=transform;operatorPointer.style.transform=transform;}
+      if(clicked)nextPressed=action.id;
+    }else if(lastPointerOpacity!=="0"){lastPointerOpacity="0";operatorPointer.style.opacity="0";}
+    if(nextPressed!==lastPressed){
+      if(lastPressed)actionEls[lastPressed].classList.remove("pressed");
+      if(nextPressed)actionEls[nextPressed].classList.add("pressed");
+      lastPressed=nextPressed;
+    }
+    setDataset("preview",preview);setDataset("program",program);setDataset("streaming",String(started));setDataset("captions",String(captionOn));
   }
   function render(t){
     camera(t);renderScreen(t);readouts(t);
     const chapter=chapterAt(t);
-    if(chapter!==lastChapter){film.dataset.chapter=chapters[chapter];lastChapter=chapter;}
+    if(chapter!==lastChapter){setDataset("chapter",chapters[chapter]);lastChapter=chapter;}
     let c=0;captionCues.forEach((cue,i)=>{if(t>=cue[0])c=i});
-    if(c!==lastCaption){const [,eyebrow,headline,subline]=captionCues[c];$("eyebrow").textContent=eyebrow;$("headline").textContent=headline;$("subline").textContent=subline;$("accessible-scene").textContent=eyebrow+". "+headline+" "+subline+" Illustrative walkthrough. Simulated readings.";lastCaption=c;}
-    film.dataset.time=t.toFixed(3);film.dataset.playing="false";film.dataset.reducedMotion=String(reduced);
-    const opening=t<2.7;
+    if(c!==lastCaption){const [,eyebrow,headline,subline]=captionCues[c];eyebrowEl.textContent=eyebrow;headlineEl.textContent=headline;sublineEl.textContent=subline;accessibleSceneEl.textContent=eyebrow+". "+headline+" "+subline+" Illustrative walkthrough. Simulated readings.";lastCaption=c;}
+    setDataset("time",t.toFixed(3));setDataset("reducedMotion",String(reduced));
+    const opening=t<2.7,navHidden=opening&&!navigation.contains(document.activeElement);
     // Do not hide a focused arrow or move focus when native scrolling returns to the intro.
-    navigation.hidden=opening&&!navigation.contains(document.activeElement);
-    previous.disabled=chapter===0;next.disabled=navigation.hidden||chapter===chapters.length-1;
+    if(navigation.hidden!==navHidden)navigation.hidden=navHidden;
+    const prevDisabled=chapter===0;if(previous.disabled!==prevDisabled)previous.disabled=prevDisabled;
+    const nextDisabled=navHidden||chapter===chapters.length-1;if(next.disabled!==nextDisabled)next.disabled=nextDisabled;
   }
   // The approved opening and native scroll input share this single transport.
   const clock = new EmberstageFilmClock();
@@ -223,45 +253,64 @@
   const openingDownload = $("opening-download");
   const hold = $("story-hold"), announcement = $("user-announcement");
   const now = () => performance.now();
-  let lastScroll = scrollY;
+  let lastScroll = scrollY, painted = -1, rafId = null;
+  let lastIntroOpacity = "", lastCastOpacity = "", lastCaptionOpacity = "", lastCaptionAriaHidden = "", lastFilmReduced = null;
   clock.setGate("reduced", reduced);
   clock.setGate("hidden", document.hidden);
 
+  function syncLoop() {
+    if (!clock.blocked && clock.time < clock.end) {
+      if (rafId === null) rafId = requestAnimationFrame(frame);
+    } else if (rafId !== null) {
+      if (typeof cancelAnimationFrame === "function") cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
   function paint() {
     time = clock.authored;
     render(time);
     const p = clock.time;
     const openingHasFocus = document.activeElement === openingDownload;
-    const titleOpacity = 1 - ease(clamp((p - 3.5) / 0.9, 0, 1));
-    intro.style.opacity = String(openingHasFocus ? 1 : titleOpacity);
-    intro.hidden = p >= 4.4 && !openingHasFocus;
+    const introOpacity = String(openingHasFocus ? 1 : 1 - ease(clamp((p - 3.5) / 0.9, 0, 1)));
+    if (introOpacity !== lastIntroOpacity) { lastIntroOpacity = introOpacity; intro.style.opacity = introOpacity; }
+    const introHidden = p >= 4.4 && !openingHasFocus;
+    if (intro.hidden !== introHidden) intro.hidden = introHidden;
     // A fading action leaves the Tab order; existing focus keeps its promise legible.
-    openingDownload.tabIndex = openingHasFocus || p <= 3.5 ? 0 : -1;
-    cast.style.opacity = String(openingHasFocus ? 1 : 1 - ease(clamp((p - 3.5) / 1.5, 0, 1)));
+    const dlTabIndex = openingHasFocus || p <= 3.5 ? 0 : -1;
+    if (openingDownload.tabIndex !== dlTabIndex) openingDownload.tabIndex = dlTabIndex;
+    const castOpacity = String(openingHasFocus ? 1 : 1 - ease(clamp((p - 3.5) / 1.5, 0, 1)));
+    if (castOpacity !== lastCastOpacity) { lastCastOpacity = castOpacity; cast.style.opacity = castOpacity; }
     const taskHasFocus = taskCaption.contains(document.activeElement);
-    taskCaption.style.opacity = String(taskHasFocus ? 1 : ease(clamp((p - 4.7) / 0.3, 0, 1)));
-    taskCaption.setAttribute("aria-hidden", String(p < 5 && !taskHasFocus));
+    const captionOpacity = String(taskHasFocus ? 1 : ease(clamp((p - 4.7) / 0.3, 0, 1)));
+    if (captionOpacity !== lastCaptionOpacity) { lastCaptionOpacity = captionOpacity; taskCaption.style.opacity = captionOpacity; }
+    const captionAriaHidden = String(p < 5 && !taskHasFocus);
+    if (captionAriaHidden !== lastCaptionAriaHidden) { lastCaptionAriaHidden = captionAriaHidden; taskCaption.setAttribute("aria-hidden", captionAriaHidden); }
     // Never hide a focused task arrow, including a deliberate reverse seek into the opening.
-    navigation.hidden = p < 5 && !navigation.contains(document.activeElement) || navigation.hidden;
-    film.dataset.playhead = p.toFixed(3);
-    film.dataset.playing = String(!clock.blocked && p < clock.end);
-    film.dataset.userHeld = String(clock.held);
-    film.dataset.opening = String(p < 5);
-    document.documentElement.classList.toggle("film-reduced", reduced);
+    const navHidden = p < 5 && !navigation.contains(document.activeElement) || navigation.hidden;
+    if (navigation.hidden !== navHidden) navigation.hidden = navHidden;
+    setDataset("playhead", p.toFixed(3));
+    setDataset("playing", String(!clock.blocked && p < clock.end));
+    setDataset("userHeld", String(clock.held));
+    setDataset("opening", String(p < 5));
+    if (lastFilmReduced !== reduced) { lastFilmReduced = reduced; document.documentElement.classList.toggle("film-reduced", reduced); }
+    painted = p;
   }
-  function updateGate(name, value) { clock.setGate(name, value); }
+  function updateGate(name, value) { clock.setGate(name, value); syncLoop(); }
   function onScroll() {
     const delta = scrollY - lastScroll; lastScroll = scrollY;
+    const prevTime = clock.time;
     // A page/footer anchor remains ordinary navigation, not a movie seek gesture.
     if (Math.abs(delta) <= innerHeight * 1.5 && !reduced && document.activeElement !== openingDownload) clock.scroll(delta, now());
-    paint();
+    if (clock.time !== prevTime || painted !== clock.time) paint();
+    syncLoop();
   }
   function seekChapter(i, announce = false) {
     if (i < 0 || i >= chapters.length) return;
     const authored = reduced || clock.held ? staticTimes[i] : starts[i];
     clock.seek(clock.intro + authored, now());
     paint();
-    if (announce) announcement.textContent = captionCues.find(c => c[0] >= starts[i])[1] + ". " + $("headline").textContent;
+    syncLoop();
+    if (announce) announcement.textContent = captionCues.find(c => c[0] >= starts[i])[1] + ". " + headlineEl.textContent;
   }
   function navigateChapter(delta) {
     const target = chapterAt(clock.authored) + delta;
@@ -290,7 +339,7 @@
     updateGate("focused", film.contains(document.activeElement)); paint();
   }));
   addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", () => { lastScroll = scrollY; paint(); });
+  addEventListener("resize", () => { syncViewport(); lastScroll = scrollY; paint(); });
   document.addEventListener("visibilitychange", () => {
     updateGate("hidden", document.hidden); lastScroll = scrollY; paint();
   });
@@ -308,20 +357,21 @@
   }
   addEventListener("popstate", restoreFragment);
   addEventListener("hashchange", restoreFragment);
-  addEventListener("pageshow", () => { clock.last = null; lastScroll = scrollY; paint(); });
+  addEventListener("pageshow", () => { clock.last = null; lastScroll = scrollY; paint(); syncLoop(); });
   // Read-only diagnostics; no secondary clock or transport control.
   window.emberstageFilm = Object.freeze({ inspect: () => ({
     playhead: clock.time, authored: clock.authored, blocked: clock.blocked,
     held: clock.held, reduced: clock.reduced, hidden: clock.hidden, offscreen: clock.offscreen,
     chapter: chapters[chapterAt(clock.authored)], rate: clock.time < 5 ? 1 : 0.5
   }) });
-  let painted = -1;
   function frame(timestamp) {
+    if (rafId === null) return;
+    rafId = null;
     clock.tick(timestamp);
-    if (painted !== clock.time) { paint(); painted = clock.time; }
-    requestAnimationFrame(frame);
+    if (painted !== clock.time) paint();
+    syncLoop();
   }
   const initial = chapters.indexOf(location.hash.slice(1));
   if (initial >= 0) seekChapter(initial); else paint();
-  requestAnimationFrame(frame);
+  syncLoop();
 })();

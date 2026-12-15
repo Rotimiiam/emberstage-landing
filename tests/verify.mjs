@@ -217,4 +217,135 @@ for(const t of [0,6,13,19,26,33,40]){at(t);assert.equal(renderer.get('air-state'
 at(0);assert.equal(renderer.get('film').dataset.meterL,'0.0000');at(8);assert.ok(Number(renderer.get('film').dataset.meterL)>0);
 at(33);assert.ok(renderer.get('cue-result').textContent.includes('Simulated readings'));assert.equal(renderer.get('output-db').textContent,'n/a');
 assert(!/addEventListener\("(?:wheel|touchmove|keydown|pointerdown)"/.test(filmSource));assert(!/\b(?:fetch|AudioContext|getUserMedia|WebSocket)\s*\(/.test(filmSource));
-console.log('PASS: production metadata/assets/cache paths; mobile intro CTA fade/Tab exclusion, focused autoplay/scroll hold, reverse seek/resize/deep-link/static entry; no review section/bottom row; 5s intro +0.5x one clock; native boost/reverse/quiet/cap; persistent focus/hold; hidden/offscreen/reduced resume; keyboard static entry and all six normal/reduced chapters; original CUT/Start/OFF AIR/planned-song/telemetry. Browser pixels, actual keyboard/scroll and accessibility conformance are not verified.');
+
+function perfHarness(source,{reduced=false,hash='',width=1440,height=900,withCancel=true}={}){
+ let now=0,nextId=1,pending=new Map(),io=null,rafCount=0,cancelCount=0,layoutReads=0,w=width,h=height;
+ const datasetWrites=[],events={},docEvents={},nodes={};
+ class Element{
+  constructor(id){
+   this.id=id;this.style={};this.textContent='';this.innerHTML='';this.hidden=false;this.disabled=false;this.checked=false;this.tabIndex=0;
+   this.attrs={};this.events={};this.classes=new Set();
+   this.classList={add:x=>this.classes.add(x),remove:x=>this.classes.delete(x),toggle:(x,b)=>b?this.classes.add(x):this.classes.delete(x),contains:x=>this.classes.has(x)};
+   this._dataset={};
+   this.dataset=new Proxy(this._dataset,{set(target,key,value){if(id==='film')datasetWrites.push(String(key));target[key]=value;return true;}});
+  }
+  get clientWidth(){if(this.id==='film')layoutReads++;return w;}
+  get clientHeight(){if(this.id==='film')layoutReads++;return h;}
+  addEventListener(type,fn){(this.events[type]??=[]).push(fn);}
+  setAttribute(k,v){this.attrs[k]=v;}
+  contains(element){return element===this||(this.id==='film'&&element&&!['outside','footer-download'].includes(element.id))||(this.id==='opening-intro'&&element?.id==='opening-download')||(['caption','feature-navigation'].includes(this.id)&&element&&['previous','next'].includes(element.id));}
+  emit(type,overrides={}){const event={target:this,defaultPrevented:false,preventDefault(){this.defaultPrevented=true;},...overrides};for(const fn of this.events[type]??[])fn(event);return event;}
+ }
+ const get=id=>nodes[id]??=new Element(id);const query={matches:reduced,addEventListener:(type,fn)=>query.onchange=fn};
+ const document={hidden:false,activeElement:get('outside'),documentElement:get('html'),getElementById:get,querySelector:()=>get('caption'),addEventListener:(type,fn)=>(docEvents[type]??=[]).push(fn)};
+ const ctx={document,innerWidth:w,innerHeight:h,scrollY:0,location:{hash},performance:{now:()=>now},matchMedia:()=>query,addEventListener:(type,fn)=>(events[type]??=[]).push(fn),queueMicrotask:fn=>fn(),requestAnimationFrame:fn=>{rafCount++;const id=nextId++;pending.set(id,fn);return id;},IntersectionObserver:class{constructor(fn){io=fn;}observe(){}},history:{pushState:(_,__,fragment)=>ctx.location.hash=fragment},scrollTo:()=>{throw Error('Native scroll must not be hijacked');}};
+ if(withCancel)ctx.cancelAnimationFrame=id=>{if(pending.delete(id))cancelCount++;};
+ ctx.window=ctx;vm.createContext(ctx);vm.runInContext(clockSource,ctx);vm.runInContext(source,ctx);
+ return{
+  ctx,get,
+  metrics:()=>({rafCount,cancelCount,pendingCount:pending.size,layoutReads,datasetWritesCount:datasetWrites.length,datasetWrites:[...datasetWrites]}),
+  clearWrites(){datasetWrites.length=0;},
+  advance(ms){now+=ms;const cbs=[...pending.entries()];pending.clear();for(const[,fn]of cbs)fn(now);},
+  event(type){for(const fn of events[type]??[])fn();},
+  visibility(hidden){document.hidden=hidden;for(const fn of docEvents.visibilitychange??[])fn();},
+  intersection(visible){io([{isIntersecting:visible}]);},
+  scroll(delta){ctx.scrollY+=delta;for(const fn of events.scroll??[])fn();},
+  focus(id){document.activeElement=get(id);get('film').emit(['outside','footer-download'].includes(id)?'focusout':'focusin');},
+  resize(nw,nh){w=nw;h=nh;ctx.innerWidth=nw;ctx.innerHeight=nh;for(const fn of events.resize??[])fn();},
+  setDims(nw,nh){w=nw;h=nh;ctx.innerWidth=nw;ctx.innerHeight=nh;},
+  reduced(value){query.matches=value;query.onchange();},
+  inspect:()=>ctx.emberstageFilm.inspect()
+ };
+}
+
+// Performance regression checks: idle rAF stop/resume, zero per-frame layout reads, dirty-checked dataset writes, single scroll paint.
+{
+ // 1. Reduced-motion startup schedules zero rAF callbacks.
+ const reducedIdle=perfHarness(filmSource,{reduced:true});
+ assert.equal(reducedIdle.metrics().rafCount,0,'Reduced-motion startup must not schedule rAF');
+ assert.equal(reducedIdle.metrics().pendingCount,0);
+ reducedIdle.clearWrites();
+ reducedIdle.scroll(400);
+ assert.equal(reducedIdle.metrics().datasetWritesCount,0,'No-op scroll in reduced motion must not repaint');
+
+ // 2. Startup writes playing once, caches dimensions, and runs full 40s authored playback with 0 per-frame layout reads.
+ const perf=perfHarness(filmSource);
+ const startup=perf.metrics();
+ assert.equal(startup.datasetWrites.filter(k=>k==='playing').length,1,'playing dataset written once on startup');
+ assert.equal(startup.layoutReads,2,'Startup reads clientWidth and clientHeight once');
+ assert.equal(startup.pendingCount,1,'Active playback schedules one rAF');
+ perf.advance(0);
+ // Opening intro frame (only playhead changes)
+ perf.clearWrites();
+ perf.advance(50);
+ assert.deepEqual(perf.metrics().datasetWrites,['playhead'],'Opening frame only writes changed playhead dataset key');
+ // Advance past 5s intro into authored silence (t=5.05s -> 5.10s)
+ for(let i=0;i<100;i++)perf.advance(50);
+ perf.clearWrites();
+ perf.advance(50);
+ assert.deepEqual(perf.metrics().datasetWrites.sort(),['playhead','time'],'Silent active frame only writes time and playhead');
+ // Gate stop & resume for all five gates with zero catch-up
+ for(const gate of ['held','focused','hidden','offscreen','reduced']){
+  const before=perf.inspect().playhead,cancelsBefore=perf.metrics().cancelCount;
+  if(gate==='held'){perf.get('story-hold').checked=true;perf.get('story-hold').emit('change');}
+  if(gate==='focused')perf.focus('story-hold');
+  if(gate==='hidden')perf.visibility(true);
+  if(gate==='offscreen')perf.intersection(false);
+  if(gate==='reduced')perf.reduced(true);
+  assert.equal(perf.metrics().pendingCount,0,`rAF stops when ${gate} blocks playback`);
+  assert.equal(perf.metrics().cancelCount,cancelsBefore+1,`cancelAnimationFrame called on ${gate} block`);
+  const rafWhileBlocked=perf.metrics().rafCount;
+  for(let i=0;i<10;i++)perf.advance(500);
+  assert.equal(perf.metrics().rafCount,rafWhileBlocked,`No idle rAF scheduled while ${gate}`);
+  assert.equal(perf.inspect().playhead,before);
+  if(gate==='held'){perf.get('story-hold').checked=false;perf.get('story-hold').emit('change');}
+  if(gate==='focused')perf.focus('outside');
+  if(gate==='hidden')perf.visibility(false);
+  if(gate==='offscreen')perf.intersection(true);
+  if(gate==='reduced')perf.reduced(false);
+  assert.equal(perf.metrics().pendingCount,1,`rAF resumes when ${gate} unblocks`);
+  perf.advance(10000);assert.equal(perf.inspect().playhead,before,`Zero catch-up on ${gate} resume`);
+  perf.advance(50);assert.ok(perf.inspect().playhead>before,`Playback advances after ${gate} resume`);
+ }
+ // Finish playback to clock.end (45s) and verify zero per-frame layout reads and zero idle rAF at end.
+ const readsBeforePlayback=perf.metrics().layoutReads;
+ for(let i=0;i<1700;i++)perf.advance(50);
+ assert.equal(perf.inspect().playhead,45,'Playback reaches clock.end');
+ assert.equal(perf.metrics().layoutReads,readsBeforePlayback,'Zero per-frame layout reads across full 40s playback');
+ assert.equal(perf.metrics().pendingCount,0,'rAF stops at clock.end');
+ const rafAtEnd=perf.metrics().rafCount;
+ for(let i=0;i<60;i++)perf.advance(50);
+ assert.equal(perf.metrics().rafCount,rafAtEnd,'Zero idle rAF callbacks after clock.end');
+ // Reverse scroll from clock.end restarts rAF and paints once (no scroll double-paint).
+ perf.clearWrites();
+ perf.scroll(-400);
+ assert.equal(perf.metrics().pendingCount,1,'Reverse scroll from clock.end restarts rAF');
+ assert.ok(perf.metrics().datasetWrites.includes('playhead'),'Scroll paints updated playhead');
+ perf.clearWrites();
+ perf.advance(50);
+ assert.equal(perf.metrics().datasetWritesCount,0,'Quiet frame after scroll does not double-paint');
+ perf.clearWrites();
+ perf.scroll(0);
+ assert.equal(perf.metrics().datasetWritesCount,0,'Zero-delta scroll does not repaint');
+ // Advance back to end, then verify chapter seek restarts rAF.
+ perf.advance(400);for(let i=0;i<120;i++)perf.advance(50);
+ assert.equal(perf.inspect().playhead,45);assert.equal(perf.metrics().pendingCount,0);
+ perf.ctx.location.hash='#camera';perf.event('hashchange');
+ assert.equal(perf.metrics().pendingCount,1,'Chapter seek from clock.end restarts rAF');
+ // Resize updates cached layout dimensions once.
+ const readsBeforeResize=perf.metrics().layoutReads;
+ perf.resize(390,844);
+ assert.equal(perf.metrics().layoutReads,readsBeforeResize+2,'Resize refreshes cached clientWidth/clientHeight');
+ perf.advance(500);
+ assert.equal(perf.metrics().layoutReads,readsBeforeResize+2,'No layout reads on frames after resize');
+
+ // 3. Zero initial dimensions recover cleanly without NaN and stop reading once laid out.
+ const zeroInit=perfHarness(filmSource,{width:0,height:0});
+ assert.ok(!/NaN|Infinity/.test(zeroInit.get('world').style.transform),'Zero initial dimensions produce valid transform');
+ zeroInit.setDims(1440,900);
+ zeroInit.advance(0);zeroInit.advance(50);
+ const readsAfterLayout=zeroInit.metrics().layoutReads;
+ for(let i=0;i<20;i++)zeroInit.advance(50);
+ assert.equal(zeroInit.metrics().layoutReads,readsAfterLayout,'Layout reads stop once non-zero dimensions are cached');
+}
+console.log('PASS: production metadata/assets/cache paths; mobile intro CTA fade/Tab exclusion, focused autoplay/scroll hold, reverse seek/resize/deep-link/static entry; no review section/bottom row; 5s intro +0.5x one clock; native boost/reverse/quiet/cap; persistent focus/hold; hidden/offscreen/reduced resume; keyboard static entry and all six normal/reduced chapters; original CUT/Start/OFF AIR/planned-song/telemetry; idle rAF stop/resume, zero per-frame layout reads, dirty-checked dataset writes, single scroll paint. Browser pixels, actual keyboard/scroll and accessibility conformance are not verified.');
