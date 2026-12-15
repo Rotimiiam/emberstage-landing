@@ -132,7 +132,10 @@ for(const sheet of [path.join(base,'film.css'),path.join(base,'docs.css'),path.j
   assert(fs.existsSync(resolved),`Missing WOFF2 font ${match[1]} referenced by ${path.basename(sheet)}`);
  }
 }
-assert.match(css,/@font-face\{font-family:"Material Symbols Outlined";src:url\("MaterialSymbolsOutlined\.woff2"\) format\("woff2"\);font-display:swap\}/,'Material Symbols Outlined must load WOFF2 with font-display:swap');
+assert.match(css,/@font-face\{font-family:"Material Symbols Outlined";src:url\("MaterialSymbolsOutlined\.woff2"\) format\("woff2"\);font-display:block\}/,'Material Symbols Outlined must load WOFF2 with font-display:block (main behaviour, not swap)');
+for(const page of ['privacy.html','terms.html'])assert.match(read(page),/href="legal\.css\?v=20261215-woff2"/,`${page} legal.css cache reference updated for WOFF2`);
+for(const lang of localeLangs)for(const page of ['privacy.html','terms.html'])assert.match(read(`${lang}/${page}`),/href="\/legal\.css\?v=20261215-woff2"/,`${lang}/${page} legal.css cache reference updated for WOFF2`);
+for(const page of ['index.html','plugin.html'])assert.match(fs.readFileSync(path.resolve(base,'../store-site',page),'utf8'),/href="styles\.css\?v=20261215-woff2"/,`store-site/${page} styles.css cache reference updated for WOFF2`);
 const image=fs.readFileSync(path.join(base,'booth-detail.webp'));
 assert.equal(image.length,558070);assert.equal(createHash('sha256').update(image).digest('hex'),'152fe377b3f2b8b3195d9095f38aa3c4e7e09931016cb3671973c90aa7ecfd0f');
 
