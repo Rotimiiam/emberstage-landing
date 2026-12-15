@@ -45,7 +45,7 @@ assert.match(css, /#film \.site-navigation a\[href="\/pricing"\]\{min-width:56px
 assert.match(css, /min-width:152px;min-height:44px;max-width:100%/);
 assert(!/#film\b[^{}]*\.brand span\{[^}]*clip-path/.test(css), 'Full mobile wordmark survives later short-phone macros');
 assert.match(css, /#film\[data-opening="false"\]:is\(\[data-focus="audio"\],\[data-focus="health"\]\) \.caption\{bottom:60px!important\}/);
-assert.match(css, /\.caption h1\{font-size:22px;line-height:1\.08;margin-bottom:6px\}/);
+assert.match(css, /\.caption h2\{font-size:22px;line-height:1\.08;margin-bottom:6px\}/);
 assert.match(css, /\.caption>p:last-child\{font-size:13px;line-height:1\.4\}/);
 assert.match(css, /\.disclosure\{bottom:2px\}/);
 console.log('Complete asset inventory, legal/availability links and approved mobile navigation structure checks passed (source only, not rendered geometry).');
