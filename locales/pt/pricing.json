@@ -51,5 +51,6 @@
   "plan.note": "Estes planos são para o serviço de streaming gerenciado, não para uma compra ou licença do Desk. A região de cobrança é definida no Portal da conta.",
   "footer.ariaLabel": "Links da Emberstage",
   "footer.privacy": "Privacidade",
-  "footer.terms": "Termos"
+  "footer.terms": "Termos",
+  "footer.languageAriaLabel": "Idioma"
 }

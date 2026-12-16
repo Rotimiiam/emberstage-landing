@@ -39,6 +39,27 @@
   <main id="main">
     <div class="wrap">
       <div class="article-layout">
+        <aside class="article-rail">
+          <div class="rail-card">
+            <details class="toc-disclosure" open>
+              <summary class="toc-summary rail-title" data-i18n="toc.label">On this page</summary>
+              <nav aria-label="On this page" data-i18n-aria-label="toc.ariaLabel">
+                <ol class="rail-list">
+                  <li><a href="#install-permissions"><span>01</span><span data-i18n="toc.li1">Install &amp; permissions</span></a></li>
+                  <li><a href="#the-window"><span>02</span><span data-i18n="toc.li2">The window</span></a></li>
+                  <li><a href="#sources-cameras"><span>03</span><span data-i18n="toc.li3">Sources &amp; cameras</span></a></li>
+                  <li><a href="#canvas-layers-locks"><span>04</span><span data-i18n="toc.li4">Canvas, layers &amp; locks</span></a></li>
+                  <li><a href="#scripture-songs-slides"><span>05</span><span data-i18n="toc.li5">Scripture, songs &amp; slides</span></a></li>
+                  <li><a href="#audio"><span>06</span><span data-i18n="toc.li6">Audio</span></a></li>
+                  <li><a href="#stream-record"><span>07</span><span data-i18n="toc.li7">Stream &amp; record</span></a></li>
+                  <li><a href="#agents-mcp"><span>08</span><span data-i18n="toc.li8">Agents / MCP (opt-in)</span></a></li>
+                  <li><a href="#settings-map"><span>09</span><span data-i18n="toc.li9">Settings map</span></a></li>
+                  <li><a href="#not-available"><span>10</span><span data-i18n="toc.li10">Not available in this build</span></a></li>
+                </ol>
+              </nav>
+            </details>
+          </div>
+        </aside>
         <article class="article-main">
           <a class="back-to-docs" href="/docs" data-i18n="backToDocs">← All docs</a>
           <p class="eyebrow" data-i18n="eyebrow">Desk Quickstart</p>
@@ -211,26 +232,6 @@
             </div>
           </nav>
         </article>
-        <aside class="article-rail">
-          <div class="rail-card">
-            <input type="checkbox" class="toc-toggle" id="toc-desk-quickstart">
-            <label class="toc-label rail-title" for="toc-desk-quickstart" data-i18n="toc.label">On this page</label>
-            <nav aria-label="On this page" data-i18n-aria-label="toc.ariaLabel">
-              <ol class="rail-list">
-                <li><a href="#install-permissions"><span>01</span><span data-i18n="toc.li1">Install &amp; permissions</span></a></li>
-                <li><a href="#the-window"><span>02</span><span data-i18n="toc.li2">The window</span></a></li>
-                <li><a href="#sources-cameras"><span>03</span><span data-i18n="toc.li3">Sources &amp; cameras</span></a></li>
-                <li><a href="#canvas-layers-locks"><span>04</span><span data-i18n="toc.li4">Canvas, layers &amp; locks</span></a></li>
-                <li><a href="#scripture-songs-slides"><span>05</span><span data-i18n="toc.li5">Scripture, songs &amp; slides</span></a></li>
-                <li><a href="#audio"><span>06</span><span data-i18n="toc.li6">Audio</span></a></li>
-                <li><a href="#stream-record"><span>07</span><span data-i18n="toc.li7">Stream &amp; record</span></a></li>
-                <li><a href="#agents-mcp"><span>08</span><span data-i18n="toc.li8">Agents / MCP (opt-in)</span></a></li>
-                <li><a href="#settings-map"><span>09</span><span data-i18n="toc.li9">Settings map</span></a></li>
-                <li><a href="#not-available"><span>10</span><span data-i18n="toc.li10">Not available in this build</span></a></li>
-              </ol>
-            </nav>
-          </div>
-        </aside>
       </div>
     </div>
   </main>
@@ -243,7 +244,7 @@
         <a href="/privacy" data-i18n="footer.privacy">Privacy</a>
         <a href="/terms" data-i18n="footer.terms">Terms</a>
       </nav>
-      <nav class="locale-switcher" aria-label="Language"><a data-locale-switcher hreflang="en" href="/docs/desk-quickstart">English</a><a data-locale-switcher hreflang="es" href="/es/docs/desk-quickstart">Español</a><a data-locale-switcher hreflang="fr" href="/fr/docs/desk-quickstart">Français</a><a data-locale-switcher hreflang="pt" href="/pt/docs/desk-quickstart">Português</a><a data-locale-switcher hreflang="de" href="/de/docs/desk-quickstart">Deutsch</a><a data-locale-switcher hreflang="ar" href="/ar/docs/desk-quickstart">العربية</a><a data-locale-switcher hreflang="ha" href="/ha/docs/desk-quickstart">Hausa</a><a data-locale-switcher hreflang="ig" href="/ig/docs/desk-quickstart">Igbo</a><a data-locale-switcher hreflang="yo" href="/yo/docs/desk-quickstart">Yorùbá</a></nav>
+      <nav class="locale-switcher" aria-label="Language" data-i18n-aria-label="footer.languageAriaLabel"><a data-locale-switcher hreflang="en" lang="en" href="/docs/desk-quickstart">English</a><a data-locale-switcher hreflang="es" lang="es" href="/es/docs/desk-quickstart">Español</a><a data-locale-switcher hreflang="fr" lang="fr" href="/fr/docs/desk-quickstart">Français</a><a data-locale-switcher hreflang="pt" lang="pt" href="/pt/docs/desk-quickstart">Português</a><a data-locale-switcher hreflang="de" lang="de" href="/de/docs/desk-quickstart">Deutsch</a><a data-locale-switcher hreflang="ar" lang="ar" dir="rtl" href="/ar/docs/desk-quickstart">العربية</a><a data-locale-switcher hreflang="ha" lang="ha" href="/ha/docs/desk-quickstart">Hausa</a><a data-locale-switcher hreflang="ig" lang="ig" href="/ig/docs/desk-quickstart">Igbo</a><a data-locale-switcher hreflang="yo" lang="yo" href="/yo/docs/desk-quickstart">Yorùbá</a></nav>
     </div>
   </footer>
 </body>

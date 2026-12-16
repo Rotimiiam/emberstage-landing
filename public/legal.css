@@ -99,6 +99,9 @@ li strong { color: var(--text); font-weight: 500; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 13px; }
 .footer-links a { text-decoration: none; color: var(--muted); }
 .footer-links a:hover { color: var(--text); }
+.locale-switcher { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 13px; }
+.locale-switcher a { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 44px; padding: 0 6px; text-decoration: none; color: var(--muted); }
+.locale-switcher a:hover { color: var(--text); }
 @media (max-width: 768px) {
   .header-inner { padding: 0 16px; }
   .header-links { display: none; }

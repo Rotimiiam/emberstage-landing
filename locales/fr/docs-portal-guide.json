@@ -94,5 +94,6 @@
   "footer.docs": "Documentation",
   "footer.downloads": "Téléchargements",
   "footer.privacy": "Confidentialité",
-  "footer.terms": "Conditions"
+  "footer.terms": "Conditions",
+  "footer.languageAriaLabel": "Langue"
 }

@@ -94,5 +94,6 @@
   "footer.docs": "الوثائق",
   "footer.downloads": "التنزيلات",
   "footer.privacy": "الخصوصية",
-  "footer.terms": "الشروط"
+  "footer.terms": "الشروط",
+  "footer.languageAriaLabel": "اللغة"
 }

@@ -57,5 +57,6 @@
   "footer.docs": "Dokumentation",
   "footer.downloads": "Downloads",
   "footer.privacy": "Datenschutz",
-  "footer.terms": "Bedingungen"
+  "footer.terms": "Bedingungen",
+  "footer.languageAriaLabel": "Sprache"
 }

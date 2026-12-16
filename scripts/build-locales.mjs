@@ -246,7 +246,7 @@ function applyPatternSubstitutions(html, valueFor, where) {
     const pattern = new RegExp(`<([a-z][a-z0-9]*)\\b[^>]*\\bdata-i18n-${attr}="([^"]+)"[^>]*>`, 'gi');
     html = html.replace(pattern, (tag, _el, key) => {
       const value = valueFor(key);
-      return value === null ? tag : tag.replace(new RegExp(`${attr}="[^"]*"`), `${attr}="${escapeAttr(value)}"`);
+      return value === null ? tag : tag.replace(new RegExp(`(?<=\\s)${attr}="[^"]*"`), `${attr}="${escapeAttr(value)}"`);
     });
   }
 

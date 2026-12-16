@@ -94,5 +94,6 @@
   "footer.docs": "Docs",
   "footer.downloads": "Downloads",
   "footer.privacy": "Privacy",
-  "footer.terms": "Terms"
+  "footer.terms": "Terms",
+  "footer.languageAriaLabel": "Language"
 }

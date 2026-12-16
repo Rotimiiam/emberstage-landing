@@ -51,5 +51,6 @@
   "plan.note": "Estos planes corresponden al servicio de streaming gestionado, no a una compra ni licencia de Desk. La región de facturación se configura en el Portal de cuentas.",
   "footer.ariaLabel": "Enlaces de Emberstage",
   "footer.privacy": "Privacidad",
-  "footer.terms": "Términos"
+  "footer.terms": "Términos",
+  "footer.languageAriaLabel": "Idioma"
 }

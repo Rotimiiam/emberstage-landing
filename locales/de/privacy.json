@@ -43,5 +43,6 @@
   "footer.ariaLabel": "Fußzeile",
   "footer.privacy": "Datenschutz",
   "footer.terms": "Bedingungen",
-  "footer.contact": "Kontakt"
+  "footer.contact": "Kontakt",
+  "footer.languageAriaLabel": "Sprache"
 }

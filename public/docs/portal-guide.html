@@ -39,6 +39,27 @@
   <main id="main">
     <div class="wrap">
       <div class="article-layout">
+        <aside class="article-rail">
+          <div class="rail-card">
+            <details class="toc-disclosure" open>
+              <summary class="toc-summary rail-title" data-i18n="toc.label">On this page</summary>
+              <nav aria-label="On this page" data-i18n-aria-label="toc.ariaLabel">
+                <ol class="rail-list">
+                  <li><a href="#sign-in"><span>01</span><span data-i18n="toc.li1">Sign in</span></a></li>
+                  <li><a href="#members-roles"><span>02</span><span data-i18n="toc.li2">Members &amp; roles</span></a></li>
+                  <li><a href="#devices-pairing"><span>03</span><span data-i18n="toc.li3">Devices, pairing &amp; keys</span></a></li>
+                  <li><a href="#channels-destinations"><span>04</span><span data-i18n="toc.li4">Channels &amp; destinations</span></a></li>
+                  <li><a href="#test-live-basics"><span>05</span><span data-i18n="toc.li5">Test &amp; live basics</span></a></li>
+                  <li><a href="#incoming-preview"><span>06</span><span data-i18n="toc.li6">Incoming preview (monitor only)</span></a></li>
+                  <li><a href="#clips-inbox"><span>07</span><span data-i18n="toc.li7">Clips inbox</span></a></li>
+                  <li><a href="#plan-billing"><span>08</span><span data-i18n="toc.li8">Plan &amp; billing</span></a></li>
+                  <li><a href="#security-sessions"><span>09</span><span data-i18n="toc.li9">Security &amp; sessions</span></a></li>
+                  <li><a href="#not-available"><span>10</span><span data-i18n="toc.li10">Not available here</span></a></li>
+                </ol>
+              </nav>
+            </details>
+          </div>
+        </aside>
         <article class="article-main">
           <a class="back-to-docs" href="/docs" data-i18n="backToDocs">← All docs</a>
           <p class="eyebrow" data-i18n="eyebrow">Account Portal</p>
@@ -186,26 +207,6 @@
             </div>
           </nav>
         </article>
-        <aside class="article-rail">
-          <div class="rail-card">
-            <input type="checkbox" class="toc-toggle" id="toc-portal-guide">
-            <label class="toc-label rail-title" for="toc-portal-guide" data-i18n="toc.label">On this page</label>
-            <nav aria-label="On this page" data-i18n-aria-label="toc.ariaLabel">
-              <ol class="rail-list">
-                <li><a href="#sign-in"><span>01</span><span data-i18n="toc.li1">Sign in</span></a></li>
-                <li><a href="#members-roles"><span>02</span><span data-i18n="toc.li2">Members &amp; roles</span></a></li>
-                <li><a href="#devices-pairing"><span>03</span><span data-i18n="toc.li3">Devices, pairing &amp; keys</span></a></li>
-                <li><a href="#channels-destinations"><span>04</span><span data-i18n="toc.li4">Channels &amp; destinations</span></a></li>
-                <li><a href="#test-live-basics"><span>05</span><span data-i18n="toc.li5">Test &amp; live basics</span></a></li>
-                <li><a href="#incoming-preview"><span>06</span><span data-i18n="toc.li6">Incoming preview (monitor only)</span></a></li>
-                <li><a href="#clips-inbox"><span>07</span><span data-i18n="toc.li7">Clips inbox</span></a></li>
-                <li><a href="#plan-billing"><span>08</span><span data-i18n="toc.li8">Plan &amp; billing</span></a></li>
-                <li><a href="#security-sessions"><span>09</span><span data-i18n="toc.li9">Security &amp; sessions</span></a></li>
-                <li><a href="#not-available"><span>10</span><span data-i18n="toc.li10">Not available here</span></a></li>
-              </ol>
-            </nav>
-          </div>
-        </aside>
       </div>
     </div>
   </main>
@@ -218,7 +219,7 @@
         <a href="/privacy" data-i18n="footer.privacy">Privacy</a>
         <a href="/terms" data-i18n="footer.terms">Terms</a>
       </nav>
-      <nav class="locale-switcher" aria-label="Language"><a data-locale-switcher hreflang="en" href="/docs/portal-guide">English</a><a data-locale-switcher hreflang="es" href="/es/docs/portal-guide">Español</a><a data-locale-switcher hreflang="fr" href="/fr/docs/portal-guide">Français</a><a data-locale-switcher hreflang="pt" href="/pt/docs/portal-guide">Português</a><a data-locale-switcher hreflang="de" href="/de/docs/portal-guide">Deutsch</a><a data-locale-switcher hreflang="ar" href="/ar/docs/portal-guide">العربية</a><a data-locale-switcher hreflang="ha" href="/ha/docs/portal-guide">Hausa</a><a data-locale-switcher hreflang="ig" href="/ig/docs/portal-guide">Igbo</a><a data-locale-switcher hreflang="yo" href="/yo/docs/portal-guide">Yorùbá</a></nav>
+      <nav class="locale-switcher" aria-label="Language" data-i18n-aria-label="footer.languageAriaLabel"><a data-locale-switcher hreflang="en" lang="en" href="/docs/portal-guide">English</a><a data-locale-switcher hreflang="es" lang="es" href="/es/docs/portal-guide">Español</a><a data-locale-switcher hreflang="fr" lang="fr" href="/fr/docs/portal-guide">Français</a><a data-locale-switcher hreflang="pt" lang="pt" href="/pt/docs/portal-guide">Português</a><a data-locale-switcher hreflang="de" lang="de" href="/de/docs/portal-guide">Deutsch</a><a data-locale-switcher hreflang="ar" lang="ar" dir="rtl" href="/ar/docs/portal-guide">العربية</a><a data-locale-switcher hreflang="ha" lang="ha" href="/ha/docs/portal-guide">Hausa</a><a data-locale-switcher hreflang="ig" lang="ig" href="/ig/docs/portal-guide">Igbo</a><a data-locale-switcher hreflang="yo" lang="yo" href="/yo/docs/portal-guide">Yorùbá</a></nav>
     </div>
   </footer>
 </body>
