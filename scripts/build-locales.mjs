@@ -183,7 +183,13 @@ function urlSegments(urlPath, sourceDir) {
 }
 
 function resolveUrl(value, lang, sourceDir) {
-  if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(value)) return value;
+  if (lang && lang !== 'en' && value.startsWith('https://account.emberstage.live/app?')) {
+    if (!/(?:[?&]|&amp;)lang=/.test(value)) {
+      return `${value}&amp;lang=${lang}`;
+    }
+    return value;
+  }
+  if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#|\?)/i.test(value)) return value;
   const {urlPath, suffix} = splitUrlSuffix(value);
   const joined = urlSegments(urlPath, sourceDir).join('/');
   if (!joined) return '/' + suffix;

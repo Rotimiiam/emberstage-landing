@@ -29,6 +29,10 @@
   <main id="main" class="destination-content pricing-page" tabindex="-1">
     <p class="eyebrow">Streaming gestionado</p>
     <h1>Precios</h1>
+    <nav class="billing-switcher" aria-label="Ciclo de facturación" data-pricing-switcher>
+      <a class="billing-switcher-link is-active" href="?interval=monthly" aria-current="page" data-pricing-interval="monthly">Mensual</a>
+      <a class="billing-switcher-link" href="?interval=annually" data-pricing-interval="annually">Anual · Ahorra 17%</a>
+    </nav>
     <div class="pricing-grid">
       <section class="pricing-card" aria-labelledby="starter-plan-name">
         <h2 id="starter-plan-name">Starter Free</h2>
@@ -38,26 +42,89 @@
           <li>1 dispositivo</li>
           <li>1 destino</li>
           <li>1 transmisión activa (límite de 30 min)</li>
+          <li>30 min / mes de transcripción de voz</li>
         </ul>
-        <div class="destination-actions"><a href="https://account.emberstage.live/app">Empezar gratis</a></div>
+        <div class="destination-actions"><a href="https://account.emberstage.live/app?plan=free&amp;lang=es" data-pricing-cta="free">Empezar gratis</a></div>
       </section>
       <section class="pricing-card pricing-card-pro" aria-labelledby="plan-name">
         <h2 id="plan-name">Emberstage Pro</h2>
-        <p class="plan-price"><span data-pricing-amount>₦5,000</span> <span>/ mes</span></p>
+        <div class="plan-price-block">
+          <p class="plan-price"><span data-pricing-amount>₦5,000</span> <span data-pricing-period="monthly">/ mes</span><span data-pricing-period="annually" hidden>/ año</span></p>
+          <p class="plan-price-sub" data-pricing-sub-wrap hidden><span data-pricing-monthly-equiv>₦4,167</span> <span>/ mes facturado anualmente</span></p>
+        </div>
         <p class="plan-trial">Incluye una prueba Pro gratuita de 14 días para nuevos espacios de trabajo — sin tarjeta de crédito.</p>
         <ul class="plan-regional-rates" data-pricing-rates>
-          <li>Nigeria: ₦5,000 / mes</li>
-          <li>América: $10 / mes</li>
-          <li>Europa: $11 / mes</li>
+          <li><span>Nigeria</span>: <span data-pricing-rate="ngn">₦5,000</span> <span data-pricing-period="monthly">/ mes</span><span data-pricing-period="annually" hidden>/ año</span></li>
+          <li><span>América</span>: <span data-pricing-rate="usd10">$10</span> <span data-pricing-period="monthly">/ mes</span><span data-pricing-period="annually" hidden>/ año</span></li>
+          <li><span>Europa</span>: <span data-pricing-rate="usd11">$11</span> <span data-pricing-period="monthly">/ mes</span><span data-pricing-period="annually" hidden>/ año</span></li>
         </ul>
         <ul class="plan-limits">
           <li>3 dispositivos</li>
           <li>3 destinos</li>
-          <li>1 transmisión activa</li>
+          <li>1 transmisión activa (ilimitada)</li>
+          <li>15 h / mes de transcripción de voz</li>
         </ul>
-        <div class="destination-actions"><a class="cta-pro" href="https://account.emberstage.live/app">Abrir cuenta</a></div>
+        <div class="destination-actions"><a class="cta-pro" href="https://account.emberstage.live/app?plan=pro&amp;interval=monthly&amp;lang=es" data-pricing-cta="pro">Iniciar prueba Pro de 14 días</a></div>
       </section>
     </div>
+    <section class="pricing-compare" aria-labelledby="compare-plans-heading">
+      <h2 id="compare-plans-heading" class="pricing-section-heading">Comparar planes</h2>
+      <div class="pricing-table-wrap">
+        <table class="pricing-table">
+          <thead>
+            <tr>
+              <th scope="col">Función</th>
+              <th scope="col">Starter Free</th>
+              <th scope="col" class="pricing-col-pro">Emberstage Pro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Dispositivos</th>
+              <td>1</td>
+              <td class="pricing-val-pro">3</td>
+            </tr>
+            <tr>
+              <th scope="row">Destinos</th>
+              <td>1</td>
+              <td class="pricing-val-pro">3</td>
+            </tr>
+            <tr>
+              <th scope="row">Duración de transmisión</th>
+              <td>Límite de 30 min</td>
+              <td class="pricing-val-pro">Ilimitada</td>
+            </tr>
+            <tr>
+              <th scope="row">Transcripción de voz mensual</th>
+              <td>30 min / mes</td>
+              <td class="pricing-val-pro">15 h / mes</td>
+            </tr>
+            <tr>
+              <th scope="row">Prueba Pro de 14 días</th>
+              <td class="pricing-val-muted">—</td>
+              <td class="pricing-val-pro">Incluida</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="pricing-faq" aria-labelledby="billing-faq-heading">
+      <h2 id="billing-faq-heading" class="pricing-section-heading">Preguntas frecuentes de facturación</h2>
+      <div class="pricing-faq-list">
+        <details class="pricing-faq-item">
+          <summary>¿Cómo funciona la prueba Pro de 14 días?</summary>
+          <p>Los nuevos espacios de trabajo reciben 14 días de acceso completo a Emberstage Pro sin tarjeta de crédito. Verifica el correo del propietario del espacio de trabajo para empezar a transmitir durante la prueba; después de 14 días puedes suscribirte o continuar en Starter Free.</p>
+        </details>
+        <details class="pricing-faq-item">
+          <summary>¿Cómo se elige mi precio regional?</summary>
+          <p>El precio regional se ajusta al país de facturación de tu espacio de trabajo para que veas la tarifa de tu región, y el propietario puede cambiar la región de facturación en cualquier momento en el Portal de cuentas.</p>
+        </details>
+        <details class="pricing-faq-item">
+          <summary>¿Puedo cancelar en cualquier momento?</summary>
+          <p>Sí. Puedes cancelar tu suscripción en cualquier momento desde la configuración de facturación de tu espacio de trabajo y conservarás el acceso Pro hasta el final de tu período de facturación actual.</p>
+        </details>
+      </div>
+    </section>
     <p class="pricing-note">Estos planes corresponden al servicio de streaming gestionado, no a una compra ni licencia de Desk. La región de facturación se configura en el Portal de cuentas.</p>
   </main>
   <footer class="site-footer" aria-label="Enlaces de Emberstage"><a href="/es/privacy">Privacidad</a><a href="/es/terms">Términos</a><nav class="locale-switcher" aria-label="Language"><a hreflang="en" href="/pricing">English</a><a hreflang="es" href="/es/pricing">Español</a><a hreflang="fr" href="/fr/pricing">Français</a><a hreflang="pt" href="/pt/pricing">Português</a><a hreflang="de" href="/de/pricing">Deutsch</a><a hreflang="ar" href="/ar/pricing">العربية</a><a hreflang="ha" href="/ha/pricing">Hausa</a><a hreflang="ig" href="/ig/pricing">Igbo</a><a hreflang="yo" href="/yo/pricing">Yorùbá</a></nav></footer>

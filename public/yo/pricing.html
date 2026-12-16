@@ -29,6 +29,10 @@
   <main id="main" class="destination-content pricing-page" tabindex="-1">
     <p class="eyebrow">Sisọja ti a ṣakoso</p>
     <h1>Iye owo</h1>
+    <nav class="billing-switcher" aria-label="Àkókò sísanwó" data-pricing-switcher>
+      <a class="billing-switcher-link is-active" href="?interval=monthly" aria-current="page" data-pricing-interval="monthly">Lóṣooṣù</a>
+      <a class="billing-switcher-link" href="?interval=annually" data-pricing-interval="annually">Lọ́dọọdún · Fi 17% pamọ́</a>
+    </nav>
     <div class="pricing-grid">
       <section class="pricing-card" aria-labelledby="starter-plan-name">
         <h2 id="starter-plan-name">Starter Free</h2>
@@ -38,26 +42,89 @@
           <li>Ẹrọ 1</li>
           <li>Ibi-ifojusọna 1</li>
           <li>Igbohunsafefe laaye 1 (opin iṣẹju 30)</li>
+          <li>Iṣẹju 30 / oṣu kíkọ ọ̀rọ̀ sílẹ̀</li>
         </ul>
-        <div class="destination-actions"><a href="https://account.emberstage.live/app">Bẹrẹ lọfẹ</a></div>
+        <div class="destination-actions"><a href="https://account.emberstage.live/app?plan=free&amp;lang=yo" data-pricing-cta="free">Bẹrẹ lọfẹ</a></div>
       </section>
       <section class="pricing-card pricing-card-pro" aria-labelledby="plan-name">
         <h2 id="plan-name">Emberstage Pro</h2>
-        <p class="plan-price"><span data-pricing-amount>₦5,000</span> <span>/ oṣu</span></p>
+        <div class="plan-price-block">
+          <p class="plan-price"><span data-pricing-amount>₦5,000</span> <span data-pricing-period="monthly">/ oṣu</span><span data-pricing-period="annually" hidden>/ ọdún</span></p>
+          <p class="plan-price-sub" data-pricing-sub-wrap hidden><span data-pricing-monthly-equiv>₦4,167</span> <span>/ oṣu pẹ̀lú sísanwó ọdọọdún</span></p>
+        </div>
         <p class="plan-trial">Pẹlu idanwo Pro ọfẹ ọjọ 14 fun awọn aaye iṣẹ tuntun — ko nilo kaadi kirẹditi.</p>
         <ul class="plan-regional-rates" data-pricing-rates>
-          <li>Nàìjíríà: ₦5,000 / oṣu</li>
-          <li>Amẹ́ríkà: $10 / oṣu</li>
-          <li>Yúróòpù: $11 / oṣu</li>
+          <li><span>Nàìjíríà</span>: <span data-pricing-rate="ngn">₦5,000</span> <span data-pricing-period="monthly">/ oṣu</span><span data-pricing-period="annually" hidden>/ ọdún</span></li>
+          <li><span>Amẹ́ríkà</span>: <span data-pricing-rate="usd10">$10</span> <span data-pricing-period="monthly">/ oṣu</span><span data-pricing-period="annually" hidden>/ ọdún</span></li>
+          <li><span>Yúróòpù</span>: <span data-pricing-rate="usd11">$11</span> <span data-pricing-period="monthly">/ oṣu</span><span data-pricing-period="annually" hidden>/ ọdún</span></li>
         </ul>
         <ul class="plan-limits">
           <li>Awọn ẹrọ 3</li>
           <li>Awọn ibi-ifojusọna 3</li>
-          <li>Igbohunsafefe laaye 1</li>
+          <li>Igbohunsafefe laaye 1 (láìlópin)</li>
+          <li>Wákàtí 15 / oṣu kíkọ ọ̀rọ̀ sílẹ̀</li>
         </ul>
-        <div class="destination-actions"><a class="cta-pro" href="https://account.emberstage.live/app">Ṣí akọọlẹ</a></div>
+        <div class="destination-actions"><a class="cta-pro" href="https://account.emberstage.live/app?plan=pro&amp;interval=monthly&amp;lang=yo" data-pricing-cta="pro">Bẹ̀rẹ̀ ìdánwò Pro ọjọ́ 14</a></div>
       </section>
     </div>
+    <section class="pricing-compare" aria-labelledby="compare-plans-heading">
+      <h2 id="compare-plans-heading" class="pricing-section-heading">Ṣe àfiwé àwọn ètò</h2>
+      <div class="pricing-table-wrap">
+        <table class="pricing-table">
+          <thead>
+            <tr>
+              <th scope="col">Ẹ̀yà</th>
+              <th scope="col">Starter Free</th>
+              <th scope="col" class="pricing-col-pro">Emberstage Pro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Àwọn ẹ̀rọ</th>
+              <td>1</td>
+              <td class="pricing-val-pro">3</td>
+            </tr>
+            <tr>
+              <th scope="row">Àwọn ibi-ifojusọna</th>
+              <td>1</td>
+              <td class="pricing-val-pro">3</td>
+            </tr>
+            <tr>
+              <th scope="row">Ìgbà igbohunsafefe</th>
+              <td>Opin iṣẹju 30</td>
+              <td class="pricing-val-pro">Láìlópin</td>
+            </tr>
+            <tr>
+              <th scope="row">Kíkọ ọ̀rọ̀ sílẹ̀ lóṣooṣù</th>
+              <td>Iṣẹju 30 / oṣu</td>
+              <td class="pricing-val-pro">Wákàtí 15 / oṣu</td>
+            </tr>
+            <tr>
+              <th scope="row">Ìdánwò Pro ọjọ́ 14</th>
+              <td class="pricing-val-muted">—</td>
+              <td class="pricing-val-pro">Wà nínú rẹ̀</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="pricing-faq" aria-labelledby="billing-faq-heading">
+      <h2 id="billing-faq-heading" class="pricing-section-heading">Ìbéèrè lórí sísanwó</h2>
+      <div class="pricing-faq-list">
+        <details class="pricing-faq-item">
+          <summary>Báwo ni ìdánwò Pro ọjọ́ 14 ṣe ń ṣiṣẹ́?</summary>
+          <p>Àwọn aaye iṣẹ́ tuntun máa ń gba ọjọ́ 14 ti ìwọ̀lé Emberstage Pro kíkún láìní kaadi kirẹditi. Jẹ́rìísí ìméèlì olówó aaye iṣẹ́ láti bẹ̀rẹ̀ igbohunsafefe nígbà ìdánwò; lẹ́yìn ọjọ́ 14 o lè forúkọsílẹ̀ tàbí tẹ̀síwájú lórí Starter Free.</p>
+        </details>
+        <details class="pricing-faq-item">
+          <summary>Báwo ni a ṣe ń yan iye owo agbegbe mi?</summary>
+          <p>Iye owo agbegbe bá orílẹ̀-èdè sísanwó aaye iṣẹ́ rẹ mu kí o lè rí iye agbegbe rẹ, olówó aaye iṣẹ́ sì lè yí agbegbe sísanwó padà nígbàkígbà ní Account Portal.</p>
+        </details>
+        <details class="pricing-faq-item">
+          <summary>Ṣé mo lè fagi lé e nígbàkígbà?</summary>
+          <p>Bẹ́ẹ̀ ni. O lè fagi lé ìforúkọsílẹ̀ rẹ nígbàkígbà láti inú ètò sísanwó aaye iṣẹ́ rẹ, o ó sì máa ní ìwọ̀lé Pro títí di òpin àkókò sísanwó lọ́wọ́lọ́wọ́.</p>
+        </details>
+      </div>
+    </section>
     <p class="pricing-note">Awọn ètò wọ̀nyí jẹ́ fún iṣẹ́ sisọja ti a ṣakoso, kì í ṣe rira tàbí ìwé-àṣẹ Desk. A ń ṣètò agbegbe sísanwó ní Account Portal.</p>
   </main>
   <footer class="site-footer" aria-label="Awọn ọ̀nà Emberstage"><a href="/yo/privacy">Ìpamọ́</a><a href="/yo/terms">Àwọn òfin</a><nav class="locale-switcher" aria-label="Language"><a hreflang="en" href="/pricing">English</a><a hreflang="es" href="/es/pricing">Español</a><a hreflang="fr" href="/fr/pricing">Français</a><a hreflang="pt" href="/pt/pricing">Português</a><a hreflang="de" href="/de/pricing">Deutsch</a><a hreflang="ar" href="/ar/pricing">العربية</a><a hreflang="ha" href="/ha/pricing">Hausa</a><a hreflang="ig" href="/ig/pricing">Igbo</a><a hreflang="yo" href="/yo/pricing">Yorùbá</a></nav></footer>
