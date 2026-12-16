@@ -1,6 +1,6 @@
 {
   "meta.title": "Preise für verwaltetes Streaming — Emberstage",
-  "meta.description": "Emberstage-Pläne für verwaltetes Streaming: Starter Free (1 Gerät, 1 Ziel, 30-Minuten-Testübertragungen) und Emberstage Pro (₦5,000, $10 oder $11 pro Monat je nach Region; 3 Geräte, 3 Ziele, 1 aktive Übertragung).",
+  "meta.description": "Emberstage-Pläne für verwaltetes Streaming: Starter Free (1 Gerät, 1 Ziel, 30-Minuten-Testübertragungen) und Emberstage Pro — 14 Tage kostenlos testen, danach ₦5,000, $10 oder $11 pro Monat je nach Region; 3 Geräte, 3 Ziele, 1 aktive Übertragung.",
   "skipLink": "Zum Inhalt springen",
   "nav.back": "Zurück zur Vorstellung",
   "eyebrow": "Verwaltetes Streaming",
@@ -14,6 +14,7 @@
   "free.cta": "Kostenlos starten",
   "plan.name": "Emberstage Pro",
   "plan.pricePeriod": "/ Monat",
+  "plan.trial": "Enthält eine kostenlose 14-tägige Pro-Testphase für neue Workspaces — keine Kreditkarte erforderlich.",
   "plan.rateNigeria": "Nigeria: ₦5,000 / Monat",
   "plan.rateAmericas": "Amerika: $10 / Monat",
   "plan.rateEurope": "Europa: $11 / Monat",

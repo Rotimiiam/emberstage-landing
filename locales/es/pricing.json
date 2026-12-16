@@ -1,6 +1,6 @@
 {
   "meta.title": "Precios de streaming gestionado — Emberstage",
-  "meta.description": "Planes de streaming gestionado de Emberstage: Starter Free (1 dispositivo, 1 destino, transmisiones de prueba de 30 minutos) y Emberstage Pro (₦5,000, $10 o $11 al mes según región; 3 dispositivos, 3 destinos, 1 transmisión activa).",
+  "meta.description": "Planes de streaming gestionado de Emberstage: Starter Free (1 dispositivo, 1 destino, transmisiones de prueba de 30 minutos) y Emberstage Pro — prueba gratuita de 14 días, luego ₦5,000, $10 o $11 al mes según región; 3 dispositivos, 3 destinos, 1 transmisión activa.",
   "skipLink": "Saltar al contenido",
   "nav.back": "Volver al recorrido",
   "eyebrow": "Streaming gestionado",
@@ -14,6 +14,7 @@
   "free.cta": "Empezar gratis",
   "plan.name": "Emberstage Pro",
   "plan.pricePeriod": "/ mes",
+  "plan.trial": "Incluye una prueba Pro gratuita de 14 días para nuevos espacios de trabajo — sin tarjeta de crédito.",
   "plan.rateNigeria": "Nigeria: ₦5,000 / mes",
   "plan.rateAmericas": "América: $10 / mes",
   "plan.rateEurope": "Europa: $11 / mes",

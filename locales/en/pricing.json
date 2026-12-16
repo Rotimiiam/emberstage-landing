@@ -1,6 +1,6 @@
 {
   "meta.title": "Managed streaming pricing — Emberstage",
-  "meta.description": "Emberstage managed streaming plans: Starter Free (1 device, 1 destination, 30-minute test broadcasts) and Emberstage Pro (₦5,000, $10, or $11 per month by region; 3 devices, 3 destinations, 1 active broadcast).",
+  "meta.description": "Emberstage managed streaming plans: Starter Free (1 device, 1 destination, 30-minute test broadcasts) and Emberstage Pro — 14-day free trial, then ₦5,000, $10, or $11 per month by region; 3 devices, 3 destinations, 1 active broadcast.",
   "skipLink": "Skip to content",
   "nav.back": "Back to walkthrough",
   "eyebrow": "Managed streaming",
@@ -14,6 +14,7 @@
   "free.cta": "Start free",
   "plan.name": "Emberstage Pro",
   "plan.pricePeriod": "/ month",
+  "plan.trial": "Includes a 14-day free Pro trial for new workspaces — no credit card required.",
   "plan.rateNigeria": "Nigeria: ₦5,000 / month",
   "plan.rateAmericas": "Americas: $10 / month",
   "plan.rateEurope": "Europe: $11 / month",
