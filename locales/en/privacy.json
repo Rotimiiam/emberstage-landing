@@ -43,5 +43,6 @@
   "footer.ariaLabel": "Footer",
   "footer.privacy": "Privacy",
   "footer.terms": "Terms",
-  "footer.contact": "Contact"
+  "footer.contact": "Contact",
+  "footer.languageAriaLabel": "Language"
 }

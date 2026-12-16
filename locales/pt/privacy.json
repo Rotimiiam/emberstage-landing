@@ -43,5 +43,6 @@
   "footer.ariaLabel": "Rodapé",
   "footer.privacy": "Privacidade",
   "footer.terms": "Termos",
-  "footer.contact": "Contato"
+  "footer.contact": "Contato",
+  "footer.languageAriaLabel": "Idioma"
 }

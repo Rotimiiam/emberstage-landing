@@ -51,5 +51,6 @@
   "plan.note": "هذه الخطط مخصصة لخدمة البث المُدار، وليست عملية شراء أو ترخيصًا لـ Desk. يتم تحديد منطقة الفوترة في بوابة الحساب.",
   "footer.ariaLabel": "روابط Emberstage",
   "footer.privacy": "الخصوصية",
-  "footer.terms": "الشروط"
+  "footer.terms": "الشروط",
+  "footer.languageAriaLabel": "اللغة"
 }

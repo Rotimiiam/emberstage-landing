@@ -51,5 +51,6 @@
   "plan.note": "Diese Pläne gelten für den verwalteten Streaming-Dienst, nicht für einen Desk-Kauf oder eine Lizenz. Die Abrechnungsregion wird im Kontoportal festgelegt.",
   "footer.ariaLabel": "Emberstage-Links",
   "footer.privacy": "Datenschutz",
-  "footer.terms": "Bedingungen"
+  "footer.terms": "Bedingungen",
+  "footer.languageAriaLabel": "Sprache"
 }
