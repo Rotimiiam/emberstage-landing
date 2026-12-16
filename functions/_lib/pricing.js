@@ -4,6 +4,7 @@
 
 export const DEFAULT_BILLING_API_BASE = 'https://account.emberstage.live';
 export const CACHE_TTL_MS = 300_000;
+export const FAILURE_COOLDOWN_MS = 30_000;
 export const FETCH_TIMEOUT_MS = 3_000;
 
 export const FALLBACK_PLANS = Object.freeze([
@@ -54,6 +55,80 @@ const EXPECTED_CURRENCY = Object.freeze({
 });
 
 const defaultCache = new Map();
+const inflightByCache = new WeakMap();
+
+function getInflightMap(cache) {
+  let inflight = inflightByCache.get(cache);
+  if (!inflight) {
+    inflight = new Map();
+    inflightByCache.set(cache, inflight);
+  }
+  return inflight;
+}
+
+function recordFailureCooldown(cache, endpoint, now, failureCooldownMs) {
+  const prev = cache.get(endpoint);
+  cache.set(endpoint, {
+    monthlyPlans: prev?.monthlyPlans || null,
+    annualPlans: prev?.annualPlans || null,
+    apiRegion: prev?.apiRegion || null,
+    expiresAt: prev?.expiresAt || 0,
+    retryAfter: now + failureCooldownMs
+  });
+}
+
+function refreshPricing({ endpoint, fetchImpl, cache, cacheTtlMs, failureCooldownMs, now }) {
+  const inflight = getInflightMap(cache);
+  const existing = inflight.get(endpoint);
+  if (existing) return existing;
+
+  const promise = (async () => {
+    try {
+      const response = await fetchImpl(endpoint, {
+        headers: { Accept: 'application/json' },
+        cf: { cacheTtl: Math.floor(cacheTtlMs / 1000), cacheEverything: true },
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS)
+      });
+      if (response.ok) {
+        const payload = await response.json();
+        const parsed = normalizePlans(payload?.plans);
+        if (parsed) {
+          const apiRegion = typeof payload.region === 'string' && REGION_LABELS[payload.region]
+            ? payload.region
+            : null;
+          cache.set(endpoint, {
+            monthlyPlans: parsed.monthly,
+            annualPlans: parsed.annual,
+            apiRegion,
+            expiresAt: now + cacheTtlMs,
+            retryAfter: 0
+          });
+          return { monthlyPlans: parsed.monthly, annualPlans: parsed.annual, apiRegion, source: 'live' };
+        }
+      }
+    } catch {
+      // Fall back cleanly to static PLAN_REGISTRY defaults.
+    }
+    recordFailureCooldown(cache, endpoint, now, failureCooldownMs);
+    const prev = cache.get(endpoint);
+    if (prev?.monthlyPlans) {
+      return {
+        monthlyPlans: prev.monthlyPlans,
+        annualPlans: prev.annualPlans,
+        apiRegion: prev.apiRegion,
+        source: 'live'
+      };
+    }
+    return { monthlyPlans: null, annualPlans: null, apiRegion: null, source: 'fallback' };
+  })().finally(() => {
+    if (inflight.get(endpoint) === promise) {
+      inflight.delete(endpoint);
+    }
+  });
+
+  inflight.set(endpoint, promise);
+  return promise;
+}
 
 export function tierForCountry(country) {
   const code = typeof country === 'string' ? country.trim().toUpperCase() : '';
@@ -156,7 +231,9 @@ export async function fetchLivePricing({
   fetchImpl = globalThis.fetch,
   now = Date.now(),
   cache = defaultCache,
-  cacheTtlMs = CACHE_TTL_MS
+  cacheTtlMs = CACHE_TTL_MS,
+  failureCooldownMs = FAILURE_COOLDOWN_MS,
+  waitUntil
 } = {}) {
   const activeInterval = normalizeInterval(interval);
   const endpoint = `${String(billingApiBase).replace(/\/+$/, '')}/api/billing/plan`;
@@ -166,32 +243,32 @@ export async function fetchLivePricing({
   let apiRegion = null;
   let source = 'fallback';
 
-  if (cached && cached.expiresAt > now) {
+  if (cached?.monthlyPlans && cached.expiresAt > now) {
     monthlyPlans = cached.monthlyPlans;
     annualPlans = cached.annualPlans;
     apiRegion = cached.apiRegion;
     source = 'live';
-  } else if (typeof fetchImpl === 'function') {
-    try {
-      const response = await fetchImpl(endpoint, {
-        headers: { Accept: 'application/json' },
-        cf: { cacheTtl: Math.floor(cacheTtlMs / 1000), cacheEverything: true },
-        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS)
-      });
-      if (response.ok) {
-        const payload = await response.json();
-        const parsed = normalizePlans(payload?.plans);
-        if (parsed) {
-          monthlyPlans = parsed.monthly;
-          annualPlans = parsed.annual;
-          apiRegion = typeof payload.region === 'string' && REGION_LABELS[payload.region] ? payload.region : null;
-          source = 'live';
-          cache.set(endpoint, { monthlyPlans, annualPlans, apiRegion, expiresAt: now + cacheTtlMs });
-        }
-      }
-    } catch {
-      // Fall back cleanly to static PLAN_REGISTRY defaults.
+  } else if (cached?.monthlyPlans && typeof waitUntil === 'function') {
+    monthlyPlans = cached.monthlyPlans;
+    annualPlans = cached.annualPlans;
+    apiRegion = cached.apiRegion;
+    source = 'live';
+    if (typeof fetchImpl === 'function' && !(cached.retryAfter > now)) {
+      waitUntil(refreshPricing({ endpoint, fetchImpl, cache, cacheTtlMs, failureCooldownMs, now }));
     }
+  } else if (cached && cached.retryAfter > now) {
+    if (cached.monthlyPlans) {
+      monthlyPlans = cached.monthlyPlans;
+      annualPlans = cached.annualPlans;
+      apiRegion = cached.apiRegion;
+      source = 'live';
+    }
+  } else if (typeof fetchImpl === 'function') {
+    const result = await refreshPricing({ endpoint, fetchImpl, cache, cacheTtlMs, failureCooldownMs, now });
+    monthlyPlans = result.monthlyPlans;
+    annualPlans = result.annualPlans;
+    apiRegion = result.apiRegion;
+    source = result.source;
   }
 
   const effectiveMonthly = monthlyPlans || FALLBACK_PLANS;
@@ -202,7 +279,12 @@ export async function fetchLivePricing({
   });
   const effectivePlans = activeInterval === 'annually' ? effectiveAnnual : effectiveMonthly;
   const requestedRegion = country ? tierForCountry(country) : (apiRegion || 'ngn');
+  // Validated live plans always contain every region. If one somehow does
+  // not, fall back to the registry plan for the requested region — never
+  // substitute whichever tier happens to be first in the list.
   const activePlan = effectivePlans.find((item) => (item.region || item.key) === requestedRegion)
+    || (activeInterval === 'annually' ? FALLBACK_ANNUAL_PLANS : FALLBACK_PLANS)
+      .find((item) => (item.region || item.key) === requestedRegion)
     || effectivePlans[0];
   const ratesByRegion = Object.fromEntries(
     effectivePlans.map((plan) => [plan.region || regionFromPlanKey(plan.key), formatPlanAmount(plan)])
@@ -335,13 +417,17 @@ export async function handlePricingRequest(context, options = {}) {
   const country = context.request?.cf?.country || null;
   const interval = requestInterval(context.request);
   const billingApiBase = context.env?.BILLING_API_BASE_URL || DEFAULT_BILLING_API_BASE;
+  const waitUntil = typeof options.waitUntil === 'function'
+    ? options.waitUntil
+    : (typeof context.waitUntil === 'function' ? context.waitUntil.bind(context) : undefined);
   const pricing = await fetchLivePricing({
     billingApiBase,
     country,
     interval,
     fetchImpl: options.fetchImpl || globalThis.fetch,
     cache: options.cache || defaultCache,
-    now: options.now
+    now: options.now,
+    waitUntil
   });
 
   const html = await response.text();
