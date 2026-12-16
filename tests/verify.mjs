@@ -35,6 +35,8 @@ assert.match(html,/<\/main><\/div><footer class="site-footer"/,'Only legitimate 
 assert.match(html,/href="\/pricing"/);assert.match(html,/href="\/downloads"/);assert.match(html,/href="\/docs"/);
 const pricing=read('pricing.html');assert(!/<script\b|<form\b|releases\/download|checkout\//i.test(pricing));
 assert.match(pricing,/href="film\.css\?v=20261215-woff2"/,'Availability page cache reference updated for WOFF2');
+assert.match(pricing,/₦5,000/);assert.match(pricing,/\$10/);assert.match(pricing,/\$11/);
+assert(!/₦3,000|Paid checkout is not available yet\./i.test(pricing),'Pricing page must not ship stale ₦3,000 or unavailable checkout copy');
 // Downloads (approved Stitch 07a86c84ce8c46568626cafd48e425d6): Desk for Windows
 // v0.2.0 is published via GitHub Releases on this repo; macOS/Linux Desk installers
 // remain unpublished. No checkout/script/form may ship there. The Desk Windows
