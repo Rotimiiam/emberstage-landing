@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  CACHE_TTL_MS,
+  FAILURE_COOLDOWN_MS,
   FALLBACK_PLANS,
   fetchLivePricing,
   handlePricingRequest,
@@ -173,4 +175,231 @@ assert.equal(tierForCountry(null), 'ngn');
   assert.deepEqual(reordered.plans.map((plan) => plan.key), ['ngn', 'usd10', 'usd11']);
 }
 
-console.log('PASS: edge pricing resolver, short-TTL caching, PLAN_REGISTRY fallback, complete-plan validation, and script-free HTML injection.');
+// 7. Concurrent cache misses coalesce into a single upstream fetch per cache instance
+{
+  const cacheA = new Map();
+  const cacheB = new Map();
+  let callsA = 0;
+  let callsB = 0;
+  let releaseFetchA;
+  const fetchA = () => {
+    callsA++;
+    return new Promise((resolve) => {
+      releaseFetchA = () => resolve({
+        ok: true,
+        json: async () => ({ region: 'ngn', plans: LIVE_PLANS })
+      });
+    });
+  };
+  const fetchB = async () => {
+    callsB++;
+    return { ok: true, json: async () => ({ region: 'ngn', plans: LIVE_PLANS }) };
+  };
+
+  const pUs = fetchLivePricing({ country: 'US', fetchImpl: fetchA, cache: cacheA, now: 1000 });
+  const pDe = fetchLivePricing({ country: 'DE', fetchImpl: fetchA, cache: cacheA, now: 1000 });
+  const pNg = fetchLivePricing({ country: 'NG', fetchImpl: fetchA, cache: cacheA, now: 1000 });
+  assert.equal(callsA, 1, 'Concurrent misses on the same cache must share one fetchImpl call');
+
+  // A separate cache Map is isolated and performs its own fetch
+  const isolated = await fetchLivePricing({ country: 'US', fetchImpl: fetchB, cache: cacheB, now: 1000 });
+  assert.equal(isolated.source, 'live');
+  assert.equal(callsB, 1);
+
+  releaseFetchA();
+  const [us, de, ng] = await Promise.all([pUs, pDe, pNg]);
+  assert.equal(callsA, 1);
+  assert.equal(us.source, 'live');
+  assert.equal(us.formattedAmount, '$10');
+  assert.equal(de.source, 'live');
+  assert.equal(de.formattedAmount, '$11');
+  assert.equal(ng.source, 'live');
+  assert.equal(ng.formattedAmount, '₦5,000');
+}
+
+// 8. Failure cooldown collapses outage storms and recovers once cooldown expires
+{
+  const cache = new Map();
+  let calls = 0;
+  let shouldFail = true;
+  const slowOutageFetch = async () => {
+    calls++;
+    if (shouldFail) {
+      await new Promise((resolve) => setTimeout(resolve, 40));
+      throw new Error('upstream timeout');
+    }
+    return { ok: true, json: async () => ({ region: 'ngn', plans: LIVE_PLANS }) };
+  };
+
+  // Concurrent misses during outage share a single failed fetch
+  const [r1, r2, r3] = await Promise.all([
+    fetchLivePricing({ country: 'US', fetchImpl: slowOutageFetch, cache, now: 10_000 }),
+    fetchLivePricing({ country: 'DE', fetchImpl: slowOutageFetch, cache, now: 10_000 }),
+    fetchLivePricing({ country: 'NG', fetchImpl: slowOutageFetch, cache, now: 10_000 })
+  ]);
+  assert.equal(calls, 1);
+  assert.equal(r1.source, 'fallback');
+  assert.equal(r2.source, 'fallback');
+  assert.equal(r3.source, 'fallback');
+
+  // Repeated requests during cooldown skip upstream immediately without waiting
+  const t0 = performance.now();
+  const duringCooldown1 = await fetchLivePricing({
+    country: 'US',
+    fetchImpl: slowOutageFetch,
+    cache,
+    now: 10_000 + FAILURE_COOLDOWN_MS - 1
+  });
+  const duringCooldown2 = await fetchLivePricing({
+    country: 'DE',
+    fetchImpl: slowOutageFetch,
+    cache,
+    now: 10_000 + FAILURE_COOLDOWN_MS - 1
+  });
+  const cooldownElapsedMs = performance.now() - t0;
+  assert.equal(calls, 1, 'Requests within cooldown must not call fetchImpl');
+  assert.equal(duringCooldown1.source, 'fallback');
+  assert.equal(duringCooldown1.formattedAmount, '$10');
+  assert.equal(duringCooldown2.source, 'fallback');
+  assert.equal(duringCooldown2.formattedAmount, '$11');
+  assert(cooldownElapsedMs < 25, `Expected immediate cooldown fallback (<25ms), took ${cooldownElapsedMs.toFixed(1)}ms`);
+
+  // After cooldown expires, upstream is retried and recovers cleanly
+  shouldFail = false;
+  const recovered = await fetchLivePricing({
+    country: 'US',
+    fetchImpl: slowOutageFetch,
+    cache,
+    now: 10_000 + FAILURE_COOLDOWN_MS
+  });
+  assert.equal(calls, 2);
+  assert.equal(recovered.source, 'live');
+  assert.equal(recovered.formattedAmount, '$10');
+
+  // Non-OK status and invalid payload also trigger cooldown
+  const nonOkCache = new Map();
+  let nonOkCalls = 0;
+  const nonOkFetch = async () => {
+    nonOkCalls++;
+    return { ok: false, status: 503, json: async () => ({}) };
+  };
+  const nonOk1 = await fetchLivePricing({ country: 'US', fetchImpl: nonOkFetch, cache: nonOkCache, now: 5000 });
+  const nonOk2 = await fetchLivePricing({ country: 'DE', fetchImpl: nonOkFetch, cache: nonOkCache, now: 6000 });
+  assert.equal(nonOk1.source, 'fallback');
+  assert.equal(nonOk2.source, 'fallback');
+  assert.equal(nonOkCalls, 1);
+
+  const invalidCache = new Map();
+  let invalidCalls = 0;
+  const invalidFetch = async () => {
+    invalidCalls++;
+    return { ok: true, json: async () => ({ plans: [] }) };
+  };
+  const invalid1 = await fetchLivePricing({ country: 'US', fetchImpl: invalidFetch, cache: invalidCache, now: 5000 });
+  const invalid2 = await fetchLivePricing({ country: 'DE', fetchImpl: invalidFetch, cache: invalidCache, now: 6000 });
+  assert.equal(invalid1.source, 'fallback');
+  assert.equal(invalid2.source, 'fallback');
+  assert.equal(invalidCalls, 1);
+}
+
+// 9. Stale-while-revalidate serves stale live plans immediately and refreshes via waitUntil
+{
+  const cache = new Map();
+  const UPDATED_PLANS = [
+    { key: 'ngn', amount: 600000, currency: 'NGN', interval: 'monthly', label: 'Monthly' },
+    { key: 'usd10', amount: 1200, currency: 'USD', interval: 'monthly', label: 'Monthly' },
+    { key: 'usd11', amount: 1300, currency: 'USD', interval: 'monthly', label: 'Monthly' }
+  ];
+  let calls = 0;
+  let releaseRefresh;
+  const swrFetch = async () => {
+    calls++;
+    if (calls === 1) {
+      return { ok: true, json: async () => ({ region: 'ngn', plans: LIVE_PLANS }) };
+    }
+    return new Promise((resolve) => {
+      releaseRefresh = () => resolve({
+        ok: true,
+        json: async () => ({ region: 'ngn', plans: UPDATED_PLANS })
+      });
+    });
+  };
+
+  // Seed cache at t = 1000
+  const initial = await fetchLivePricing({ country: 'US', fetchImpl: swrFetch, cache, now: 1000 });
+  assert.equal(initial.source, 'live');
+  assert.equal(initial.formattedAmount, '$10');
+  assert.equal(calls, 1);
+
+  // After TTL expires, handlePricingRequest uses context.waitUntil without blocking
+  const backgroundTasks = [];
+  const makeContext = (country) => ({
+    request: { cf: { country } },
+    env: { BILLING_API_BASE_URL: 'https://account.emberstage.live' },
+    waitUntil(promise) {
+      assert.equal(this.env.BILLING_API_BASE_URL, 'https://account.emberstage.live', 'waitUntil must keep context binding');
+      backgroundTasks.push(promise);
+    },
+    next: async () => new Response(enPricingHtml, {
+      status: 200,
+      headers: { 'content-type': 'text/html; charset=utf-8' }
+    })
+  });
+
+  const staleNow = 1000 + CACHE_TTL_MS + 1;
+  const [staleResp1, staleResp2] = await Promise.all([
+    handlePricingRequest(makeContext('US'), { cache, fetchImpl: swrFetch, now: staleNow }),
+    handlePricingRequest(makeContext('DE'), { cache, fetchImpl: swrFetch, now: staleNow })
+  ]);
+  assert.equal(calls, 2, 'Concurrent stale requests must coalesce into one background refresh');
+  assert(backgroundTasks.length >= 1, 'Background refresh must be registered with waitUntil');
+  assert.equal(staleResp1.headers.get('vary'), 'CF-IPCountry');
+  assert.equal(staleResp1.headers.get('x-emberstage-pricing-source'), 'live');
+  const staleHtml1 = await staleResp1.text();
+  const staleHtml2 = await staleResp2.text();
+  assert.match(staleHtml1, /<span data-pricing-amount>\$10<\/span>/);
+  assert.match(staleHtml2, /<span data-pricing-amount>\$11<\/span>/);
+  assert(!/<script\b|<form\b/i.test(staleHtml1));
+
+  // Complete background refresh and verify subsequent requests see updated prices
+  releaseRefresh();
+  await Promise.all(backgroundTasks);
+
+  const refreshedUs = await fetchLivePricing({ country: 'US', fetchImpl: swrFetch, cache, now: staleNow + 500 });
+  assert.equal(calls, 2, 'Refreshed cache entry must be served without another fetch');
+  assert.equal(refreshedUs.source, 'live');
+  assert.equal(refreshedUs.formattedAmount, '$12');
+
+  // If a subsequent background refresh fails, stale cached plans are served during cooldown without retrying
+  let failCalls = 0;
+  const failingRefresh = async () => {
+    failCalls++;
+    throw new Error('upstream down');
+  };
+  const failTasks = [];
+  const expiredAgain = staleNow + CACHE_TTL_MS + 1;
+  const staleDuringFail = await fetchLivePricing({
+    country: 'US',
+    fetchImpl: failingRefresh,
+    cache,
+    now: expiredAgain,
+    waitUntil: (p) => failTasks.push(p)
+  });
+  assert.equal(staleDuringFail.source, 'live');
+  assert.equal(staleDuringFail.formattedAmount, '$12');
+  await Promise.all(failTasks);
+  assert.equal(failCalls, 1);
+
+  const stillInCooldown = await fetchLivePricing({
+    country: 'DE',
+    fetchImpl: failingRefresh,
+    cache,
+    now: expiredAgain + 1000,
+    waitUntil: (p) => failTasks.push(p)
+  });
+  assert.equal(stillInCooldown.source, 'live');
+  assert.equal(stillInCooldown.formattedAmount, '$13');
+  assert.equal(failCalls, 1, 'Stale entry in failure cooldown must not trigger another upstream fetch');
+}
+
+console.log('PASS: edge pricing resolver, short-TTL caching, coalescing, failure cooldown, SWR, PLAN_REGISTRY fallback, complete-plan validation, and script-free HTML injection.');

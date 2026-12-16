@@ -4,6 +4,7 @@
 
 export const DEFAULT_BILLING_API_BASE = 'https://account.emberstage.live';
 export const CACHE_TTL_MS = 300_000;
+export const FAILURE_COOLDOWN_MS = 30_000;
 export const FETCH_TIMEOUT_MS = 3_000;
 
 export const FALLBACK_PLANS = Object.freeze([
@@ -42,6 +43,73 @@ const EXPECTED_CURRENCY = Object.freeze(
 );
 
 const defaultCache = new Map();
+const inflightByCache = new WeakMap();
+
+function getInflightMap(cache) {
+  let inflight = inflightByCache.get(cache);
+  if (!inflight) {
+    inflight = new Map();
+    inflightByCache.set(cache, inflight);
+  }
+  return inflight;
+}
+
+function recordFailureCooldown(cache, endpoint, now, failureCooldownMs) {
+  const prev = cache.get(endpoint);
+  cache.set(endpoint, {
+    plans: prev?.plans || null,
+    apiRegion: prev?.apiRegion || null,
+    expiresAt: prev?.expiresAt || 0,
+    retryAfter: now + failureCooldownMs
+  });
+}
+
+function refreshPricing({ endpoint, fetchImpl, cache, cacheTtlMs, failureCooldownMs, now }) {
+  const inflight = getInflightMap(cache);
+  const existing = inflight.get(endpoint);
+  if (existing) return existing;
+
+  const promise = (async () => {
+    try {
+      const response = await fetchImpl(endpoint, {
+        headers: { Accept: 'application/json' },
+        cf: { cacheTtl: Math.floor(cacheTtlMs / 1000), cacheEverything: true },
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS)
+      });
+      if (response.ok) {
+        const payload = await response.json();
+        const parsedPlans = normalizePlans(payload?.plans);
+        if (parsedPlans) {
+          const apiRegion = typeof payload.region === 'string' && REGION_LABELS[payload.region]
+            ? payload.region
+            : null;
+          cache.set(endpoint, {
+            plans: parsedPlans,
+            apiRegion,
+            expiresAt: now + cacheTtlMs,
+            retryAfter: 0
+          });
+          return { plans: parsedPlans, apiRegion, source: 'live' };
+        }
+      }
+    } catch {
+      // Fall back cleanly to static PLAN_REGISTRY defaults.
+    }
+    recordFailureCooldown(cache, endpoint, now, failureCooldownMs);
+    const prev = cache.get(endpoint);
+    if (prev?.plans) {
+      return { plans: prev.plans, apiRegion: prev.apiRegion, source: 'live' };
+    }
+    return { plans: null, apiRegion: null, source: 'fallback' };
+  })().finally(() => {
+    if (inflight.get(endpoint) === promise) {
+      inflight.delete(endpoint);
+    }
+  });
+
+  inflight.set(endpoint, promise);
+  return promise;
+}
 
 export function tierForCountry(country) {
   const code = typeof country === 'string' ? country.trim().toUpperCase() : '';
@@ -111,7 +179,9 @@ export async function fetchLivePricing({
   fetchImpl = globalThis.fetch,
   now = Date.now(),
   cache = defaultCache,
-  cacheTtlMs = CACHE_TTL_MS
+  cacheTtlMs = CACHE_TTL_MS,
+  failureCooldownMs = FAILURE_COOLDOWN_MS,
+  waitUntil
 } = {}) {
   const endpoint = `${String(billingApiBase).replace(/\/+$/, '')}/api/billing/plan`;
   const cached = cache.get(endpoint);
@@ -119,30 +189,28 @@ export async function fetchLivePricing({
   let apiRegion = null;
   let source = 'fallback';
 
-  if (cached && cached.expiresAt > now) {
+  if (cached?.plans && cached.expiresAt > now) {
     plans = cached.plans;
     apiRegion = cached.apiRegion;
     source = 'live';
-  } else if (typeof fetchImpl === 'function') {
-    try {
-      const response = await fetchImpl(endpoint, {
-        headers: { Accept: 'application/json' },
-        cf: { cacheTtl: Math.floor(cacheTtlMs / 1000), cacheEverything: true },
-        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS)
-      });
-      if (response.ok) {
-        const payload = await response.json();
-        const parsedPlans = normalizePlans(payload?.plans);
-        if (parsedPlans) {
-          plans = parsedPlans;
-          apiRegion = typeof payload.region === 'string' && REGION_LABELS[payload.region] ? payload.region : null;
-          source = 'live';
-          cache.set(endpoint, { plans, apiRegion, expiresAt: now + cacheTtlMs });
-        }
-      }
-    } catch {
-      // Fall back cleanly to static PLAN_REGISTRY defaults.
+  } else if (cached?.plans && typeof waitUntil === 'function') {
+    plans = cached.plans;
+    apiRegion = cached.apiRegion;
+    source = 'live';
+    if (typeof fetchImpl === 'function' && !(cached.retryAfter > now)) {
+      waitUntil(refreshPricing({ endpoint, fetchImpl, cache, cacheTtlMs, failureCooldownMs, now }));
     }
+  } else if (cached && cached.retryAfter > now) {
+    if (cached.plans) {
+      plans = cached.plans;
+      apiRegion = cached.apiRegion;
+      source = 'live';
+    }
+  } else if (typeof fetchImpl === 'function') {
+    const result = await refreshPricing({ endpoint, fetchImpl, cache, cacheTtlMs, failureCooldownMs, now });
+    plans = result.plans;
+    apiRegion = result.apiRegion;
+    source = result.source;
   }
 
   const effectivePlans = plans || FALLBACK_PLANS;
@@ -203,12 +271,16 @@ export async function handlePricingRequest(context, options = {}) {
 
   const country = context.request?.cf?.country || null;
   const billingApiBase = context.env?.BILLING_API_BASE_URL || DEFAULT_BILLING_API_BASE;
+  const waitUntil = typeof options.waitUntil === 'function'
+    ? options.waitUntil
+    : (typeof context.waitUntil === 'function' ? context.waitUntil.bind(context) : undefined);
   const pricing = await fetchLivePricing({
     billingApiBase,
     country,
     fetchImpl: options.fetchImpl || globalThis.fetch,
     cache: options.cache || defaultCache,
-    now: options.now
+    now: options.now,
+    waitUntil
   });
 
   const html = await response.text();
