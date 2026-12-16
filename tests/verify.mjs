@@ -114,6 +114,20 @@ for(const spec of localePageSpecs){
   }
  }
 }
+// Canonical privacy policy disclosure checks (must match runtime behavior in emberstage/server/src).
+const privacyHtml=read('privacy.html');
+assert(!/basic request timing/i.test(privacyHtml),'public/privacy.html must not claim basic request timing');
+assert(!/(?<!not\s)collects?\s+browser performance tracing/i.test(privacyHtml),'public/privacy.html must not claim browser performance tracing is collected');
+assert.match(privacyHtml,/does not collect browser performance tracing/i,'public/privacy.html must state browser performance tracing is not collected');
+assert.match(privacyHtml,/other open tabs/i,'public/privacy.html must disclose cross-tab diagnostics shutdown');
+assert.match(privacyHtml,/signing out, or signing in with a different account/i,'public/privacy.html must disclose account-scoped diagnostics reset');
+assert.match(privacyHtml,/24 hours[\s\S]*30 days[\s\S]*90 days/,'public/privacy.html must publish 24-hour, 30-day, and 90-day retention windows');
+assert.match(privacyHtml,/Workspace → Account data and privacy/,'public/privacy.html must document self-service privacy controls');
+const staleTimingClaim=/basic request timing|توقيت الطلبات الأساسي|grundlegende Anfragezeiten|tiempos básicos de solicitud|temps de requête de base|lokacin buƙata na asali|oge arịrịọ bụ isi|tempos básicos de solicitação|àkókò ìbéèrè ìpìlẹ̀/i;
+for(const lang of localeLangs){
+ const localizedPrivacy=read(`${lang}/privacy.html`);
+ assert(!staleTimingClaim.test(localizedPrivacy),`${lang}/privacy.html must not claim basic request timing`);
+}
 // First-visit redirect lives only in the index film code and is beta-gated.
 assert.match(filmSource,/BETA_LOCALES/);
 assert.match(filmSource,/es_lang=/);
