@@ -30,6 +30,8 @@ for (const page of ['privacy', 'terms', 'pricing', 'downloads', 'docs/index', 'd
 assert(!files.some(file => /\.ttf$/i.test(file)), 'Uncompressed .ttf fonts must not ship in assets.json');
 assert(!files.some(file => /(^|\/)(?:\.env|\.git|\.wrangler|_worker\.js|_redirects|_headers)/.test(file)), 'Unexpected executable, configuration or private asset');
 const html = readFileSync('public/index.html', 'utf8'), css = readFileSync('public/film.css', 'utf8');
+assert.match(html, /<body><a class="skip-link" href="#main">.*?<\/nav>.*?<\/header>\s*<div class="story-options" id="main" tabindex="-1">/s,
+  'Skip link must land on focusable story controls after site navigation');
 const header = html.match(/<header class="header">(.*?)<\/header>/s)[1];
 assert.match(header, /<span>Emberstage<\/span>/);
 assert.match(header, /src="emberstage-mark.svg"/);
@@ -46,7 +48,7 @@ assert.match(css, /#film \.site-navigation a\[href="\/pricing"\]\{min-width:56px
 assert.match(css, /min-width:152px;min-height:44px;max-width:100%/);
 assert(!/#film\b[^{}]*\.brand span\{[^}]*clip-path/.test(css), 'Full mobile wordmark survives later short-phone macros');
 assert.match(css, /#film\[data-opening="false"\]:is\(\[data-focus="audio"\],\[data-focus="health"\]\) \.caption\{bottom:60px!important\}/);
-assert.match(css, /\.caption h1\{font-size:22px;line-height:1\.08;margin-bottom:6px\}/);
+assert.match(css, /\.caption h2\{font-size:22px;line-height:1\.08;margin-bottom:6px\}/);
 assert.match(css, /\.caption>p:last-child\{font-size:13px;line-height:1\.4\}/);
 assert.match(css, /\.disclosure\{bottom:2px\}/);
 console.log('Complete asset inventory, legal/availability links and approved mobile navigation structure checks passed (source only, not rendered geometry).');

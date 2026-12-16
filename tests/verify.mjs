@@ -34,7 +34,7 @@ assert.match(css,/font:600 76px\/78px "IBM Plex Sans"/);
 assert.match(html,/<\/main><\/div><footer class="site-footer"/,'Only legitimate footer follows film');
 assert.match(html,/href="\/pricing"/);assert.match(html,/href="\/downloads"/);assert.match(html,/href="\/docs"/);
 const pricing=read('pricing.html');assert(!/<script\b|<form\b|releases\/download|checkout\//i.test(pricing));
-assert.match(pricing,/href="film\.css\?v=20261215-woff2"/,'Availability page cache reference updated for WOFF2');
+assert.match(pricing,/href="film\.css\?v=20261216-woff2-skip"/,'Availability page cache reference updated for WOFF2');
 assert.match(pricing,/₦5,000/);assert.match(pricing,/\$10/);assert.match(pricing,/\$11/);
 assert(!/₦3,000|Paid checkout is not available yet\./i.test(pricing),'Pricing page must not ship stale ₦3,000 or unavailable checkout copy');
 // Downloads (approved Stitch 07a86c84ce8c46568626cafd48e425d6): Desk for Windows
@@ -125,7 +125,7 @@ resources.push(...[...css.matchAll(/url\("([^"#]+)"\)/g)].map(m=>m[1]),...[...fi
 for(const name of new Set(resources))assert(fs.existsSync(path.join(base,name.split('?')[0])),`Missing local asset ${name}`);
 assert(html.includes('film.js?v=20261216-film-lifecycle'),'Changed film script cache suffix');
 assert(!html.includes('film.js?v=20261204-mobile-story-navigation'),'Stale film script cache suffix must not ship');
-assert(html.includes('film.css?v=20261215-woff2'),'Updated film.css cache suffix for WOFF2');
+assert(html.includes('film.css?v=20261216-woff2-skip'),'Updated film.css cache suffix for WOFF2');
 assert(html.includes('film-clock.js?v=20261203-whole-service'),'Unchanged clock cache suffix');
 for(const sheet of [path.join(base,'film.css'),path.join(base,'docs.css'),path.join(base,'legal.css'),path.resolve(base,'../store-site/styles.css')]){
  const text=fs.readFileSync(sheet,'utf8');
@@ -156,7 +156,11 @@ clock.seek(10,n);assert.equal(clock.scroll(100000,n),12);clock.scroll(-100000,n)
 clock.seek(44.99,n);clock.tick(n+=500);clock.tick(n+=50);assert.equal(clock.time,45);clock.tick(n+=60000);assert.equal(clock.time,45);
 
 function mockContains(owner,element){
- return element===owner||(owner.id==='film'&&element&&!['outside','footer-download'].includes(element.id))||(owner.id==='opening-intro'&&element?.id==='opening-download')||(['caption','feature-navigation'].includes(owner.id)&&element&&['previous','next'].includes(element.id));
+ if(element===owner)return true;
+ if(!element)return false;
+ if(owner.id==='film')return !['outside','footer-download'].includes(element.id);
+ if(owner.id==='opening-intro')return element.id==='opening-download';
+ return ['caption','feature-navigation'].includes(owner.id)&&['previous','next'].includes(element.id);
 }
 function harness(source,{reduced=false,hash='',width=1440,height=900}={}){
  let now=0,raf=null,io=null;const events={},docEvents={},nodes={};
