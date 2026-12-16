@@ -29,6 +29,10 @@
   <main id="main" class="destination-content pricing-page" tabindex="-1">
     <p class="eyebrow">Watsawa da aka sarrafa</p>
     <h1>Farashi</h1>
+    <nav class="billing-switcher" aria-label="Zagayowar biyan kuɗi" data-pricing-switcher>
+      <a class="billing-switcher-link is-active" href="?interval=monthly" aria-current="page" data-pricing-interval="monthly">Kowane wata</a>
+      <a class="billing-switcher-link" href="?interval=annually" data-pricing-interval="annually">Shekara-shekara · Ajiye 17%</a>
+    </nav>
     <div class="pricing-grid">
       <section class="pricing-card" aria-labelledby="starter-plan-name">
         <h2 id="starter-plan-name">Starter Free</h2>
@@ -38,26 +42,89 @@
           <li>Na'ura 1</li>
           <li>Wurin zuwa 1</li>
           <li>Watsawa mai rai 1 (iyakar minti 30)</li>
+          <li>Minti 30 / wata rubuta magana</li>
         </ul>
-        <div class="destination-actions"><a href="https://account.emberstage.live/app">Fara kyauta</a></div>
+        <div class="destination-actions"><a href="https://account.emberstage.live/app?plan=free&amp;lang=ha" data-pricing-cta="free">Fara kyauta</a></div>
       </section>
       <section class="pricing-card pricing-card-pro" aria-labelledby="plan-name">
         <h2 id="plan-name">Emberstage Pro</h2>
-        <p class="plan-price"><span data-pricing-amount>₦5,000</span> <span>/ wata</span></p>
+        <div class="plan-price-block">
+          <p class="plan-price"><span data-pricing-amount>₦5,000</span> <span data-pricing-period="monthly">/ wata</span><span data-pricing-period="annually" hidden>/ shekara</span></p>
+          <p class="plan-price-sub" data-pricing-sub-wrap hidden><span data-pricing-monthly-equiv>₦4,167</span> <span>/ wata ana biya shekara-shekara</span></p>
+        </div>
         <p class="plan-trial">Ya haɗa da gwajin Pro kyauta na kwana 14 don sababbin wuraren aiki — ba a buƙatar katin bashi.</p>
         <ul class="plan-regional-rates" data-pricing-rates>
-          <li>Najeriya: ₦5,000 / wata</li>
-          <li>Amurka: $10 / wata</li>
-          <li>Turai: $11 / wata</li>
+          <li><span>Najeriya</span>: <span data-pricing-rate="ngn">₦5,000</span> <span data-pricing-period="monthly">/ wata</span><span data-pricing-period="annually" hidden>/ shekara</span></li>
+          <li><span>Amurka</span>: <span data-pricing-rate="usd10">$10</span> <span data-pricing-period="monthly">/ wata</span><span data-pricing-period="annually" hidden>/ shekara</span></li>
+          <li><span>Turai</span>: <span data-pricing-rate="usd11">$11</span> <span data-pricing-period="monthly">/ wata</span><span data-pricing-period="annually" hidden>/ shekara</span></li>
         </ul>
         <ul class="plan-limits">
           <li>Na'urori 3</li>
           <li>Wuraren zuwa 3</li>
-          <li>Watsawa mai rai 1</li>
+          <li>Watsawa mai rai 1 (ba iyaka)</li>
+          <li>Awa 15 / wata rubuta magana</li>
         </ul>
-        <div class="destination-actions"><a class="cta-pro" href="https://account.emberstage.live/app">Buɗe asusu</a></div>
+        <div class="destination-actions"><a class="cta-pro" href="https://account.emberstage.live/app?plan=pro&amp;interval=monthly&amp;lang=ha" data-pricing-cta="pro">Fara gwajin Pro na kwana 14</a></div>
       </section>
     </div>
+    <section class="pricing-compare" aria-labelledby="compare-plans-heading">
+      <h2 id="compare-plans-heading" class="pricing-section-heading">Kwatanta shirye-shirye</h2>
+      <div class="pricing-table-wrap">
+        <table class="pricing-table">
+          <thead>
+            <tr>
+              <th scope="col">Siffa</th>
+              <th scope="col">Starter Free</th>
+              <th scope="col" class="pricing-col-pro">Emberstage Pro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Na'urori</th>
+              <td>1</td>
+              <td class="pricing-val-pro">3</td>
+            </tr>
+            <tr>
+              <th scope="row">Wuraren zuwa</th>
+              <td>1</td>
+              <td class="pricing-val-pro">3</td>
+            </tr>
+            <tr>
+              <th scope="row">Tsawon watsawa</th>
+              <td>Iyakar minti 30</td>
+              <td class="pricing-val-pro">Ba iyaka</td>
+            </tr>
+            <tr>
+              <th scope="row">Rubuta magana na wata-wata</th>
+              <td>Minti 30 / wata</td>
+              <td class="pricing-val-pro">Awa 15 / wata</td>
+            </tr>
+            <tr>
+              <th scope="row">Gwajin Pro na kwana 14</th>
+              <td class="pricing-val-muted">—</td>
+              <td class="pricing-val-pro">Ya haɗa</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="pricing-faq" aria-labelledby="billing-faq-heading">
+      <h2 id="billing-faq-heading" class="pricing-section-heading">Tambayoyi kan biyan kuɗi</h2>
+      <div class="pricing-faq-list">
+        <details class="pricing-faq-item">
+          <summary>Yaya gwajin Pro na kwana 14 ke aiki?</summary>
+          <p>Sababbin wuraren aiki suna samun kwana 14 na cikakken damar Emberstage Pro ba tare da katin bashi ba. Tabbatar da imel ɗin mai wurin aiki don fara watsawa yayin gwajin; bayan kwana 14 za ka iya yin rajista ko ci gaba da Starter Free.</p>
+        </details>
+        <details class="pricing-faq-item">
+          <summary>Ta yaya ake zaɓar farashin yankina?</summary>
+          <p>Farashin yanki yana dacewa da ƙasar biyan kuɗin wurin aikinka domin ka ga farashin yankinka, kuma mai wurin aiki na iya sabunta yankin biyan kuɗi a kowane lokaci a cikin Account Portal.</p>
+        </details>
+        <details class="pricing-faq-item">
+          <summary>Zan iya sokewa a kowane lokaci?</summary>
+          <p>Eh. Za ka iya soke rajistarka a kowane lokaci daga saitunan biyan kuɗi na wurin aikinka, kuma za ka ci gaba da samun damar Pro har ƙarshen lokacin biyan kuɗi na yanzu.</p>
+        </details>
+      </div>
+    </section>
     <p class="pricing-note">Waɗannan shirye-shiryen na hidimar watsawa da aka sarrafa ne, ba siyarwar Desk ko lasisi ba. Ana saita yankin biyan kuɗi a cikin Account Portal.</p>
   </main>
   <footer class="site-footer" aria-label="Haɗin Emberstage"><a href="/ha/privacy">Sirri</a><a href="/ha/terms">Sharuɗɗa</a><nav class="locale-switcher" aria-label="Language"><a hreflang="en" href="/pricing">English</a><a hreflang="es" href="/es/pricing">Español</a><a hreflang="fr" href="/fr/pricing">Français</a><a hreflang="pt" href="/pt/pricing">Português</a><a hreflang="de" href="/de/pricing">Deutsch</a><a hreflang="ar" href="/ar/pricing">العربية</a><a hreflang="ha" href="/ha/pricing">Hausa</a><a hreflang="ig" href="/ig/pricing">Igbo</a><a hreflang="yo" href="/yo/pricing">Yorùbá</a></nav></footer>

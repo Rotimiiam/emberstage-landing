@@ -29,6 +29,10 @@
   <main id="main" class="destination-content pricing-page" tabindex="-1">
     <p class="eyebrow" data-i18n="eyebrow">Managed streaming</p>
     <h1 data-i18n="heading">Pricing</h1>
+    <nav class="billing-switcher" aria-label="Billing cycle" data-i18n-aria-label="switcher.ariaLabel" data-pricing-switcher>
+      <a class="billing-switcher-link is-active" href="?interval=monthly" aria-current="page" data-pricing-interval="monthly" data-i18n="switcher.monthly">Monthly</a>
+      <a class="billing-switcher-link" href="?interval=annually" data-pricing-interval="annually" data-i18n="switcher.annual">Annual · Save 17%</a>
+    </nav>
     <div class="pricing-grid">
       <section class="pricing-card" aria-labelledby="starter-plan-name">
         <h2 id="starter-plan-name" data-i18n="free.name">Starter Free</h2>
@@ -38,26 +42,89 @@
           <li data-i18n="free.limitDevices">1 device</li>
           <li data-i18n="free.limitDestinations">1 destination</li>
           <li data-i18n="free.limitBroadcast">1 active broadcast (30-min cap)</li>
+          <li data-i18n="free.limitSpeech">30 min / mo speech transcription</li>
         </ul>
-        <div class="destination-actions"><a href="https://account.emberstage.live/app" data-i18n="free.cta">Start free</a></div>
+        <div class="destination-actions"><a href="https://account.emberstage.live/app?plan=free" data-pricing-cta="free" data-i18n="free.cta">Start free</a></div>
       </section>
       <section class="pricing-card pricing-card-pro" aria-labelledby="plan-name">
         <h2 id="plan-name" data-i18n="plan.name">Emberstage Pro</h2>
-        <p class="plan-price"><span data-pricing-amount>₦5,000</span> <span data-i18n="plan.pricePeriod">/ month</span></p>
+        <div class="plan-price-block">
+          <p class="plan-price"><span data-pricing-amount>₦5,000</span> <span data-pricing-period="monthly" data-i18n="plan.pricePeriod">/ month</span><span data-pricing-period="annually" data-i18n="plan.pricePeriodAnnual" hidden>/ year</span></p>
+          <p class="plan-price-sub" data-pricing-sub-wrap hidden><span data-pricing-monthly-equiv>₦4,167</span> <span data-i18n="plan.billedAnnually">/ mo billed annually</span></p>
+        </div>
         <p class="plan-trial" data-i18n="plan.trial">Includes a 14-day free Pro trial for new workspaces — no credit card required.</p>
         <ul class="plan-regional-rates" data-pricing-rates>
-          <li data-i18n="plan.rateNigeria">Nigeria: ₦5,000 / month</li>
-          <li data-i18n="plan.rateAmericas">Americas: $10 / month</li>
-          <li data-i18n="plan.rateEurope">Europe: $11 / month</li>
+          <li><span data-i18n="plan.regionNigeria">Nigeria</span>: <span data-pricing-rate="ngn">₦5,000</span> <span data-pricing-period="monthly" data-i18n="plan.pricePeriod">/ month</span><span data-pricing-period="annually" data-i18n="plan.pricePeriodAnnual" hidden>/ year</span></li>
+          <li><span data-i18n="plan.regionAmericas">Americas</span>: <span data-pricing-rate="usd10">$10</span> <span data-pricing-period="monthly" data-i18n="plan.pricePeriod">/ month</span><span data-pricing-period="annually" data-i18n="plan.pricePeriodAnnual" hidden>/ year</span></li>
+          <li><span data-i18n="plan.regionEurope">Europe</span>: <span data-pricing-rate="usd11">$11</span> <span data-pricing-period="monthly" data-i18n="plan.pricePeriod">/ month</span><span data-pricing-period="annually" data-i18n="plan.pricePeriodAnnual" hidden>/ year</span></li>
         </ul>
         <ul class="plan-limits">
           <li data-i18n="plan.limitDevices">3 devices</li>
           <li data-i18n="plan.limitDestinations">3 destinations</li>
-          <li data-i18n="plan.limitBroadcast">1 active broadcast</li>
+          <li data-i18n="plan.limitBroadcast">1 active broadcast (unlimited)</li>
+          <li data-i18n="plan.limitSpeech">15 hr / mo speech transcription</li>
         </ul>
-        <div class="destination-actions"><a class="cta-pro" href="https://account.emberstage.live/app" data-i18n="plan.cta">Open account</a></div>
+        <div class="destination-actions"><a class="cta-pro" href="https://account.emberstage.live/app?plan=pro&amp;interval=monthly" data-pricing-cta="pro" data-i18n="plan.cta">Start 14-day Pro trial</a></div>
       </section>
     </div>
+    <section class="pricing-compare" aria-labelledby="compare-plans-heading">
+      <h2 id="compare-plans-heading" class="pricing-section-heading" data-i18n="compare.heading">Compare plans</h2>
+      <div class="pricing-table-wrap">
+        <table class="pricing-table">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="compare.colFeature">Feature</th>
+              <th scope="col" data-i18n="free.name">Starter Free</th>
+              <th scope="col" class="pricing-col-pro" data-i18n="plan.name">Emberstage Pro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" data-i18n="compare.rowDevices">Devices</th>
+              <td>1</td>
+              <td class="pricing-val-pro">3</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="compare.rowDestinations">Destinations</th>
+              <td>1</td>
+              <td class="pricing-val-pro">3</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="compare.rowDuration">Broadcast duration</th>
+              <td data-i18n="compare.freeDuration">30-min cap</td>
+              <td class="pricing-val-pro" data-i18n="compare.proDuration">Unlimited</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="compare.rowSpeech">Monthly speech transcription</th>
+              <td data-i18n="compare.freeSpeech">30 min / mo</td>
+              <td class="pricing-val-pro" data-i18n="compare.proSpeech">15 hr / mo</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="compare.rowTrial">14-day Pro trial</th>
+              <td class="pricing-val-muted">—</td>
+              <td class="pricing-val-pro" data-i18n="compare.proTrial">Included</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="pricing-faq" aria-labelledby="billing-faq-heading">
+      <h2 id="billing-faq-heading" class="pricing-section-heading" data-i18n="faq.heading">Billing FAQ</h2>
+      <div class="pricing-faq-list">
+        <details class="pricing-faq-item">
+          <summary data-i18n="faq.q1">How does the 14-day Pro trial work?</summary>
+          <p data-i18n="faq.a1">New workspaces receive 14 days of full Emberstage Pro access with no credit card required. Verify the workspace owner email to start streaming during the trial; after 14 days you can subscribe or continue on Starter Free.</p>
+        </details>
+        <details class="pricing-faq-item">
+          <summary data-i18n="faq.q2">How is my regional price chosen?</summary>
+          <p data-i18n="faq.a2">Regional pricing is matched to your workspace billing country so you see the rate for your region, and the workspace owner can update the billing region anytime in the Account Portal.</p>
+        </details>
+        <details class="pricing-faq-item">
+          <summary data-i18n="faq.q3">Can I cancel anytime?</summary>
+          <p data-i18n="faq.a3">Yes. You can cancel your subscription at any time from your workspace billing settings, and you retain Pro access until the end of your current billing period.</p>
+        </details>
+      </div>
+    </section>
     <p class="pricing-note" data-i18n="plan.note">These plans are for the managed streaming service, not a Desk purchase or license. Regional billing is set in the Account Portal.</p>
   </main>
   <footer class="site-footer" aria-label="Emberstage links" data-i18n-aria-label="footer.ariaLabel"><a href="/privacy" data-i18n="footer.privacy">Privacy</a><a href="/terms" data-i18n="footer.terms">Terms</a><nav class="locale-switcher" aria-label="Language"><a data-locale-switcher hreflang="en" href="/pricing">English</a><a data-locale-switcher hreflang="es" href="/es/pricing">Español</a><a data-locale-switcher hreflang="fr" href="/fr/pricing">Français</a><a data-locale-switcher hreflang="pt" href="/pt/pricing">Português</a><a data-locale-switcher hreflang="de" href="/de/pricing">Deutsch</a><a data-locale-switcher hreflang="ar" href="/ar/pricing">العربية</a><a data-locale-switcher hreflang="ha" href="/ha/pricing">Hausa</a><a data-locale-switcher hreflang="ig" href="/ig/pricing">Igbo</a><a data-locale-switcher hreflang="yo" href="/yo/pricing">Yorùbá</a></nav></footer>
