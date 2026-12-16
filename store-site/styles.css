@@ -4,19 +4,19 @@
    project 8643902531629831640. No imports from public/. */
 @font-face {
   font-family: "IBM Plex Sans";
-  src: url("fonts/IBMPlexSans.ttf") format("truetype");
+  src: url("fonts/IBMPlexSans.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("fonts/JetBrainsMono-Regular.ttf") format("truetype");
+  src: url("fonts/JetBrainsMono-Regular.woff2") format("woff2");
   font-weight: 400 500;
   font-display: swap;
 }
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("fonts/JetBrainsMono-Bold.ttf") format("truetype");
+  src: url("fonts/JetBrainsMono-Bold.woff2") format("woff2");
   font-weight: 600 800;
   font-display: swap;
 }

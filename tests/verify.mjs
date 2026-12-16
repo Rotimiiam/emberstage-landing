@@ -34,9 +34,9 @@ assert.match(css,/font:600 76px\/78px "IBM Plex Sans"/);
 assert.match(html,/<\/main><\/div><footer class="site-footer"/,'Only legitimate footer follows film');
 assert.match(html,/href="\/pricing"/);assert.match(html,/href="\/downloads"/);assert.match(html,/href="\/docs"/);
 const pricing=read('pricing.html');assert(!/<script\b|<form\b|releases\/download|checkout\//i.test(pricing));
+assert.match(pricing,/href="film\.css\?v=20261215-woff2"/,'Availability page cache reference updated for WOFF2');
 assert.match(pricing,/₦5,000/);assert.match(pricing,/\$10/);assert.match(pricing,/\$11/);
 assert(!/₦3,000|Paid checkout is not available yet\./i.test(pricing),'Pricing page must not ship stale ₦3,000 or unavailable checkout copy');
-assert.match(pricing,/href="film\.css\?v=20261203-nav"/,'Availability page cache reference unchanged');
 // Downloads (approved Stitch 07a86c84ce8c46568626cafd48e425d6): Desk for Windows
 // v0.2.0 is published via GitHub Releases on this repo; macOS/Linux Desk installers
 // remain unpublished. No checkout/script/form may ship there. The Desk Windows
@@ -50,10 +50,10 @@ assert.match(downloads,/Desk for Windows is available now/);
 const releaseDownloads=['https://github.com/Rotimiiam/emberstage-landing/releases/download/desk-windows-v0.2.0/EmberstageDesk-Windows-0.2.0.zip','https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-Setup.exe','https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-macOS.dmg','https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-Linux.tar.gz'];
 assert.deepEqual([...downloads.matchAll(/href="(https:\/\/github\.com\/[^"]*\/releases\/download\/[^"]*)"/g)].map(match=>match[1]),releaseDownloads,'Only the verified Desk Windows and three OBS plugin release links may appear on Downloads');
 assert.match(downloads,/href="mailto:support@emberstage\.live"/,'Verified support alias must ship on Downloads');
-assert.match(downloads,/href="docs\.css\?v=20261212"/,'Downloads page stylesheet');
+assert.match(downloads,/href="docs\.css\?v=20261215-woff2"/,'Downloads page stylesheet');
 for(const guide of ['docs/index.html','docs/desk-quickstart.html','docs/portal-guide.html']){
  const page=read(guide);assert(!/<script\b|<form\b|support@emberstage\.live/i.test(page),`${guide} must not ship script, form or the unverified support alias`);
- assert.match(page,/href="(?:\.\.\/)?docs\.css\?v=20261212"/,`${guide} stylesheet`);
+ assert.match(page,/href="(?:\.\.\/)?docs\.css\?v=20261215-woff2"/,`${guide} stylesheet`);
 }
 // Localization W1/W2 + RTL wave: generated locale trees (AI-draft beta;
 // ar ships dir="rtl", all other locales dir="ltr"; EN sources carry no dir
@@ -123,8 +123,21 @@ const links=new Set(['/pricing','/downloads','/docs','/privacy','/terms','https:
 const resources=[...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(m=>m[1]).filter(x=>!links.has(x));
 resources.push(...[...css.matchAll(/url\("([^"#]+)"\)/g)].map(m=>m[1]),...[...filmSource.matchAll(/src="([^"]+)"/g)].map(m=>m[1]));
 for(const name of new Set(resources))assert(fs.existsSync(path.join(base,name.split('?')[0])),`Missing local asset ${name}`);
-for(const name of ['film.css','film.js'])assert(html.includes(`${name}?v=20261204-mobile-story-navigation`),'Changed runtime cache suffix');
+assert(html.includes('film.css?v=20261215-woff2'),'Updated film.css cache suffix for WOFF2');
+assert(html.includes('film.js?v=20261204-mobile-story-navigation'),'Unchanged film.js runtime cache suffix');
 assert(html.includes('film-clock.js?v=20261203-whole-service'),'Unchanged clock cache suffix');
+for(const sheet of [path.join(base,'film.css'),path.join(base,'docs.css'),path.join(base,'legal.css'),path.resolve(base,'../store-site/styles.css')]){
+ const text=fs.readFileSync(sheet,'utf8');
+ assert(!/url\([^)]*\.ttf\b/i.test(text),`${path.relative(path.resolve(base,'..'),sheet)} must not reference .ttf font URLs`);
+ for(const match of text.matchAll(/url\("([^"#]+\.woff2)"\)/g)){
+  const resolved=path.resolve(path.dirname(sheet),match[1]);
+  assert(fs.existsSync(resolved),`Missing WOFF2 font ${match[1]} referenced by ${path.basename(sheet)}`);
+ }
+}
+assert.match(css,/@font-face\{font-family:"Material Symbols Outlined";src:url\("MaterialSymbolsOutlined\.woff2"\) format\("woff2"\);font-display:block\}/,'Material Symbols Outlined must load WOFF2 with font-display:block (main behaviour, not swap)');
+for(const page of ['privacy.html','terms.html'])assert.match(read(page),/href="legal\.css\?v=20261215-woff2"/,`${page} legal.css cache reference updated for WOFF2`);
+for(const lang of localeLangs)for(const page of ['privacy.html','terms.html'])assert.match(read(`${lang}/${page}`),/href="\/legal\.css\?v=20261215-woff2"/,`${lang}/${page} legal.css cache reference updated for WOFF2`);
+for(const page of ['index.html','plugin.html'])assert.match(fs.readFileSync(path.resolve(base,'../store-site',page),'utf8'),/href="styles\.css\?v=20261215-woff2"/,`store-site/${page} styles.css cache reference updated for WOFF2`);
 const image=fs.readFileSync(path.join(base,'booth-detail.webp'));
 assert.equal(image.length,558070);assert.equal(createHash('sha256').update(image).digest('hex'),'152fe377b3f2b8b3195d9095f38aa3c4e7e09931016cb3671973c90aa7ecfd0f');
 
