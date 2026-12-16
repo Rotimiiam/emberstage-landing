@@ -107,6 +107,7 @@
         </div>
         <p class="body-copy" style="margin-top:16px;font-size:13px" id="honesty-note">MCP plugins run as programs on your computer with your user permissions. Desk controls what they can do to the desk, and verifies the publisher signature before anything installs.</p>
         <p class="meta-row" id="meta-row">License MIT · Tags timer, gfx, countdown · Desk 0.2.0 and newer</p>
+        <p class="meta-row"><a id="report-plugin-link" href="mailto:support@emberstage.live?subject=DMCA%20or%20Abuse%20Report%3A%20acme.countdown-clock&amp;body=Please%20include%20your%20contact%20information%2C%20the%20copyrighted%20work%20or%20abuse%20details%2C%20and%20information%20to%20locate%20the%20plugin.%20See%20https%3A%2F%2Femberstage.live%2Fterms%23dmca">Report abuse or DMCA</a> · <a href="https://emberstage.live/terms#dmca">DMCA policy</a></p>
       </div>
     </div>
   </section>
@@ -157,6 +158,7 @@
       <a href="#publish">Publish</a>
       <a href="https://emberstage.live/privacy">Privacy</a>
       <a href="https://emberstage.live/terms">Terms</a>
+      <a href="mailto:support@emberstage.live?subject=DMCA%20or%20Abuse%20Report">Report abuse / DMCA</a>
     </nav>
   </div>
 </footer>
@@ -196,6 +198,13 @@
   document.getElementById('package-url').textContent = f.packageUrl;
   document.getElementById('honesty-note').textContent = f.honesty;
   document.getElementById('meta-row').textContent = f.meta;
+  var reportLink = document.getElementById('report-plugin-link');
+  if (reportLink) {
+    reportLink.href = 'mailto:support@emberstage.live?subject=' +
+      encodeURIComponent('DMCA or Abuse Report: ' + id) +
+      '&body=' +
+      encodeURIComponent('Please include your contact information, the copyrighted work or abuse details, and information to locate the plugin. See https://emberstage.live/terms#dmca');
+  }
   var badge = document.getElementById('trust-badge');
   badge.textContent = f.badge;
   badge.className = f.badgeClass;
