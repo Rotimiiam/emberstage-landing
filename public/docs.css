@@ -60,6 +60,7 @@
   --card-high: #1b2026;
   --line: #262b31;
   --line-high: #353a40;
+  --control-border: #78808b;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--ink); color: var(--paper); font: 15px/24px "IBM Plex Sans", "Noto Sans", sans-serif; -webkit-font-smoothing: antialiased; }
@@ -86,7 +87,7 @@ a:focus-visible { outline: 2px solid var(--ember); outline-offset: 4px; }
 .primary-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; }
 .primary-nav a:hover { color: var(--paper); }
 .primary-nav a[aria-current="page"] { color: var(--ember); border-bottom: 2px solid var(--ember); }
-.primary-nav .nav-cta { padding: 0 16px; border: 1px solid var(--line-high); border-radius: 4px; color: var(--paper); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.primary-nav .nav-cta { padding: 0 16px; border: 1px solid var(--control-border); border-radius: 4px; color: var(--paper); font-size: 14px; font-weight: 600; white-space: nowrap; }
 .primary-nav .nav-cta:hover { border-color: var(--paper); color: var(--paper); }
 .primary-nav .nav-cta[aria-current="page"] { border-color: var(--ember); color: var(--ember); }
 
@@ -139,7 +140,7 @@ h1 { font-size: 44px; line-height: 52px; letter-spacing: -.025em; font-weight: 7
 .obs-file { font: 500 14px/20px "JetBrains Mono", "Noto Sans", "Noto Sans Arabic", monospace; color: var(--muted); overflow-wrap: anywhere; }
 .obs-action { display: flex; align-items: center; gap: 24px; margin-inline-start: auto; }
 .obs-version { font: 500 11px/16px "JetBrains Mono", "Noto Sans", "Noto Sans Arabic", monospace; color: var(--muted); }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line-high); border-radius: 4px; color: var(--paper); font-size: 14px; font-weight: 600; text-decoration: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--control-border); border-radius: 4px; color: var(--paper); font-size: 14px; font-weight: 600; text-decoration: none; }
 .btn:hover { border-color: var(--paper); color: var(--paper); }
 .obs-footnote { margin-top: 20px; font-size: 13px; }
 .obs-footnote a { color: var(--muted); }
@@ -209,8 +210,8 @@ h1 { font-size: 44px; line-height: 52px; letter-spacing: -.025em; font-weight: 7
 .back-center a { display: inline-flex; align-items: center; min-height: 44px; font: 500 11px/16px "JetBrains Mono", "Noto Sans", "Noto Sans Arabic", monospace; color: var(--muted); text-decoration: none; }
 .back-center a:hover { color: var(--paper); }
 .pn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.pn-card { display: flex; align-items: center; min-height: 44px; padding: 16px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 4px; font: 500 11px/16px "JetBrains Mono", "Noto Sans", "Noto Sans Arabic", monospace; color: var(--muted); text-decoration: none; }
-.pn-card:hover { border-color: var(--line-high); color: var(--paper); }
+.pn-card { display: flex; align-items: center; min-height: 44px; padding: 16px 24px; background: var(--card); border: 1px solid var(--control-border); border-radius: 4px; font: 500 11px/16px "JetBrains Mono", "Noto Sans", "Noto Sans Arabic", monospace; color: var(--muted); text-decoration: none; }
+.pn-card:hover { border-color: var(--paper); color: var(--paper); }
 .pn-card.next { text-align: end; justify-content: flex-end; }
 
 /* Responsive stacking per the approved Docs screen annotation */
