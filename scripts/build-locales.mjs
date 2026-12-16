@@ -183,7 +183,13 @@ function urlSegments(urlPath, sourceDir) {
 }
 
 function resolveUrl(value, lang, sourceDir) {
-  if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(value)) return value;
+  if (lang && lang !== 'en' && value.startsWith('https://account.emberstage.live/app?')) {
+    if (!/(?:[?&]|&amp;)lang=/.test(value)) {
+      return `${value}&amp;lang=${lang}`;
+    }
+    return value;
+  }
+  if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#|\?)/i.test(value)) return value;
   const {urlPath, suffix} = splitUrlSuffix(value);
   const joined = urlSegments(urlPath, sourceDir).join('/');
   if (!joined) return '/' + suffix;
@@ -205,6 +211,13 @@ function applyCanonical(html, page, lang) {
     .replace(/^([ \t]*)<link rel="canonical"[^>]*>$/m, (line, indent) => line + '\n' + alternates.map(a => indent + a).join('\n'));
 }
 
+function resolveSrcset(value, lang, sourceDir) {
+  return value.split(',').map(candidate =>
+    candidate.replace(/^(\s*)(\S+)([\s\S]*)$/, (_m, lead, url, rest) =>
+      `${lead}${resolveUrl(url, lang, sourceDir)}${rest}`)
+  ).join(',');
+}
+
 // Internal links to generated pages get the locale prefix; relative assets
 // are re-rooted at /. Switcher links (data-locale-switcher) already carry
 // absolute locale paths and are exempt. Absolute/scheme/fragment URLs
@@ -212,7 +225,9 @@ function applyCanonical(html, page, lang) {
 function applyLinkResolution(html, page, lang) {
   return html.replace(/<[^>]+>/g, tag => {
     if (tag.includes('data-locale-switcher')) return tag;
-    return tag.replace(/\b(href|src)="([^"]*)"/gi, (m, attr, value) => `${attr}="${resolveUrl(value, lang, page.sourceDir)}"`);
+    return tag
+      .replace(/\b(href|src)="([^"]*)"/gi, (_m, attr, value) => `${attr}="${resolveUrl(value, lang, page.sourceDir)}"`)
+      .replace(/\bsrcset="([^"]*)"/gi, (_m, value) => `srcset="${resolveSrcset(value, lang, page.sourceDir)}"`);
   });
 }
 
