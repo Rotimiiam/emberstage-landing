@@ -1,18 +1,18 @@
 @font-face {
   font-family: "IBM Plex Sans";
-  src: url("IBMPlexSans.ttf") format("truetype");
+  src: url("IBMPlexSans.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("JetBrainsMono-Regular.ttf") format("truetype");
+  src: url("JetBrainsMono-Regular.woff2") format("woff2");
   font-weight: 400 500;
   font-display: swap;
 }
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("JetBrainsMono-Bold.ttf") format("truetype");
+  src: url("JetBrainsMono-Bold.woff2") format("woff2");
   font-weight: 600 800;
   font-display: swap;
 }
@@ -20,25 +20,25 @@
    glyphs Plex/Mono lack; Noto Sans Arabic covers Arabic script on ar pages. */
 @font-face {
   font-family: "Noto Sans";
-  src: url("NotoSans-Regular.ttf") format("truetype");
+  src: url("NotoSans-Regular.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: "Noto Sans";
-  src: url("NotoSans-Bold.ttf") format("truetype");
+  src: url("NotoSans-Bold.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
 @font-face {
   font-family: "Noto Sans Arabic";
-  src: url("NotoSansArabic-Regular.ttf") format("truetype");
+  src: url("NotoSansArabic-Regular.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: "Noto Sans Arabic";
-  src: url("NotoSansArabic-Bold.ttf") format("truetype");
+  src: url("NotoSansArabic-Bold.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
 }

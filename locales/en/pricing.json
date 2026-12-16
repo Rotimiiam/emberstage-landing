@@ -1,6 +1,6 @@
 {
   "meta.title": "Managed streaming pricing — Emberstage",
-  "meta.description": "Emberstage Pro managed streaming: ₦3,000 per month, 3 devices, 3 destinations and 1 active broadcast. Paid checkout is not available yet.",
+  "meta.description": "Emberstage Pro managed streaming: ₦5,000 (Nigeria), $10 (Americas), or $11 (Europe) per month — 3 devices, 3 destinations and 1 active broadcast. Free setup includes 1 device and 1 destination.",
   "nav.back": "Back to walkthrough",
   "eyebrow": "Managed streaming",
   "heading": "Pricing",
@@ -10,9 +10,10 @@
   "plan.limitDestinations": "3 destinations",
   "plan.limitBroadcast": "1 active broadcast",
   "plan.note": "This plan is for the managed streaming service, not a Desk purchase or license.",
-  "plan.availability": "Paid checkout is not available yet.",
+  "plan.availability": "Start free to pair 1 device and configure 1 destination. Upgrade to Emberstage Pro in your account when you are ready to go live.",
   "plan.cta": "Open account",
   "footer.ariaLabel": "Emberstage links",
   "footer.privacy": "Privacy",
-  "footer.terms": "Terms"
+  "footer.terms": "Terms",
+  "plan.regional": "Regional monthly rates: Nigeria ₦5,000 / month · Americas $10 / month · Europe $11 / month."
 }

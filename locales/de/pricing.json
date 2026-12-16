@@ -1,6 +1,6 @@
 {
   "meta.title": "Preise für verwaltetes Streaming — Emberstage",
-  "meta.description": "Emberstage Pro verwaltetes Streaming: ₦3,000 pro Monat, 3 Geräte, 3 Ziele und 1 aktive Übertragung. Bezahlung ist noch nicht verfügbar.",
+  "meta.description": "Emberstage Pro verwaltetes Streaming: ₦5,000 (Nigeria), $10 (Amerika) oder $11 (Europa) pro Monat — 3 Geräte, 3 Ziele und 1 aktive Übertragung. Kostenlose Einrichtung umfasst 1 Gerät und 1 Ziel.",
   "nav.back": "Zurück zur Vorstellung",
   "eyebrow": "Verwaltetes Streaming",
   "heading": "Preise",
@@ -10,9 +10,10 @@
   "plan.limitDestinations": "3 Ziele",
   "plan.limitBroadcast": "1 aktive Übertragung",
   "plan.note": "Dieser Plan gilt für den verwalteten Streaming-Dienst, nicht für einen Desk-Kauf oder eine Lizenz.",
-  "plan.availability": "Bezahlung ist noch nicht verfügbar.",
+  "plan.availability": "Starten Sie kostenlos, um 1 Gerät zu koppeln und 1 Ziel einzurichten. Wechseln Sie in Ihrem Konto zu Emberstage Pro, wenn Sie live gehen möchten.",
   "plan.cta": "Konto öffnen",
   "footer.ariaLabel": "Emberstage-Links",
   "footer.privacy": "Datenschutz",
-  "footer.terms": "Bedingungen"
+  "footer.terms": "Bedingungen",
+  "plan.regional": "Regionale Monatspreise: Nigeria ₦5,000 / Monat · Amerika $10 / Monat · Europa $11 / Monat."
 }
