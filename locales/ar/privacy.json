@@ -43,5 +43,6 @@
   "footer.ariaLabel": "التذييل",
   "footer.privacy": "الخصوصية",
   "footer.terms": "الشروط",
-  "footer.contact": "تواصل"
+  "footer.contact": "تواصل",
+  "footer.languageAriaLabel": "اللغة"
 }

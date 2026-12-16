@@ -125,5 +125,6 @@
   "footer.docs": "Documentação",
   "footer.downloads": "Downloads",
   "footer.privacy": "Privacidade",
-  "footer.terms": "Termos"
+  "footer.terms": "Termos",
+  "footer.languageAriaLabel": "Idioma"
 }

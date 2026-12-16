@@ -43,5 +43,6 @@
   "footer.ariaLabel": "Pied de page",
   "footer.privacy": "Confidentialité",
   "footer.terms": "Conditions",
-  "footer.contact": "Contact"
+  "footer.contact": "Contact",
+  "footer.languageAriaLabel": "Langue"
 }

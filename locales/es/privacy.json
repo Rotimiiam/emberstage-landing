@@ -43,5 +43,6 @@
   "footer.ariaLabel": "Pie de página",
   "footer.privacy": "Privacidad",
   "footer.terms": "Términos",
-  "footer.contact": "Contacto"
+  "footer.contact": "Contacto",
+  "footer.languageAriaLabel": "Idioma"
 }

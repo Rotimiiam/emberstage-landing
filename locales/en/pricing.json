@@ -51,5 +51,6 @@
   "plan.note": "These plans are for the managed streaming service, not a Desk purchase or license. Regional billing is set in the Account Portal.",
   "footer.ariaLabel": "Emberstage links",
   "footer.privacy": "Privacy",
-  "footer.terms": "Terms"
+  "footer.terms": "Terms",
+  "footer.languageAriaLabel": "Language"
 }
