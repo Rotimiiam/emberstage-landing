@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Preise für verwaltetes Streaming — Emberstage</title>
-  <meta name="description" content="Emberstage Pro verwaltetes Streaming: ₦5,000 (Nigeria), $10 (Amerika) oder $11 (Europa) pro Monat — 3 Geräte, 3 Ziele und 1 aktive Übertragung. Kostenlose Einrichtung umfasst 1 Gerät und 1 Ziel.">
+  <meta name="description" content="Emberstage-Pläne für verwaltetes Streaming: Starter Free (1 Gerät, 1 Ziel, 30-Minuten-Testübertragungen) und Emberstage Pro — 14 Tage kostenlos testen, danach ₦5,000, $10 oder $11 pro Monat je nach Region; 3 Geräte, 3 Ziele, 1 aktive Übertragung.">
   <link rel="canonical" href="https://emberstage.live/de/pricing">
   <link rel="alternate" hreflang="en" href="https://emberstage.live/pricing">
   <link rel="alternate" hreflang="es" href="https://emberstage.live/es/pricing">
@@ -26,18 +26,106 @@
     <div class="brand"><img src="/emberstage-mark.svg" width="28" height="28" alt=""><span>Emberstage</span></div>
     <a class="back-link" href="/">Zurück zur Vorstellung</a>
   </header>
-  <main id="main" class="destination-content" tabindex="-1">
+  <main id="main" class="destination-content pricing-page" tabindex="-1">
     <p class="eyebrow">Verwaltetes Streaming</p>
     <h1>Preise</h1>
-    <section aria-labelledby="plan-name">
-      <h2 id="plan-name">Emberstage Pro</h2>
-      <p class="plan-price">₦5,000 · $10 · $11 <span>/ Monat</span></p>
-      <p>Regionale Monatspreise: Nigeria ₦5,000 / Monat · Amerika $10 / Monat · Europa $11 / Monat.</p>
-      <ul class="plan-limits"><li>3 Geräte</li><li>3 Ziele</li><li>1 aktive Übertragung</li></ul>
-      <p>Dieser Plan gilt für den verwalteten Streaming-Dienst, nicht für einen Desk-Kauf oder eine Lizenz.</p>
-      <p class="availability">Starten Sie kostenlos, um 1 Gerät zu koppeln und 1 Ziel einzurichten. Wechseln Sie in Ihrem Konto zu Emberstage Pro, wenn Sie live gehen möchten.</p>
-      <div class="destination-actions"><a href="https://account.emberstage.live/app">Konto öffnen</a></div>
+    <nav class="billing-switcher" aria-label="Abrechnungszyklus" data-pricing-switcher>
+      <a class="billing-switcher-link is-active" href="?interval=monthly" aria-current="page" data-pricing-interval="monthly">Monatlich</a>
+      <a class="billing-switcher-link" href="?interval=annually" data-pricing-interval="annually">Jährlich · 17 % sparen</a>
+    </nav>
+    <div class="pricing-grid">
+      <section class="pricing-card" aria-labelledby="starter-plan-name">
+        <h2 id="starter-plan-name">Starter Free</h2>
+        <p class="plan-price">Kostenlos</p>
+        <p class="plan-summary">Teste verwaltetes Streaming vollständig, bevor du ein Upgrade wählst.</p>
+        <ul class="plan-limits">
+          <li>1 Gerät</li>
+          <li>1 Ziel</li>
+          <li>1 aktive Übertragung (30-Min.-Limit)</li>
+          <li>30 Min. / Monat Sprachtranskription</li>
+        </ul>
+        <div class="destination-actions"><a href="https://account.emberstage.live/app?plan=free&amp;lang=de" data-pricing-cta="free">Kostenlos starten</a></div>
+      </section>
+      <section class="pricing-card pricing-card-pro" aria-labelledby="plan-name">
+        <h2 id="plan-name">Emberstage Pro</h2>
+        <div class="plan-price-block">
+          <p class="plan-price"><span data-pricing-amount>₦5,000</span> <span data-pricing-period="monthly">/ Monat</span><span data-pricing-period="annually" hidden>/ Jahr</span></p>
+          <p class="plan-price-sub" data-pricing-sub-wrap hidden><span data-pricing-monthly-equiv>₦4,167</span> <span>/ Monat bei jährlicher Abrechnung</span></p>
+        </div>
+        <p class="plan-trial">Enthält eine kostenlose 14-tägige Pro-Testphase für neue Workspaces — keine Kreditkarte erforderlich.</p>
+        <ul class="plan-regional-rates" data-pricing-rates>
+          <li><span>Nigeria</span>: <span data-pricing-rate="ngn">₦5,000</span> <span data-pricing-period="monthly">/ Monat</span><span data-pricing-period="annually" hidden>/ Jahr</span></li>
+          <li><span>Amerika</span>: <span data-pricing-rate="usd10">$10</span> <span data-pricing-period="monthly">/ Monat</span><span data-pricing-period="annually" hidden>/ Jahr</span></li>
+          <li><span>Europa</span>: <span data-pricing-rate="usd11">$11</span> <span data-pricing-period="monthly">/ Monat</span><span data-pricing-period="annually" hidden>/ Jahr</span></li>
+        </ul>
+        <ul class="plan-limits">
+          <li>3 Geräte</li>
+          <li>3 Ziele</li>
+          <li>1 aktive Übertragung (unbegrenzt)</li>
+          <li>15 Std. / Monat Sprachtranskription</li>
+        </ul>
+        <div class="destination-actions"><a class="cta-pro" href="https://account.emberstage.live/app?plan=pro&amp;interval=monthly&amp;lang=de" data-pricing-cta="pro">14-tägige Pro-Testphase starten</a></div>
+      </section>
+    </div>
+    <section class="pricing-compare" aria-labelledby="compare-plans-heading">
+      <h2 id="compare-plans-heading" class="pricing-section-heading">Pläne vergleichen</h2>
+      <div class="pricing-table-wrap">
+        <table class="pricing-table">
+          <thead>
+            <tr>
+              <th scope="col">Funktion</th>
+              <th scope="col">Starter Free</th>
+              <th scope="col" class="pricing-col-pro">Emberstage Pro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Geräte</th>
+              <td>1</td>
+              <td class="pricing-val-pro">3</td>
+            </tr>
+            <tr>
+              <th scope="row">Ziele</th>
+              <td>1</td>
+              <td class="pricing-val-pro">3</td>
+            </tr>
+            <tr>
+              <th scope="row">Übertragungsdauer</th>
+              <td>30-Min.-Limit</td>
+              <td class="pricing-val-pro">Unbegrenzt</td>
+            </tr>
+            <tr>
+              <th scope="row">Monatliche Sprachtranskription</th>
+              <td>30 Min. / Monat</td>
+              <td class="pricing-val-pro">15 Std. / Monat</td>
+            </tr>
+            <tr>
+              <th scope="row">14-tägige Pro-Testphase</th>
+              <td class="pricing-val-muted">—</td>
+              <td class="pricing-val-pro">Enthalten</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
+    <section class="pricing-faq" aria-labelledby="billing-faq-heading">
+      <h2 id="billing-faq-heading" class="pricing-section-heading">Häufige Fragen zur Abrechnung</h2>
+      <div class="pricing-faq-list">
+        <details class="pricing-faq-item">
+          <summary>Wie funktioniert die 14-tägige Pro-Testphase?</summary>
+          <p>Neue Workspaces erhalten 14 Tage vollen Zugriff auf Emberstage Pro ohne Kreditkarte. Bestätige die E-Mail-Adresse des Workspace-Inhabers, um während der Testphase zu streamen; nach 14 Tagen kannst du abonnieren oder mit Starter Free weitermachen.</p>
+        </details>
+        <details class="pricing-faq-item">
+          <summary>Wie wird mein regionaler Preis ausgewählt?</summary>
+          <p>Der regionale Preis richtet sich nach dem Abrechnungsland deines Workspaces, sodass du den Tarif deiner Region siehst. Der Workspace-Inhaber kann die Abrechnungsregion jederzeit im Kontoportal ändern.</p>
+        </details>
+        <details class="pricing-faq-item">
+          <summary>Kann ich jederzeit kündigen?</summary>
+          <p>Ja. Du kannst dein Abonnement jederzeit in den Abrechnungseinstellungen deines Workspaces kündigen und behältst den Pro-Zugang bis zum Ende des laufenden Abrechnungszeitraums.</p>
+        </details>
+      </div>
+    </section>
+    <p class="pricing-note">Diese Pläne gelten für den verwalteten Streaming-Dienst, nicht für einen Desk-Kauf oder eine Lizenz. Die Abrechnungsregion wird im Kontoportal festgelegt.</p>
   </main>
   <footer class="site-footer" aria-label="Emberstage-Links"><a href="/de/privacy">Datenschutz</a><a href="/de/terms">Bedingungen</a><nav class="locale-switcher" aria-label="Language"><a hreflang="en" href="/pricing">English</a><a hreflang="es" href="/es/pricing">Español</a><a hreflang="fr" href="/fr/pricing">Français</a><a hreflang="pt" href="/pt/pricing">Português</a><a hreflang="de" href="/de/pricing">Deutsch</a><a hreflang="ar" href="/ar/pricing">العربية</a><a hreflang="ha" href="/ha/pricing">Hausa</a><a hreflang="ig" href="/ig/pricing">Igbo</a><a hreflang="yo" href="/yo/pricing">Yorùbá</a></nav></footer>
 </body>

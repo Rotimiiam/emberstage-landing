@@ -19,7 +19,8 @@ const project = await request();
 assert.equal(project.production_branch, 'main');
 assert.equal(project.source, undefined, 'Do not change an unexpected Git-integrated project');
 assert.deepEqual([...project.domains].sort(), ['emberstage.live', 'emberstage.pages.dev', 'www.emberstage.live'].sort());
-assert.equal(project.canonical_deployment.uses_functions, false);
+// No uses_functions assertion on the pre-deploy canonical deployment: the
+// first Functions release transitions from a static-only canonical deploy.
 if (mode === 'preflight') {
   console.log(`Existing project verified; current production ${project.canonical_deployment.id}`);
 } else {
@@ -29,7 +30,9 @@ if (mode === 'preflight') {
   assert(deployment, 'No successful deployment for this exact commit/branch');
   const details = await request(`/deployments/${deployment.id}`);
   assert.equal(details.environment, mode === 'main' ? 'production' : 'preview');
-  assert.equal(details.uses_functions, false);
+  // functions/ (edge pricing) ships intentionally since PR #4; the
+  // deployment must report it so a silent bundling miss fails the gate.
+  assert.equal(details.uses_functions, true);
   assert.deepEqual(Object.keys(details.files).sort(), JSON.parse(readFileSync('assets.json')).map(name => '/' + name).concat('/version.json').sort());
   if (mode === 'migration-preview') {
     const baseline = JSON.parse(readFileSync('migration/baseline.json'));

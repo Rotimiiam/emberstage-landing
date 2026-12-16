@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>أسعار البث المُدار — Emberstage</title>
-  <meta name="description" content="البث المُدار Emberstage Pro: ‏₦5,000 (نيجيريا) أو $10 (الأمريكتان) أو $11 (أوروبا) شهريًا — 3 أجهزة، 3 وجهات وبثّ نشط واحد. يشمل الإعداد المجاني جهازًا واحدًا ووجهة واحدة.">
+  <meta name="description" content="خطط البث المُدار من Emberstage: خطة Starter Free (جهاز واحد، وجهة واحدة، بثّ تجريبي لمدة 30 دقيقة) و Emberstage Pro — تجربة مجانية لمدة 14 يومًا، ثم ₦5,000 أو $10 أو $11 شهريًا حسب المنطقة؛ 3 أجهزة، 3 وجهات، بثّ نشط واحد.">
   <link rel="canonical" href="https://emberstage.live/ar/pricing">
   <link rel="alternate" hreflang="en" href="https://emberstage.live/pricing">
   <link rel="alternate" hreflang="es" href="https://emberstage.live/es/pricing">
@@ -26,18 +26,106 @@
     <div class="brand"><img src="/emberstage-mark.svg" width="28" height="28" alt=""><span>Emberstage</span></div>
     <a class="back-link" href="/">العودة إلى الجولة</a>
   </header>
-  <main id="main" class="destination-content" tabindex="-1">
+  <main id="main" class="destination-content pricing-page" tabindex="-1">
     <p class="eyebrow">البث المُدار</p>
     <h1>الأسعار</h1>
-    <section aria-labelledby="plan-name">
-      <h2 id="plan-name">Emberstage Pro</h2>
-      <p class="plan-price">₦5,000 · $10 · $11 <span>/ شهريًا</span></p>
-      <p>الأسعار الشهرية الإقليمية: نيجيريا ₦5,000 / شهريًا · الأمريكتان $10 / شهريًا · أوروبا $11 / شهريًا.</p>
-      <ul class="plan-limits"><li>3 أجهزة</li><li>3 وجهات</li><li>بثّ نشط واحد</li></ul>
-      <p>هذه الخطة مخصصة لخدمة البث المُدار، وليست عملية شراء أو ترخيصًا لـ Desk.</p>
-      <p class="availability">ابدأ مجانًا لإقران جهاز واحد وإعداد وجهة واحدة. قم بالترقية إلى Emberstage Pro من حسابك عندما تكون مستعدًا للبث المباشر.</p>
-      <div class="destination-actions"><a href="https://account.emberstage.live/app">فتح الحساب</a></div>
+    <nav class="billing-switcher" aria-label="دورة الفوترة" data-pricing-switcher>
+      <a class="billing-switcher-link is-active" href="?interval=monthly" aria-current="page" data-pricing-interval="monthly">شهريًا</a>
+      <a class="billing-switcher-link" href="?interval=annually" data-pricing-interval="annually">سنويًا · وفّر 17%</a>
+    </nav>
+    <div class="pricing-grid">
+      <section class="pricing-card" aria-labelledby="starter-plan-name">
+        <h2 id="starter-plan-name">Starter Free</h2>
+        <p class="plan-price">مجاني</p>
+        <p class="plan-summary">جرّب البث المُدار بالكامل قبل الترقية.</p>
+        <ul class="plan-limits">
+          <li>جهاز واحد</li>
+          <li>وجهة واحدة</li>
+          <li>بثّ نشط واحد (بحد أقصى 30 دقيقة)</li>
+          <li>30 دقيقة / شهريًا لنسخ الكلام</li>
+        </ul>
+        <div class="destination-actions"><a href="https://account.emberstage.live/app?plan=free&amp;lang=ar" data-pricing-cta="free">ابدأ مجانًا</a></div>
+      </section>
+      <section class="pricing-card pricing-card-pro" aria-labelledby="plan-name">
+        <h2 id="plan-name">Emberstage Pro</h2>
+        <div class="plan-price-block">
+          <p class="plan-price"><span data-pricing-amount>₦5,000</span> <span data-pricing-period="monthly">/ شهريًا</span><span data-pricing-period="annually" hidden>/ سنويًا</span></p>
+          <p class="plan-price-sub" data-pricing-sub-wrap hidden><span data-pricing-monthly-equiv>₦4,167</span> <span>/ شهريًا عند الفوترة السنوية</span></p>
+        </div>
+        <p class="plan-trial">يتضمن تجربة Pro مجانية لمدة 14 يومًا لمساحات العمل الجديدة — دون الحاجة لبطاقة ائتمان.</p>
+        <ul class="plan-regional-rates" data-pricing-rates>
+          <li><span>نيجيريا</span>: <span data-pricing-rate="ngn">₦5,000</span> <span data-pricing-period="monthly">/ شهريًا</span><span data-pricing-period="annually" hidden>/ سنويًا</span></li>
+          <li><span>الأمريكتان</span>: <span data-pricing-rate="usd10">$10</span> <span data-pricing-period="monthly">/ شهريًا</span><span data-pricing-period="annually" hidden>/ سنويًا</span></li>
+          <li><span>أوروبا</span>: <span data-pricing-rate="usd11">$11</span> <span data-pricing-period="monthly">/ شهريًا</span><span data-pricing-period="annually" hidden>/ سنويًا</span></li>
+        </ul>
+        <ul class="plan-limits">
+          <li>3 أجهزة</li>
+          <li>3 وجهات</li>
+          <li>بثّ نشط واحد (غير محدود)</li>
+          <li>15 ساعة / شهريًا لنسخ الكلام</li>
+        </ul>
+        <div class="destination-actions"><a class="cta-pro" href="https://account.emberstage.live/app?plan=pro&amp;interval=monthly&amp;lang=ar" data-pricing-cta="pro">ابدأ تجربة Pro لمدة 14 يومًا</a></div>
+      </section>
+    </div>
+    <section class="pricing-compare" aria-labelledby="compare-plans-heading">
+      <h2 id="compare-plans-heading" class="pricing-section-heading">مقارنة الخطط</h2>
+      <div class="pricing-table-wrap">
+        <table class="pricing-table">
+          <thead>
+            <tr>
+              <th scope="col">الميزة</th>
+              <th scope="col">Starter Free</th>
+              <th scope="col" class="pricing-col-pro">Emberstage Pro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">الأجهزة</th>
+              <td>1</td>
+              <td class="pricing-val-pro">3</td>
+            </tr>
+            <tr>
+              <th scope="row">الوجهات</th>
+              <td>1</td>
+              <td class="pricing-val-pro">3</td>
+            </tr>
+            <tr>
+              <th scope="row">مدة البث</th>
+              <td>حد 30 دقيقة</td>
+              <td class="pricing-val-pro">غير محدود</td>
+            </tr>
+            <tr>
+              <th scope="row">نسخ الكلام الشهري</th>
+              <td>30 دقيقة / شهريًا</td>
+              <td class="pricing-val-pro">15 ساعة / شهريًا</td>
+            </tr>
+            <tr>
+              <th scope="row">تجربة Pro لمدة 14 يومًا</th>
+              <td class="pricing-val-muted">—</td>
+              <td class="pricing-val-pro">مشمولة</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
+    <section class="pricing-faq" aria-labelledby="billing-faq-heading">
+      <h2 id="billing-faq-heading" class="pricing-section-heading">الأسئلة الشائعة حول الفوترة</h2>
+      <div class="pricing-faq-list">
+        <details class="pricing-faq-item">
+          <summary>كيف تعمل تجربة Pro لمدة 14 يومًا؟</summary>
+          <p>تحصل مساحات العمل الجديدة على 14 يومًا من الوصول الكامل إلى Emberstage Pro دون الحاجة لبطاقة ائتمان. أكّد البريد الإلكتروني لمالك مساحة العمل لبدء البث خلال فترة التجربة؛ وبعد 14 يومًا يمكنك الاشتراك أو الاستمرار على خطة Starter Free.</p>
+        </details>
+        <details class="pricing-faq-item">
+          <summary>كيف يتم اختيار السعر الإقليمي؟</summary>
+          <p>تُطابق الأسعار الإقليمية بلد الفوترة لمساحة عملك حتى ترى السعر الخاص بمنطقتك، ويمكن لمالك مساحة العمل تحديث منطقة الفوترة في أي وقت من بوابة الحساب.</p>
+        </details>
+        <details class="pricing-faq-item">
+          <summary>هل يمكنني الإلغاء في أي وقت؟</summary>
+          <p>نعم. يمكنك إلغاء اشتراكك في أي وقت من إعدادات الفوترة في مساحة العمل، وتحتفظ بالوصول إلى Pro حتى نهاية فترة الفوترة الحالية.</p>
+        </details>
+      </div>
+    </section>
+    <p class="pricing-note">هذه الخطط مخصصة لخدمة البث المُدار، وليست عملية شراء أو ترخيصًا لـ Desk. يتم تحديد منطقة الفوترة في بوابة الحساب.</p>
   </main>
   <footer class="site-footer" aria-label="روابط Emberstage"><a href="/ar/privacy">الخصوصية</a><a href="/ar/terms">الشروط</a><nav class="locale-switcher" aria-label="Language"><a hreflang="en" href="/pricing">English</a><a hreflang="es" href="/es/pricing">Español</a><a hreflang="fr" href="/fr/pricing">Français</a><a hreflang="pt" href="/pt/pricing">Português</a><a hreflang="de" href="/de/pricing">Deutsch</a><a hreflang="ar" href="/ar/pricing">العربية</a><a hreflang="ha" href="/ha/pricing">Hausa</a><a hreflang="ig" href="/ig/pricing">Igbo</a><a hreflang="yo" href="/yo/pricing">Yorùbá</a></nav></footer>
 </body>
