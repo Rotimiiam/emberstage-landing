@@ -32,6 +32,15 @@ const REGION_LABELS = Object.freeze({
   usd11: 'Europe'
 });
 
+// A live payload is only trusted when it carries exactly one valid plan per
+// registry region. EXPECTED_CURRENCY pins each region to its registry
+// currency (mirrors the portal PLAN_REGISTRY) so a mislabeled tier cannot
+// be presented under another region's key.
+const REQUIRED_PLAN_KEYS = Object.freeze(Object.keys(REGION_LABELS));
+const EXPECTED_CURRENCY = Object.freeze(
+  Object.fromEntries(FALLBACK_PLANS.map((plan) => [plan.key, plan.currency]))
+);
+
 const defaultCache = new Map();
 
 export function tierForCountry(country) {
@@ -63,23 +72,37 @@ export function formatRegionalRates(plans) {
     .join(' · ');
 }
 
+// Returns the plans in registry order only when the payload is complete and
+// valid: exactly one entry per region, positive integer minor-unit amounts,
+// each region's registry currency, and a billing interval. Any partial or
+// malformed payload returns null so the caller falls back to the complete
+// static FALLBACK_PLANS instead of presenting a subset of tiers.
+function normalizePlan(item) {
+  if (!item || typeof item.key !== 'string' || !REGION_LABELS[item.key]) return null;
+  const amount = Number(item.amount);
+  if (!Number.isInteger(amount) || amount <= 0) return null;
+  const currency = typeof item.currency === 'string' ? item.currency.toUpperCase() : '';
+  if (currency !== EXPECTED_CURRENCY[item.key]) return null;
+  if (typeof item.interval !== 'string' || !item.interval) return null;
+  return {
+    key: item.key,
+    amount,
+    currency,
+    interval: item.interval,
+    label: typeof item.label === 'string' && item.label ? item.label : 'Monthly'
+  };
+}
+
 function normalizePlans(rawPlans) {
-  if (!Array.isArray(rawPlans) || rawPlans.length === 0) return null;
-  const normalized = [];
+  if (!Array.isArray(rawPlans)) return null;
+  const byKey = new Map();
   for (const item of rawPlans) {
-    if (!item || typeof item.key !== 'string' || !REGION_LABELS[item.key]) continue;
-    const amount = Number(item.amount);
-    if (!Number.isFinite(amount) || amount <= 0) continue;
-    if (typeof item.currency !== 'string' || !/^[A-Z]{3}$/.test(item.currency.toUpperCase())) continue;
-    normalized.push({
-      key: item.key,
-      amount,
-      currency: item.currency.toUpperCase(),
-      interval: typeof item.interval === 'string' ? item.interval : 'monthly',
-      label: typeof item.label === 'string' ? item.label : 'Monthly'
-    });
+    const plan = normalizePlan(item);
+    if (!plan || byKey.has(plan.key)) return null;
+    byKey.set(plan.key, plan);
   }
-  return normalized.length ? normalized : null;
+  if (REQUIRED_PLAN_KEYS.some((key) => !byKey.has(key))) return null;
+  return REQUIRED_PLAN_KEYS.map((key) => byKey.get(key));
 }
 
 export async function fetchLivePricing({
@@ -123,8 +146,12 @@ export async function fetchLivePricing({
   }
 
   const effectivePlans = plans || FALLBACK_PLANS;
-  const region = country ? tierForCountry(country) : (apiRegion || 'ngn');
-  const activePlan = effectivePlans.find((item) => item.key === region) || effectivePlans[0];
+  const requestedRegion = country ? tierForCountry(country) : (apiRegion || 'ngn');
+  // Validated live plans always contain every region. If one somehow does
+  // not, fall back to the registry plan for the requested region — never
+  // substitute whichever tier happens to be first in the list.
+  const activePlan = effectivePlans.find((item) => item.key === requestedRegion)
+    || FALLBACK_PLANS.find((item) => item.key === requestedRegion);
 
   return {
     plans: effectivePlans,
@@ -149,6 +176,16 @@ export function injectLivePricingHtml(html, pricing) {
   out = out.replace(
     /(<span\b[^>]*\bdata-pricing-amount\b[^>]*>)([\s\S]*?)(<\/span>)/i,
     (_, open, _inner, close) => `${open}${escapeHtml(pricing.formattedAmount)}${close}`
+  );
+  // The pricing template lists regional rates as <li> items; rebuild them
+  // from the validated plans so localized static markup and live edge
+  // pricing stay in sync. A <p data-pricing-rates> summary is also honored.
+  const ratesItems = pricing.plans
+    .map((plan) => `<li>${escapeHtml(`${REGION_LABELS[plan.key] || plan.key} ${formatPlanAmount(plan)}`)}</li>`)
+    .join('');
+  out = out.replace(
+    /(<ul\b[^>]*\bdata-pricing-rates\b[^>]*>)([\s\S]*?)(<\/ul>)/i,
+    (_, open, _inner, close) => `${open}${ratesItems}${close}`
   );
   out = out.replace(
     /(<p\b[^>]*\bdata-pricing-rates\b[^>]*>)([\s\S]*?)(<\/p>)/i,
