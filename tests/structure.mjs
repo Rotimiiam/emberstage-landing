@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync, lstatSync, readdirSync} from 'node:fs';
+import {tagUntranslatedSections} from '../scripts/build-locales.mjs';
 const files = JSON.parse(readFileSync('assets.json'));
 assert.equal(new Set(files).size, files.length);
 for (const file of files) {
@@ -178,5 +179,98 @@ for (const page of ['privacy', 'terms', 'pricing', 'downloads', 'docs/index', 'd
     const dirAttr = code === 'ar' ? ' dir="rtl"' : '';
     assert(navInner.includes(`hreflang="${code}" lang="${code}"${dirAttr}`), `${page}: locale switcher link for ${code} must include lang="${code}"${dirAttr}`);
   }
+}
+// WCAG 2.2 SC 3.1.2: auto-tag untranslated locale <section> blocks with lang="en" (and dir="ltr" on RTL).
+{
+  const sampleSection = '<section id="dmca"><h2 data-i18n="dmca.title">DMCA</h2><p data-i18n="dmca.p1">Notice text</p></section>';
+  const enSample = {'dmca.title': 'DMCA', 'dmca.p1': 'Notice text'};
+  assert.match(
+    tagUntranslatedSections(sampleSection, enSample, enSample, {dir: 'ltr'}),
+    /^<section id="dmca" lang="en">/,
+    'build-locales: untranslated section in LTR locale must receive lang="en"',
+  );
+  assert.match(
+    tagUntranslatedSections(sampleSection, enSample, enSample, {dir: 'rtl'}),
+    /^<section id="dmca" lang="en" dir="ltr">/,
+    'build-locales: untranslated section in RTL locale must receive lang="en" dir="ltr"',
+  );
+  assert.match(
+    tagUntranslatedSections(sampleSection, {'dmca.title': 'حقوق النشر', 'dmca.p1': 'نص'}, enSample, {dir: 'rtl'}),
+    /^<section id="dmca">/,
+    'build-locales: translated section must not receive lang="en" or dir="ltr"',
+  );
+  assert.match(
+    tagUntranslatedSections(sampleSection, {'dmca.title': 'DMCA', 'dmca.p1': 'Traduit'}, enSample, {dir: 'ltr'}),
+    /^<section id="dmca">/,
+    'build-locales: partially translated section must not receive lang="en"',
+  );
+}
+const enTermsDict = JSON.parse(readFileSync('locales/en/terms.json', 'utf8'));
+const dmcaKeys = ['dmca.title', 'dmca.p1', 'dmca.p2', 'dmca.p3', 'dmca.p4'];
+for (const lang of derivedLangs) {
+  const termsHtml = readFileSync(`public/${lang}/terms.html`, 'utf8');
+  const termsDict = JSON.parse(readFileSync(`locales/${lang}/terms.json`, 'utf8'));
+  const dmcaTag = termsHtml.match(/<section\b[^>]*\bid="dmca"[^>]*>/)?.[0] ?? '';
+  assert(dmcaTag, `${lang}/terms: missing <section id="dmca">`);
+  const dmcaUntranslated = dmcaKeys.every(k => termsDict[k] === enTermsDict[k]);
+  if (dmcaUntranslated) {
+    assert.match(dmcaTag, /\blang="en"/, `${lang}/terms: untranslated #dmca section must set lang="en"`);
+    if (lang === 'ar') assert.match(dmcaTag, /\bdir="ltr"/, 'ar/terms: untranslated #dmca section must set dir="ltr"');
+  } else {
+    assert(!/\blang="en"/.test(dmcaTag), `${lang}/terms: translated #dmca section must not set lang="en"`);
+  }
+}
+// WCAG 2.2 SC 2.1.1 / SC 2.4.7 / SC 1.3.1: focusable scrollable pricing table region.
+assert.match(pricingCss, /\.pricing-table-wrap:focus-visible[^{]*\{[^}]*outline:/, 'pricing.css must define :focus-visible outline for .pricing-table-wrap');
+for (const pricingPage of ['pricing', ...derivedLangs.map(l => `${l}/pricing`)]) {
+  const pricingHtml = readFileSync(`public/${pricingPage}.html`, 'utf8');
+  assert.match(
+    pricingHtml,
+    /<div class="pricing-table-wrap" tabindex="0" role="region" aria-labelledby="compare-plans-heading">/,
+    `${pricingPage}: .pricing-table-wrap must be a keyboard-focusable labeled region`,
+  );
+  assert.match(pricingHtml, /<h2 id="compare-plans-heading"/, `${pricingPage}: missing #compare-plans-heading`);
+}
+// WCAG 2.2 SC 1.3.1: semantic <th scope="row"> row headers in docs tables.
+assert.match(docsCss, /\.doc-table thead th\s*\{\s*background:\s*var\(--card\);\s*\}/, 'docs.css must scope card background to .doc-table thead th');
+assert(!/\.doc-table th\s*\{[^}]*background:\s*var\(--card\)/.test(docsCss), 'docs.css must not apply card background to all .doc-table th');
+for (const [docBase, expectedRows] of [['docs/desk-quickstart', 11], ['docs/portal-guide', 3]]) {
+  for (const docPage of [docBase, ...derivedLangs.map(l => `${l}/${docBase}`)]) {
+    const docHtml = readFileSync(`public/${docPage}.html`, 'utf8');
+    const tbody = docHtml.match(/<table class="doc-table">[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/)?.[1] ?? '';
+    assert(tbody, `${docPage}: missing .doc-table tbody`);
+    const rowHeaders = [...tbody.matchAll(/<th scope="row"[^>]*>/g)];
+    assert.equal(rowHeaders.length, expectedRows, `${docPage}: expected ${expectedRows} <th scope="row"> cells, found ${rowHeaders.length}`);
+    assert(!/<tr><td[^>]*><strong>/.test(tbody), `${docPage}: must not use <td><strong> for table row headers`);
+  }
+}
+// WCAG 2.2 SC 1.3.1: Downloads Help section level-2 heading before h3 cards.
+for (const dlPage of ['downloads', ...derivedLangs.map(l => `${l}/downloads`)]) {
+  const dlHtml = readFileSync(`public/${dlPage}.html`, 'utf8');
+  const helpSection = dlHtml.match(/<section class="cards-2"[^>]*>([\s\S]*?)<\/section>/)?.[0] ?? '';
+  assert(helpSection, `${dlPage}: missing Help section.cards-2`);
+  assert.match(helpSection, /^<section class="cards-2" aria-labelledby="help-heading">/, `${dlPage}: Help section must use aria-labelledby="help-heading"`);
+  assert(!/^<section[^>]*\baria-label=/.test(helpSection), `${dlPage}: Help section must not use aria-label`);
+  const h2Index = helpSection.search(/<h2 id="help-heading" class="sr-only"[^>]*>/);
+  const h3Index = helpSection.search(/<h3\b/);
+  assert(h2Index !== -1 && h3Index !== -1 && h2Index < h3Index, `${dlPage}: #help-heading <h2> must precede <h3> cards in Help section`);
+}
+// WCAG 2.2 SC 1.3.1: storefront publishing steps use semantic <ol>/<li>/<h3>.
+{
+  const pluginHtml = readFileSync('store-site/plugin.html', 'utf8');
+  const storeCss = readFileSync('store-site/styles.css', 'utf8');
+  const stepsList = pluginHtml.match(/<ol class="steps">([\s\S]*?)<\/ol>/)?.[1] ?? '';
+  assert(stepsList, 'store-site/plugin.html: publishing steps must use <ol class="steps">');
+  assert.equal((stepsList.match(/<li class="step">/g) || []).length, 3, 'store-site/plugin.html: expected 3 <li class="step"> items');
+  assert.equal((stepsList.match(/<h3 class="step-title">/g) || []).length, 3, 'store-site/plugin.html: expected 3 <h3 class="step-title"> headings');
+  assert(!/<div class="steps">|<div class="step">|<p class="step-title">/.test(pluginHtml), 'store-site/plugin.html: must not use div/p for publishing steps');
+  assert.match(storeCss, /\.steps\s*\{[^}]*list-style:\s*none[^}]*padding:\s*0[^}]*margin:\s*0 0 24px/, 'store-site/styles.css: .steps must reset list-style, padding, and margin');
+}
+// WCAG 2.2 SC 4.1.2: no prohibited aria-label on generic div.document-body.
+for (const legalPage of ['privacy', 'terms', ...derivedLangs.flatMap(l => [`${l}/privacy`, `${l}/terms`])]) {
+  const legalHtml = readFileSync(`public/${legalPage}.html`, 'utf8');
+  const bodyTag = legalHtml.match(/<div\b[^>]*class="[^"]*\bdocument-body\b[^"]*"[^>]*>/)?.[0] ?? '';
+  assert(bodyTag, `${legalPage}: missing div.document-body`);
+  assert(!/\baria-label=/.test(bodyTag), `${legalPage}: generic div.document-body must not set aria-label`);
 }
 console.log('Complete asset inventory, legal/availability links and approved mobile navigation structure checks passed (source only, not rendered geometry).');
