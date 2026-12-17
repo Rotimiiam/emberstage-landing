@@ -12,7 +12,6 @@
   "back": "← Zurück zu Emberstage",
   "heading": "Nutzungsbedingungen",
   "updated": "Zuletzt aktualisiert: {time1}17. Dezember 2026{endtime1} · Emberstage",
-  "doc.ariaLabel": "Nutzungsbedingungen",
   "using.title": "{span1}01.{endspan1} Emberstage nutzen",
   "using.p1": "Diese Bedingungen gelten für die Emberstage-Website und die gehosteten Konto- und verwalteten Streaming-Dienste. Software-Downloads und ihre Komponenten unterliegen außerdem den ihnen beiliegenden Lizenzen; diese Bedingungen nehmen keine durch diese Lizenzen eingeräumten Rechte weg. Nutzen Sie den Dienst nur dort, wo Sie dazu berechtigt und rechtlich in der Lage sind.",
   "using.p2": "Emberstage ist ein Operator-Tool, keine Garantie, dass ein Broadcast seine Zuschauer erreicht hat. OBS steuert seinen Encoder, und Ziele steuern ihre eigenen Dienste. Prüfen Sie Ihre Ausgabe, das ausgewählte Konto, die Broadcast-Sichtbarkeit und die Zielgenehmigung, bevor Sie live gehen. Lokale Steuerung, Anbieterverbindungen und Broadcast-Aktivierung sind verschiedene Aktionen.",

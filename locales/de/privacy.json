@@ -12,7 +12,6 @@
   "back": "← Zurück zu Emberstage",
   "heading": "Datenschutzerklärung",
   "updated": "Zuletzt aktualisiert: {time1}17. Dezember 2026{endtime1} · Emberstage",
-  "doc.ariaLabel": "Datenschutzerklärung",
   "about.title": "{span1}01.{endspan1} Über Emberstage",
   "about.p1": "Emberstage bietet lokale OBS-Präsentationstools und ein optionales Account-Portal für Gerätezugriff und verwaltetes Streaming. Diese Erklärung gilt für die Website, das Account-Portal, Anbieterintegrationen und zugehörige Emberstage-Tools. Lokaler Betrieb und die Verbindung eines gehosteten Dienstes sind verschieden: Das Öffnen eines lokalen Schrift-, Song-, Text- oder Medien-Tools lädt diesen Inhalt für sich allein nicht in das Account-Portal hoch.",
   "data.title": "{span1}02.{endspan1} Daten, die wir verarbeiten",

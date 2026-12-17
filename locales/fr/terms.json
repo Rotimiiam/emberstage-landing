@@ -12,7 +12,6 @@
   "back": "← Retour à Emberstage",
   "heading": "Conditions d'utilisation",
   "updated": "Dernière mise à jour : {time1}17 décembre 2026{endtime1} · Emberstage",
-  "doc.ariaLabel": "Conditions d'utilisation",
   "using.title": "{span1}01.{endspan1} Utiliser Emberstage",
   "using.p1": "Les présentes conditions couvrent le site web d'Emberstage et les services hébergés de compte et de diffusion gérée. Les téléchargements de logiciels et leurs composants sont également régis par les licences incluses avec eux ; les présentes conditions ne retirent aucun droit accordé par ces licences. Utilisez le service uniquement là où vous avez le pouvoir et la capacité légale de le faire.",
   "using.p2": "Emberstage est un outil d'opérateur, et non une garantie qu'une diffusion est parvenue à ses spectateurs. OBS contrôle son encodeur, et les destinations contrôlent leurs propres services. Vérifiez votre sortie, le compte sélectionné, la visibilité de la diffusion et l'approbation par la destination avant de passer en direct. Les contrôles locaux, les connexions aux fournisseurs et l'activation de la diffusion sont des actions distinctes.",
