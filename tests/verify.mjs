@@ -115,7 +115,7 @@ for(const spec of localePageSpecs){
   }
   if(spec.canonical.startsWith('docs'))assert(!/support@emberstage\.live/i.test(text),`${lang}/${page} must not ship the support alias`);
   assert(!/data-i18n/.test(text),`${lang}/${page} must not ship data-i18n attributes`);
-  assert(!/paystack/i.test(text),`${lang}/${page} must not leak payment-processor names`);
+  if(spec.dict!=='privacy')assert(!/paystack/i.test(text),`${lang}/${page} must not leak payment-processor names`);
   assert.deepEqual(codeBlocksOf(text),enCodeBlocks,`${lang}/${page}: <code>/<pre> contents must be byte-identical to EN`);
   assert.equal((text.match(/<html lang="/g)||[]).length,1,`${lang}/${page} single html element`);
   assert.match(text,new RegExp(`<html lang="${lang}" dir="${meta.dir}">`),`${lang}/${page} lang/dir`);
@@ -140,10 +140,14 @@ assert.match(privacyHtml,/other open tabs/i,'public/privacy.html must disclose c
 assert.match(privacyHtml,/signing out, or signing in with a different account/i,'public/privacy.html must disclose account-scoped diagnostics reset');
 assert.match(privacyHtml,/24 hours[\s\S]*30 days[\s\S]*90 days/,'public/privacy.html must publish 24-hour, 30-day, and 90-day retention windows');
 assert.match(privacyHtml,/Workspace → Account data and privacy/,'public/privacy.html must document self-service privacy controls');
+assert.match(privacyHtml,/Paystack/,'public/privacy.html must disclose Paystack as the active payment sub-processor');
+assert.match(privacyHtml,/scrubbed panic crash reports/i,'public/privacy.html must disclose scrubbed panic crash reports for Desk diagnostics');
+assert(!/shares redacted diagnostic markers only/i.test(privacyHtml),'public/privacy.html must not claim Desk shares redacted diagnostic markers only');
 const staleTimingClaim=/basic request timing|توقيت الطلبات الأساسي|grundlegende Anfragezeiten|tiempos básicos de solicitud|temps de requête de base|lokacin buƙata na asali|oge arịrịọ bụ isi|tempos básicos de solicitação|àkókò ìbéèrè ìpìlẹ̀/i;
 for(const lang of localeLangs){
  const localizedPrivacy=read(`${lang}/privacy.html`);
  assert(!staleTimingClaim.test(localizedPrivacy),`${lang}/privacy.html must not claim basic request timing`);
+ assert.match(localizedPrivacy,/Paystack/,`${lang}/privacy.html must disclose Paystack as the active payment sub-processor`);
 }
 // Desk quickstart copy regression checks: must reflect Windows v0.2.0 availability across all locales.
 const staleDeskCopy=/Desk installers are not yet published|Public Desk installers are not yet published|لم تُنشر مثبتات Desk|Desk-Installer sind noch nicht veröffentlicht|Öffentliche Desk-Installer sind noch nicht veröffentlicht|Los instaladores(?: públicos)? de Desk aún no están publicados|Les installeurs(?: publics)? Desk ne sont pas encore publiés|Ba a buga masu girka Desk(?: na jama'a)? ba tukuna|A bịdọghị itinye ndị nrụnye Desk ọhụrụ|Ndị nrụnye Desk ọha na eze adịghị ọhụrụ|Os instaladores(?: públicos)? do Desk ainda não foram publicados|A ṣì ní fi àwọn ìfíṣhomọ́lẹ̀ Desk jáde|Àwọn ìfíṣhomọ́lẹ̀ Desk gbogbogbò kò sí ní báyìí/i;
