@@ -119,10 +119,52 @@ for (const docPage of ['docs/desk-quickstart', 'docs/portal-guide', ...derivedLa
   assert.match(docHtml, /<summary class="toc-summary rail-title"[^>]*>/, `${docPage}: TOC must use native <summary class="toc-summary rail-title">`);
   assert(!/toc-toggle/.test(docHtml), `${docPage}: must not contain checkbox toc-toggle`);
 }
+function assertUniqueIds(htmlText, label) {
+  const ids = [...htmlText.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
+  const idSet = new Set(ids);
+  assert.equal(idSet.size, ids.length, `${label}: duplicate id attribute detected`);
+  return idSet;
+}
+const downloadLinkContext = [
+  ['desk-download-windows', 'desk-platforms'],
+  ['camera-download-android', 'camera-heading'],
+  ['obs-download-windows', 'obs-product'],
+  ['obs-download-macos', 'obs-product'],
+  ['obs-download-linux', 'obs-product'],
+];
 for (const dlPage of ['downloads', ...derivedLangs.map(l => `${l}/downloads`)]) {
   const dlHtml = readFileSync(`public/${dlPage}.html`, 'utf8');
+  const ids = assertUniqueIds(dlHtml, `public/${dlPage}.html`);
   assert.match(dlHtml, /<h2 class="section-title" id="desk-platforms"/, `${dlPage}: #desk-platforms must be <h2>`);
   assert.match(dlHtml, /<h2 class="section-title" id="camera-heading"/, `${dlPage}: #camera-heading must be <h2>`);
+  assert(ids.has('obs-product'), `${dlPage}: must define #obs-product`);
+  for (const [linkId, productId] of downloadLinkContext) {
+    assert(ids.has(linkId), `${dlPage}: missing download link #${linkId}`);
+    assert(ids.has(productId), `${dlPage}: missing product context #${productId}`);
+    const anchorMatch = dlHtml.match(new RegExp(`<a\\b[^>]*\\bid="${linkId}"[^>]*>`));
+    assert(anchorMatch, `${dlPage}: #${linkId} must be an <a> element`);
+    const labelledBy = anchorMatch[0].match(/\baria-labelledby="([^"]+)"/)?.[1];
+    assert.equal(labelledBy, `${linkId} ${productId}`, `${dlPage}: #${linkId} must use self-first aria-labelledby="${linkId} ${productId}"`);
+  }
+}
+const storeHtml = readFileSync('store-site/index.html', 'utf8');
+const storeIds = assertUniqueIds(storeHtml, 'store-site/index.html');
+const pluginCards = [...storeHtml.matchAll(/<article\b[^>]*class="[^"]*\bplugin-card\b[^"]*"[^>]*>([\s\S]*?)<\/article>/g)];
+assert(pluginCards.length >= 2, 'store-site/index.html: expected at least 2 .plugin-card elements');
+for (const [index, [, cardInner]] of pluginCards.entries()) {
+  const headingId = cardInner.match(/<h[1-6]\b[^>]*\bid="([^"]+)"[^>]*>/)?.[1];
+  assert(headingId && storeIds.has(headingId), `store-site/index.html: plugin card #${index + 1} heading must define a unique id`);
+  const installMatch = cardInner.match(/<a\b([^>]*)>\s*Install\s*<\/a>/);
+  assert(installMatch, `store-site/index.html: plugin card #${index + 1} must contain an Install link`);
+  const attrs = installMatch[1];
+  const linkId = attrs.match(/\bid="([^"]+)"/)?.[1];
+  const labelledBy = attrs.match(/\baria-labelledby="([^"]+)"/)?.[1];
+  assert(linkId && storeIds.has(linkId), `store-site/index.html: plugin card #${index + 1} Install link must define a unique id`);
+  assert(labelledBy, `store-site/index.html: plugin card #${index + 1} Install link must set aria-labelledby`);
+  const refs = labelledBy.trim().split(/\s+/);
+  assert.equal(refs[0], linkId, `store-site/index.html: #${linkId} aria-labelledby must be self-first`);
+  assert(refs.includes(headingId), `store-site/index.html: #${linkId} aria-labelledby must reference heading #${headingId}`);
+  for (const ref of refs) assert(storeIds.has(ref), `store-site/index.html: #${linkId} aria-labelledby references missing id #${ref}`);
 }
 for (const page of ['privacy', 'terms', 'pricing', 'downloads', 'docs/index', 'docs/desk-quickstart', 'docs/portal-guide', ...localePages]) {
   const text = readFileSync(`public/${page}.html`, 'utf8');
