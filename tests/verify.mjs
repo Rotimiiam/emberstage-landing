@@ -125,10 +125,15 @@ assert.match(privacyHtml,/other open tabs/i,'public/privacy.html must disclose c
 assert.match(privacyHtml,/signing out, or signing in with a different account/i,'public/privacy.html must disclose account-scoped diagnostics reset');
 assert.match(privacyHtml,/24 hours[\s\S]*30 days[\s\S]*90 days/,'public/privacy.html must publish 24-hour, 30-day, and 90-day retention windows');
 assert.match(privacyHtml,/Workspace → Account data and privacy/,'public/privacy.html must document self-service privacy controls');
+assert.match(privacyHtml,/AWS S3 and CloudFront/,'public/privacy.html must disclose AWS S3 and CloudFront for Desk updates');
+assert.match(privacyHtml,/updates\.emberstage\.live/,'public/privacy.html must name updates.emberstage.live for Desk updates');
+assert.match(privacyHtml,/Desk Settings → General → Updates/,'public/privacy.html must document Desk Settings → General → Updates opt-out path');
 const staleTimingClaim=/basic request timing|توقيت الطلبات الأساسي|grundlegende Anfragezeiten|tiempos básicos de solicitud|temps de requête de base|lokacin buƙata na asali|oge arịrịọ bụ isi|tempos básicos de solicitação|àkókò ìbéèrè ìpìlẹ̀/i;
 for(const lang of localeLangs){
  const localizedPrivacy=read(`${lang}/privacy.html`);
  assert(!staleTimingClaim.test(localizedPrivacy),`${lang}/privacy.html must not claim basic request timing`);
+ assert.match(localizedPrivacy,/<code>updates\.emberstage\.live<\/code>/,`${lang}/privacy.html must disclose updates.emberstage.live`);
+ assert.match(localizedPrivacy,/Desk Settings → General → Updates/,`${lang}/privacy.html must document Desk Settings → General → Updates opt-out path`);
 }
 // First-visit redirect lives only in the index film code and is beta-gated.
 assert.match(filmSource,/BETA_LOCALES/);
