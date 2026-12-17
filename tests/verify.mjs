@@ -121,9 +121,11 @@ assert.match(filmSource,/location\.pathname !== '\/'/);
 assert.match(filmSource,/location\.replace\(`\/\$\{detected\}\/`\)/);
 const links=new Set(['/pricing','/downloads','/docs','/privacy','/terms','https://account.emberstage.live/app','https://emberstage.live/']);
 const resources=[...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(m=>m[1]).filter(x=>!links.has(x));
-resources.push(...[...css.matchAll(/url\("([^"#]+)"\)/g)].map(m=>m[1]),...[...filmSource.matchAll(/src="([^"]+)"/g)].map(m=>m[1]));
+const srcsetUrls=text=>[...text.matchAll(/\bsrcset="([^"]+)"/g)].flatMap(m=>m[1].split(',').map(entry=>entry.trim().split(/\s+/)[0]).filter(Boolean));
+resources.push(...srcsetUrls(html),...srcsetUrls(filmSource),...[...css.matchAll(/url\("([^"#]+)"\)/g)].map(m=>m[1]),...[...filmSource.matchAll(/src="([^"]+)"/g)].map(m=>m[1]));
 for(const name of new Set(resources))assert(fs.existsSync(path.join(base,name.split('?')[0])),`Missing local asset ${name}`);
-assert(html.includes('film.js?v=20261216-film-lifecycle'),'Changed film script cache suffix');
+assert(html.includes('film.js?v=20261216-responsive-images'),'Changed film script cache suffix');
+assert(!html.includes('film.js?v=20261216-film-lifecycle'),'Previous film script cache suffix must not ship');
 assert(!html.includes('film.js?v=20261204-mobile-story-navigation'),'Stale film script cache suffix must not ship');
 assert(html.includes('film.css?v=20261216-woff2-skip'),'Updated film.css cache suffix for WOFF2');
 assert(html.includes('film-clock.js?v=20261203-whole-service'),'Unchanged clock cache suffix');
@@ -139,8 +141,61 @@ assert.match(css,/@font-face\{font-family:"Material Symbols Outlined";src:url\("
 for(const page of ['privacy.html','terms.html'])assert.match(read(page),/href="legal\.css\?v=20261215-woff2"/,`${page} legal.css cache reference updated for WOFF2`);
 for(const lang of localeLangs)for(const page of ['privacy.html','terms.html'])assert.match(read(`${lang}/${page}`),/href="\/legal\.css\?v=20261215-woff2"/,`${lang}/${page} legal.css cache reference updated for WOFF2`);
 for(const page of ['index.html','plugin.html'])assert.match(fs.readFileSync(path.resolve(base,'../store-site',page),'utf8'),/href="styles\.css\?v=20261215-woff2"/,`store-site/${page} styles.css cache reference updated for WOFF2`);
-const image=fs.readFileSync(path.join(base,'booth-detail.webp'));
-assert.equal(image.length,558070);assert.equal(createHash('sha256').update(image).digest('hex'),'152fe377b3f2b8b3195d9095f38aa3c4e7e09931016cb3671973c90aa7ecfd0f');
+function inspectWebp(fileName){
+ const buf=fs.readFileSync(path.join(base,fileName));
+ assert.equal(buf.subarray(0,4).toString('ascii'),'RIFF',`${fileName} must be RIFF`);
+ assert.equal(buf.subarray(8,12).toString('ascii'),'WEBP',`${fileName} must be WEBP`);
+ let width=0,height=0;const metadata=[];
+ for(let offset=12;offset+8<=buf.length;){
+  const fourcc=buf.subarray(offset,offset+4).toString('ascii'),chunkSize=buf.readUInt32LE(offset+4),data=offset+8;
+  if(fourcc==='VP8 '&&data+10<=buf.length&&!width){width=buf.readUInt16LE(data+6)&0x3fff;height=buf.readUInt16LE(data+8)&0x3fff;}
+  else if(fourcc==='VP8L'&&data+5<=buf.length&&!width){const bits=buf.readUInt32LE(data+1);width=(bits&0x3fff)+1;height=((bits>>14)&0x3fff)+1;}
+  else if(fourcc==='VP8X'&&data+10<=buf.length){width=1+(buf[data+4]|(buf[data+5]<<8)|(buf[data+6]<<16));height=1+(buf[data+7]|(buf[data+8]<<8)|(buf[data+9]<<16));}
+  if(['EXIF','XMP ','ICCP'].includes(fourcc))metadata.push(fourcc.trim());
+  offset=data+chunkSize+(chunkSize&1);
+ }
+ assert(width>0&&height>0,`${fileName} must declare valid WebP dimensions`);
+ return {bytes:buf.length,width,height,metadata};
+}
+const roomImg=html.match(/<img\b[^>]*class="room"[^>]*>/)?.[0]??'';
+assert(roomImg,'Landing hero room image must exist');
+assert.match(roomImg,/\bsrc="booth-detail-1600w\.webp"/,'Hero fallback src must use 1600w WebP');
+assert.match(roomImg,/\bsrcset="[^"]*booth-detail-960w\.webp 960w[^"]*booth-detail-1600w\.webp 1600w[^"]*booth-detail-2400w\.webp 2400w"/,'Hero must ship 960w, 1600w, and 2400w srcset');
+assert.match(roomImg,/\bsizes="100vw"/,'Hero must declare sizes="100vw"');
+assert.match(roomImg,/\bwidth="512"/);assert.match(roomImg,/\bheight="382"/);
+assert.match(roomImg,/\bfetchpriority="high"/,'Hero must declare fetchpriority="high"');
+assert.match(roomImg,/\bdecoding="async"/,'Hero must declare decoding="async"');
+assert(!/\bsrc="booth-detail\.webp"/.test(html),'Oversized 4800px booth-detail.webp must not ship in index.html');
+const brandImg=html.match(/<span class="native-brand"><img\b([^>]*)>/)?.[1]??'';
+assert(brandImg,'Native brand image must exist');
+assert.match(brandImg,/\bsrc="logo\.svg"/,'Desk header brand must use vector logo.svg');
+assert.match(brandImg,/\bwidth="20"/);assert.match(brandImg,/\bheight="20"/);
+assert(!/<img\b[^>]*src="native-logo\.png"/.test(html),'Oversized native-logo.png must not ship in <img> tags');
+const thumbImg=html.match(/id="phone-source"><img\b([^>]*)>/)?.[1]??'';
+assert(thumbImg,'Phone source thumbnail must exist');
+assert.match(thumbImg,/\bsrc="stage-480w\.webp"/,'Source thumb must use 480w WebP');
+assert.match(thumbImg,/\bwidth="\d+"/);assert.match(thumbImg,/\bheight="\d+"/);
+assert.match(thumbImg,/\bloading="lazy"/,'Source thumb must declare loading="lazy"');
+assert.match(thumbImg,/\bdecoding="async"/,'Source thumb must declare decoding="async"');
+assert(!/stage-original\.jpg/.test(html)&&!/stage-original\.jpg/.test(filmSource),'Unoptimized stage-original.jpg must not ship in landing HTML or film.js');
+const stageImg=filmSource.match(/const stage='(<img\b[^>]*>)'/)?.[1]??'';
+assert(stageImg,'film.js stage image markup must exist');
+assert.match(stageImg,/\bsrc="stage-960w\.webp"/,'film.js stage feed must use 960w WebP');
+assert.match(stageImg,/\bsrcset="[^"]*stage-480w\.webp 480w[^"]*stage-960w\.webp 960w"/,'film.js stage feed must provide responsive srcset');
+assert.match(stageImg,/\bwidth="\d+"/);assert.match(stageImg,/\bheight="\d+"/);
+assert.match(stageImg,/\bdecoding="async"/,'film.js stage feed must declare decoding="async"');
+for(const [fileName,maxWidth,maxBytes] of [
+ ['booth-detail-960w.webp',960,65_000],
+ ['booth-detail-1600w.webp',1600,120_000],
+ ['booth-detail-2400w.webp',2400,165_000],
+ ['stage-480w.webp',480,25_000],
+ ['stage-960w.webp',960,55_000],
+]){
+ const info=inspectWebp(fileName);
+ assert(info.width<=maxWidth,`${fileName} width ${info.width}px exceeds ${maxWidth}px cap`);
+ assert(info.bytes<=maxBytes,`${fileName} size ${info.bytes} B exceeds ${maxBytes} B cap`);
+ assert.equal(info.metadata.length,0,`${fileName} must be metadata-stripped (found ${info.metadata.join(',')})`);
+}
 
 const context=vm.createContext({});vm.runInContext(clockSource,context);
 const clock=new context.EmberstageFilmClock();let n=0;clock.tick(n);

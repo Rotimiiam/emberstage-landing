@@ -99,7 +99,7 @@
   let reduced=query.matches,time=0,scrollTime=0,lastCaption=-1,lastChapter=-1,lastScreen="",lastCpu=-1,lastSecond=-1;
   let lastWorldTransform="",lastClip=null,lastOutWidth="",lastOutDb="",lastPressed=null,lastPointerOpacity="",lastPointerTransform="";
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=p=>p*p*(3-2*p),lerp=(a,b,p)=>a+(b-a)*p;
-  const stage='<img class="stage" src="stage-original.jpg" alt="">';
+  const stage='<img class="stage" src="stage-960w.webp" srcset="stage-480w.webp 480w, stage-960w.webp 960w" sizes="(max-width: 600px) 100vw, 560px" width="960" height="536" decoding="async" alt="">';
   const views={waiting:'<div class="picture-copy"><small>Preview / Program</small>Ready when you are.</div>',phone:stage,verse:'<div class="picture-copy"><small>John 3:16 · KJV</small>For God so loved<br>the world…</div>',media:'<div class="picture-copy"><small>Sunday service</small>A place<br>for everyone.</div>',song:'<div class="picture-copy"><small>A new morning</small>Let the morning<br>bring us hope.</div>'};
   function chapterAt(t){let n=0;starts.forEach((s,i)=>{if(t>=s)n=i});return n;}
   function shotIndexAt(t){let i=0;while(i<shots.length-2&&t>=shots[i+1][0])i++;return i;}

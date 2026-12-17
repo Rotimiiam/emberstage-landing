@@ -42,7 +42,32 @@ const shotsTotalBytes = shotFiles.reduce((sum, name) => sum + lstatSync(`public/
 assert(shotsTotalBytes <= 1_100_000, `public/docs/shots/ byte budget exceeded: ${shotsTotalBytes} bytes > 1,100,000 bytes`);
 assert(!files.some(file => /\.ttf$/i.test(file)), 'Uncompressed .ttf fonts must not ship in assets.json');
 assert(!files.some(file => /(^|\/)(?:\.env|\.git|\.wrangler|_worker\.js|_redirects|_headers)/.test(file)), 'Unexpected executable, configuration or private asset');
-const html = readFileSync('public/index.html', 'utf8'), css = readFileSync('public/film.css', 'utf8');
+const html = readFileSync('public/index.html', 'utf8'), css = readFileSync('public/film.css', 'utf8'), filmJs = readFileSync('public/film.js', 'utf8');
+for (const match of html.matchAll(/\b(?:src|href)="([^"#]+)"/g)) {
+  assertLocalResource(match[1], [], 'index');
+}
+for (const match of [...html.matchAll(/\bsrcset="([^"]+)"/g), ...filmJs.matchAll(/\bsrcset="([^"]+)"/g)]) {
+  for (const candidate of match[1].split(',')) {
+    const token = candidate.trim().split(/\s+/)[0];
+    if (token) assertLocalResource(token, [], 'index');
+  }
+}
+const landingRasterRefs = new Set([
+  ...[...html.matchAll(/<img\b[^>]*\bsrc="([^"#]+)"/g)].map(m => m[1].split(/[?#]/)[0]),
+  ...[...html.matchAll(/\bsrcset="([^"]+)"/g), ...filmJs.matchAll(/\bsrcset="([^"]+)"/g)]
+    .flatMap(m => m[1].split(',').map(c => c.trim().split(/\s+/)[0]).filter(Boolean)),
+  ...[...filmJs.matchAll(/<img\b[^>]*\bsrc="([^"#]+)"/g)].map(m => m[1].split(/[?#]/)[0]),
+].filter(name => !name.endsWith('.svg')));
+assert(landingRasterRefs.size > 0, 'Landing page must reference responsive WebP rasters');
+for (const asset of landingRasterRefs) {
+  assert(files.includes(asset), `Landing raster ${asset} must be registered in assets.json`);
+  assert(/\.webp$/i.test(asset), `Landing raster ${asset} must be WebP, not unoptimized PNG/JPEG`);
+  assert(lstatSync(`public/${asset}`).size <= 165_000, `Landing raster ${asset} exceeds 165,000 B cap`);
+}
+const desktopRasterBytes = lstatSync('public/booth-detail-2400w.webp').size + lstatSync('public/stage-480w.webp').size;
+const mobileRasterBytes = lstatSync('public/booth-detail-960w.webp').size + lstatSync('public/stage-480w.webp').size;
+assert(desktopRasterBytes <= 175_000, `Desktop landing raster budget exceeded: ${desktopRasterBytes} B > 175,000 B`);
+assert(mobileRasterBytes <= 95_000, `Mobile landing raster budget exceeded: ${mobileRasterBytes} B > 95,000 B`);
 assert.match(html, /<body><a class="skip-link" href="#main">.*?<header class="header">.*?<\/nav>.*?<\/header>\s*<main id="film"[^>]*>\s*<div class="story-options" id="main" tabindex="-1">/s,
   'Header landmark must precede main and skip link must land on focusable story controls after site navigation');
 assert(!/<main id="film"[^>]*>[\s\S]*?<header class="header">/.test(html), 'Landing page must not nest <header class="header"> inside <main id="film">');
