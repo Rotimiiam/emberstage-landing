@@ -490,4 +490,177 @@ assert.equal(tierForCountry(null), 'ngn');
   assert.equal(failCalls, 1, 'Stale entry in failure cooldown must not trigger another upstream fetch');
 }
 
-console.log('PASS: edge pricing resolver, short-TTL caching, coalescing, failure cooldown, SWR, PLAN_REGISTRY fallback, complete-plan validation, annual interval switching, and localized script-free HTML injection.');
+// 11. handlePricingRequest starts fetchImpl before context.next() resolves and starts response.text() before fetchImpl resolves
+{
+  const events = [];
+  let releaseNext;
+  let releaseFetch;
+  let releaseText;
+
+  const nextResponse = {
+    status: 200,
+    headers: new Headers({ 'content-type': 'text/html; charset=utf-8' }),
+    text() {
+      events.push('text:start');
+      return new Promise((resolve) => {
+        releaseText = () => {
+          events.push('text:resolve');
+          resolve(enPricingHtml);
+        };
+      });
+    }
+  };
+
+  const pending = handlePricingRequest({
+    request: { url: 'https://emberstage.live/pricing', cf: { country: 'US' } },
+    env: { BILLING_API_BASE_URL: 'https://account.emberstage.live' },
+    next: () => {
+      events.push('next:start');
+      return new Promise((resolve) => {
+        releaseNext = () => {
+          events.push('next:resolve');
+          resolve(nextResponse);
+        };
+      });
+    }
+  }, {
+    cache: new Map(),
+    fetchImpl: () => {
+      events.push('fetch:start');
+      return new Promise((resolve) => {
+        releaseFetch = () => {
+          events.push('fetch:resolve');
+          resolve({
+            ok: true,
+            json: async () => ({ region: 'ngn', plans: LIVE_PLANS })
+          });
+        };
+      });
+    }
+  });
+
+  // fetchImpl must have started before context.next() resolves
+  assert.deepEqual(events, ['next:start', 'fetch:start']);
+
+  // Resolving context.next() must start response.text() before fetchImpl resolves
+  releaseNext();
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.deepEqual(events, ['next:start', 'fetch:start', 'next:resolve', 'text:start']);
+
+  releaseFetch();
+  releaseText();
+  const res = await pending;
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('vary'), 'CF-IPCountry');
+  assert.equal(res.headers.get('x-emberstage-pricing-source'), 'live');
+  const html = await res.text();
+  assert.match(html, /<span data-pricing-amount>\$10<\/span>/);
+}
+
+// 12. Cold-request timing confirms next() + response.text() overlap with fetchImpl
+{
+  const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const t0 = performance.now();
+  const res = await handlePricingRequest({
+    request: { url: 'https://emberstage.live/pricing', cf: { country: 'US' } },
+    env: { BILLING_API_BASE_URL: 'https://account.emberstage.live' },
+    next: async () => {
+      await delay(60);
+      return {
+        status: 200,
+        headers: new Headers({ 'content-type': 'text/html; charset=utf-8' }),
+        async text() {
+          await delay(20);
+          return enPricingHtml;
+        }
+      };
+    }
+  }, {
+    cache: new Map(),
+    fetchImpl: async () => {
+      await delay(120);
+      return {
+        ok: true,
+        json: async () => ({ region: 'ngn', plans: LIVE_PLANS })
+      };
+    }
+  });
+  const elapsedMs = performance.now() - t0;
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('x-emberstage-pricing-source'), 'live');
+  assert.match(await res.text(), /<span data-pricing-amount>\$10<\/span>/);
+  // Sequential execution would take >= 200ms (60 + 20 + 120); overlapped takes ~120ms.
+  assert(elapsedMs < 180, `Expected overlapped cold request (<180ms), took ${elapsedMs.toFixed(1)}ms`);
+}
+
+// 13. Non-200 / non-HTML early returns and next() rejections return immediately without unhandled rejections
+{
+  const unhandled = [];
+  const onUnhandled = (reason) => unhandled.push(reason);
+  process.on('unhandledRejection', onUnhandled);
+
+  try {
+    // 404 returns immediately without waiting for slow failing fetchImpl
+    let releaseSlowFetch;
+    const t0 = performance.now();
+    const res404 = await handlePricingRequest({
+      request: { url: 'https://emberstage.live/xx/pricing', cf: { country: 'US' } },
+      env: { BILLING_API_BASE_URL: 'https://account.emberstage.live' },
+      next: async () => new Response('Not Found', {
+        status: 404,
+        headers: { 'content-type': 'text/plain; charset=utf-8' }
+      })
+    }, {
+      cache: new Map(),
+      fetchImpl: () => new Promise((_, reject) => {
+        releaseSlowFetch = () => reject(new Error('slow upstream error'));
+      })
+    });
+    const elapsed404Ms = performance.now() - t0;
+    assert.equal(res404.status, 404);
+    assert.equal(await res404.text(), 'Not Found');
+    assert(elapsed404Ms < 50, `Expected immediate 404 return (<50ms), took ${elapsed404Ms.toFixed(1)}ms`);
+    releaseSlowFetch();
+
+    // 404 with a rejecting fetchLivePricing (e.g. broken cache) produces no unhandled rejection
+    const throwingCache = {
+      get() {
+        throw new Error('cache read failed');
+      }
+    };
+    const res404BrokenCache = await handlePricingRequest({
+      request: { url: 'https://emberstage.live/xx/pricing', cf: { country: 'US' } },
+      env: { BILLING_API_BASE_URL: 'https://account.emberstage.live' },
+      next: async () => new Response('Not Found', {
+        status: 404,
+        headers: { 'content-type': 'text/plain; charset=utf-8' }
+      })
+    }, {
+      cache: throwingCache,
+      fetchImpl: livePayloadFetch(LIVE_PLANS)
+    });
+    assert.equal(res404BrokenCache.status, 404);
+
+    // Rejected context.next() with rejecting fetchLivePricing propagates next() error with no unhandled rejection
+    await assert.rejects(
+      handlePricingRequest({
+        request: { url: 'https://emberstage.live/pricing', cf: { country: 'US' } },
+        env: { BILLING_API_BASE_URL: 'https://account.emberstage.live' },
+        next: async () => {
+          throw new Error('next failed');
+        }
+      }, {
+        cache: throwingCache,
+        fetchImpl: livePayloadFetch(LIVE_PLANS)
+      }),
+      /next failed/
+    );
+
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    assert.equal(unhandled.length, 0, `Expected 0 unhandled rejections, got ${unhandled.length}`);
+  } finally {
+    process.off('unhandledRejection', onUnhandled);
+  }
+}
+
+console.log('PASS: edge pricing resolver, short-TTL caching, coalescing, failure cooldown, SWR, PLAN_REGISTRY fallback, complete-plan validation, annual interval switching, localized script-free HTML injection, and concurrent HTML/pricing fetches.');
