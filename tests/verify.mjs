@@ -140,6 +140,9 @@ assert.match(privacyHtml,/other open tabs/i,'public/privacy.html must disclose c
 assert.match(privacyHtml,/signing out, or signing in with a different account/i,'public/privacy.html must disclose account-scoped diagnostics reset');
 assert.match(privacyHtml,/24 hours[\s\S]*30 days[\s\S]*90 days/,'public/privacy.html must publish 24-hour, 30-day, and 90-day retention windows');
 assert.match(privacyHtml,/Workspace → Account data and privacy/,'public/privacy.html must document self-service privacy controls');
+assert.match(privacyHtml,/AWS S3 and CloudFront/,'public/privacy.html must disclose AWS S3 and CloudFront for Desk updates');
+assert.match(privacyHtml,/updates\.emberstage\.live/,'public/privacy.html must name updates.emberstage.live for Desk updates');
+assert.match(privacyHtml,/Desk Settings → General → Updates/,'public/privacy.html must document Desk Settings → General → Updates opt-out path');
 assert.match(privacyHtml,/Paystack/,'public/privacy.html must disclose Paystack as the active payment sub-processor');
 assert.match(privacyHtml,/scrubbed panic crash reports/i,'public/privacy.html must disclose scrubbed panic crash reports for Desk diagnostics');
 assert(!/shares redacted diagnostic markers only/i.test(privacyHtml),'public/privacy.html must not claim Desk shares redacted diagnostic markers only');
@@ -147,6 +150,8 @@ const staleTimingClaim=/basic request timing|توقيت الطلبات الأس�
 for(const lang of localeLangs){
  const localizedPrivacy=read(`${lang}/privacy.html`);
  assert(!staleTimingClaim.test(localizedPrivacy),`${lang}/privacy.html must not claim basic request timing`);
+ assert.match(localizedPrivacy,/<code>updates\.emberstage\.live<\/code>/,`${lang}/privacy.html must disclose updates.emberstage.live`);
+ assert.match(localizedPrivacy,/Desk Settings → General → Updates/,`${lang}/privacy.html must document Desk Settings → General → Updates opt-out path`);
  assert.match(localizedPrivacy,/Paystack/,`${lang}/privacy.html must disclose Paystack as the active payment sub-processor`);
 }
 // Desk quickstart copy regression checks: must reflect Windows v0.2.0 availability across all locales.
