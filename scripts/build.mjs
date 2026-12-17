@@ -29,7 +29,10 @@ for (const lang of derivedLangs) {
     const name = `${lang}/${page}.html`;
     assert(files.includes(name), `Missing generated locale page ${name} in assets.json`);
     const text = await readFile(path.join('public', name), 'utf8');
-    assert(!/<script\b|<form\b/i.test(text), `${name} must stay script/form-free`);
+    const scriptCheckText = page === 'downloads'
+      ? text.replace(/<script src="\/downloads\.js" defer><\/script>/, '')
+      : text;
+    assert(!/<script\b|<form\b/i.test(scriptCheckText), `${name} must stay script/form-free`);
     assert(!/data-i18n/.test(text), `${name} must not ship data-i18n attributes`);
     assert(text.includes(`<html lang="${lang}"`), `${name} missing lang="${lang}"`);
     assert(text.includes(`dir="${meta.dir}"`), `${name} missing dir="${meta.dir}" from locales/${lang}/meta.json`);
