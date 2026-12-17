@@ -304,7 +304,7 @@ hr.divider { border: 0; border-top: 1px solid var(--line-soft); margin: 40px 0 0
 .publish .intro { max-width: 672px; margin-bottom: 40px; }
 .publish h2 { margin: 0 0 8px; font-size: clamp(32px, 4vw, 44px); line-height: 1.15; letter-spacing: -.025em; color: var(--text); }
 .publish .intro p { margin: 0; font-size: 18px; line-height: 28px; color: var(--muted-2); }
-.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-bottom: 24px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; list-style: none; padding: 0; margin: 0 0 24px; }
 .step { background: var(--card); border: 1px solid var(--line-soft); padding: 24px; }
 .step .step-title { margin: 0 0 8px; font: 500 14px/20px "JetBrains Mono", monospace; color: var(--ember-soft); }
 .step p { margin: 0; color: var(--muted-2); }
