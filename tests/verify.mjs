@@ -80,6 +80,7 @@ const localePageSpecs=[
  {dict:'privacy',source:'privacy.html',canonical:'privacy',out:'privacy.html'},
  {dict:'terms',source:'terms.html',canonical:'terms',out:'terms.html'},
 ];
+const legalCognates=new Set(['mobileMenu.summary','nav.downloads','footer.contact','contact.title']);
 for(const spec of localePageSpecs){
  const page=spec.dict;
  const enDict=JSON.parse(fs.readFileSync(path.join(localeBase,'en',`${page}.json`),'utf8'));
@@ -99,7 +100,12 @@ for(const spec of localePageSpecs){
    assert.equal(meta.dir,lang==='ar'?'rtl':'ltr',`${lang} layout direction from meta.json`);
   const dict=JSON.parse(fs.readFileSync(path.join(localeBase,lang,`${page}.json`),'utf8'));
   assert.deepEqual(Object.keys(dict).sort(),Object.keys(enDict).sort(),`${lang}/${page}: key parity with en`);
-  for(const key of Object.keys(enDict))assert.equal(tokensOf(dict[key]),tokensOf(enDict[key]),`${lang}/${page}: placeholders for ${key}`);
+  for(const key of Object.keys(enDict)){
+   assert.equal(tokensOf(dict[key]),tokensOf(enDict[key]),`${lang}/${page}: placeholders for ${key}`);
+   if((page==='terms'||page==='privacy')&&!legalCognates.has(key)){
+    assert.notEqual(dict[key],enDict[key],`${lang}/${page}: ${key} must not match English verbatim`);
+   }
+  }
   const text=read(`${lang}/${spec.out}`);
   if(spec.dict==='downloads'){
    assert.match(text,/<script src="\/downloads\.js" defer><\/script>/,`${lang}/${page} must load external /downloads.js with defer`);
