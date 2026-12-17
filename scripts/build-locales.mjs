@@ -274,7 +274,10 @@ function generate({page, lang, meta, source, langDict, enDict}) {
 
   html = html.replace(/\sdata-i18n(?:-[a-z-]+)?="[^"]*"/g, '').replace(/\sdata-locale-switcher(?=[\s>])/g, '');
 
-  if (/<script\b|<form\b/i.test(html)) throw new Error(`${where}: generated page must stay script/form-free`);
+  const scriptCheckHtml = page.dict === 'downloads'
+    ? html.replace(/<script src="\/downloads\.js" defer><\/script>/, '')
+    : html;
+  if (/<script\b|<form\b/i.test(scriptCheckHtml)) throw new Error(`${where}: generated page must stay script/form-free`);
   if (/data-i18n/.test(html)) throw new Error(`${where}: data-i18n attribute leaked into output`);
   if (!html.includes(`<html lang="${lang}"`)) throw new Error(`${where}: lang attribute missing`);
   return html;

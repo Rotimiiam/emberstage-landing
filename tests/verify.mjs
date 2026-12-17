@@ -47,8 +47,12 @@ assert(!/₦3,000|Paid checkout is not available yet\./i.test(pricing),'Pricing 
 // at the obs-v0.1.0-beta.8 mirror on this repo (beta.8 is the published
 // upstream build; beta.9 rebuild pending upstream CI run 49085208344).
 const downloads=read('downloads.html');
-assert(!/<script\b|<form\b|checkout\//i.test(downloads),'Downloads page must not ship script, form or checkout');
+assert.match(downloads,/<script src="downloads\.js" defer><\/script>/,'Downloads page must load external downloads.js with defer');
+assert(!/<script\b|<form\b|checkout\//i.test(downloads.replace(/<script src="downloads\.js" defer><\/script>/,'')),'Downloads page must not ship inline/extra scripts, form or checkout');
 assert.match(downloads,/Desk for Windows is available now/);
+assert(downloads.indexOf('data-os="windows"')!==-1&&downloads.indexOf('data-os="windows"')<downloads.indexOf('data-os="macos"')&&downloads.indexOf('data-os="macos"')<downloads.indexOf('data-os="linux"'),'Windows Desk card must precede macOS and Linux in DOM order');
+assert.equal((downloads.match(/href="#obs-heading"/g)||[]).length,2,'macOS and Linux Desk cards must link to #obs-heading');
+assert.equal((downloads.match(/data-os-badge hidden/g)||[]).length,6,'All three Desk cards and three OBS rows must include pre-rendered hidden detected-OS badges');
 const releaseDownloads=['https://github.com/Rotimiiam/emberstage-landing/releases/download/desk-windows-v0.2.0/EmberstageDesk-Windows-0.2.0.zip','https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-Setup.exe','https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-macOS.dmg','https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-Linux.tar.gz'];
 assert.deepEqual([...downloads.matchAll(/href="(https:\/\/github\.com\/[^"]*\/releases\/download\/[^"]*)"/g)].map(match=>match[1]),releaseDownloads,'Only the verified Desk Windows and three OBS plugin release links may appear on Downloads');
 assert.match(downloads,/href="mailto:support@emberstage\.live"/,'Verified support alias must ship on Downloads');
@@ -103,7 +107,12 @@ for(const spec of localePageSpecs){
    }
   }
   const text=read(`${lang}/${spec.out}`);
-  assert(!/<script\b|<form\b/i.test(text),`${lang}/${page} must stay script/form-free`);
+  if(spec.dict==='downloads'){
+   assert.match(text,/<script src="\/downloads\.js" defer><\/script>/,`${lang}/${page} must load external /downloads.js with defer`);
+   assert(!/<script\b|<form\b/i.test(text.replace(/<script src="\/downloads\.js" defer><\/script>/,'')),`${lang}/${page} must not ship inline/extra scripts or forms`);
+  }else{
+   assert(!/<script\b|<form\b/i.test(text),`${lang}/${page} must stay script/form-free`);
+  }
   if(spec.canonical.startsWith('docs'))assert(!/support@emberstage\.live/i.test(text),`${lang}/${page} must not ship the support alias`);
   assert(!/data-i18n/.test(text),`${lang}/${page} must not ship data-i18n attributes`);
   assert(!/paystack/i.test(text),`${lang}/${page} must not leak payment-processor names`);
@@ -135,6 +144,57 @@ const staleTimingClaim=/basic request timing|توقيت الطلبات الأس�
 for(const lang of localeLangs){
  const localizedPrivacy=read(`${lang}/privacy.html`);
  assert(!staleTimingClaim.test(localizedPrivacy),`${lang}/privacy.html must not claim basic request timing`);
+}
+// Desk quickstart copy regression checks: must reflect Windows v0.2.0 availability across all locales.
+const staleDeskCopy=/Desk installers are not yet published|Public Desk installers are not yet published|لم تُنشر مثبتات Desk|Desk-Installer sind noch nicht veröffentlicht|Öffentliche Desk-Installer sind noch nicht veröffentlicht|Los instaladores(?: públicos)? de Desk aún no están publicados|Les installeurs(?: publics)? Desk ne sont pas encore publiés|Ba a buga masu girka Desk(?: na jama'a)? ba tukuna|A bịdọghị itinye ndị nrụnye Desk ọhụrụ|Ndị nrụnye Desk ọha na eze adịghị ọhụrụ|Os instaladores(?: públicos)? do Desk ainda não foram publicados|A ṣì ní fi àwọn ìfíṣhomọ́lẹ̀ Desk jáde|Àwọn ìfíṣhomọ́lẹ̀ Desk gbogbogbò kò sí ní báyìí/i;
+for(const rel of ['docs/desk-quickstart.html',...localeLangs.map(lang=>`${lang}/docs/desk-quickstart.html`)]){
+ const qsHtml=read(rel);
+ assert(!staleDeskCopy.test(qsHtml),`public/${rel} must not claim all Desk installers are unpublished`);
+ assert.match(qsHtml,/Emberstage Desk v0\.2\.0/,`public/${rel} must reference published Windows v0.2.0 Desk build`);
+}
+// Downloads progressive-enhancement OS detection checks (mock DOM via vm).
+{
+ const downloadsJs=read('downloads.js');
+ assert(!/[^\x00-\x7F]/.test(downloadsJs),'public/downloads.js must remain strictly ASCII');
+ function runDownloadsDetect(navigatorMock){
+  const makeNode=os=>{
+   const classes=new Set();
+   const badge={hidden:true};
+   return{
+    os,classes,badge,
+    getAttribute:name=>name==='data-os'?os:null,
+    classList:{add:c=>classes.add(c),contains:c=>classes.has(c)},
+    querySelector:sel=>sel==='[data-os-badge]'?badge:null,
+   };
+  };
+  const nodes=['windows','macos','linux','windows','macos','linux'].map(makeNode);
+  const document={querySelectorAll:sel=>sel==='[data-os]'?nodes:[]};
+  const ctx={document,navigator:navigatorMock};
+  vm.createContext(ctx);
+  vm.runInContext(downloadsJs,ctx);
+  return nodes;
+ }
+ const cases=[
+  ['windows',{userAgentData:{platform:'Windows'}}],
+  ['windows',{platform:'Win32',userAgent:'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}],
+  ['macos',{userAgentData:{platform:'macOS'}}],
+  ['macos',{platform:'MacIntel',maxTouchPoints:0,userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'}],
+  ['linux',{userAgentData:{platform:'Linux'}}],
+  ['linux',{platform:'Linux x86_64',userAgent:'Mozilla/5.0 (X11; Linux x86_64)'}],
+  [null,{userAgentData:{platform:'Android'},platform:'Linux armv8l',userAgent:'Mozilla/5.0 (Linux; Android 14; Pixel 8)'}],
+  [null,{platform:'Linux armv8l',userAgent:'Mozilla/5.0 (Linux; Android 14; Pixel 8)'}],
+  [null,{platform:'iPhone',userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)'}],
+  [null,{platform:'MacIntel',maxTouchPoints:5,userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'}],
+  [null,{platform:'',userAgent:'CustomBot/1.0'}],
+ ];
+ for(const [expected,nav] of cases){
+  const nodes=runDownloadsDetect(nav);
+  for(const node of nodes){
+   const shouldMatch=expected!==null&&node.os===expected;
+   assert.equal(node.classes.has('os-match'),shouldMatch,`downloads.js os-match mismatch for ${JSON.stringify(nav)} on ${node.os}`);
+   assert.equal(node.badge.hidden,!shouldMatch,`downloads.js badge visibility mismatch for ${JSON.stringify(nav)} on ${node.os}`);
+  }
+ }
 }
 // First-visit redirect lives only in the index film code and is beta-gated.
 assert.match(filmSource,/BETA_LOCALES/);
