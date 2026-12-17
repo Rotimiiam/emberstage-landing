@@ -19,6 +19,7 @@
   <link rel="alternate" hreflang="x-default" href="https://emberstage.live/downloads">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="docs.css?v=20261216-woff2-subset">
+  <script src="downloads.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
@@ -54,25 +55,14 @@
           <p class="section-note" data-i18n="platforms.note">Windows available now. macOS and Linux coming soon.</p>
         </div>
         <div class="cards-3">
-          <article class="platform-card">
-            <div>
-              <div class="platform-head">
-                <h3 data-i18n="platform.macos">macOS</h3>
-                <span class="badge" data-i18n="platform.badge">Not yet published</span>
-              </div>
-              <p data-i18n="platform.installerNote">The installer will appear here when it is published.</p>
-            </div>
-            <div class="meta-box">
-              <div class="meta-row"><span class="meta-key" data-i18n="meta.version">Version</span><span class="meta-value" data-i18n="meta.unpublished">— (shown once published)</span></div>
-              <div class="meta-row"><span class="meta-key" data-i18n="meta.sha256">SHA-256</span><span class="meta-value" data-i18n="meta.unpublished">— (shown once published)</span></div>
-              <div class="meta-row"><span class="meta-key" data-i18n="meta.requirements">Requirements</span><span class="meta-value" data-i18n="meta.unpublished">— (shown once published)</span></div>
-            </div>
-          </article>
-          <article class="platform-card">
+          <article class="platform-card" data-os="windows">
             <div>
               <div class="platform-head">
                 <h3 data-i18n="platform.windows">Windows</h3>
-                <span class="badge" data-i18n="platform.windowsAvailable">Available now</span>
+                <span class="platform-badges">
+                  <span class="badge os-detected-badge" data-os-badge hidden data-i18n="platform.detected">Your OS</span>
+                  <span class="badge" data-i18n="platform.windowsAvailable">Available now</span>
+                </span>
               </div>
               <p data-i18n="platform.windowsNote">v0.2.0 · Windows 10/11 · 608 MB</p>
               <p><a class="btn" id="desk-download-windows" aria-labelledby="desk-download-windows desk-platforms" href="https://github.com/Rotimiiam/emberstage-landing/releases/download/desk-windows-v0.2.0/EmberstageDesk-Windows-0.2.0.zip" data-i18n="platform.windowsDownload">Download for Windows</a></p>
@@ -83,13 +73,35 @@
               <div class="meta-row"><span class="meta-key" data-i18n="meta.requirements">Requirements</span><span class="meta-value">Windows 10/11</span></div>
             </div>
           </article>
-          <article class="platform-card">
+          <article class="platform-card" data-os="macos">
+            <div>
+              <div class="platform-head">
+                <h3 data-i18n="platform.macos">macOS</h3>
+                <span class="platform-badges">
+                  <span class="badge os-detected-badge" data-os-badge hidden data-i18n="platform.detected">Your OS</span>
+                  <span class="badge" data-i18n="platform.badge">Not yet published</span>
+                </span>
+              </div>
+              <p data-i18n="platform.installerNote">The installer will appear here when it is published.</p>
+              <p><a class="arrow-link" href="#obs-heading" data-i18n="platform.obsLink">Use the OBS plugin instead <span aria-hidden="true">→</span></a></p>
+            </div>
+            <div class="meta-box">
+              <div class="meta-row"><span class="meta-key" data-i18n="meta.version">Version</span><span class="meta-value" data-i18n="meta.unpublished">— (shown once published)</span></div>
+              <div class="meta-row"><span class="meta-key" data-i18n="meta.sha256">SHA-256</span><span class="meta-value" data-i18n="meta.unpublished">— (shown once published)</span></div>
+              <div class="meta-row"><span class="meta-key" data-i18n="meta.requirements">Requirements</span><span class="meta-value" data-i18n="meta.unpublished">— (shown once published)</span></div>
+            </div>
+          </article>
+          <article class="platform-card" data-os="linux">
             <div>
               <div class="platform-head">
                 <h3 data-i18n="platform.linux">Linux</h3>
-                <span class="badge" data-i18n="platform.badge">Not yet published</span>
+                <span class="platform-badges">
+                  <span class="badge os-detected-badge" data-os-badge hidden data-i18n="platform.detected">Your OS</span>
+                  <span class="badge" data-i18n="platform.badge">Not yet published</span>
+                </span>
               </div>
               <p data-i18n="platform.installerNote">The installer will appear here when it is published.</p>
+              <p><a class="arrow-link" href="#obs-heading" data-i18n="platform.obsLink">Use the OBS plugin instead <span aria-hidden="true">→</span></a></p>
             </div>
             <div class="meta-box">
               <div class="meta-row"><span class="meta-key" data-i18n="meta.version">Version</span><span class="meta-value" data-i18n="meta.unpublished">— (shown once published)</span></div>
@@ -132,30 +144,33 @@
           <p data-i18n="obs.body">Emberstage for OBS is the OBS plugin — a different product from Desk, with its own releases. These installers are for OBS Studio only. They are not Desk downloads, and Desk will not appear here.</p>
         </div>
         <div class="obs-rows">
-          <div class="obs-row">
+          <div class="obs-row" data-os="windows">
             <div class="obs-id">
               <span class="obs-platform" data-i18n="platform.windows">Windows</span>
               <span class="obs-file">Emberstage-Setup.exe</span>
+              <span class="badge os-detected-badge" data-os-badge hidden data-i18n="platform.detected">Your OS</span>
             </div>
             <div class="obs-action">
               <span class="obs-version">v0.1.0-beta.8</span>
               <a class="btn" id="obs-download-windows" aria-labelledby="obs-download-windows obs-product" href="https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-Setup.exe" data-i18n="obs.downloadWindows">Download for Windows</a>
             </div>
           </div>
-          <div class="obs-row">
+          <div class="obs-row" data-os="macos">
             <div class="obs-id">
               <span class="obs-platform" data-i18n="platform.macos">macOS</span>
               <span class="obs-file">Emberstage-macOS.dmg</span>
+              <span class="badge os-detected-badge" data-os-badge hidden data-i18n="platform.detected">Your OS</span>
             </div>
             <div class="obs-action">
               <span class="obs-version">v0.1.0-beta.8</span>
               <a class="btn" id="obs-download-macos" aria-labelledby="obs-download-macos obs-product" href="https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-macOS.dmg" data-i18n="obs.downloadMacos">Download for macOS</a>
             </div>
           </div>
-          <div class="obs-row">
+          <div class="obs-row" data-os="linux">
             <div class="obs-id">
               <span class="obs-platform" data-i18n="platform.linux">Linux</span>
               <span class="obs-file">Emberstage-Linux.tar.gz</span>
+              <span class="badge os-detected-badge" data-os-badge hidden data-i18n="platform.detected">Your OS</span>
             </div>
             <div class="obs-action">
               <span class="obs-version">v0.1.0-beta.8</span>

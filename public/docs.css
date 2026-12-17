@@ -127,9 +127,13 @@ h1 { font-size: 44px; line-height: 52px; letter-spacing: -.025em; font-weight: 7
 .section-row .section-note { margin: 0; font-size: 13px; color: var(--muted); }
 .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 24px; }
 .platform-card { display: flex; flex-direction: column; justify-content: space-between; padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.platform-card.os-match { border-color: var(--ember); box-shadow: inset 0 2px 0 0 var(--ember); }
 .platform-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .platform-head h3 { margin: 0; font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: -.015em; }
+.platform-badges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
 .badge { flex: none; padding: 4px 8px; border: 1px solid var(--line-high); border-radius: 4px; font: 700 10px/12px "JetBrains Mono", "Noto Sans", "Noto Sans Arabic", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.os-detected-badge { border-color: var(--ember); color: var(--ember); }
+.os-detected-badge[hidden] { display: none; }
 .platform-card p { margin: 0 0 24px; font-size: 13px; line-height: 20px; color: var(--muted); }
 .meta-box { padding: 16px; border: 1px dashed var(--line-high); border-radius: 4px; display: grid; gap: 12px; }
 .meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -143,7 +147,8 @@ h1 { font-size: 44px; line-height: 52px; letter-spacing: -.025em; font-weight: 7
 .obs-panel h2 { margin: 0 0 12px; font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: -.015em; }
 .obs-panel p { margin: 0; color: var(--muted); }
 .obs-rows { border-top: 1px solid var(--line-high); border-bottom: 1px solid var(--line-high); }
-.obs-row { padding: 16px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
+.obs-row { padding: 16px 12px; border-inline-start: 3px solid transparent; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
+.obs-row.os-match { border-inline-start-color: var(--ember); background: rgba(255, 122, 55, 0.06); }
 .obs-row + .obs-row { border-top: 1px solid var(--line-high); }
 .obs-id { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
 .obs-platform { min-width: 112px; font-size: 20px; line-height: 28px; font-weight: 600; }

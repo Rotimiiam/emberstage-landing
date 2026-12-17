@@ -19,6 +19,7 @@
   <link rel="alternate" hreflang="x-default" href="https://emberstage.live/downloads">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/docs.css?v=20261216-woff2-subset">
+  <script src="/downloads.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Tsallake zuwa abun ciki</a>
@@ -54,25 +55,14 @@
           <p class="section-note">Windows yana akwai yanzu. macOS da Linux za su zo nan ba da jimawa ba.</p>
         </div>
         <div class="cards-3">
-          <article class="platform-card">
-            <div>
-              <div class="platform-head">
-                <h3>macOS</h3>
-                <span class="badge">Ba a buga ba tukuna</span>
-              </div>
-              <p>Mai girka zai bayyana a nan lokacin da aka buga shi.</p>
-            </div>
-            <div class="meta-box">
-              <div class="meta-row"><span class="meta-key">Sigar</span><span class="meta-value">— (za a nuna idan an buga)</span></div>
-              <div class="meta-row"><span class="meta-key">SHA-256</span><span class="meta-value">— (za a nuna idan an buga)</span></div>
-              <div class="meta-row"><span class="meta-key">Buƙatu</span><span class="meta-value">— (za a nuna idan an buga)</span></div>
-            </div>
-          </article>
-          <article class="platform-card">
+          <article class="platform-card" data-os="windows">
             <div>
               <div class="platform-head">
                 <h3>Windows</h3>
-                <span class="badge">Yana akwai yanzu</span>
+                <span class="platform-badges">
+                  <span class="badge os-detected-badge" data-os-badge hidden>Tsarin ka</span>
+                  <span class="badge">Yana akwai yanzu</span>
+                </span>
               </div>
               <p>v0.2.0 · Windows 10/11 · 608 MB</p>
               <p><a class="btn" id="desk-download-windows" aria-labelledby="desk-download-windows desk-platforms" href="https://github.com/Rotimiiam/emberstage-landing/releases/download/desk-windows-v0.2.0/EmberstageDesk-Windows-0.2.0.zip">Sauka don Windows</a></p>
@@ -83,13 +73,35 @@
               <div class="meta-row"><span class="meta-key">Buƙatu</span><span class="meta-value">Windows 10/11</span></div>
             </div>
           </article>
-          <article class="platform-card">
+          <article class="platform-card" data-os="macos">
+            <div>
+              <div class="platform-head">
+                <h3>macOS</h3>
+                <span class="platform-badges">
+                  <span class="badge os-detected-badge" data-os-badge hidden>Tsarin ka</span>
+                  <span class="badge">Ba a buga ba tukuna</span>
+                </span>
+              </div>
+              <p>Mai girka zai bayyana a nan lokacin da aka buga shi.</p>
+              <p><a class="arrow-link" href="#obs-heading">Yi amfani da plugin ɗin OBS a madadin haka <span aria-hidden="true">→</span></a></p>
+            </div>
+            <div class="meta-box">
+              <div class="meta-row"><span class="meta-key">Sigar</span><span class="meta-value">— (za a nuna idan an buga)</span></div>
+              <div class="meta-row"><span class="meta-key">SHA-256</span><span class="meta-value">— (za a nuna idan an buga)</span></div>
+              <div class="meta-row"><span class="meta-key">Buƙatu</span><span class="meta-value">— (za a nuna idan an buga)</span></div>
+            </div>
+          </article>
+          <article class="platform-card" data-os="linux">
             <div>
               <div class="platform-head">
                 <h3>Linux</h3>
-                <span class="badge">Ba a buga ba tukuna</span>
+                <span class="platform-badges">
+                  <span class="badge os-detected-badge" data-os-badge hidden>Tsarin ka</span>
+                  <span class="badge">Ba a buga ba tukuna</span>
+                </span>
               </div>
               <p>Mai girka zai bayyana a nan lokacin da aka buga shi.</p>
+              <p><a class="arrow-link" href="#obs-heading">Yi amfani da plugin ɗin OBS a madadin haka <span aria-hidden="true">→</span></a></p>
             </div>
             <div class="meta-box">
               <div class="meta-row"><span class="meta-key">Sigar</span><span class="meta-value">— (za a nuna idan an buga)</span></div>
@@ -132,30 +144,33 @@
           <p>Emberstage don OBS shi ne filogi na OBS — samfur daban daga Desk, tare da nasarurinsa. Waɗannan masu girka na OBS Studio ne kawai. Ba saukewar Desk ba ne, kuma Desk ba zai bayyana a nan ba.</p>
         </div>
         <div class="obs-rows">
-          <div class="obs-row">
+          <div class="obs-row" data-os="windows">
             <div class="obs-id">
               <span class="obs-platform">Windows</span>
               <span class="obs-file">Emberstage-Setup.exe</span>
+              <span class="badge os-detected-badge" data-os-badge hidden>Tsarin ka</span>
             </div>
             <div class="obs-action">
               <span class="obs-version">v0.1.0-beta.8</span>
               <a class="btn" id="obs-download-windows" aria-labelledby="obs-download-windows obs-product" href="https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-Setup.exe">Sauka don Windows</a>
             </div>
           </div>
-          <div class="obs-row">
+          <div class="obs-row" data-os="macos">
             <div class="obs-id">
               <span class="obs-platform">macOS</span>
               <span class="obs-file">Emberstage-macOS.dmg</span>
+              <span class="badge os-detected-badge" data-os-badge hidden>Tsarin ka</span>
             </div>
             <div class="obs-action">
               <span class="obs-version">v0.1.0-beta.8</span>
               <a class="btn" id="obs-download-macos" aria-labelledby="obs-download-macos obs-product" href="https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-macOS.dmg">Sauka don macOS</a>
             </div>
           </div>
-          <div class="obs-row">
+          <div class="obs-row" data-os="linux">
             <div class="obs-id">
               <span class="obs-platform">Linux</span>
               <span class="obs-file">Emberstage-Linux.tar.gz</span>
+              <span class="badge os-detected-badge" data-os-badge hidden>Tsarin ka</span>
             </div>
             <div class="obs-action">
               <span class="obs-version">v0.1.0-beta.8</span>
