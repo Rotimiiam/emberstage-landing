@@ -5,6 +5,7 @@ import vm from 'node:vm';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 import {gzipSync} from 'node:zlib';
 const base=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../public'), read=name=>fs.readFileSync(path.join(base,name),'utf8');
 const html=read('index.html'),css=read('film.css'),filmSource=read('film.js'),clockSource=read('film-clock.js');
@@ -47,8 +48,8 @@ assert(!/₦3,000|Paid checkout is not available yet\./i.test(pricing),'Pricing 
 // at the obs-v0.1.0-beta.8 mirror on this repo (beta.8 is the published
 // upstream build; beta.9 rebuild pending upstream CI run 49085208344).
 const downloads=read('downloads.html');
-assert.match(downloads,/<script src="downloads\.js" defer><\/script>/,'Downloads page must load external downloads.js with defer');
-assert(!/<script\b|<form\b|checkout\//i.test(downloads.replace(/<script src="downloads\.js" defer><\/script>/,'')),'Downloads page must not ship inline/extra scripts, form or checkout');
+assert.match(downloads,/<script src="downloads\.js\?v=20261217-cache-headers" defer><\/script>/,'Downloads page must load versioned external downloads.js with defer');
+assert(!/<script\b|<form\b|checkout\//i.test(downloads.replace(/<script src="downloads\.js\?v=20261217-cache-headers" defer><\/script>/,'')),'Downloads page must not ship inline/extra scripts, form or checkout');
 assert.match(downloads,/Desk for Windows is available now/);
 assert(downloads.indexOf('data-os="windows"')!==-1&&downloads.indexOf('data-os="windows"')<downloads.indexOf('data-os="macos"')&&downloads.indexOf('data-os="macos"')<downloads.indexOf('data-os="linux"'),'Windows Desk card must precede macOS and Linux in DOM order');
 assert.equal((downloads.match(/href="#obs-heading"/g)||[]).length,2,'macOS and Linux Desk cards must link to #obs-heading');
@@ -108,8 +109,8 @@ for(const spec of localePageSpecs){
   }
   const text=read(`${lang}/${spec.out}`);
   if(spec.dict==='downloads'){
-   assert.match(text,/<script src="\/downloads\.js" defer><\/script>/,`${lang}/${page} must load external /downloads.js with defer`);
-   assert(!/<script\b|<form\b/i.test(text.replace(/<script src="\/downloads\.js" defer><\/script>/,'')),`${lang}/${page} must not ship inline/extra scripts or forms`);
+   assert.match(text,/<script src="\/downloads\.js\?v=20261217-cache-headers" defer><\/script>/,`${lang}/${page} must load versioned external /downloads.js with defer`);
+   assert(!/<script\b|<form\b/i.test(text.replace(/<script src="\/downloads\.js\?v=20261217-cache-headers" defer><\/script>/,'')),`${lang}/${page} must not ship inline/extra scripts or forms`);
   }else{
    assert(!/<script\b|<form\b/i.test(text),`${lang}/${page} must stay script/form-free`);
   }
@@ -652,5 +653,29 @@ function perfHarness(source,{reduced=false,hash='',width=1440,height=900,withCan
  noCancel.advance(50);
  assert.equal(noCancel.metrics().rafCount,rafWhileBlocked,'Stale callback while blocked does not reschedule');
  assert.equal(noCancel.metrics().pendingCount,0);
+}
+// Build output check: dist/_headers must ship immutable + revalidation rules
+// while public/_headers must not exist.
+{
+ const repoRoot=path.resolve(base,'..');
+ execFileSync(process.execPath,[path.join(repoRoot,'scripts/build.mjs')],{cwd:repoRoot,stdio:'pipe'});
+ assert(!fs.existsSync(path.join(base,'_headers')),'public/_headers must not exist; _headers is emitted only into dist/');
+ const headersText=fs.readFileSync(path.join(repoRoot,'dist/_headers'),'utf8');
+ assert(!/^\/\*\s*$/m.test(headersText),'dist/_headers must omit catch-all /* rule');
+ assert(!/\.apk/i.test(headersText),'dist/_headers must not mark unversioned APK files immutable');
+ const rules=new Map();
+ let currentPath=null;
+ for(const rawLine of headersText.split(/\r?\n/)){
+  if(!rawLine.trim()||rawLine.trim().startsWith('#'))continue;
+  if(!/^\s/.test(rawLine)){currentPath=rawLine.trim();rules.set(currentPath,[]);}
+  else{assert(currentPath,'dist/_headers header line must follow a path pattern');rules.get(currentPath).push(rawLine.trim());}
+ }
+ for(const immutablePath of ['/*.woff2','/*.webp','/*.css','/*.js']){
+  assert.deepEqual(rules.get(immutablePath),['Cache-Control: public, max-age=31536000, immutable'],`dist/_headers must set immutable Cache-Control for ${immutablePath}`);
+ }
+ for(const revalidatePath of ['/*.html','/version.json']){
+  assert.deepEqual(rules.get(revalidatePath),['Cache-Control: public, max-age=0, must-revalidate'],`dist/_headers must set revalidation Cache-Control for ${revalidatePath}`);
+ }
+ assert.equal(rules.size,6,'dist/_headers must contain only the six expected cache rules');
 }
 console.log('PASS: production metadata/assets/cache paths; mobile intro CTA fade/Tab exclusion, focused autoplay/scroll hold, reverse seek/resize/deep-link/static entry; no review section/bottom row; 5s intro +0.5x one clock; native boost/reverse/quiet/cap; persistent focus/hold; hidden/offscreen/reduced resume; keyboard static entry and all six normal/reduced chapters; original CUT/Start/OFF AIR/planned-song/telemetry; idle rAF stop/resume, zero per-frame layout reads, dirty-checked dataset writes, single scroll paint. Browser pixels, actual keyboard/scroll and accessibility conformance are not verified.');
