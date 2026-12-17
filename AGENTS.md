@@ -19,3 +19,8 @@ This repository owns only the marketing site at emberstage.live and www.embersta
 - The landing has no hand-bumped version. Its version is the deploy commit SHA: `scripts/build.mjs` emits `dist/version.json` (`{app, sha, builtAt, assets}`) on every build, served as `/version.json` once deployed (`sha` is `GITHUB_SHA` in CI, `"dev"` locally). Every push to `main` is therefore a new landing version via CI — never edit a version number by hand, and never put `version.json` in `public/`.
 - All Emberstage apps are pre-1.0 beta until the public 1.0 launch; the same bump-in-same-commit rule applies to Desk (`Cargo.toml` `[workspace.package]` in `emberstage-desk`) and Portal (`server/package.json` in `emberstage`), which have their own bump scripts documented in those repos' AGENTS.md.
 - `public/downloads.html` links only to the OBS plugin's own GitHub Releases (a separate, plugin-owned version scheme — see `site/version.json` in the portal repo). Desk installers are not yet published; do not add Desk download links until they are. Camera APK links/versioning belong to the camera rebuild lane.
+
+## Emberstage is a personal project
+- All Emberstage infrastructure lives in Tim's personal AWS account 962379336291 (us-east-1).
+- Never provision or migrate Emberstage resources onto Curacel SSO accounts (e.g. systems-prod 007353244176) or shared corporate instances such as internal-tools-pg / commercial-os-pg.
+- The portal SQLite→Postgres migration targets a dedicated RDS instance in the personal account.
