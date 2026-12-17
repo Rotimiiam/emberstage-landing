@@ -408,19 +408,15 @@ function requestInterval(request) {
 }
 
 export async function handlePricingRequest(context, options = {}) {
-  const response = await context.next();
-  const contentType = response.headers.get('content-type') || '';
-  if (response.status !== 200 || !contentType.includes('text/html')) {
-    return response;
-  }
-
   const country = context.request?.cf?.country || null;
   const interval = requestInterval(context.request);
   const billingApiBase = context.env?.BILLING_API_BASE_URL || DEFAULT_BILLING_API_BASE;
   const waitUntil = typeof options.waitUntil === 'function'
     ? options.waitUntil
     : (typeof context.waitUntil === 'function' ? context.waitUntil.bind(context) : undefined);
-  const pricing = await fetchLivePricing({
+
+  const nextPromise = context.next();
+  const pricingPromise = fetchLivePricing({
     billingApiBase,
     country,
     interval,
@@ -429,8 +425,15 @@ export async function handlePricingRequest(context, options = {}) {
     now: options.now,
     waitUntil
   });
+  pricingPromise.catch(() => {});
 
-  const html = await response.text();
+  const response = await nextPromise;
+  const contentType = response.headers.get('content-type') || '';
+  if (response.status !== 200 || !contentType.includes('text/html')) {
+    return response;
+  }
+
+  const [html, pricing] = await Promise.all([response.text(), pricingPromise]);
   const transformed = injectLivePricingHtml(html, pricing);
   const headers = new Headers(response.headers);
   headers.set('content-type', 'text/html; charset=utf-8');
