@@ -41,10 +41,10 @@
     [20.6,"Planned · song follow","A sung line. An input level.","Illustrated singing drives the L/R meters, not the gain pill."],
     [23.1,"Planned · song follow","The matching lyric is ready.","Singing match cues Preview. The operator still makes the CUT."],
     [26,"Captions","Keep the words with them.","Spoken words become captions over Program."],
-    [33,"Streaming","Know your Desk before you start.","CPU is this app’s share of the computer. Readings here are simulated."],
+    [33,"Streaming","Know Emberstage Studio before you start.","CPU is this app’s share of the computer. Readings here are simulated."],
     [35.5,"Streaming","Ready is not streaming.","The operator explicitly chooses START STREAM."],
     [36.3,"Streaming","Start is still your call.","Only the depicted operator click starts this illustrated stream."],
-    [38.3,"Emberstage","Keep your attention on the room.","One service. The actual Desk surface."]
+    [38.3,"Emberstage","Keep your attention on the room.","One service. The actual Emberstage Studio surface."]
   ];
   // [time, world focal x/y, desktop visible-world width, portrait visible-world width]
   // Establish complete native dock mosaic before any macro; Audio and Health have genuine holds.

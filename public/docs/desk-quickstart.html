@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title data-i18n-title="meta.title">Desk Quickstart — Emberstage Docs</title>
-  <meta name="description" content="Desk Quickstart: install and first launch, permissions, the window, sources and cameras, canvas locks, Scripture, songs and slides, audio, streaming and recording, agents, and the settings map." data-i18n-meta="meta.description">
+  <title data-i18n-title="meta.title">Emberstage Studio Quickstart — Emberstage Docs</title>
+  <meta name="description" content="Emberstage Studio Quickstart: install and first launch, permissions, the window, sources and cameras, canvas locks, Scripture, songs and slides, audio, streaming and recording, agents, and the settings map." data-i18n-meta="meta.description">
   <link rel="canonical" href="https://emberstage.live/docs/desk-quickstart">
   <link rel="alternate" hreflang="en" href="https://emberstage.live/docs/desk-quickstart">
   <link rel="alternate" hreflang="es" href="https://emberstage.live/es/docs/desk-quickstart">
@@ -32,7 +32,7 @@
         <a href="/pricing" data-i18n="nav.pricing">Pricing</a>
         <a href="/docs" aria-current="page" data-i18n="nav.docs">Docs</a>
         <a href="https://account.emberstage.live/app" data-i18n="nav.account">Account</a>
-        <a class="nav-cta" href="/downloads" data-i18n="nav.downloadDesk">Download Desk</a>
+        <a class="nav-cta" href="/downloads" data-i18n="nav.downloadDesk">Download Emberstage Studio</a>
       </nav>
     </div>
   </header>
@@ -62,14 +62,14 @@
         </aside>
         <article class="article-main">
           <a class="back-to-docs" href="/docs" data-i18n="backToDocs">← All docs</a>
-          <p class="eyebrow" data-i18n="eyebrow">Desk Quickstart</p>
-          <h1 data-i18n="heading">The Desk, in order</h1>
-          <p data-i18n="intro.p1">Emberstage Desk is a native live-streaming and production app for streamers — cameras, Scripture, songs, slides, audio and agents in one desk (the Desk app plus the account portal). It is built first for churches today and generalises to any streamer over time. Desk installers are not yet published; this guide describes the current development build, not a public download.</p>
+          <p class="eyebrow" data-i18n="eyebrow">Emberstage Studio Quickstart</p>
+          <h1 data-i18n="heading">Emberstage Studio, in order</h1>
+          <p data-i18n="intro.p1">Emberstage Studio is a native live-streaming and production app for streamers — cameras, Scripture, songs, slides, audio and agents in one desk (the Emberstage Studio app plus the account portal). It is built first for churches today and generalises to any streamer over time. Emberstage Studio installers are not yet published; this guide describes the current development build, not a public download.</p>
 
           <section class="doc-section" id="install-permissions">
             <h2 data-i18n="installPermissions.title"><span class="index">01</span> Install, first launch and permissions</h2>
-            <p data-i18n="installPermissions.p1">Desk opens to an empty, off-air desk. Loading or restoring a saved desk never activates a camera, microphone, screen capture, recording or stream — a device only starts when you explicitly connect it.</p>
-            <p data-i18n="installPermissions.p2">On first launch, Desk shows one central <strong>Capture Permissions</strong> setup screen after an explicit action, instead of asking per source:</p>
+            <p data-i18n="installPermissions.p1">Emberstage Studio opens to an empty, off-air desk. Loading or restoring a saved desk never activates a camera, microphone, screen capture, recording or stream — a device only starts when you explicitly connect it.</p>
+            <p data-i18n="installPermissions.p2">On first launch, Emberstage Studio shows one central <strong>Capture Permissions</strong> setup screen after an explicit action, instead of asking per source:</p>
             <ul>
               <li data-i18n="installPermissions.li1"><strong>Camera / video</strong> — allows video input only when you explicitly connect a camera source.</li>
               <li data-i18n="installPermissions.li2"><strong>Microphone / audio</strong> — allows audio mixer and speech input only when you explicitly connect a microphone.</li>
@@ -84,18 +84,18 @@
             <p data-i18n="installPermissions.p3">Each row shows the current OS status. <strong>Continue setup</strong> requests the permissions; <strong>Not now</strong> skips without repeated prompts. Granting permission never starts capture by itself: a source that previously failed because permission was missing retries automatically, anything else still needs you to press <strong>Connect</strong>. If access is denied or revoked, change it in your OS privacy settings, then recover from <strong>Settings &gt; Privacy &amp; Permissions</strong> — the one central recovery surface. Platform limits are shown truthfully in that screen (for example, Linux/Wayland screen sharing may need approval per portal session).</p>
             <div class="callout callout-warning">
               <p class="callout-label" data-i18n="installPermissions.callout1.label">Warning</p>
-              <p data-i18n="installPermissions.callout1.body">Choosing <strong>Not now</strong> is safe — Desk skips setup without repeated prompts. You can finish setup any time in Settings &gt; Privacy &amp; Permissions, the central recovery surface.</p>
+              <p data-i18n="installPermissions.callout1.body">Choosing <strong>Not now</strong> is safe — Emberstage Studio skips setup without repeated prompts. You can finish setup any time in Settings &gt; Privacy &amp; Permissions, the central recovery surface.</p>
             </div>
           </section>
 
           <section class="doc-section" id="the-window">
             <h2 data-i18n="theWindow.title"><span class="index">02</span> The window</h2>
-            <p data-i18n="theWindow.p1">Desk opens on one window. <strong>Preview</strong> is off-air and operator-only — where you prepare what comes next. <strong>Program</strong> is what your audience sees, and the on-air mark lives only on Program. Nothing goes live until you take it there yourself.</p>
+            <p data-i18n="theWindow.p1">Emberstage Studio opens on one window. <strong>Preview</strong> is off-air and operator-only — where you prepare what comes next. <strong>Program</strong> is what your audience sees, and the on-air mark lives only on Program. Nothing goes live until you take it there yourself.</p>
             <figure class="figure-slot">
               <div class="slot-frame slot-shot">
-                <img src="shots/desk-02-main-idle-700w.webp" srcset="shots/desk-02-main-idle-700w.webp 700w, shots/desk-02-main-idle-1400w.webp 1400w" sizes="(max-width: 767px) calc(100vw - 58px), 694px" width="1600" height="880" alt="Desk window at idle showing Preview and Program monitors, Transitions with Cut and Auto, Media, Sources, Audio and Scripture docks, OFF AIR, with saved sources paused" loading="lazy" decoding="async" data-i18n-alt="theWindow.fig1.alt">
+                <img src="shots/desk-02-main-idle-700w.webp" srcset="shots/desk-02-main-idle-700w.webp 700w, shots/desk-02-main-idle-1400w.webp 1400w" sizes="(max-width: 767px) calc(100vw - 58px), 694px" width="1600" height="880" alt="Emberstage Studio window at idle showing Preview and Program monitors, Transitions with Cut and Auto, Media, Sources, Audio and Scripture docks, OFF AIR, with saved sources paused" loading="lazy" decoding="async" data-i18n-alt="theWindow.fig1.alt">
               </div>
-              <figcaption data-i18n="theWindow.fig1">Figure 2 — The Desk window at idle. Preview on the left, Program on the right, the transition bar between them.</figcaption>
+              <figcaption data-i18n="theWindow.fig1">Figure 2 — The Emberstage Studio window at idle. Preview on the left, Program on the right, the transition bar between them.</figcaption>
             </figure>
             <ol class="doc-steps">
               <li><p data-i18n="theWindow.p2"><strong>Preview and Program</strong> are modest side-by-side 16:9 monitors at the top of the mixer column. Preview is off-air and operator-only; Program is what goes out.</p></li>
@@ -125,7 +125,7 @@
 
           <section class="doc-section" id="canvas-layers-locks">
             <h2 data-i18n="canvasLayersLocks.title"><span class="index">04</span> Canvas, layers and locks</h2>
-            <p data-i18n="canvasLayersLocks.p1">Desk has <strong>no scene model</strong>. A <em>church look</em> is only a Scripture reference + Text pair — recalling it restores exactly those two fields, on Preview, until you cut. It never changes fonts, colours, songs, cameras or media. Saved window/dock arrangements are separate <em>profiles</em>, not scenes and not looks.</p>
+            <p data-i18n="canvasLayersLocks.p1">Emberstage Studio has <strong>no scene model</strong>. A <em>church look</em> is only a Scripture reference + Text pair — recalling it restores exactly those two fields, on Preview, until you cut. It never changes fonts, colours, songs, cameras or media. Saved window/dock arrangements are separate <em>profiles</em>, not scenes and not looks.</p>
             <p data-i18n="canvasLayersLocks.p2">On the canvas you can place and layer sources in Preview (position, fit — contain/cover/stretch — and a crop frame), reorder them, and hide/show them.</p>
             <figure class="figure-slot">
               <div class="slot-frame slot-shot">
@@ -142,7 +142,7 @@
             <p data-i18n="scriptureSongsSlides.p1">Type or browse a reference, then <strong>PREV / NEXT</strong> to step, <strong>TO PVW</strong> to stage the resolved verse on Preview only, or <strong>TAKE LIVE</strong> to cut the staged verse to Program. An edited-but-unresolved query is refused by TAKE LIVE rather than taking a stale verse. Text position (TOP/MID/LOWER) and size live in Settings. The bundled KJV text is complete; other translations show as not loaded until you import an authorised local dataset — automatic matching only ever resolves against text actually loaded.</p>
             <figure class="figure-slot">
               <div class="slot-frame slot-shot">
-                <img src="shots/desk-05-scripture-render-700w.webp" srcset="shots/desk-05-scripture-render-700w.webp 700w, shots/desk-05-scripture-render-1400w.webp 1400w" sizes="(max-width: 767px) calc(100vw - 58px), 694px" width="1600" height="947" alt="Desk with the Scripture cue deck showing John 3:16 staged on Preview, the verse rendered over the live FaceTime HD Camera preview, with TO PVW and TAKE LIVE visible" loading="lazy" decoding="async" data-i18n-alt="scriptureSongsSlides.fig1.alt">
+                <img src="shots/desk-05-scripture-render-700w.webp" srcset="shots/desk-05-scripture-render-700w.webp 700w, shots/desk-05-scripture-render-1400w.webp 1400w" sizes="(max-width: 767px) calc(100vw - 58px), 694px" width="1600" height="947" alt="Emberstage Studio with the Scripture cue deck showing John 3:16 staged on Preview, the verse rendered over the live FaceTime HD Camera preview, with TO PVW and TAKE LIVE visible" loading="lazy" decoding="async" data-i18n-alt="scriptureSongsSlides.fig1.alt">
               </div>
               <figcaption data-i18n="scriptureSongsSlides.fig1">Figure 5 — The Scripture cue deck with a verse staged on Preview. TAKE LIVE is what puts it on Program.</figcaption>
             </figure>
@@ -181,8 +181,8 @@
             <ul>
               <li data-i18n="streamRecord.li1"><strong>Program Go is local.</strong> Pressing Go lights the local Program lamp; it does not by itself start a published stream. A managed <strong>START STREAM</strong> performs one account admission and publishes the same Program picture; <strong>Check stream status</strong> and <strong>Stop stream</strong> live in Stream settings. Ingest URLs, keys and provider setup stay out of ordinary operator UI — sign in through the Emberstage account flow.</li>
               <li data-i18n="streamRecord.li2">Transport is RTMP or verified RTMPS (certificate-verified, no plaintext fallback). A bad, missing or mismatched certificate fails before any stream data is sent.</li>
-              <li data-i18n="streamRecord.li3"><strong>Recording</strong> writes the composed Program (picture + mixed audio) to an MP4 in a folder you pick in Settings. You choose an existing absolute folder, never a filename: Desk generates a UTC timestamped filename, never overwrites an existing file, and never starts recording merely by loading settings. Current native encoding: macOS records MP4; Windows/Linux recording is not yet available in this build and fails closed with a clear message.</li>
-              <li data-i18n="streamRecord.li4"><strong>Projector/presentation output</strong> shows the composed Program (including Scripture, songs, PiP and captions) on a display you select — it is an output of Program, not a copy of the Desk window.</li>
+              <li data-i18n="streamRecord.li3"><strong>Recording</strong> writes the composed Program (picture + mixed audio) to an MP4 in a folder you pick in Settings. You choose an existing absolute folder, never a filename: Emberstage Studio generates a UTC timestamped filename, never overwrites an existing file, and never starts recording merely by loading settings. Current native encoding: macOS records MP4; Windows/Linux recording is not yet available in this build and fails closed with a clear message.</li>
+              <li data-i18n="streamRecord.li4"><strong>Projector/presentation output</strong> shows the composed Program (including Scripture, songs, PiP and captions) on a display you select — it is an output of Program, not a copy of the Emberstage Studio window.</li>
             </ul>
             <figure class="figure-slot">
               <div class="slot-frame slot-shot">
@@ -220,7 +220,7 @@
 
           <section class="doc-section" id="not-available">
             <h2 data-i18n="notAvailable.title"><span class="index">10</span> Not available in this build</h2>
-            <p data-i18n="notAvailable.p1">Public Desk installers are not yet published. Camera rooms over the hosted relay, public ingest and managed checkout flows are not available to enable from Desk, and this guide does not instruct enabling them. Feature parity across macOS, Windows and Linux is still being completed per platform; where a platform build cannot do something yet, Desk says so in the UI rather than pretending.</p>
+            <p data-i18n="notAvailable.p1">Public Emberstage Studio installers are not yet published. Camera rooms over the hosted relay, public ingest and managed checkout flows are not available to enable from Emberstage Studio, and this guide does not instruct enabling them. Feature parity across macOS, Windows and Linux is still being completed per platform; where a platform build cannot do something yet, Emberstage Studio says so in the UI rather than pretending.</p>
             <p data-i18n="notAvailable.p2">Next, set up your workspace, devices and destinations in the <a href="/docs/portal-guide">Portal Guide</a>.</p>
           </section>
 

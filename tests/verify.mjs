@@ -46,7 +46,7 @@ assert(!/₦3,000|Paid checkout is not available yet\./i.test(pricing),'Pricing 
 // upstream build; beta.9 rebuild pending upstream CI run 49085208344).
 const downloads=read('downloads.html');
 assert(!/<script\b|<form\b|checkout\//i.test(downloads),'Downloads page must not ship script, form or checkout');
-assert.match(downloads,/Desk for Windows is available now/);
+assert.match(downloads,/Emberstage Studio for Windows is available now/);
 const releaseDownloads=['https://github.com/Rotimiiam/emberstage-landing/releases/download/desk-windows-v0.2.0/EmberstageDesk-Windows-0.2.0.zip','https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-Setup.exe','https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-macOS.dmg','https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-Linux.tar.gz'];
 assert.deepEqual([...downloads.matchAll(/href="(https:\/\/github\.com\/[^"]*\/releases\/download\/[^"]*)"/g)].map(match=>match[1]),releaseDownloads,'Only the verified Desk Windows and three OBS plugin release links may appear on Downloads');
 assert.match(downloads,/href="mailto:support@emberstage\.live"/,'Verified support alias must ship on Downloads');

@@ -83,10 +83,10 @@ assert(!/<main id="film"[^>]*>[\s\S]*?<header class="header">/.test(html), 'Land
 const header = html.match(/<header class="header">(.*?)<\/header>/s)[1];
 assert.match(header, /<span>Emberstage<\/span>/);
 assert.match(header, /src="emberstage-mark.svg"/);
-assert.deepEqual([...header.matchAll(/<a\b[^>]*>([^<]+)<\/a>/g)].map(match => match[1]), ['Pricing', 'Docs', 'Account', 'Download Desk']);
+assert.deepEqual([...header.matchAll(/<a\b[^>]*>([^<]+)<\/a>/g)].map(match => match[1]), ['Pricing', 'Docs', 'Account', 'Download Emberstage Studio']);
 assert(!/>Downloads<|>Menu<|<details\b/i.test(html), 'No duplicate Downloads or mobile menu');
-assert.match(html, /class="opening-details"><p>Scripture, songs, slides and video\. Together\.<\/p><a id="opening-download" class="desk-download opening-download" href="\/downloads">Download Desk<\/a>/);
-assert.match(html, /<\/main><\/div><footer class="site-footer"[^>]*><div class="footer-action"><a class="desk-download footer-download" href="\/downloads">Download Desk<\/a><\/div>/, 'Footer action follows the runway in normal flow');
+assert.match(html, /class="opening-details"><p>Scripture, songs, slides and video\. Together\.<\/p><a id="opening-download" class="desk-download opening-download" href="\/downloads">Download Emberstage Studio<\/a>/);
+assert.match(html, /<\/main><\/div><footer class="site-footer"[^>]*><div class="footer-action"><a class="desk-download footer-download" href="\/downloads">Download Emberstage Studio<\/a><\/div>/, 'Footer action follows the runway in normal flow');
 assert.match(css, /\.opening-download,\.footer-action\{display:none\}/, 'Mobile-only actions hidden on desktop');
 assert.match(css, /#film-runway \.header \.desk-download\{display:none\}/, 'Header CTA hidden on mobile');
 assert.match(css, /#film-runway \.header\{display:flex;flex-wrap:wrap;gap:0 8px;padding:calc\(12px \+ env\(safe-area-inset-top\)\)/);

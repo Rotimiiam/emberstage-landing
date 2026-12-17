@@ -32,7 +32,7 @@
         <a href="/fr/pricing">Tarifs</a>
         <a href="/fr/docs" aria-current="page">Documentation</a>
         <a href="https://account.emberstage.live/app">Compte</a>
-        <a class="nav-cta" href="/fr/downloads">Télécharger Desk</a>
+        <a class="nav-cta" href="/fr/downloads">Télécharger Emberstage Studio</a>
       </nav>
     </div>
   </header>
@@ -64,7 +64,7 @@
           <a class="back-to-docs" href="/fr/docs">← Toute la documentation</a>
           <p class="eyebrow">Portail du compte</p>
           <h1>Guide du Portail</h1>
-          <p>Le portail gère votre espace de travail, vos appareils et vos destinations depuis un seul compte. Desk et le portail sont des produits distincts : le portail appaire les appareils et approuve les destinations ; Desk effectue le travail de production en direct.</p>
+          <p>Le portail gère votre espace de travail, vos appareils et vos destinations depuis un seul compte. Emberstage Studio et le portail sont des produits distincts : le portail appaire les appareils et approuve les destinations ; Emberstage Studio effectue le travail de production en direct.</p>
 
           <section class="doc-section" id="sign-in">
             <h2><span class="index">01</span> Se connecter</h2>
@@ -100,7 +100,7 @@
 
           <section class="doc-section" id="devices-pairing">
             <h2><span class="index">03</span> Appareils, appairage et soin de la clé d'ingestion</h2>
-            <p>Dans <strong>Devices</strong>, générez un code d'appairage à usage unique (valide 10 minutes) et saisissez-le côté Desk/OBS pour appairer cet appareil à cet espace de travail. Consultez les appareils appairés ici et révoquez tout appareil auquel vous ne faites plus confiance.</p>
+            <p>Dans <strong>Devices</strong>, générez un code d'appairage à usage unique (valide 10 minutes) et saisissez-le côté Emberstage Studio/OBS pour appairer cet appareil à cet espace de travail. Consultez les appareils appairés ici et révoquez tout appareil auquel vous ne faites plus confiance.</p>
             <p>Un appareil appairé fonctionne alors avec une clé de contribution (ingestion) réutilisable. Traitez cette clé comme un mot de passe : elle vous est montrée lorsque vous la configurez ou la renouvelez, stockée sur le serveur uniquement sous forme de hachage plus ses quatre derniers caractères, et jamais partagée avec d'autres membres ni collée dans des discussions. <strong>Rotate key</strong> émet une nouvelle clé et invalide l'ancienne — renouvelez immédiatement si une clé a pu être exposée, puis reconnectez l'appareil. Tant qu'un appareil n'est pas appairé et n'a pas de clé, il affiche <strong>Set up OBS</strong> à la place. Les jetons d'appareil ne donnent jamais accès à l'administration de l'espace de travail : les membres, la facturation et la configuration des fournisseurs exigent toujours votre session de connexion web.</p>
             <div class="callout callout-warning">
               <p class="callout-label">Attention</p>
@@ -116,7 +116,7 @@
 
           <section class="doc-section" id="channels-destinations">
             <h2><span class="index">04</span> Chaînes et destinations</h2>
-            <p><strong>Channels</strong> liste chaque destination de l'espace de travail — YouTube, Facebook et RTMP personnalisé — chacune sous forme de carte avec son statut de connexion et d'approbation. Sélectionnez les destinations d'une diffusion ; le passage en direct automatique est par destination, et une fois qu'OBS/Desk commence à diffuser, Emberstage relaie automatiquement vers chaque destination activée et chaque diffusion approuvée.</p>
+            <p><strong>Channels</strong> liste chaque destination de l'espace de travail — YouTube, Facebook et RTMP personnalisé — chacune sous forme de carte avec son statut de connexion et d'approbation. Sélectionnez les destinations d'une diffusion ; le passage en direct automatique est par destination, et une fois qu'OBS/Emberstage Studio commence à diffuser, Emberstage relaie automatiquement vers chaque destination activée et chaque diffusion approuvée.</p>
             <ul>
               <li><strong>YouTube :</strong> terminez la configuration en choisissant ou en créant la diffusion vers laquelle passer en direct. Une destination en état « setup-required » a besoin de cette sélection au préalable.</li>
               <li><strong>Facebook :</strong> les diffusions depuis un profil personnel utilisent par défaut <strong>Only Me</strong> jusqu'à ce que la confidentialité soit modifiée sur Facebook lui-même ; vérifiez-le avant un service public.</li>
@@ -133,7 +133,7 @@
 
           <section class="doc-section" id="test-live-basics">
             <h2><span class="index">05</span> Bases du test et du direct</h2>
-            <p>Avant un service : confirmez que l'appareil s'affiche appairé, que chaque destination s'affiche prête/approuvée, et que le passage en direct automatique est activé pour les destinations que vous comptez utiliser. Une destination sans encore de signal affiche <strong>Standby</strong> (« approved. No signal yet ») ; <strong>Live</strong> n'apparaît que lorsque la destination elle-même signale sa diffusion comme en direct. Si une carte indique « Connection needs attention », reconnectez-la depuis Chaînes ; si elle indique « Choose a broadcast », terminez la sélection YouTube ci-dessus. Rien dans le portail ne démarre votre encodeur pour vous — appuyer sur Start dans Desk/OBS est ce qui envoie le flux.</p>
+            <p>Avant un service : confirmez que l'appareil s'affiche appairé, que chaque destination s'affiche prête/approuvée, et que le passage en direct automatique est activé pour les destinations que vous comptez utiliser. Une destination sans encore de signal affiche <strong>Standby</strong> (« approved. No signal yet ») ; <strong>Live</strong> n'apparaît que lorsque la destination elle-même signale sa diffusion comme en direct. Si une carte indique « Connection needs attention », reconnectez-la depuis Chaînes ; si elle indique « Choose a broadcast », terminez la sélection YouTube ci-dessus. Rien dans le portail ne démarre votre encodeur pour vous — appuyer sur Start dans Emberstage Studio/OBS est ce qui envoie le flux.</p>
           </section>
 
           <section class="doc-section" id="incoming-preview">
@@ -160,7 +160,7 @@
 
           <section class="doc-section" id="clips-inbox">
             <h2><span class="index">07</span> Boîte de réception des clips</h2>
-            <p>Les clips publiés depuis Desk apparaissent dans la boîte <strong>Clips</strong> de l'espace de travail sous forme d'archive en lecture seule (titre, appareil source, durée, score, date). Les métadonnées des clips sont disponibles pour les propriétaires et les opérateurs ; les autres rôles voient une note le disant. Une boîte vide affiche « No clips published yet. Clips appear here after you publish metadata from Emberstage Desk ». Ouvrez <strong>Details</strong> sur une ligne pour l'enregistrement de ce clip.</p>
+            <p>Les clips publiés depuis Emberstage Studio apparaissent dans la boîte <strong>Clips</strong> de l'espace de travail sous forme d'archive en lecture seule (titre, appareil source, durée, score, date). Les métadonnées des clips sont disponibles pour les propriétaires et les opérateurs ; les autres rôles voient une note le disant. Une boîte vide affiche « No clips published yet. Clips appear here after you publish metadata from Emberstage Studio ». Ouvrez <strong>Details</strong> sur une ligne pour l'enregistrement de ce clip.</p>
             <figure class="figure-slot">
               <div class="slot-frame slot-shot">
                 <img src="/docs/shots/portal-07-clips-populated-700w.webp" srcset="/docs/shots/portal-07-clips-populated-700w.webp 700w, /docs/shots/portal-07-clips-populated-1400w.webp 1400w" sizes="(max-width: 767px) calc(100vw - 58px), 694px" width="1600" height="1000" alt="Boîte Clips de l'espace de travail affichant 1 published, une archive en lecture seule, avec une ligne de clip publié montrant son titre, sa durée, son score et sa date, et un bouton Details" loading="lazy" decoding="async">
@@ -170,7 +170,7 @@
             </figure>
             <figure class="figure-slot">
               <div class="slot-frame slot-shot">
-                <img src="/docs/shots/portal-09-clips-700w.webp" srcset="/docs/shots/portal-09-clips-700w.webp 700w, /docs/shots/portal-09-clips-1400w.webp 1400w" sizes="(max-width: 767px) calc(100vw - 58px), 694px" width="1600" height="1000" alt="Boîte Clips de l'espace de travail affichant 0 published, une archive en lecture seule, avec le texte d'état vide No clips published yet. Clips appear here after you publish metadata from Emberstage Desk" loading="lazy" decoding="async">
+                <img src="/docs/shots/portal-09-clips-700w.webp" srcset="/docs/shots/portal-09-clips-700w.webp 700w, /docs/shots/portal-09-clips-1400w.webp 1400w" sizes="(max-width: 767px) calc(100vw - 58px), 694px" width="1600" height="1000" alt="Boîte Clips de l'espace de travail affichant 0 published, une archive en lecture seule, avec le texte d'état vide No clips published yet. Clips appear here after you publish metadata from Emberstage Studio" loading="lazy" decoding="async">
               </div>
               <figcaption>Figure 8 — La boîte Clips vide : « No clips published yet ».</figcaption>
             </figure>
@@ -196,13 +196,13 @@
           <section class="doc-section" id="not-available">
             <h2><span class="index">10</span> Non disponible ici</h2>
             <p>La connexion avec Twitch n'est pas disponible (Twitch est une destination uniquement). L'enrôlement dans les salles caméra et l'ingestion publique ne sont pas disponibles depuis le portail, et ce guide n'instruit pas de les activer.</p>
-            <p>Lorsque vous êtes prêt pour le côté production, continuez avec le <a href="/fr/docs/desk-quickstart">Guide rapide Desk</a>.</p>
+            <p>Lorsque vous êtes prêt pour le côté production, continuez avec le <a href="/fr/docs/desk-quickstart">Guide rapide Emberstage Studio</a>.</p>
           </section>
 
           <nav class="prev-next" aria-label="Navigation du guide">
             <div class="back-center"><a href="/fr/docs">Retour à toute la documentation</a></div>
             <div class="pn-grid">
-              <a class="pn-card" href="/fr/docs/desk-quickstart">← Précédent · Guide rapide Desk</a>
+              <a class="pn-card" href="/fr/docs/desk-quickstart">← Précédent · Guide rapide Emberstage Studio</a>
               <a class="pn-card next" href="/fr/docs">Suivant · Toute la documentation →</a>
             </div>
           </nav>

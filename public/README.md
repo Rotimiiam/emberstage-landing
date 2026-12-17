@@ -18,7 +18,7 @@ The mock's capability claims—including NDI 5.6, Dante, DeckLink, SRT failover,
 
 ## Screenshots
 
-The six product images are REAL captures of the Emberstage Desk app (not the
+The six product images are REAL captures of the Emberstage Studio app (not the
 blurry Stitch design mocks). Bundled locally under `screenshots/`, captured
 2026-11-22 from the running 1400×770 window at 2× device scale (2972×1674
 source). Detail crops are Lanczos-upscaled. They show the live Studio console,

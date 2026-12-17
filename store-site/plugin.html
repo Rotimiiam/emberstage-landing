@@ -48,8 +48,8 @@
       </div>
       <div class="install-box">
         <span class="version" id="plugin-version">v1.1.0</span>
-        <a class="btn" href="#install">Install in Desk</a>
-        <p class="install-note" id="install">Free · Manual updates — Desk asks before installing a new version.<br>
+        <a class="btn" href="#install">Install in Emberstage Studio</a>
+        <p class="install-note" id="install">Free · Manual updates — Emberstage Studio asks before installing a new version.<br>
         Downloads open with store launch. Package placeholder: <code id="package-url">https://plugins.emberstage.live/packages/acme.countdown-clock/1.1.0/acme.countdown-clock-1.1.0.emberstage-plugin</code></p>
       </div>
     </div>
@@ -60,7 +60,7 @@
         <div class="shot-frame">Screenshot placeholder — no image supplied for this example fixture.</div>
       </figure>
       <figure style="margin:0">
-        <figcaption>Screenshot — Settings in Desk</figcaption>
+        <figcaption>Screenshot — Settings in Emberstage Studio</figcaption>
         <div class="shot-frame">Screenshot placeholder — no image supplied for this example fixture.</div>
       </figure>
     </div>
@@ -69,7 +69,7 @@
       <div class="stack">
         <div>
           <h2>About</h2>
-          <p class="body-copy" id="about-copy">Service Countdown Clock puts a synced countdown on your lower-third before the service starts. It starts and stops from Desk, updates the on-screen timer every second, and clears itself at zero — no operator babysitting.</p>
+          <p class="body-copy" id="about-copy">Service Countdown Clock puts a synced countdown on your lower-third before the service starts. It starts and stops from Emberstage Studio, updates the on-screen timer every second, and clears itself at zero — no operator babysitting.</p>
         </div>
         <div>
           <h2>Versions</h2>
@@ -95,7 +95,7 @@
                 </td>
               </tr>
               <tr>
-                <th scope="row">Asks Desk for</th>
+                <th scope="row">Asks Emberstage Studio for</th>
                 <td><ul class="perm-list"><li>desk_status</li><li>gfx_get_draft</li><li>gfx_set_draft</li><li>gfx_apply_draft</li></ul></td>
               </tr>
               <tr>
@@ -105,8 +105,8 @@
             </tbody>
           </table>
         </div>
-        <p class="body-copy" style="margin-top:16px;font-size:13px" id="honesty-note">MCP plugins run as programs on your computer with your user permissions. Desk controls what they can do to the desk, and verifies the publisher signature before anything installs.</p>
-        <p class="meta-row" id="meta-row">License MIT · Tags timer, gfx, countdown · Desk 0.2.0 and newer</p>
+        <p class="body-copy" style="margin-top:16px;font-size:13px" id="honesty-note">MCP plugins run as programs on your computer with your user permissions. Emberstage Studio controls what they can do to the desk, and verifies the publisher signature before anything installs.</p>
+        <p class="meta-row" id="meta-row">License MIT · Tags timer, gfx, countdown · Emberstage Studio 0.2.0 and newer</p>
         <p class="meta-row"><a id="report-plugin-link" href="mailto:support@emberstage.live?subject=DMCA%20or%20Abuse%20Report%3A%20acme.countdown-clock&amp;body=Please%20include%20your%20contact%20information%2C%20the%20copyrighted%20work%20or%20abuse%20details%2C%20and%20information%20to%20locate%20the%20plugin.%20See%20https%3A%2F%2Femberstage.live%2Fterms%23dmca">Report abuse or DMCA</a> · <a href="https://emberstage.live/terms#dmca">DMCA policy</a></p>
       </div>
     </div>
@@ -124,7 +124,7 @@
     <div class="steps">
       <div class="step">
         <p class="step-title">1 · Sign with your key</p>
-        <p>Pack your plugin and sign it with your publisher key. That key is how Desk knows updates really come from you.</p>
+        <p>Pack your plugin and sign it with your publisher key. That key is how Emberstage Studio knows updates really come from you.</p>
       </div>
       <div class="step">
         <p class="step-title">2 · Upload</p>
@@ -144,7 +144,7 @@
 
     <div class="why-key">
       <h3>Why a publisher key?</h3>
-      <p>Emberstage checks every package against its publisher key before Desk installs it. If a download is altered or faked, Desk refuses it. You only ever upload signed packages — never your key.</p>
+      <p>Emberstage checks every package against its publisher key before Emberstage Studio installs it. If a download is altered or faked, Emberstage Studio refuses it. You only ever upload signed packages — never your key.</p>
     </div>
     <p class="signin-note">You will be asked to sign in with your Emberstage account to publish.</p>
   </section>
@@ -178,8 +178,8 @@
       badge: 'Official',
       badgeClass: 'badge badge-official',
       packageUrl: 'https://plugins.emberstage.live/packages/emberstage.sunday-gold-pack/2.3.1/emberstage.sunday-gold-pack-2.3.1.emberstage-plugin',
-      honesty: 'Content packs are data only: no code runs. Desk applies the look and lower-thirds you choose; nothing in this pack executes as a program.',
-      meta: 'License MIT · Tags gfx, overlays · Desk 0.2.0 and newer',
+      honesty: 'Content packs are data only: no code runs. Emberstage Studio applies the look and lower-thirds you choose; nothing in this pack executes as a program.',
+      meta: 'License MIT · Tags gfx, overlays · Emberstage Studio 0.2.0 and newer',
       versions: [['v2.3.1', '2025-03-02', true], ['v2.3.0', '2025-02-08', false], ['v2.2.0', '2025-01-11', false]]
     }
   };
@@ -217,7 +217,7 @@
   }).join('');
   var capBody = document.getElementById('cap-body');
   capBody.innerHTML = '<tr><th scope="row">Contents</th><td>Data only — looks and lower-third styles. No tools, no code.</td></tr>' +
-    '<tr><th scope="row">Asks Desk for</th><td>Nothing. Content packs do not call Desk tools.</td></tr>' +
+    '<tr><th scope="row">Asks Emberstage Studio for</th><td>Nothing. Content packs do not call Emberstage Studio tools.</td></tr>' +
     '<tr><th scope="row">Network &amp; files</th><td>Network: None · Files: its own plugin folder only</td></tr>';
 })();
 </script>

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>Guide rapide Desk — Documentation Emberstage</title>
-  <meta name="description" content="Guide rapide Desk : installation et premier lancement, autorisations, la fenêtre, sources et caméras, verrous du canevas, Écritures, chants et diapositives, audio, diffusion et enregistrement, agents et carte des réglages.">
+  <title>Guide rapide Emberstage Studio — Documentation Emberstage</title>
+  <meta name="description" content="Guide rapide Emberstage Studio : installation et premier lancement, autorisations, la fenêtre, sources et caméras, verrous du canevas, Écritures, chants et diapositives, audio, diffusion et enregistrement, agents et carte des réglages.">
   <link rel="canonical" href="https://emberstage.live/fr/docs/desk-quickstart">
   <link rel="alternate" hreflang="en" href="https://emberstage.live/docs/desk-quickstart">
   <link rel="alternate" hreflang="es" href="https://emberstage.live/es/docs/desk-quickstart">
@@ -32,7 +32,7 @@
         <a href="/fr/pricing">Tarifs</a>
         <a href="/fr/docs" aria-current="page">Documentation</a>
         <a href="https://account.emberstage.live/app">Compte</a>
-        <a class="nav-cta" href="/fr/downloads">Télécharger Desk</a>
+        <a class="nav-cta" href="/fr/downloads">Télécharger Emberstage Studio</a>
       </nav>
     </div>
   </header>
@@ -62,14 +62,14 @@
         </aside>
         <article class="article-main">
           <a class="back-to-docs" href="/fr/docs">← Toute la documentation</a>
-          <p class="eyebrow">Guide rapide Desk</p>
-          <h1>Desk, dans l'ordre</h1>
-          <p>Emberstage Desk est une application native de diffusion en direct et de production pour les streamers — caméras, Écritures, chants, diapositives, audio et agents dans un seul bureau (l'application Desk plus le portail du compte). Il est conçu d'abord pour les églises aujourd'hui et se généralise à tout streamer avec le temps. Les installeurs Desk ne sont pas encore publiés ; ce guide décrit la version de développement actuelle, et non un téléchargement public.</p>
+          <p class="eyebrow">Guide rapide Emberstage Studio</p>
+          <h1>Emberstage Studio, dans l'ordre</h1>
+          <p>Emberstage Studio est une application native de diffusion en direct et de production pour les streamers — caméras, Écritures, chants, diapositives, audio et agents dans un seul bureau (l'application Emberstage Studio plus le portail du compte). Il est conçu d'abord pour les églises aujourd'hui et se généralise à tout streamer avec le temps. Les installeurs Emberstage Studio ne sont pas encore publiés ; ce guide décrit la version de développement actuelle, et non un téléchargement public.</p>
 
           <section class="doc-section" id="install-permissions">
             <h2><span class="index">01</span> Installation, premier lancement et autorisations</h2>
-            <p>Desk s'ouvre sur un bureau vide, hors antenne. Le chargement ou la restauration d'un bureau enregistré n'active jamais une caméra, un microphone, une capture d'écran, un enregistrement ou un flux — un appareil ne démarre que lorsque vous le connectez explicitement.</p>
-            <p>Au premier lancement, Desk affiche un seul écran central de configuration <strong>Capture Permissions</strong> après une action explicite, au lieu de demander pour chaque source :</p>
+            <p>Emberstage Studio s'ouvre sur un bureau vide, hors antenne. Le chargement ou la restauration d'un bureau enregistré n'active jamais une caméra, un microphone, une capture d'écran, un enregistrement ou un flux — un appareil ne démarre que lorsque vous le connectez explicitement.</p>
+            <p>Au premier lancement, Emberstage Studio affiche un seul écran central de configuration <strong>Capture Permissions</strong> après une action explicite, au lieu de demander pour chaque source :</p>
             <ul>
               <li><strong>Caméra / vidéo</strong> — autorise l'entrée vidéo uniquement lorsque vous connectez explicitement une source caméra.</li>
               <li><strong>Microphone / audio</strong> — autorise l'entrée du mixeur audio et de la voix uniquement lorsque vous connectez explicitement un microphone.</li>
@@ -84,18 +84,18 @@
             <p>Chaque ligne affiche le statut actuel du système d'exploitation. <strong>Continue setup</strong> demande les autorisations ; <strong>Not now</strong> les ignore sans invites répétées. Accorder une autorisation ne lance jamais la capture à lui seul : une source ayant échoué faute d'autorisation réessaie automatiquement, tout le reste exige encore que vous appuyiez sur <strong>Connect</strong>. Si l'accès est refusé ou révoqué, modifiez-le dans les paramètres de confidentialité de votre système d'exploitation, puis récupérez-le depuis <strong>Settings &gt; Privacy &amp; Permissions</strong> — la seule surface centrale de récupération. Les limites de la plateforme sont affichées fidèlement dans cet écran (par exemple, le partage d'écran sous Linux/Wayland peut nécessiter une approbation par session de portail).</p>
             <div class="callout callout-warning">
               <p class="callout-label">Attention</p>
-              <p>Choisir <strong>Not now</strong> est sûr — Desk ignore la configuration sans invites répétées. Vous pouvez terminer la configuration à tout moment dans Settings &gt; Privacy &amp; Permissions, la surface centrale de récupération.</p>
+              <p>Choisir <strong>Not now</strong> est sûr — Emberstage Studio ignore la configuration sans invites répétées. Vous pouvez terminer la configuration à tout moment dans Settings &gt; Privacy &amp; Permissions, la surface centrale de récupération.</p>
             </div>
           </section>
 
           <section class="doc-section" id="the-window">
             <h2><span class="index">02</span> La fenêtre</h2>
-            <p>Desk s'ouvre sur une seule fenêtre. <strong>Aperçu</strong> est hors antenne et réservé à l'opérateur — là où vous préparez la suite. <strong>Programme</strong> est ce que voit votre public, et le repère d'antenne n'existe que sur le Programme. Rien ne passe en direct avant que vous ne l'y ameniez vous-même.</p>
+            <p>Emberstage Studio s'ouvre sur une seule fenêtre. <strong>Aperçu</strong> est hors antenne et réservé à l'opérateur — là où vous préparez la suite. <strong>Programme</strong> est ce que voit votre public, et le repère d'antenne n'existe que sur le Programme. Rien ne passe en direct avant que vous ne l'y ameniez vous-même.</p>
             <figure class="figure-slot">
               <div class="slot-frame slot-shot">
-                <img src="/docs/shots/desk-02-main-idle-700w.webp" srcset="/docs/shots/desk-02-main-idle-700w.webp 700w, /docs/shots/desk-02-main-idle-1400w.webp 1400w" sizes="(max-width: 767px) calc(100vw - 58px), 694px" width="1600" height="880" alt="Fenêtre Desk au repos montrant les moniteurs Aperçu et Programme, Transitions avec Cut et Auto, les docks Média, Sources, Audio et Écritures, OFF AIR, avec les sources enregistrées en pause" loading="lazy" decoding="async">
+                <img src="/docs/shots/desk-02-main-idle-700w.webp" srcset="/docs/shots/desk-02-main-idle-700w.webp 700w, /docs/shots/desk-02-main-idle-1400w.webp 1400w" sizes="(max-width: 767px) calc(100vw - 58px), 694px" width="1600" height="880" alt="Fenêtre Emberstage Studio au repos montrant les moniteurs Aperçu et Programme, Transitions avec Cut et Auto, les docks Média, Sources, Audio et Écritures, OFF AIR, avec les sources enregistrées en pause" loading="lazy" decoding="async">
               </div>
-              <figcaption>Figure 2 — La fenêtre Desk au repos. Aperçu à gauche, Programme à droite, la barre de transition entre les deux.</figcaption>
+              <figcaption>Figure 2 — La fenêtre Emberstage Studio au repos. Aperçu à gauche, Programme à droite, la barre de transition entre les deux.</figcaption>
             </figure>
             <ol class="doc-steps">
               <li><p><strong>Aperçu et Programme</strong> sont des moniteurs 16:9 modestes côte à côte en haut de la colonne du mixeur. L'Aperçu est hors antenne et réservé à l'opérateur ; le Programme est ce qui sort.</p></li>
@@ -125,7 +125,7 @@
 
           <section class="doc-section" id="canvas-layers-locks">
             <h2><span class="index">04</span> Canevas, calques et verrous</h2>
-            <p>Desk n'a <strong>aucun modèle de scène</strong>. Un <em>aspect d'église</em> n'est qu'une paire référence d'Écriture + Texte — le rappeler restaure exactement ces deux champs, sur l'Aperçu, jusqu'à la coupe. Il ne modifie jamais les polices, couleurs, chants, caméras ni médias. Les dispositions de fenêtre/docks enregistrées sont des <em>profils</em> distincts, et non des scènes ni des aspects.</p>
+            <p>Emberstage Studio n'a <strong>aucun modèle de scène</strong>. Un <em>aspect d'église</em> n'est qu'une paire référence d'Écriture + Texte — le rappeler restaure exactement ces deux champs, sur l'Aperçu, jusqu'à la coupe. Il ne modifie jamais les polices, couleurs, chants, caméras ni médias. Les dispositions de fenêtre/docks enregistrées sont des <em>profils</em> distincts, et non des scènes ni des aspects.</p>
             <p>Sur le canevas, vous pouvez placer et superposer des sources dans l'Aperçu (position, ajustement — contenir/couvrir/étirer — et un cadre de recadrage), les réordonner, et les masquer/afficher.</p>
             <figure class="figure-slot">
               <div class="slot-frame slot-shot">
@@ -142,7 +142,7 @@
             <p>Tapez ou parcourez une référence, puis <strong>PREV / NEXT</strong> pour avancer, <strong>TO PVW</strong> pour préparer le verset résolu uniquement sur l'Aperçu, ou <strong>TAKE LIVE</strong> pour couper le verset préparé vers le Programme. Une requête modifiée mais non résolue est refusée par TAKE LIVE plutôt que de prendre un verset obsolète. La position du texte (TOP/MID/LOWER) et sa taille se trouvent dans les Réglages. Le texte KJV fourni est complet ; les autres traductions s'affichent comme non chargées jusqu'à l'importation d'un jeu de données local autorisé — la correspondance automatique ne résout jamais que contre un texte réellement chargé.</p>
             <figure class="figure-slot">
               <div class="slot-frame slot-shot">
-                <img src="/docs/shots/desk-05-scripture-render-700w.webp" srcset="/docs/shots/desk-05-scripture-render-700w.webp 700w, /docs/shots/desk-05-scripture-render-1400w.webp 1400w" sizes="(max-width: 767px) calc(100vw - 58px), 694px" width="1600" height="947" alt="Desk avec le deck de références d'Écritures affichant Jean 3:16 préparé sur l'Aperçu, le verset rendu sur l'aperçu en direct de FaceTime HD Camera, avec TO PVW et TAKE LIVE visibles" loading="lazy" decoding="async">
+                <img src="/docs/shots/desk-05-scripture-render-700w.webp" srcset="/docs/shots/desk-05-scripture-render-700w.webp 700w, /docs/shots/desk-05-scripture-render-1400w.webp 1400w" sizes="(max-width: 767px) calc(100vw - 58px), 694px" width="1600" height="947" alt="Emberstage Studio avec le deck de références d'Écritures affichant Jean 3:16 préparé sur l'Aperçu, le verset rendu sur l'aperçu en direct de FaceTime HD Camera, avec TO PVW et TAKE LIVE visibles" loading="lazy" decoding="async">
               </div>
               <figcaption>Figure 5 — Le deck de références d'Écritures avec un verset préparé sur l'Aperçu. C'est TAKE LIVE qui le met sur le Programme.</figcaption>
             </figure>
@@ -181,8 +181,8 @@
             <ul>
               <li><strong>Program Go est local.</strong> Appuyer sur Go allume le voyant local du Programme ; cela ne démarre pas en soi un flux publié. Un <strong>START STREAM</strong> géré effectue une admission de compte et publie la même image du Programme ; <strong>Check stream status</strong> et <strong>Stop stream</strong> se trouvent dans les réglages de Diffusion. Les URL d'ingestion, les clés et la configuration fournisseur restent hors de l'interface ordinaire de l'opérateur — connectez-vous via le flux de compte Emberstage.</li>
               <li>Le transport est RTMP ou RTMPS vérifié (certificat vérifié, aucun repli en clair). Un certificat invalide, absent ou discordant échoue avant l'envoi de toute donnée de flux.</li>
-              <li><strong>L'enregistrement</strong> écrit le Programme composé (image + audio mixé) dans un MP4 dans un dossier que vous choisissez dans les Réglages. Vous choisissez un dossier absolu existant, jamais un nom de fichier : Desk génère un nom de fichier horodaté UTC, n'écrase jamais un fichier existant, et ne démarre jamais l'enregistrement du seul fait de charger les réglages. Encodage natif actuel : macOS enregistre en MP4 ; l'enregistrement sous Windows/Linux n'est pas encore disponible dans cette version et échoue de façon sûre avec un message clair.</li>
-              <li>La <strong>sortie vidéoprojecteur/présentation</strong> affiche le Programme composé (y compris Écritures, chants, PiP et sous-titres) sur un écran que vous sélectionnez — c'est une sortie du Programme, et non une copie de la fenêtre Desk.</li>
+              <li><strong>L'enregistrement</strong> écrit le Programme composé (image + audio mixé) dans un MP4 dans un dossier que vous choisissez dans les Réglages. Vous choisissez un dossier absolu existant, jamais un nom de fichier : Emberstage Studio génère un nom de fichier horodaté UTC, n'écrase jamais un fichier existant, et ne démarre jamais l'enregistrement du seul fait de charger les réglages. Encodage natif actuel : macOS enregistre en MP4 ; l'enregistrement sous Windows/Linux n'est pas encore disponible dans cette version et échoue de façon sûre avec un message clair.</li>
+              <li>La <strong>sortie vidéoprojecteur/présentation</strong> affiche le Programme composé (y compris Écritures, chants, PiP et sous-titres) sur un écran que vous sélectionnez — c'est une sortie du Programme, et non une copie de la fenêtre Emberstage Studio.</li>
             </ul>
             <figure class="figure-slot">
               <div class="slot-frame slot-shot">
@@ -220,7 +220,7 @@
 
           <section class="doc-section" id="not-available">
             <h2><span class="index">10</span> Non disponible dans cette version</h2>
-            <p>Les installeurs publics Desk ne sont pas encore publiés. Les salles caméra via le relais hébergé, l'ingestion publique et les flux de paiement géré ne sont pas activables depuis Desk, et ce guide n'instruit pas de les activer. La parité des fonctionnalités entre macOS, Windows et Linux est encore en cours de complétion par plateforme ; lorsqu'une version de plateforme ne peut pas encore faire quelque chose, Desk le dit dans l'interface plutôt que de prétendre le contraire.</p>
+            <p>Les installeurs publics Emberstage Studio ne sont pas encore publiés. Les salles caméra via le relais hébergé, l'ingestion publique et les flux de paiement géré ne sont pas activables depuis Emberstage Studio, et ce guide n'instruit pas de les activer. La parité des fonctionnalités entre macOS, Windows et Linux est encore en cours de complétion par plateforme ; lorsqu'une version de plateforme ne peut pas encore faire quelque chose, Emberstage Studio le dit dans l'interface plutôt que de prétendre le contraire.</p>
             <p>Ensuite, configurez votre espace de travail, vos appareils et vos destinations dans le <a href="/fr/docs/portal-guide">Guide du Portail</a>.</p>
           </section>
 

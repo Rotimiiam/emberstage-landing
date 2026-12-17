@@ -32,7 +32,7 @@
         <a href="/pricing" data-i18n="nav.pricing">Pricing</a>
         <a href="/docs" aria-current="page" data-i18n="nav.docs">Docs</a>
         <a href="https://account.emberstage.live/app" data-i18n="nav.account">Account</a>
-        <a class="nav-cta" href="/downloads" data-i18n="nav.downloadDesk">Download Desk</a>
+        <a class="nav-cta" href="/downloads" data-i18n="nav.downloadDesk">Download Emberstage Studio</a>
       </nav>
     </div>
   </header>
@@ -64,7 +64,7 @@
           <a class="back-to-docs" href="/docs" data-i18n="backToDocs">← All docs</a>
           <p class="eyebrow" data-i18n="eyebrow">Account Portal</p>
           <h1 data-i18n="heading">Portal Guide</h1>
-          <p data-i18n="intro.p1">The portal manages your workspace, devices and destinations from one account. Desk and the portal are separate products: the portal pairs devices and approves destinations; Desk does the live production work.</p>
+          <p data-i18n="intro.p1">The portal manages your workspace, devices and destinations from one account. Emberstage Studio and the portal are separate products: the portal pairs devices and approves destinations; Emberstage Studio does the live production work.</p>
 
           <section class="doc-section" id="sign-in">
             <h2 data-i18n="signIn.title"><span class="index">01</span> Sign in</h2>
@@ -100,7 +100,7 @@
 
           <section class="doc-section" id="devices-pairing">
             <h2 data-i18n="devicesPairing.title"><span class="index">03</span> Devices, pairing and ingest-key care</h2>
-            <p data-i18n="devicesPairing.p1">In <strong>Devices</strong>, generate a single-use pairing code (valid 10 minutes) and enter it on the Desk/OBS side to pair that device to this workspace. Review paired devices here and revoke any device you no longer trust.</p>
+            <p data-i18n="devicesPairing.p1">In <strong>Devices</strong>, generate a single-use pairing code (valid 10 minutes) and enter it on the Emberstage Studio/OBS side to pair that device to this workspace. Review paired devices here and revoke any device you no longer trust.</p>
             <p data-i18n="devicesPairing.p2">A paired device then works with a reusable contribution (ingest) key. Treat that key like a password: it is shown to you when you set up or rotate it, stored on the server only as a hash plus its last four characters, and never shared with other members or pasted into chats. <strong>Rotate key</strong> issues a new key and invalidates the old one — rotate immediately if a key may have been exposed, then reconnect the device. Until a device is paired and has a key, it shows <strong>Set up OBS</strong> instead. Device tokens never grant workspace administration: members, billing and provider setup always require your web sign-in session.</p>
             <div class="callout callout-warning">
               <p class="callout-label" data-i18n="devicesPairing.callout1.label">Warning</p>
@@ -116,7 +116,7 @@
 
           <section class="doc-section" id="channels-destinations">
             <h2 data-i18n="channelsDestinations.title"><span class="index">04</span> Channels and destinations</h2>
-            <p data-i18n="channelsDestinations.p1"><strong>Channels</strong> lists every destination for the workspace — YouTube, Facebook and custom RTMP — each as a card with its connection and approval status. Select the destinations for a broadcast; automatic go-live is per destination, and once OBS/Desk starts streaming, Emberstage relays to every enabled destination and approved broadcast automatically.</p>
+            <p data-i18n="channelsDestinations.p1"><strong>Channels</strong> lists every destination for the workspace — YouTube, Facebook and custom RTMP — each as a card with its connection and approval status. Select the destinations for a broadcast; automatic go-live is per destination, and once OBS/Emberstage Studio starts streaming, Emberstage relays to every enabled destination and approved broadcast automatically.</p>
             <ul>
               <li data-i18n="channelsDestinations.li1"><strong>YouTube:</strong> finish setup by choosing or creating the broadcast to go live to. A destination in “setup-required” state needs that selection first.</li>
               <li data-i18n="channelsDestinations.li2"><strong>Facebook:</strong> personal-profile broadcasts default to <strong>Only Me</strong> until the privacy is changed on Facebook itself; check that before a public service.</li>
@@ -133,7 +133,7 @@
 
           <section class="doc-section" id="test-live-basics">
             <h2 data-i18n="testLiveBasics.title"><span class="index">05</span> Test and live basics</h2>
-            <p data-i18n="testLiveBasics.p1">Before a service: confirm the device shows paired, each destination shows ready/approved, and automatic go-live is on for the destinations you intend to use. A destination with no signal yet reads <strong>Standby</strong> (“approved. No signal yet”); <strong>Live</strong> appears only when the destination itself reports its broadcast as live. If a card says “Connection needs attention”, reconnect it from Channels; if it says “Choose a broadcast”, finish the YouTube selection above. Nothing in the portal starts your encoder for you — pressing Start in Desk/OBS is what sends the stream.</p>
+            <p data-i18n="testLiveBasics.p1">Before a service: confirm the device shows paired, each destination shows ready/approved, and automatic go-live is on for the destinations you intend to use. A destination with no signal yet reads <strong>Standby</strong> (“approved. No signal yet”); <strong>Live</strong> appears only when the destination itself reports its broadcast as live. If a card says “Connection needs attention”, reconnect it from Channels; if it says “Choose a broadcast”, finish the YouTube selection above. Nothing in the portal starts your encoder for you — pressing Start in Emberstage Studio/OBS is what sends the stream.</p>
           </section>
 
           <section class="doc-section" id="incoming-preview">
@@ -160,7 +160,7 @@
 
           <section class="doc-section" id="clips-inbox">
             <h2 data-i18n="clipsInbox.title"><span class="index">07</span> Clips inbox</h2>
-            <p data-i18n="clipsInbox.p1">Clips published from Desk appear in the workspace <strong>Clips</strong> inbox as a read-only archive (title, source device, duration, score, date). Clip metadata is available to owners and operators; other roles see a note saying so. An empty inbox reads “No clips published yet. Clips appear here after you publish metadata from Emberstage Desk.” Open <strong>Details</strong> on a row for that clip’s record.</p>
+            <p data-i18n="clipsInbox.p1">Clips published from Emberstage Studio appear in the workspace <strong>Clips</strong> inbox as a read-only archive (title, source device, duration, score, date). Clip metadata is available to owners and operators; other roles see a note saying so. An empty inbox reads “No clips published yet. Clips appear here after you publish metadata from Emberstage Studio.” Open <strong>Details</strong> on a row for that clip’s record.</p>
             <figure class="figure-slot">
               <div class="slot-frame slot-shot">
                 <img src="shots/portal-07-clips-populated-700w.webp" srcset="shots/portal-07-clips-populated-700w.webp 700w, shots/portal-07-clips-populated-1400w.webp 1400w" sizes="(max-width: 767px) calc(100vw - 58px), 694px" width="1600" height="1000" alt="Workspace Clips inbox reading 1 published, a read-only archive, with a published clip row showing its title, duration, score and date, and a Details button" loading="lazy" decoding="async" data-i18n-alt="clipsInbox.fig1.alt">
@@ -170,7 +170,7 @@
             </figure>
             <figure class="figure-slot">
               <div class="slot-frame slot-shot">
-                <img src="shots/portal-09-clips-700w.webp" srcset="shots/portal-09-clips-700w.webp 700w, shots/portal-09-clips-1400w.webp 1400w" sizes="(max-width: 767px) calc(100vw - 58px), 694px" width="1600" height="1000" alt="Workspace Clips inbox reading 0 published, a read-only archive, with the empty-state text No clips published yet. Clips appear here after you publish metadata from Emberstage Desk" loading="lazy" decoding="async" data-i18n-alt="clipsInbox.fig3.alt">
+                <img src="shots/portal-09-clips-700w.webp" srcset="shots/portal-09-clips-700w.webp 700w, shots/portal-09-clips-1400w.webp 1400w" sizes="(max-width: 767px) calc(100vw - 58px), 694px" width="1600" height="1000" alt="Workspace Clips inbox reading 0 published, a read-only archive, with the empty-state text No clips published yet. Clips appear here after you publish metadata from Emberstage Studio" loading="lazy" decoding="async" data-i18n-alt="clipsInbox.fig3.alt">
               </div>
               <figcaption data-i18n="clipsInbox.fig2">Figure 8 — The empty Clips inbox: “No clips published yet.”</figcaption>
             </figure>
@@ -196,13 +196,13 @@
           <section class="doc-section" id="not-available">
             <h2 data-i18n="notAvailable.title"><span class="index">10</span> Not available here</h2>
             <p data-i18n="notAvailable.p1">Sign-in with Twitch is not available (Twitch is a destination only). Camera-room and public-ingest enrolment are not available from the portal, and this guide does not instruct enabling them.</p>
-            <p data-i18n="notAvailable.p2">When you are ready for the production side, continue with the <a href="/docs/desk-quickstart">Desk Quickstart</a>.</p>
+            <p data-i18n="notAvailable.p2">When you are ready for the production side, continue with the <a href="/docs/desk-quickstart">Emberstage Studio Quickstart</a>.</p>
           </section>
 
           <nav class="prev-next" aria-label="Guide navigation" data-i18n-aria-label="guideNav.ariaLabel">
             <div class="back-center"><a href="/docs" data-i18n="prevNext.back">Back to all docs</a></div>
             <div class="pn-grid">
-              <a class="pn-card" href="/docs/desk-quickstart" data-i18n="prevNext.prev">← Previous · Desk Quickstart</a>
+              <a class="pn-card" href="/docs/desk-quickstart" data-i18n="prevNext.prev">← Previous · Emberstage Studio Quickstart</a>
               <a class="pn-card next" href="/docs" data-i18n="prevNext.next">Next · All docs →</a>
             </div>
           </nav>

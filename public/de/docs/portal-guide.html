@@ -32,7 +32,7 @@
         <a href="/de/pricing">Preise</a>
         <a href="/de/docs" aria-current="page">Dokumentation</a>
         <a href="https://account.emberstage.live/app">Konto</a>
-        <a class="nav-cta" href="/de/downloads">Desk herunterladen</a>
+        <a class="nav-cta" href="/de/downloads">Emberstage Studio herunterladen</a>
       </nav>
     </div>
   </header>
@@ -64,7 +64,7 @@
           <a class="back-to-docs" href="/de/docs">← Alle Dokumentation</a>
           <p class="eyebrow">Account-Portal</p>
           <h1>Portal-Anleitung</h1>
-          <p>Das Portal verwaltet Ihren Arbeitsbereich, Ihre Geräte und Ziele von einem Konto aus. Desk und das Portal sind separate Produkte: Das Portal koppelt Geräte und genehmigt Ziele; Desk erledigt die Live-Produktionsarbeit.</p>
+          <p>Das Portal verwaltet Ihren Arbeitsbereich, Ihre Geräte und Ziele von einem Konto aus. Emberstage Studio und das Portal sind separate Produkte: Das Portal koppelt Geräte und genehmigt Ziele; Emberstage Studio erledigt die Live-Produktionsarbeit.</p>
 
           <section class="doc-section" id="sign-in">
             <h2><span class="index">01</span> Anmelden</h2>
@@ -100,7 +100,7 @@
 
           <section class="doc-section" id="devices-pairing">
             <h2><span class="index">03</span> Geräte, Kopplung und Pflege des Ingest-Schlüssels</h2>
-            <p>Generieren Sie in <strong>Devices</strong> einen Einmal-Kopplungscode (10 Minuten gültig) und geben Sie ihn auf der Desk-/OBS-Seite ein, um dieses Gerät mit diesem Arbeitsbereich zu koppeln. Prüfen Sie gekoppelte Geräte hier und widerrufen Sie jedes Gerät, dem Sie nicht mehr vertrauen.</p>
+            <p>Generieren Sie in <strong>Devices</strong> einen Einmal-Kopplungscode (10 Minuten gültig) und geben Sie ihn auf der Emberstage Studio-/OBS-Seite ein, um dieses Gerät mit diesem Arbeitsbereich zu koppeln. Prüfen Sie gekoppelte Geräte hier und widerrufen Sie jedes Gerät, dem Sie nicht mehr vertrauen.</p>
             <p>Ein gekoppeltes Gerät arbeitet dann mit einem wiederverwendbaren Beitrags- (Ingest-)Schlüssel. Behandeln Sie diesen Schlüssel wie ein Passwort: Er wird Ihnen gezeigt, wenn Sie ihn einrichten oder rotieren, auf dem Server nur als Hash plus seine letzten vier Zeichen gespeichert und niemals mit anderen Mitgliedern geteilt oder in Chats eingefügt. <strong>Rotate key</strong> stellt einen neuen Schlüssel aus und invalidiert den alten — rotieren Sie sofort, wenn ein Schlüssel exponiert worden sein könnte, und verbinden Sie das Gerät dann erneut. Bis ein Gerät gekoppelt ist und einen Schlüssel hat, zeigt es stattdessen <strong>Set up OBS</strong>. Geräte-Tokens gewähren niemals Arbeitsbereichs-Administration: Mitglieder, Abrechnung und Anbieter-Einrichtung erfordern immer Ihre Web-Anmeldesitzung.</p>
             <div class="callout callout-warning">
               <p class="callout-label">Warnung</p>
@@ -116,7 +116,7 @@
 
           <section class="doc-section" id="channels-destinations">
             <h2><span class="index">04</span> Kanäle und Ziele</h2>
-            <p><strong>Channels</strong> listet jedes Ziel für den Arbeitsbereich — YouTube, Facebook und benutzerdefiniertes RTMP — jeweils als Karte mit seinem Verbindungs- und Genehmigungsstatus. Wählen Sie die Ziele für einen Broadcast; automatisches Live-Gehen ist pro Ziel, und sobald OBS/Desk streamt, leitet Emberstage automatisch an jedes aktivierte Ziel und jeden genehmigten Broadcast weiter.</p>
+            <p><strong>Channels</strong> listet jedes Ziel für den Arbeitsbereich — YouTube, Facebook und benutzerdefiniertes RTMP — jeweils als Karte mit seinem Verbindungs- und Genehmigungsstatus. Wählen Sie die Ziele für einen Broadcast; automatisches Live-Gehen ist pro Ziel, und sobald OBS/Emberstage Studio streamt, leitet Emberstage automatisch an jedes aktivierte Ziel und jeden genehmigten Broadcast weiter.</p>
             <ul>
               <li><strong>YouTube:</strong> Schließen Sie die Einrichtung ab, indem Sie den Broadcast wählen oder erstellen, zu dem Sie live gehen. Ein Ziel im Zustand „setup-required“ benötigt zuerst diese Auswahl.</li>
               <li><strong>Facebook:</strong> Persönliche Profil-Broadcasts sind standardmäßig <strong>Only Me</strong>, bis die Privatsphäre auf Facebook selbst geändert wird; prüfen Sie das vor einem öffentlichen Gottesdienst.</li>
@@ -133,7 +133,7 @@
 
           <section class="doc-section" id="test-live-basics">
             <h2><span class="index">05</span> Test- und Live-Grundlagen</h2>
-            <p>Vor einem Gottesdienst: Bestätigen Sie, dass das Gerät als gekoppelt erscheint, jedes Ziel als bereit/genehmigt erscheint und automatisches Live-Gehen für die Ziele eingeschaltet ist, die Sie nutzen wollen. Ein Ziel ohne Signal liest noch <strong>Standby</strong> („approved. No signal yet“); <strong>Live</strong> erscheint nur, wenn das Ziel selbst seinen Broadcast als live meldet. Wenn eine Karte „Connection needs attention“ sagt, verbinden Sie sie aus Kanäle erneut; wenn sie „Choose a broadcast“ sagt, schließen Sie die YouTube-Auswahl oben ab. Nichts im Portal startet Ihren Encoder für Sie — Start in Desk/OBS zu drücken ist das, was den Stream sendet.</p>
+            <p>Vor einem Gottesdienst: Bestätigen Sie, dass das Gerät als gekoppelt erscheint, jedes Ziel als bereit/genehmigt erscheint und automatisches Live-Gehen für die Ziele eingeschaltet ist, die Sie nutzen wollen. Ein Ziel ohne Signal liest noch <strong>Standby</strong> („approved. No signal yet“); <strong>Live</strong> erscheint nur, wenn das Ziel selbst seinen Broadcast als live meldet. Wenn eine Karte „Connection needs attention“ sagt, verbinden Sie sie aus Kanäle erneut; wenn sie „Choose a broadcast“ sagt, schließen Sie die YouTube-Auswahl oben ab. Nichts im Portal startet Ihren Encoder für Sie — Start in Emberstage Studio/OBS zu drücken ist das, was den Stream sendet.</p>
           </section>
 
           <section class="doc-section" id="incoming-preview">
@@ -160,7 +160,7 @@
 
           <section class="doc-section" id="clips-inbox">
             <h2><span class="index">07</span> Clips-Postfach</h2>
-            <p>Aus Desk veröffentlichte Clips erscheinen im Arbeitsbereichs-<strong>Clips</strong>-Postfach als schreibgeschütztes Archiv (Titel, Quellgerät, Dauer, Score, Datum). Clip-Metadaten sind für Owner und Operatoren verfügbar; andere Rollen sehen einen Hinweis, der das sagt. Ein leeres Postfach liest „No clips published yet. Clips appear here after you publish metadata from Emberstage Desk“. Öffnen Sie <strong>Details</strong> auf einer Zeile für den Datensatz dieses Clips.</p>
+            <p>Aus Emberstage Studio veröffentlichte Clips erscheinen im Arbeitsbereichs-<strong>Clips</strong>-Postfach als schreibgeschütztes Archiv (Titel, Quellgerät, Dauer, Score, Datum). Clip-Metadaten sind für Owner und Operatoren verfügbar; andere Rollen sehen einen Hinweis, der das sagt. Ein leeres Postfach liest „No clips published yet. Clips appear here after you publish metadata from Emberstage Studio“. Öffnen Sie <strong>Details</strong> auf einer Zeile für den Datensatz dieses Clips.</p>
             <figure class="figure-slot">
               <div class="slot-frame slot-shot">
                 <img src="/docs/shots/portal-07-clips-populated-700w.webp" srcset="/docs/shots/portal-07-clips-populated-700w.webp 700w, /docs/shots/portal-07-clips-populated-1400w.webp 1400w" sizes="(max-width: 767px) calc(100vw - 58px), 694px" width="1600" height="1000" alt="Arbeitsbereichs-Clips-Postfach liest 1 published, ein schreibgeschütztes Archiv, mit einer veröffentlichten Clip-Zeile, die Titel, Dauer, Score und Datum zeigt, und einer Details-Schaltfläche" loading="lazy" decoding="async">
@@ -170,7 +170,7 @@
             </figure>
             <figure class="figure-slot">
               <div class="slot-frame slot-shot">
-                <img src="/docs/shots/portal-09-clips-700w.webp" srcset="/docs/shots/portal-09-clips-700w.webp 700w, /docs/shots/portal-09-clips-1400w.webp 1400w" sizes="(max-width: 767px) calc(100vw - 58px), 694px" width="1600" height="1000" alt="Arbeitsbereichs-Clips-Postfach liest 0 published, ein schreibgeschütztes Archiv, mit dem Leerzustands-Text No clips published yet. Clips appear here after you publish metadata from Emberstage Desk" loading="lazy" decoding="async">
+                <img src="/docs/shots/portal-09-clips-700w.webp" srcset="/docs/shots/portal-09-clips-700w.webp 700w, /docs/shots/portal-09-clips-1400w.webp 1400w" sizes="(max-width: 767px) calc(100vw - 58px), 694px" width="1600" height="1000" alt="Arbeitsbereichs-Clips-Postfach liest 0 published, ein schreibgeschütztes Archiv, mit dem Leerzustands-Text No clips published yet. Clips appear here after you publish metadata from Emberstage Studio" loading="lazy" decoding="async">
               </div>
               <figcaption>Abbildung 8 — Das leere Clips-Postfach: „No clips published yet“.</figcaption>
             </figure>
@@ -196,13 +196,13 @@
           <section class="doc-section" id="not-available">
             <h2><span class="index">10</span> Hier nicht verfügbar</h2>
             <p>Die Anmeldung mit Twitch ist nicht verfügbar (Twitch ist nur ein Ziel). Kamera-Raum- und Public-Ingest-Einschreibung sind aus dem Portal nicht verfügbar, und diese Anleitung weist nicht an, sie zu aktivieren.</p>
-            <p>Wenn Sie für die Produktionsseite bereit sind, fahren Sie mit dem <a href="/de/docs/desk-quickstart">Desk-Schnellstart</a> fort.</p>
+            <p>Wenn Sie für die Produktionsseite bereit sind, fahren Sie mit dem <a href="/de/docs/desk-quickstart">Emberstage Studio-Schnellstart</a> fort.</p>
           </section>
 
           <nav class="prev-next" aria-label="Anleitungsnavigation">
             <div class="back-center"><a href="/de/docs">Zurück zu aller Dokumentation</a></div>
             <div class="pn-grid">
-              <a class="pn-card" href="/de/docs/desk-quickstart">← Zurück · Desk-Schnellstart</a>
+              <a class="pn-card" href="/de/docs/desk-quickstart">← Zurück · Emberstage Studio-Schnellstart</a>
               <a class="pn-card next" href="/de/docs">Weiter · Alle Dokumentation →</a>
             </div>
           </nav>

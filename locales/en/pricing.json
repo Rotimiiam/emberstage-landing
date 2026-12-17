@@ -48,7 +48,7 @@
   "faq.a2": "Regional pricing is matched to your workspace billing country so you see the rate for your region, and the workspace owner can update the billing region anytime in the Account Portal.",
   "faq.q3": "Can I cancel anytime?",
   "faq.a3": "Yes. You can cancel your subscription at any time from your workspace billing settings, and you retain Pro access until the end of your current billing period.",
-  "plan.note": "These plans are for the managed streaming service, not a Desk purchase or license. Regional billing is set in the Account Portal.",
+  "plan.note": "These plans are for the managed streaming service, not an Emberstage Studio purchase or license. Regional billing is set in the Account Portal.",
   "footer.ariaLabel": "Emberstage links",
   "footer.privacy": "Privacy",
   "footer.terms": "Terms",

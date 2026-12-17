@@ -32,7 +32,7 @@
         <a href="/es/pricing">Precios</a>
         <a href="/es/docs" aria-current="page">Documentación</a>
         <a href="https://account.emberstage.live/app">Cuenta</a>
-        <a class="nav-cta" href="/es/downloads">Descargar Desk</a>
+        <a class="nav-cta" href="/es/downloads">Descargar Emberstage Studio</a>
       </nav>
     </div>
   </header>
@@ -64,7 +64,7 @@
           <a class="back-to-docs" href="/es/docs">← Toda la documentación</a>
           <p class="eyebrow">Portal de la cuenta</p>
           <h1>Guía del Portal</h1>
-          <p>El portal gestiona tu espacio de trabajo, dispositivos y destinos desde una sola cuenta. Desk y el portal son productos separados: el portal empareja dispositivos y aprueba destinos; Desk hace el trabajo de producción en vivo.</p>
+          <p>El portal gestiona tu espacio de trabajo, dispositivos y destinos desde una sola cuenta. Emberstage Studio y el portal son productos separados: el portal empareja dispositivos y aprueba destinos; Emberstage Studio hace el trabajo de producción en vivo.</p>
 
           <section class="doc-section" id="sign-in">
             <h2><span class="index">01</span> Iniciar sesión</h2>
@@ -100,7 +100,7 @@
 
           <section class="doc-section" id="devices-pairing">
             <h2><span class="index">03</span> Dispositivos, emparejamiento y cuidado de la clave de ingesta</h2>
-            <p>En <strong>Devices</strong>, genera un código de emparejamiento de un solo uso (válido 10 minutos) e introdúcelo en Desk/OBS para emparejar ese dispositivo con este espacio de trabajo. Revisa los dispositivos emparejados aquí y revoca cualquier dispositivo en el que ya no confíes.</p>
+            <p>En <strong>Devices</strong>, genera un código de emparejamiento de un solo uso (válido 10 minutos) e introdúcelo en Emberstage Studio/OBS para emparejar ese dispositivo con este espacio de trabajo. Revisa los dispositivos emparejados aquí y revoca cualquier dispositivo en el que ya no confíes.</p>
             <p>Un dispositivo emparejado trabaja entonces con una clave de contribución (ingesta) reutilizable. Trata esa clave como una contraseña: se te muestra cuando la configuras o la rotas, se almacena en el servidor solo como un hash más sus últimos cuatro caracteres, y nunca se comparte con otros miembros ni se pega en chats. <strong>Rotate key</strong> emite una clave nueva e invalida la antigua — rota inmediatamente si una clave pudo verse expuesta y luego vuelve a conectar el dispositivo. Hasta que un dispositivo está emparejado y tiene una clave, muestra <strong>Set up OBS</strong> en su lugar. Los tokens de dispositivo nunca conceden administración del espacio de trabajo: los miembros, la facturación y la configuración de proveedores siempre requieren tu sesión web de inicio de sesión.</p>
             <div class="callout callout-warning">
               <p class="callout-label">Advertencia</p>
@@ -116,7 +116,7 @@
 
           <section class="doc-section" id="channels-destinations">
             <h2><span class="index">04</span> Canales y destinos</h2>
-            <p><strong>Channels</strong> enumera cada destino del espacio de trabajo — YouTube, Facebook y RTMP personalizado — cada uno como una tarjeta con su estado de conexión y aprobación. Selecciona los destinos de una transmisión; la salida en directo automática es por destino, y una vez que OBS/Desk empieza a transmitir, Emberstage retransmite automáticamente a cada destino habilitado y cada transmisión aprobada.</p>
+            <p><strong>Channels</strong> enumera cada destino del espacio de trabajo — YouTube, Facebook y RTMP personalizado — cada uno como una tarjeta con su estado de conexión y aprobación. Selecciona los destinos de una transmisión; la salida en directo automática es por destino, y una vez que OBS/Emberstage Studio empieza a transmitir, Emberstage retransmite automáticamente a cada destino habilitado y cada transmisión aprobada.</p>
             <ul>
               <li><strong>YouTube:</strong> termina la configuración eligiendo o creando la transmisión a la que salir en directo. Un destino en estado «setup-required» necesita primero esa selección.</li>
               <li><strong>Facebook:</strong> las transmisiones de perfil personal usan por defecto <strong>Only Me</strong> hasta que la privacidad se cambie en el propio Facebook; compruébalo antes de un servicio público.</li>
@@ -133,7 +133,7 @@
 
           <section class="doc-section" id="test-live-basics">
             <h2><span class="index">05</span> Conceptos básicos de prueba y directo</h2>
-            <p>Antes de un servicio: confirma que el dispositivo aparece emparejado, que cada destino aparece listo/aprobado, y que la salida en directo automática está activada para los destinos que pretendes usar. Un destino sin señal aún lee <strong>Standby</strong> («approved. No signal yet»); <strong>Live</strong> aparece solo cuando el propio destino informa de su transmisión como en directo. Si una tarjeta dice «Connection needs attention», vuelve a conectarla desde Canales; si dice «Choose a broadcast», termina arriba la selección de YouTube. Nada en el portal inicia tu codificador por ti — pulsar Start en Desk/OBS es lo que envía la transmisión.</p>
+            <p>Antes de un servicio: confirma que el dispositivo aparece emparejado, que cada destino aparece listo/aprobado, y que la salida en directo automática está activada para los destinos que pretendes usar. Un destino sin señal aún lee <strong>Standby</strong> («approved. No signal yet»); <strong>Live</strong> aparece solo cuando el propio destino informa de su transmisión como en directo. Si una tarjeta dice «Connection needs attention», vuelve a conectarla desde Canales; si dice «Choose a broadcast», termina arriba la selección de YouTube. Nada en el portal inicia tu codificador por ti — pulsar Start en Emberstage Studio/OBS es lo que envía la transmisión.</p>
           </section>
 
           <section class="doc-section" id="incoming-preview">
@@ -160,7 +160,7 @@
 
           <section class="doc-section" id="clips-inbox">
             <h2><span class="index">07</span> Bandeja de clips</h2>
-            <p>Los clips publicados desde Desk aparecen en la bandeja <strong>Clips</strong> del espacio de trabajo como un archivo de solo lectura (título, dispositivo de origen, duración, puntuación, fecha). Los metadatos de clips están disponibles para propietarios y operadores; otros roles ven una nota que lo indica. Una bandeja vacía lee «No clips published yet. Clips appear here after you publish metadata from Emberstage Desk». Abre <strong>Details</strong> en una fila para ver el registro de ese clip.</p>
+            <p>Los clips publicados desde Emberstage Studio aparecen en la bandeja <strong>Clips</strong> del espacio de trabajo como un archivo de solo lectura (título, dispositivo de origen, duración, puntuación, fecha). Los metadatos de clips están disponibles para propietarios y operadores; otros roles ven una nota que lo indica. Una bandeja vacía lee «No clips published yet. Clips appear here after you publish metadata from Emberstage Studio». Abre <strong>Details</strong> en una fila para ver el registro de ese clip.</p>
             <figure class="figure-slot">
               <div class="slot-frame slot-shot">
                 <img src="/docs/shots/portal-07-clips-populated-700w.webp" srcset="/docs/shots/portal-07-clips-populated-700w.webp 700w, /docs/shots/portal-07-clips-populated-1400w.webp 1400w" sizes="(max-width: 767px) calc(100vw - 58px), 694px" width="1600" height="1000" alt="Bandeja de Clips del espacio de trabajo leyendo 1 published, un archivo de solo lectura, con una fila de clip publicado que muestra su título, duración, puntuación y fecha, y un botón Details" loading="lazy" decoding="async">
@@ -170,7 +170,7 @@
             </figure>
             <figure class="figure-slot">
               <div class="slot-frame slot-shot">
-                <img src="/docs/shots/portal-09-clips-700w.webp" srcset="/docs/shots/portal-09-clips-700w.webp 700w, /docs/shots/portal-09-clips-1400w.webp 1400w" sizes="(max-width: 767px) calc(100vw - 58px), 694px" width="1600" height="1000" alt="Bandeja de Clips del espacio de trabajo leyendo 0 published, un archivo de solo lectura, con el texto de estado vacío No clips published yet. Clips appear here after you publish metadata from Emberstage Desk" loading="lazy" decoding="async">
+                <img src="/docs/shots/portal-09-clips-700w.webp" srcset="/docs/shots/portal-09-clips-700w.webp 700w, /docs/shots/portal-09-clips-1400w.webp 1400w" sizes="(max-width: 767px) calc(100vw - 58px), 694px" width="1600" height="1000" alt="Bandeja de Clips del espacio de trabajo leyendo 0 published, un archivo de solo lectura, con el texto de estado vacío No clips published yet. Clips appear here after you publish metadata from Emberstage Studio" loading="lazy" decoding="async">
               </div>
               <figcaption>Figura 8 — La bandeja de Clips vacía: «No clips published yet».</figcaption>
             </figure>
@@ -196,13 +196,13 @@
           <section class="doc-section" id="not-available">
             <h2><span class="index">10</span> No disponible aquí</h2>
             <p>El inicio de sesión con Twitch no está disponible (Twitch es solo un destino). La inscripción en salas de cámara e ingesta pública no está disponible desde el portal, y esta guía no instruye activarlos.</p>
-            <p>Cuando estés listo para el lado de producción, continúa con la <a href="/es/docs/desk-quickstart">Guía rápida de Desk</a>.</p>
+            <p>Cuando estés listo para el lado de producción, continúa con la <a href="/es/docs/desk-quickstart">Guía rápida de Emberstage Studio</a>.</p>
           </section>
 
           <nav class="prev-next" aria-label="Navegación de la guía">
             <div class="back-center"><a href="/es/docs">Volver a toda la documentación</a></div>
             <div class="pn-grid">
-              <a class="pn-card" href="/es/docs/desk-quickstart">← Anterior · Guía rápida de Desk</a>
+              <a class="pn-card" href="/es/docs/desk-quickstart">← Anterior · Guía rápida de Emberstage Studio</a>
               <a class="pn-card next" href="/es/docs">Siguiente · Toda la documentación →</a>
             </div>
           </nav>
