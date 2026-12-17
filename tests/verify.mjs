@@ -5,6 +5,7 @@ import vm from 'node:vm';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
+import {gzipSync} from 'node:zlib';
 const base=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../public'), read=name=>fs.readFileSync(path.join(base,name),'utf8');
 const html=read('index.html'),css=read('film.css'),filmSource=read('film.js'),clockSource=read('film-clock.js');
 assert(!/story-reading|approval.pending|\breview\b|noindex|View this static scene|story-options-link|scroll-cue/i.test(html),'No shipped review section/copy or visible bottom options row');
@@ -34,7 +35,8 @@ assert.match(css,/font:600 76px\/78px "IBM Plex Sans"/);
 assert.match(html,/<\/main><\/div><footer class="site-footer"/,'Only legitimate footer follows film');
 assert.match(html,/href="\/pricing"/);assert.match(html,/href="\/downloads"/);assert.match(html,/href="\/docs"/);
 const pricing=read('pricing.html');assert(!/<script\b|<form\b|releases\/download|checkout\//i.test(pricing));
-assert.match(pricing,/href="film\.css\?v=20261216-woff2-subset"/,'Availability page cache reference updated for WOFF2');
+assert.match(pricing,/href="pricing\.css\?v=20261217-pricing-css"/,'Pricing page must link dedicated pricing.css');
+assert(!/film\.css/.test(pricing),'Pricing page must not reference film.css');
 assert.match(pricing,/₦5,000/);assert.match(pricing,/\$10/);assert.match(pricing,/\$11/);
 assert(!/₦3,000|Paid checkout is not available yet\./i.test(pricing),'Pricing page must not ship stale ₦3,000 or unavailable checkout copy');
 // Downloads (approved Stitch 07a86c84ce8c46568626cafd48e425d6): Desk for Windows
@@ -141,7 +143,7 @@ for(const name of new Set(resources))assert(fs.existsSync(path.join(base,name.sp
 assert(html.includes('film.js?v=20261216-responsive-images'),'Changed film script cache suffix');
 assert(!html.includes('film.js?v=20261216-film-lifecycle'),'Previous film script cache suffix must not ship');
 assert(!html.includes('film.js?v=20261204-mobile-story-navigation'),'Stale film script cache suffix must not ship');
-assert(html.includes('film.css?v=20261216-woff2-subset'),'Updated film.css cache suffix for WOFF2');
+assert(html.includes('film.css?v=20261217-prune-film-css'),'Updated film.css cache suffix after pruning');
 assert(html.includes('film-clock.js?v=20261203-whole-service'),'Unchanged clock cache suffix');
 function parseUnicodeRanges(spec){
  return spec.split(',').map(part=>part.trim()).filter(Boolean).map(token=>{
@@ -156,7 +158,7 @@ const rangeCovers=(ranges,cp)=>ranges.some(([lo,hi])=>cp>=lo&&cp<=hi);
 const rangesCoverBlock=(ranges,lo,hi)=>{for(let cp=lo;cp<=hi;cp++)if(!rangeCovers(ranges,cp))return false;return true;};
 const rangesOverlapBlock=(ranges,lo,hi)=>ranges.some(([a,b])=>a<=hi&&b>=lo);
 const sheetUnionRanges=new Map();
-for(const sheet of [path.join(base,'film.css'),path.join(base,'docs.css'),path.join(base,'legal.css'),path.resolve(base,'../store-site/styles.css')]){
+for(const sheet of [path.join(base,'film.css'),path.join(base,'pricing.css'),path.join(base,'docs.css'),path.join(base,'legal.css'),path.resolve(base,'../store-site/styles.css')]){
  const relSheet=path.relative(path.resolve(base,'..'),sheet);
  const text=fs.readFileSync(sheet,'utf8');
  assert(!/url\([^)]*\.ttf\b/i.test(text),`${relSheet} must not reference .ttf font URLs`);
@@ -212,6 +214,31 @@ for(const [dir,sheetKey] of [[base,'public/film.css'],[path.resolve(base,'../sto
    if(cp<0x20||allowedSystemOnly.has(cp))continue;
    assert(rangeCovers(ranges,cp),`${path.relative(path.resolve(base,'..'),file)}: codepoint U+${cp.toString(16).toUpperCase().padStart(4,'0')} (${ch}) is not covered by ${sheetKey} unicode-range`);
   }
+ }
+}
+const pricingCss=read('pricing.css');
+const pricingCssBytes=Buffer.byteLength(pricingCss,'utf8');
+const pricingCssGzipBytes=gzipSync(Buffer.from(pricingCss,'utf8'),{level:9}).length;
+assert(pricingCssBytes<=10_000,`public/pricing.css raw byte budget exceeded: ${pricingCssBytes} B > 10,000 B`);
+assert(pricingCssGzipBytes<=3_000,`public/pricing.css gzip-9 byte budget exceeded: ${pricingCssGzipBytes} B > 3,000 B`);
+assert(!/JetBrains Mono|Material Symbols Outlined/.test(pricingCss),'public/pricing.css must exclude unused JetBrains Mono and Material Symbols Outlined @font-face rules');
+const filmCssBytes=Buffer.byteLength(css,'utf8');
+assert(filmCssBytes<=34_000,`public/film.css raw byte budget exceeded: ${filmCssBytes} B > 34,000 B`);
+for(const forbidden of [/\.pricing-/,/\.destination-/,/\.locale-switcher(?![-\w])/,/\.(?:desk-header|workspace|bus-label|desk-actions|task-area|phone|slides|desk-footer)(?![-\w])/]){
+ assert(!forbidden.test(css),`public/film.css must not contain pruned selector matching ${forbidden}`);
+}
+for(const lang of localeLangs){
+ const locPricing=read(`${lang}/pricing.html`);
+ assert.match(locPricing,/href="\/pricing\.css\?v=20261217-pricing-css"/,`${lang}/pricing.html must link /pricing.css`);
+ assert(!/film\.css/.test(locPricing),`${lang}/pricing.html must not reference film.css`);
+}
+const pricingRanges=sheetUnionRanges.get('public/pricing.css');
+for(const rel of ['pricing.html',...localeLangs.map(lang=>`${lang}/pricing.html`)]){
+ const text=decodeNumericEntities(read(rel));
+ for(const ch of text){
+  const cp=ch.codePointAt(0);
+  if(cp<0x20||allowedSystemOnly.has(cp))continue;
+  assert(rangeCovers(pricingRanges,cp),`public/${rel}: codepoint U+${cp.toString(16).toUpperCase().padStart(4,'0')} (${ch}) is not covered by public/pricing.css unicode-range`);
  }
 }
 assert.match(css,/@font-face\{font-family:"Material Symbols Outlined";src:url\("MaterialSymbolsOutlined\.woff2"\) format\("woff2"\);font-display:block;unicode-range:U\+E037,U\+E04B,U\+E050,U\+E14E,U\+E310,U\+E3B4,U\+E8B8\}/,'Material Symbols Outlined must load WOFF2 with font-display:block and explicit unicode-range');
