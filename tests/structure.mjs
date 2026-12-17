@@ -40,6 +40,15 @@ assert(!shotFiles.some(name => /\.png$/i.test(name)), 'Unoptimized .png screensh
 assert(!files.some(file => /^docs\/shots\/.*\.png$/i.test(file)), 'Unoptimized docs/shots/*.png must not ship in assets.json');
 const shotsTotalBytes = shotFiles.reduce((sum, name) => sum + lstatSync(`public/docs/shots/${name}`).size, 0);
 assert(shotsTotalBytes <= 1_100_000, `public/docs/shots/ byte budget exceeded: ${shotsTotalBytes} bytes > 1,100,000 bytes`);
+const initialFilmFonts = ['IBMPlexSans.woff2', 'JetBrainsMono-Regular.woff2', 'JetBrainsMono-Bold.woff2', 'MaterialSymbolsOutlined.woff2'];
+const initialFilmFontBytes = initialFilmFonts.reduce((sum, name) => sum + lstatSync(`public/${name}`).size, 0);
+assert(initialFilmFontBytes <= 250_000, `Initial film.css WOFF2 font budget exceeded: ${initialFilmFontBytes} bytes > 250,000 bytes`);
+for (const fontName of initialFilmFonts.slice(0, 3)) {
+  assert(
+    readFileSync(`public/${fontName}`).equals(readFileSync(`store-site/fonts/${fontName}`)),
+    `store-site/fonts/${fontName} must stay byte-identical to public/${fontName}`,
+  );
+}
 assert(!files.some(file => /\.ttf$/i.test(file)), 'Uncompressed .ttf fonts must not ship in assets.json');
 assert(!files.some(file => /(^|\/)(?:\.env|\.git|\.wrangler|_worker\.js|_redirects|_headers)/.test(file)), 'Unexpected executable, configuration or private asset');
 const html = readFileSync('public/index.html', 'utf8'), css = readFileSync('public/film.css', 'utf8'), filmJs = readFileSync('public/film.js', 'utf8');

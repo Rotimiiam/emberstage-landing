@@ -34,7 +34,7 @@ assert.match(css,/font:600 76px\/78px "IBM Plex Sans"/);
 assert.match(html,/<\/main><\/div><footer class="site-footer"/,'Only legitimate footer follows film');
 assert.match(html,/href="\/pricing"/);assert.match(html,/href="\/downloads"/);assert.match(html,/href="\/docs"/);
 const pricing=read('pricing.html');assert(!/<script\b|<form\b|releases\/download|checkout\//i.test(pricing));
-assert.match(pricing,/href="film\.css\?v=20261216-woff2-skip"/,'Availability page cache reference updated for WOFF2');
+assert.match(pricing,/href="film\.css\?v=20261216-woff2-subset"/,'Availability page cache reference updated for WOFF2');
 assert.match(pricing,/₦5,000/);assert.match(pricing,/\$10/);assert.match(pricing,/\$11/);
 assert(!/₦3,000|Paid checkout is not available yet\./i.test(pricing),'Pricing page must not ship stale ₦3,000 or unavailable checkout copy');
 // Downloads (approved Stitch 07a86c84ce8c46568626cafd48e425d6): Desk for Windows
@@ -50,10 +50,10 @@ assert.match(downloads,/Desk for Windows is available now/);
 const releaseDownloads=['https://github.com/Rotimiiam/emberstage-landing/releases/download/desk-windows-v0.2.0/EmberstageDesk-Windows-0.2.0.zip','https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-Setup.exe','https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-macOS.dmg','https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-Linux.tar.gz'];
 assert.deepEqual([...downloads.matchAll(/href="(https:\/\/github\.com\/[^"]*\/releases\/download\/[^"]*)"/g)].map(match=>match[1]),releaseDownloads,'Only the verified Desk Windows and three OBS plugin release links may appear on Downloads');
 assert.match(downloads,/href="mailto:support@emberstage\.live"/,'Verified support alias must ship on Downloads');
-assert.match(downloads,/href="docs\.css\?v=20261215-woff2"/,'Downloads page stylesheet');
+assert.match(downloads,/href="docs\.css\?v=20261216-woff2-subset"/,'Downloads page stylesheet');
 for(const guide of ['docs/index.html','docs/desk-quickstart.html','docs/portal-guide.html']){
  const page=read(guide);assert(!/<script\b|<form\b|support@emberstage\.live/i.test(page),`${guide} must not ship script, form or the unverified support alias`);
- assert.match(page,/href="(?:\.\.\/)?docs\.css\?v=20261215-woff2"/,`${guide} stylesheet`);
+ assert.match(page,/href="(?:\.\.\/)?docs\.css\?v=20261216-woff2-subset"/,`${guide} stylesheet`);
 }
 // Localization W1/W2 + RTL wave: generated locale trees (AI-draft beta;
 // ar ships dir="rtl", all other locales dir="ltr"; EN sources carry no dir
@@ -127,20 +127,83 @@ for(const name of new Set(resources))assert(fs.existsSync(path.join(base,name.sp
 assert(html.includes('film.js?v=20261216-responsive-images'),'Changed film script cache suffix');
 assert(!html.includes('film.js?v=20261216-film-lifecycle'),'Previous film script cache suffix must not ship');
 assert(!html.includes('film.js?v=20261204-mobile-story-navigation'),'Stale film script cache suffix must not ship');
-assert(html.includes('film.css?v=20261216-woff2-skip'),'Updated film.css cache suffix for WOFF2');
+assert(html.includes('film.css?v=20261216-woff2-subset'),'Updated film.css cache suffix for WOFF2');
 assert(html.includes('film-clock.js?v=20261203-whole-service'),'Unchanged clock cache suffix');
+function parseUnicodeRanges(spec){
+ return spec.split(',').map(part=>part.trim()).filter(Boolean).map(token=>{
+  const match=token.match(/^U\+([0-9A-F]{1,6})(?:-([0-9A-F]{1,6}))?$/i);
+  assert(match,`Invalid unicode-range token: ${token}`);
+  const start=parseInt(match[1],16),end=match[2]?parseInt(match[2],16):start;
+  assert(start<=end,`Inverted unicode-range token: ${token}`);
+  return [start,end];
+ });
+}
+const rangeCovers=(ranges,cp)=>ranges.some(([lo,hi])=>cp>=lo&&cp<=hi);
+const rangesCoverBlock=(ranges,lo,hi)=>{for(let cp=lo;cp<=hi;cp++)if(!rangeCovers(ranges,cp))return false;return true;};
+const rangesOverlapBlock=(ranges,lo,hi)=>ranges.some(([a,b])=>a<=hi&&b>=lo);
+const sheetUnionRanges=new Map();
 for(const sheet of [path.join(base,'film.css'),path.join(base,'docs.css'),path.join(base,'legal.css'),path.resolve(base,'../store-site/styles.css')]){
+ const relSheet=path.relative(path.resolve(base,'..'),sheet);
  const text=fs.readFileSync(sheet,'utf8');
- assert(!/url\([^)]*\.ttf\b/i.test(text),`${path.relative(path.resolve(base,'..'),sheet)} must not reference .ttf font URLs`);
+ assert(!/url\([^)]*\.ttf\b/i.test(text),`${relSheet} must not reference .ttf font URLs`);
  for(const match of text.matchAll(/url\("([^"#]+\.woff2)"\)/g)){
   const resolved=path.resolve(path.dirname(sheet),match[1]);
   assert(fs.existsSync(resolved),`Missing WOFF2 font ${match[1]} referenced by ${path.basename(sheet)}`);
  }
+ const fontFaces=[...text.matchAll(/@font-face\s*\{([^}]+)\}/g)];
+ assert(fontFaces.length>0,`${relSheet} must declare @font-face rules`);
+ const allRanges=[];
+ for(const [,body] of fontFaces){
+  const famMatch=body.match(/font-family\s*:\s*"([^"]+)"/);
+  assert(famMatch,`${relSheet}: @font-face missing font-family`);
+  const family=famMatch[1];
+  const urMatch=body.match(/unicode-range\s*:\s*([^;]+)/);
+  assert(urMatch,`${relSheet}: @font-face "${family}" must declare unicode-range`);
+  const ranges=parseUnicodeRanges(urMatch[1]);
+  assert(ranges.length>0,`${relSheet}: @font-face "${family}" unicode-range must not be empty`);
+  allRanges.push(...ranges);
+  if(family==='IBM Plex Sans'||family==='JetBrains Mono'){
+   assert(!rangesOverlapBlock(ranges,0x0400,0x052F),`${relSheet}: ${family} unicode-range must exclude Cyrillic`);
+   assert(!rangesOverlapBlock(ranges,0x0370,0x03FF),`${relSheet}: ${family} unicode-range must exclude Greek`);
+   assert(!rangesOverlapBlock(ranges,0x0600,0x06FF),`${relSheet}: ${family} unicode-range must exclude Arabic`);
+   assert(!rangesOverlapBlock(ranges,0x1EA0,0x1EFF),`${relSheet}: ${family} unicode-range must exclude Vietnamese`);
+  }else if(family==='Noto Sans'){
+   for(const [lo,hi] of [[0x0180,0x02AF],[0x0300,0x036F],[0x1E00,0x1EFF]])assert(rangesCoverBlock(ranges,lo,hi),`${relSheet}: Noto Sans must cover U+${lo.toString(16).toUpperCase()}-U+${hi.toString(16).toUpperCase()}`);
+   assert(!rangesOverlapBlock(ranges,0x0600,0x06FF),`${relSheet}: Noto Sans unicode-range must exclude Arabic U+0600-06FF`);
+  }else if(family==='Noto Sans Arabic'){
+   for(const [lo,hi] of [[0x0600,0x06FF],[0x0750,0x077F],[0x08A0,0x08FF],[0xFB50,0xFDFF],[0xFE70,0xFEFF]])assert(rangesCoverBlock(ranges,lo,hi),`${relSheet}: Noto Sans Arabic must cover U+${lo.toString(16).toUpperCase()}-U+${hi.toString(16).toUpperCase()}`);
+  }
+ }
+ sheetUnionRanges.set(relSheet,allRanges);
 }
-assert.match(css,/@font-face\{font-family:"Material Symbols Outlined";src:url\("MaterialSymbolsOutlined\.woff2"\) format\("woff2"\);font-display:block\}/,'Material Symbols Outlined must load WOFF2 with font-display:block (main behaviour, not swap)');
-for(const page of ['privacy.html','terms.html'])assert.match(read(page),/href="legal\.css\?v=20261215-woff2"/,`${page} legal.css cache reference updated for WOFF2`);
-for(const lang of localeLangs)for(const page of ['privacy.html','terms.html'])assert.match(read(`${lang}/${page}`),/href="\/legal\.css\?v=20261215-woff2"/,`${lang}/${page} legal.css cache reference updated for WOFF2`);
-for(const page of ['index.html','plugin.html'])assert.match(fs.readFileSync(path.resolve(base,'../store-site',page),'utf8'),/href="styles\.css\?v=20261215-woff2"/,`store-site/${page} styles.css cache reference updated for WOFF2`);
+function walkTextFiles(dir){
+ const out=[];
+ for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+  const full=path.join(dir,entry.name);
+  if(entry.isDirectory())out.push(...walkTextFiles(full));
+  else if(/\.(?:html|js)$/i.test(entry.name))out.push(full);
+ }
+ return out;
+}
+function decodeNumericEntities(str){
+ return str.replace(/&#x([0-9a-f]+);/gi,(_,h)=>String.fromCodePoint(parseInt(h,16))).replace(/&#([0-9]+);/g,(_,d)=>String.fromCodePoint(parseInt(d,10)));
+}
+const allowedSystemOnly=new Set([0xFF0B]);
+for(const [dir,sheetKey] of [[base,'public/film.css'],[path.resolve(base,'../store-site'),'store-site/styles.css']]){
+ const ranges=sheetUnionRanges.get(sheetKey);
+ for(const file of walkTextFiles(dir)){
+  const text=file.endsWith('.html')?decodeNumericEntities(fs.readFileSync(file,'utf8')):fs.readFileSync(file,'utf8');
+  for(const ch of text){
+   const cp=ch.codePointAt(0);
+   if(cp<0x20||allowedSystemOnly.has(cp))continue;
+   assert(rangeCovers(ranges,cp),`${path.relative(path.resolve(base,'..'),file)}: codepoint U+${cp.toString(16).toUpperCase().padStart(4,'0')} (${ch}) is not covered by ${sheetKey} unicode-range`);
+  }
+ }
+}
+assert.match(css,/@font-face\{font-family:"Material Symbols Outlined";src:url\("MaterialSymbolsOutlined\.woff2"\) format\("woff2"\);font-display:block;unicode-range:U\+E037,U\+E04B,U\+E050,U\+E14E,U\+E310,U\+E3B4,U\+E8B8\}/,'Material Symbols Outlined must load WOFF2 with font-display:block and explicit unicode-range');
+for(const page of ['privacy.html','terms.html'])assert.match(read(page),/href="legal\.css\?v=20261216-woff2-subset"/,`${page} legal.css cache reference updated for WOFF2`);
+for(const lang of localeLangs)for(const page of ['privacy.html','terms.html'])assert.match(read(`${lang}/${page}`),/href="\/legal\.css\?v=20261216-woff2-subset"/,`${lang}/${page} legal.css cache reference updated for WOFF2`);
+for(const page of ['index.html','plugin.html'])assert.match(fs.readFileSync(path.resolve(base,'../store-site',page),'utf8'),/href="styles\.css\?v=20261216-woff2-subset"/,`store-site/${page} styles.css cache reference updated for WOFF2`);
 function inspectWebp(fileName){
  const buf=fs.readFileSync(path.join(base,fileName));
  assert.equal(buf.subarray(0,4).toString('ascii'),'RIFF',`${fileName} must be RIFF`);
