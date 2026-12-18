@@ -108,6 +108,7 @@ const pricingCss = readFileSync('public/pricing.css', 'utf8');
 assert(!/\.toc-toggle\b/.test(docsCss), 'docs.css must not ship checkbox .toc-toggle hack');
 assert(!/order:\s*-1/.test(docsCss), 'docs.css must not visually reorder .article-rail with order: -1');
 assert.match(docsCss, /summary:focus-visible/, 'docs.css must style summary:focus-visible');
+assert.match(docsCss, /button:focus-visible/, 'docs.css must style button:focus-visible');
 for (const [name, sheet] of [['docs.css', docsCss], ['legal.css', legalCss], ['pricing.css', pricingCss]]) {
   assert.match(sheet, /\.locale-switcher\s*\{[^}]*flex-wrap:\s*wrap/, `${name} must style .locale-switcher with flex-wrap`);
   assert.match(sheet, /\.locale-switcher a\s*\{[^}]*min-height:\s*44px/, `${name} must style .locale-switcher a with min-height: 44px`);
