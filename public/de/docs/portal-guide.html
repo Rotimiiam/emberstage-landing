@@ -78,17 +78,19 @@
           </section>
 
           <section class="doc-section" id="members-roles">
-            <h2><span class="index">02</span> Arbeitsbereich, Mitglieder und Rollen</h2>
+            <h2 id="members-roles-heading"><span class="index">02</span> Arbeitsbereich, Mitglieder und Rollen</h2>
             <p>Ihr Arbeitsbereich enthält Ihre Mitglieder, Geräte, Ziele und Ihren Plan. Die Kopfzeilen-Chip zeigt immer den Namen und Plan des aktiven Arbeitsbereichs. Arbeitsbereiche werden durch die Registrierungs-Transaktion erstellt — es gibt keine separate Aktion „weiteren Arbeitsbereich erstellen“.</p>
             <p>Es gibt drei Rollen mit festen Geltungsbereichen, die im Einladungsformular angezeigt werden:</p>
-            <table class="doc-table">
-              <thead><tr><th scope="col">Rolle</th><th scope="col">Kann tun</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Owner</th><td>Verwaltet Mitglieder, Abrechnung, Geräte und Streams. Der Owner kann nicht entfernt werden und wird niemals als Einladungsauswahl angeboten.</td></tr>
-                <tr><th scope="row">Operator</th><td>Verwaltet Geräte und Streams. Mitglieder und Abrechnung bleiben schreibgeschützt.</td></tr>
-                <tr><th scope="row">Finance</th><td>Verwaltet die Abrechnung. Mitglieder und Geräte bleiben schreibgeschützt.</td></tr>
-              </tbody>
-            </table>
+            <div class="doc-table-wrap" tabindex="0" role="region" aria-labelledby="members-roles-heading">
+              <table class="doc-table">
+                <thead><tr><th scope="col">Rolle</th><th scope="col">Kann tun</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Owner</th><td>Verwaltet Mitglieder, Abrechnung, Geräte und Streams. Der Owner kann nicht entfernt werden und wird niemals als Einladungsauswahl angeboten.</td></tr>
+                  <tr><th scope="row">Operator</th><td>Verwaltet Geräte und Streams. Mitglieder und Abrechnung bleiben schreibgeschützt.</td></tr>
+                  <tr><th scope="row">Finance</th><td>Verwaltet die Abrechnung. Mitglieder und Geräte bleiben schreibgeschützt.</td></tr>
+                </tbody>
+              </table>
+            </div>
             <p>Einladungen werden an eine E-Mail-Adresse gesendet und laufen ab; allein das Öffnen des Einladungslinks nimmt sie nicht an — Sie prüfen und akzeptieren ausdrücklich. Nur Owner verwalten Mitglieder. Operatoren können Plan-Nutzung, Limits und Ablauf prüfen, aber Abrechnungsaktionen selbst sind für Operatoren schreibgeschützt.</p>
             <figure class="figure-slot">
               <div class="slot-frame slot-shot">
