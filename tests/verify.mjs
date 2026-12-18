@@ -29,7 +29,7 @@ assert.equal(createHash('sha256').update(socialImage).digest('hex'),'c2bb6419e55
 assert.match(html,/id="static-scene-entry" href="#camera">Explore the six scenes without motion/);
 assert.match(html,/aria-live="off"/);assert.match(html,/id="user-announcement" role="status" aria-live="polite"/);
 assert.match(css,/\.story-options:focus-within/);assert.match(css,/html\.film-reduced #film-runway\{height:100svh\}/);
-assert.match(html,/<div class="playback"><button id="playback-toggle" type="button" aria-pressed="false">Pause<\/button><\/div>/,'Persistent visible Pause/Play toggle must ship in hero chrome');
+assert.match(html,/<div class="playback"><button id="playback-toggle" type="button">Pause<\/button><\/div>/,'Persistent visible Pause/Play button must ship in hero chrome without aria-pressed');
 assert(!/id="replay"/.test(html));
 assert.equal((html.match(/class="monitor-plane"/g)||[]).length,1);
 assert.match(css,/left:180.5px;top:145.5px;width:127px;height:77.5px/);
@@ -457,7 +457,7 @@ for(const reduced of [false,true]){
  const entry=staticApp.get('static-scene-entry').emit('click');assert.equal(entry.defaultPrevented,true);assert.equal(staticApp.ctx.location.hash,'#camera');
  assert.equal(staticApp.inspect().held,true);assert.equal(staticApp.get('story-hold').checked,true);assert.equal(staticApp.inspect().authored,3.5);assert.equal(staticApp.get('feature-navigation').hidden,false);
  assert.equal(staticApp.get('opening-intro').hidden,false,'Static entry preserves accessible h1');assert.equal(staticApp.get('opening-intro').classList.contains('is-faded'),true);assert.equal(staticApp.get('opening-download').hidden,true);assert.equal(staticApp.get('opening-download').tabIndex,-1,'Static entry has no ghost CTA');
- assert.equal(staticApp.get('playback-toggle').attrs['aria-pressed'],'true','Static entry syncs playback toggle to paused');assert.equal(staticApp.get('playback-toggle').textContent,'Play');
+ assert.equal(staticApp.get('playback-toggle').attrs['aria-pressed'],undefined,'Static entry does not set aria-pressed on playback button');assert.equal(staticApp.get('playback-toggle').textContent,'Play');
  staticApp.focus('next');for(let i=0;i<6;i++){
   assert.equal(staticApp.inspect().chapter,chapters[i]);assert.equal(staticApp.inspect().authored,times[i]);const saved=staticApp.inspect().playhead;staticApp.advance(60000);assert.equal(staticApp.inspect().playhead,saved);
   if(i<5){assert.equal(staticApp.get('next').disabled,false);staticApp.get('next').emit('click');}
@@ -662,7 +662,7 @@ function perfHarness(source,{reduced=false,hash='',width=1440,height=900,withCan
  const ctrl=perfHarness(filmSource);
  ctrl.advance(0);ctrl.advance(50);
  const btn=ctrl.get('playback-toggle');
- assert.equal(btn.attrs['aria-pressed'],'false','Initial playback toggle is unpressed while playing');
+ assert.equal(btn.attrs['aria-pressed'],undefined,'Initial playback button omits aria-pressed while playing');
  assert.equal(btn.textContent,'Pause');
  // Focusing #playback-toggle inside #film does not stall playback before activation.
  ctrl.focus('playback-toggle');
@@ -674,7 +674,7 @@ function perfHarness(source,{reduced=false,hash='',width=1440,height=900,withCan
  assert.equal(ctrl.inspect().held,true);
  assert.equal(ctrl.inspect().blocked,true);
  assert.equal(ctrl.metrics().pendingCount,0,'Clicking Pause stops rAF immediately');
- assert.equal(btn.attrs['aria-pressed'],'true');
+ assert.equal(btn.attrs['aria-pressed'],undefined);
  assert.equal(btn.textContent,'Play');
  assert.equal(ctrl.get('story-hold').checked,true);
  assert.equal(ctrl.get('user-announcement').textContent,'Story paused.');
@@ -687,7 +687,7 @@ function perfHarness(source,{reduced=false,hash='',width=1440,height=900,withCan
  assert.equal(ctrl.inspect().held,false);
  assert.equal(ctrl.inspect().blocked,false,'Clicking Play while focused on toggle unblocks playback');
  assert.equal(ctrl.metrics().pendingCount,1,'Clicking Play reschedules rAF');
- assert.equal(btn.attrs['aria-pressed'],'false');
+ assert.equal(btn.attrs['aria-pressed'],undefined);
  assert.equal(btn.textContent,'Pause');
  assert.equal(ctrl.get('story-hold').checked,false);
  assert.equal(ctrl.get('user-announcement').textContent,'Story playing.');
@@ -695,22 +695,22 @@ function perfHarness(source,{reduced=false,hash='',width=1440,height=900,withCan
  ctrl.advance(50);assert.ok(ctrl.inspect().playhead>pausedAt,'Playhead advances smoothly after Play');
  // Sync with #story-hold and prefers-reduced-motion.
  ctrl.get('story-hold').checked=true;ctrl.get('story-hold').emit('change');
- assert.equal(btn.attrs['aria-pressed'],'true');assert.equal(btn.textContent,'Play');
+ assert.equal(btn.attrs['aria-pressed'],undefined);assert.equal(btn.textContent,'Play');
  ctrl.get('story-hold').checked=false;ctrl.get('story-hold').emit('change');
- assert.equal(btn.attrs['aria-pressed'],'false');assert.equal(btn.textContent,'Pause');
+ assert.equal(btn.attrs['aria-pressed'],undefined);assert.equal(btn.textContent,'Pause');
  ctrl.reduced(true);
- assert.equal(btn.attrs['aria-pressed'],'true');assert.equal(btn.textContent,'Play');
+ assert.equal(btn.attrs['aria-pressed'],undefined);assert.equal(btn.textContent,'Play');
  ctrl.reduced(false);
- assert.equal(btn.attrs['aria-pressed'],'false');assert.equal(btn.textContent,'Pause');
+ assert.equal(btn.attrs['aria-pressed'],undefined);assert.equal(btn.textContent,'Pause');
  // Reduced-motion startup reflects paused state and allows explicit opt-in Play.
  const redCtrl=perfHarness(filmSource,{reduced:true});
- assert.equal(redCtrl.get('playback-toggle').attrs['aria-pressed'],'true');
+ assert.equal(redCtrl.get('playback-toggle').attrs['aria-pressed'],undefined);
  assert.equal(redCtrl.get('playback-toggle').textContent,'Play');
  redCtrl.focus('playback-toggle');
  redCtrl.get('playback-toggle').emit('click');
  assert.equal(redCtrl.inspect().blocked,false,'Explicit Play click resumes even after reduced-motion startup');
  assert.equal(redCtrl.metrics().pendingCount,1);
- assert.equal(redCtrl.get('playback-toggle').attrs['aria-pressed'],'false');
+ assert.equal(redCtrl.get('playback-toggle').attrs['aria-pressed'],undefined);
  assert.equal(redCtrl.get('playback-toggle').textContent,'Pause');
 }
 // Build output check: dist/_headers must ship immutable + revalidation rules
