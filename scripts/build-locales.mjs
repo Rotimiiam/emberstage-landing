@@ -64,6 +64,9 @@ const PAGES = [
   {dict: 'docs-index', source: 'docs/index.html', canonical: 'docs', sourceDir: ['docs']},
   {dict: 'docs-desk-quickstart', source: 'docs/desk-quickstart.html', canonical: 'docs/desk-quickstart', sourceDir: ['docs']},
   {dict: 'docs-portal-guide', source: 'docs/portal-guide.html', canonical: 'docs/portal-guide', sourceDir: ['docs']},
+  {dict: 'docs-migration-guide', source: 'docs/migration-guide.html', canonical: 'docs/migration-guide', sourceDir: ['docs']},
+  {dict: 'docs-obs-plugin-guide', source: 'docs/obs-plugin-guide.html', canonical: 'docs/obs-plugin-guide', sourceDir: ['docs']},
+  {dict: 'docs-troubleshooting', source: 'docs/troubleshooting.html', canonical: 'docs/troubleshooting', sourceDir: ['docs']},
   {dict: 'privacy', source: 'privacy.html', canonical: 'privacy', sourceDir: []},
   {dict: 'terms', source: 'terms.html', canonical: 'terms', sourceDir: []},
 ];
@@ -242,7 +245,7 @@ function applyPatternSubstitutions(html, valueFor, where) {
     return value === null ? tag : tag.replace(/content="[^"]*"/, `content="${escapeAttr(value)}"`);
   });
 
-  for (const attr of ['aria-label', 'alt']) {
+  for (const attr of ['aria-label', 'alt', 'placeholder']) {
     const pattern = new RegExp(`<([a-z][a-z0-9]*)\\b[^>]*\\bdata-i18n-${attr}="([^"]+)"[^>]*>`, 'gi');
     html = html.replace(pattern, (tag, _el, key) => {
       const value = valueFor(key);
@@ -292,7 +295,9 @@ export function generate({page, lang, meta, source, langDict, enDict}) {
 
   const scriptCheckHtml = page.dict === 'downloads'
     ? html.replace(/<script src="\/downloads\.js\?v=[a-zA-Z0-9._-]+" defer><\/script>/, '')
-    : html;
+    : page.canonical.startsWith('docs')
+      ? html.replace(/<script src="\/docs-search\.js" defer><\/script>/, '')
+      : html;
   if (/<script\b|<form\b/i.test(scriptCheckHtml)) throw new Error(`${where}: generated page must stay script/form-free`);
   if (/data-i18n/.test(html)) throw new Error(`${where}: data-i18n attribute leaked into output`);
   if (!html.includes(`<html lang="${lang}"`)) throw new Error(`${where}: lang attribute missing`);

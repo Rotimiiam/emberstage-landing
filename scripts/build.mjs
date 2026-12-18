@@ -25,13 +25,16 @@ for (const entry of await readdir('locales', {withFileTypes: true})) {
 }
 for (const lang of derivedLangs) {
   const meta = JSON.parse(await readFile(path.join('locales', lang, 'meta.json'), 'utf8'));
-  for (const page of ['pricing', 'downloads', 'docs/index', 'docs/desk-quickstart', 'docs/portal-guide', 'privacy', 'terms']) {
+  assert(files.includes(`${lang}/docs/search-index.json`), `Missing generated search index ${lang}/docs/search-index.json in assets.json`);
+  for (const page of ['pricing', 'downloads', 'docs/index', 'docs/desk-quickstart', 'docs/portal-guide', 'docs/migration-guide', 'docs/obs-plugin-guide', 'docs/troubleshooting', 'privacy', 'terms']) {
     const name = `${lang}/${page}.html`;
     assert(files.includes(name), `Missing generated locale page ${name} in assets.json`);
     const text = await readFile(path.join('public', name), 'utf8');
     const scriptCheckText = page === 'downloads'
       ? text.replace(/<script src="\/downloads\.js\?v=[a-zA-Z0-9._-]+" defer><\/script>/, '')
-      : text;
+      : page.startsWith('docs/')
+        ? text.replace(/<script src="\/docs-search\.js" defer><\/script>/, '')
+        : text;
     assert(!/<script\b|<form\b/i.test(scriptCheckText), `${name} must stay script/form-free`);
     assert(!/data-i18n/.test(text), `${name} must not ship data-i18n attributes`);
     assert(text.includes(`<html lang="${lang}"`), `${name} missing lang="${lang}"`);

@@ -18,7 +18,8 @@
   <link rel="alternate" hreflang="yo" href="https://emberstage.live/yo/docs/desk-quickstart">
   <link rel="alternate" hreflang="x-default" href="https://emberstage.live/docs/desk-quickstart">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/docs.css?v=20261216-woff2-subset">
+  <link rel="stylesheet" href="/docs.css?v=20261217-docs-search">
+  <script src="/docs-search.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
@@ -41,6 +42,19 @@
       <div class="article-layout">
         <aside class="article-rail">
           <div class="rail-card">
+            <div class="docs-search docs-search-rail" role="search" data-docs-search>
+              <label class="docs-search-label" for="docs-search-input">Pesquisar documentação</label>
+              <div class="docs-search-field">
+                <input id="docs-search-input" class="docs-search-input" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="docs-search-results" placeholder="Pesquisar guias...">
+              </div>
+              <p class="docs-search-status" id="docs-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+              <ul class="docs-search-results" id="docs-search-results" role="listbox" aria-label="Resultados da pesquisa" hidden></ul>
+              <span hidden data-search-msg="count">{count} seções correspondentes</span>
+              <span hidden data-search-msg="one">1 seção correspondente</span>
+              <span hidden data-search-msg="empty">Nenhuma seção correspondente</span>
+              <span hidden data-search-msg="loading">Carregando índice de pesquisa...</span>
+              <span hidden data-search-msg="error">Índice de pesquisa indisponível</span>
+            </div>
             <details class="toc-disclosure" open>
               <summary class="toc-summary rail-title">Nesta página</summary>
               <nav aria-label="Nesta página">
@@ -125,7 +139,7 @@
 
           <section class="doc-section" id="canvas-layers-locks">
             <h2><span class="index">04</span> Tela, camadas e bloqueios</h2>
-            <p>O Desk <strong>não tem modelo de cenas</strong>. Um <em>visual de igreja</em> é apenas um par de referência bíblica + Texto — recordá-lo restaura exatamente esses dois campos, na Prévia, até você cortar. Ele nunca muda fontes, cores, músicas, câmeras ou mídia. Arranjos salvos de janela/painéis são <em>perfis</em> separados, não cenas nem visuais.</p>
+            <p>O Desk <strong>não tem modelo de cenas</strong>. Um <em>visual de igreja</em> é apenas um par de referência bíblica + Texto — recordá-lo restaura exatamente esses dois campos, na Prévia, até você cortar. Ele nunca muda fontes, cores, músicas, câmeras ou mídia. Arranjos salvos de janela/painéis são <em>perfis</em> separados, não cenas nem visuais. Migrando do OBS Studio, Restream ou ProPresenter? Siga o <a href="/pt/docs/migration-guide">Guia de migração</a> para o mapeamento de conceitos e passos de configuração.</p>
             <p>Na tela, você pode posicionar e sobrepor fontes na Prévia (posição, ajuste — conter/cobrir/esticar — e um quadro de recorte), reordená-las e ocultá-las/exibi-las.</p>
             <figure class="figure-slot">
               <div class="slot-frame slot-shot">
@@ -242,7 +256,9 @@
       <p class="footer-note">Emberstage — transmissão e produção ao vivo para streamers. Criado primeiro para igrejas.</p>
       <nav class="footer-links" aria-label="Rodapé">
         <a href="/pt/docs" aria-current="page">Documentação</a>
+        <a href="/pt/docs/troubleshooting">Solução de problemas</a>
         <a href="/pt/downloads">Downloads</a>
+        <a href="mailto:support@emberstage.live">Suporte</a>
         <a href="/pt/privacy">Privacidade</a>
         <a href="/pt/terms">Termos</a>
       </nav>

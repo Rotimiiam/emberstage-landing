@@ -41,7 +41,7 @@
   "sourcesCameras.li4": "{strong1}PTZ:{endstrong1} Saitunan na'ura suna ɗaukar adireshi/port Sony VISCA-over-IP a sarari. Saitawa ba ta aika komai ba; pad ɗin yana fitar da umarni na motsi/zoom/preset masu iyaka, kuma matsayin da aka nuna yana sabuntawa ne kawai a kan umarni da aka tabbatar.",
   "sourcesCameras.li5": "Majiyar bidiyo na iya ɗaukar {strong1}telon sauti{endstrong1}; makirufo da kansu shigarwar sauti ne a cikin mahaɗa da Saitunan Sauti, ba jerin bidiyoyin Majiyoyi ba ne har abada.",
   "canvasLayersLocks.title": "{span1}04{endspan1} Canvas, matakai da kulle-kulle",
-  "canvasLayersLocks.p1": "Desk ba ta da {strong1}samfurin wuri{endstrong1}. {em1}Yanayin coci{endem1} shaida ne na Littafi Mai Tsarki + nau'i na Text kawai — tunas da shi yana maido da waɗannan filayen biyu daidai, a kan Preview, har sai ka yanke. Ba ya taɓa canza harmuna, launuka, waƙoƙi, kyamarori ko media. Tsarin taga/dokar da aka ajiye {em2}bayanan{endem2} daban ne, ba wurare ba ne kuma ba yanayin ba ne.",
+  "canvasLayersLocks.p1": "Desk ba ta da {strong1}samfurin wuri{endstrong1}. {em1}Yanayin coci{endem1} shaida ne na Littafi Mai Tsarki + nau'i na Text kawai — tunas da shi yana maido da waɗannan filayen biyu daidai, a kan Preview, har sai ka yanke. Ba ya taɓa canza harmuna, launuka, waƙoƙi, kyamarori ko media. Tsarin taga/dokar da aka ajiye {em2}bayanan{endem2} daban ne, ba wurare ba ne kuma ba yanayin ba ne. Kuna komawa daga OBS Studio, Restream, ko ProPresenter? Bi {link}Jagorar Komawa{endlink} don kwatanta ra’ayoyi da matakan saiti.",
   "canvasLayersLocks.p2": "A canvas za ka iya sanya majiyoyi ka sa su a matakai a Preview (matsayi, dacewa — contain/cover/stretch — da firam ɗin yanke), ka sake tsara su, ka ɓoye/nuna su.",
   "canvasLayersLocks.fig1.alt": "Mai sa ido na Preview a sama da jerin Majiyoyi inda katin majiyar FaceTime HD Camera ke nuna alamar LOCKED da alamar kulle, tare da majiyar a tsayawa",
   "canvasLayersLocks.fig1": "Hoto 4 — Majiya da aka kulle a cikin jerin Majiyoyi: alamar LOCKED da alamar kulle a katin FaceTime HD Camera. Majiyar Preview a tsayawa take (hoton baƙi), don haka ana nuna kulle a katin majiya, ba a matsayin gefen canvas ba.",
@@ -126,5 +126,15 @@
   "footer.downloads": "Saukewa",
   "footer.privacy": "Sirri",
   "footer.terms": "Sharuɗɗa",
-  "footer.languageAriaLabel": "Harshe"
+  "footer.languageAriaLabel": "Harshe",
+  "search.label": "Bincika jagora",
+  "search.placeholder": "Bincika jagorori...",
+  "search.resultsAriaLabel": "Sakamakon bincike",
+  "search.statusCount": "Sassan da suka dace: {count}",
+  "search.statusOne": "Sashe 1 da ya dace",
+  "search.statusEmpty": "Babu sashen da ya dace",
+  "search.statusLoading": "Ana loda ma’anar bincike...",
+  "search.statusError": "Bincike bai samu ba",
+  "footer.troubleshooting": "Warware matsala",
+  "footer.support": "Tallafi"
 }

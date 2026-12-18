@@ -41,7 +41,7 @@
   "sourcesCameras.li4": "{strong1}PTZ:{endstrong1} los ajustes del dispositivo aceptan una dirección/puerto explícito de Sony VISCA-over-IP. Configurar no envía nada; el panel emite comandos acotados de movimiento/zoom/preajustes, y el estado mostrado solo se actualiza con comandos confirmados.",
   "sourcesCameras.li5": "Una fuente de video puede llevar una {strong1}derivación de audio{endstrong1}; los micrófonos en sí son entradas de audio en el mezclador y en los ajustes de Audio, nunca entradas en la lista de Fuentes de video.",
   "canvasLayersLocks.title": "{span1}04{endspan1} Lienzo, capas y bloqueos",
-  "canvasLayersLocks.p1": "Desk {strong1}no tiene modelo de escenas{endstrong1}. Un {em1}aspecto de iglesia{endem1} es solo un par de referencia bíblica + Texto — recordarlo restaura exactamente esos dos campos, en Vista previa, hasta que hagas un corte. Nunca cambia fuentes, colores, canciones, cámaras ni medios. Las disposiciones guardadas de ventana/paneles son {em2}perfiles{endem2} separados, no escenas ni aspectos.",
+  "canvasLayersLocks.p1": "Desk {strong1}no tiene modelo de escenas{endstrong1}. Un {em1}aspecto de iglesia{endem1} es solo un par de referencia bíblica + Texto — recordarlo restaura exactamente esos dos campos, en Vista previa, hasta que hagas un corte. Nunca cambia fuentes, colores, canciones, cámaras ni medios. Las disposiciones guardadas de ventana/paneles son {em2}perfiles{endem2} separados, no escenas ni aspectos. ¿Cambias desde OBS Studio, Restream o ProPresenter? Sigue la {link}Guía de migración{endlink} para ver la tabla de conceptos y los pasos de configuración.",
   "canvasLayersLocks.p2": "En el lienzo puedes colocar y superponer fuentes en Vista previa (posición, ajuste — contener/cubrir/estirar — y un marco de recorte), reordenarlas y ocultarlas/mostrarlas.",
   "canvasLayersLocks.fig1.alt": "Monitor de Vista previa sobre una lista de Fuentes donde la tarjeta de la fuente FaceTime HD Camera muestra una insignia LOCKED y el icono de candado, con la fuente en pausa",
   "canvasLayersLocks.fig1": "Figura 4 — Una fuente bloqueada en la lista de Fuentes: la insignia LOCKED y el icono de candado en la tarjeta de FaceTime HD Camera. La fuente de Vista previa está en pausa (imagen negra), así que el bloqueo se muestra en la tarjeta de la fuente, no como un borde del lienzo.",
@@ -126,5 +126,15 @@
   "footer.downloads": "Descargas",
   "footer.privacy": "Privacidad",
   "footer.terms": "Términos",
-  "footer.languageAriaLabel": "Idioma"
+  "footer.languageAriaLabel": "Idioma",
+  "search.label": "Buscar documentación",
+  "search.placeholder": "Buscar guías...",
+  "search.resultsAriaLabel": "Resultados de búsqueda",
+  "search.statusCount": "{count} secciones coincidentes",
+  "search.statusOne": "1 sección coincidente",
+  "search.statusEmpty": "No hay secciones coincidentes",
+  "search.statusLoading": "Cargando índice de búsqueda...",
+  "search.statusError": "Índice de búsqueda no disponible",
+  "footer.troubleshooting": "Solución de problemas",
+  "footer.support": "Soporte"
 }

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title data-i18n-title="meta.title">OBS Plugin Guide — Emberstage Docs</title>
+  <meta name="description" content="Install and pair Emberstage for OBS (v0.1.0-beta.8) on Windows, macOS, and Linux, connect Portal channels, and manage ingest keys safely." data-i18n-meta="meta.description">
+  <link rel="canonical" href="https://emberstage.live/docs/obs-plugin-guide">
+  <link rel="alternate" hreflang="en" href="https://emberstage.live/docs/obs-plugin-guide">
+  <link rel="alternate" hreflang="es" href="https://emberstage.live/es/docs/obs-plugin-guide">
+  <link rel="alternate" hreflang="fr" href="https://emberstage.live/fr/docs/obs-plugin-guide">
+  <link rel="alternate" hreflang="pt" href="https://emberstage.live/pt/docs/obs-plugin-guide">
+  <link rel="alternate" hreflang="de" href="https://emberstage.live/de/docs/obs-plugin-guide">
+  <link rel="alternate" hreflang="ar" href="https://emberstage.live/ar/docs/obs-plugin-guide">
+  <link rel="alternate" hreflang="ha" href="https://emberstage.live/ha/docs/obs-plugin-guide">
+  <link rel="alternate" hreflang="ig" href="https://emberstage.live/ig/docs/obs-plugin-guide">
+  <link rel="alternate" hreflang="yo" href="https://emberstage.live/yo/docs/obs-plugin-guide">
+  <link rel="alternate" hreflang="x-default" href="https://emberstage.live/docs/obs-plugin-guide">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../docs.css?v=20261217-docs-search">
+  <script src="/docs-search.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Emberstage home" data-i18n-aria-label="brand.homeAriaLabel">
+        <img src="../emberstage-mark.svg" width="28" height="28" alt="">
+        <span>Emberstage</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary" data-i18n-aria-label="nav.ariaLabel">
+        <a href="/pricing" data-i18n="nav.pricing">Pricing</a>
+        <a href="/docs" aria-current="page" data-i18n="nav.docs">Docs</a>
+        <a href="https://account.emberstage.live/app" data-i18n="nav.account">Account</a>
+        <a class="nav-cta" href="/downloads" data-i18n="nav.downloadDesk">Download Desk</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <div class="article-layout">
+        <aside class="article-rail">
+          <div class="rail-card">
+            <div class="docs-search docs-search-rail" role="search" data-docs-search>
+              <label class="docs-search-label" for="docs-search-input" data-i18n="search.label">Search docs</label>
+              <div class="docs-search-field">
+                <input id="docs-search-input" class="docs-search-input" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="docs-search-results" placeholder="Search guides..." data-i18n-placeholder="search.placeholder">
+              </div>
+              <p class="docs-search-status" id="docs-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+              <ul class="docs-search-results" id="docs-search-results" role="listbox" aria-label="Search results" data-i18n-aria-label="search.resultsAriaLabel" hidden></ul>
+              <span hidden data-search-msg="count" data-i18n="search.statusCount">{count} matching sections</span>
+              <span hidden data-search-msg="one" data-i18n="search.statusOne">1 matching section</span>
+              <span hidden data-search-msg="empty" data-i18n="search.statusEmpty">No matching sections</span>
+              <span hidden data-search-msg="loading" data-i18n="search.statusLoading">Loading search index...</span>
+              <span hidden data-search-msg="error" data-i18n="search.statusError">Search index unavailable</span>
+            </div>
+            <details class="toc-disclosure" open>
+              <summary class="toc-summary rail-title" data-i18n="toc.label">On this page</summary>
+              <nav aria-label="On this page" data-i18n-aria-label="toc.ariaLabel">
+                <ol class="rail-list">
+                  <li><a href="#installers"><span>01</span><span data-i18n="toc.li1">Supported installers</span></a></li>
+                  <li><a href="#install-windows"><span>02</span><span data-i18n="toc.li2">Install on Windows</span></a></li>
+                  <li><a href="#install-macos"><span>03</span><span data-i18n="toc.li3">Install on macOS</span></a></li>
+                  <li><a href="#install-linux"><span>04</span><span data-i18n="toc.li4">Install on Linux</span></a></li>
+                  <li><a href="#pairing"><span>05</span><span data-i18n="toc.li5">Pair with the Account Portal</span></a></li>
+                  <li><a href="#go-live"><span>06</span><span data-i18n="toc.li6">Go live &amp; manage keys</span></a></li>
+                </ol>
+              </nav>
+            </details>
+          </div>
+        </aside>
+        <article class="article-main">
+          <a class="back-to-docs" href="/docs" data-i18n="backToDocs">← All docs</a>
+          <p class="eyebrow" data-i18n="eyebrow">OBS Plugin Guide</p>
+          <h1 data-i18n="heading">Emberstage for OBS: install and pair</h1>
+          <p data-i18n="intro.p1">Emberstage for OBS is a separate plugin product for OBS Studio. It pairs your existing OBS Studio setup with your Emberstage Account Portal workspace so you can relay to YouTube, Facebook, Twitch, and custom RTMP destinations without juggling individual stream keys in OBS.</p>
+
+          <section class="doc-section" id="installers">
+            <h2 data-i18n="installers.title"><span class="index">01</span> Supported platforms and installers</h2>
+            <p data-i18n="installers.p1">Download the matching <code>v0.1.0-beta.8</code> package from the <a href="/downloads#obs-heading">Downloads page</a> before you start. Close OBS Studio completely before installing or upgrading the plugin.</p>
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="installers.col1">Platform</th>
+                  <th scope="col" data-i18n="installers.col2">Installer package</th>
+                  <th scope="col" data-i18n="installers.col3">Install method</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" data-i18n="installers.row1.platform">Windows</th>
+                  <td><code>Emberstage-Setup.exe</code></td>
+                  <td data-i18n="installers.row1.method">Guided installer into the OBS Studio plugins folder</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="installers.row2.platform">macOS</th>
+                  <td><code>Emberstage-macOS.dmg</code></td>
+                  <td data-i18n="installers.row2.method">Disk image package for OBS Studio on macOS</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="installers.row3.platform">Linux</th>
+                  <td><code>Emberstage-Linux.tar.gz</code></td>
+                  <td data-i18n="installers.row3.method">Archive extracted into your OBS Studio plugins directory</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="doc-section" id="install-windows">
+            <h2 data-i18n="installWindows.title"><span class="index">02</span> Install on Windows</h2>
+            <ol class="doc-steps">
+              <li><p data-i18n="installWindows.step1">Quit OBS Studio so no plugin files are locked in memory.</p></li>
+              <li><p data-i18n="installWindows.step2">Run <code>Emberstage-Setup.exe</code> and complete the installer prompts using your OBS Studio installation directory.</p></li>
+              <li><p data-i18n="installWindows.step3">Launch OBS Studio and open <strong>Docks &gt; Emberstage</strong> from the top menu bar.</p></li>
+            </ol>
+          </section>
+
+          <section class="doc-section" id="install-macos">
+            <h2 data-i18n="installMacos.title"><span class="index">03</span> Install on macOS</h2>
+            <ol class="doc-steps">
+              <li><p data-i18n="installMacos.step1">Quit OBS Studio completely (<code>Cmd+Q</code>).</p></li>
+              <li><p data-i18n="installMacos.step2">Open <code>Emberstage-macOS.dmg</code> and run the installer or copy the plugin bundle into <code>~/Library/Application Support/obs-studio/plugins/</code>.</p></li>
+              <li><p data-i18n="installMacos.step3">Reopen OBS Studio and enable <strong>Docks &gt; Emberstage</strong>. If macOS Gatekeeper prompts about the plugin bundle, allow it in <strong>System Settings &gt; Privacy &amp; Security</strong> and restart OBS.</p></li>
+            </ol>
+          </section>
+
+          <section class="doc-section" id="install-linux">
+            <h2 data-i18n="installLinux.title"><span class="index">04</span> Install on Linux</h2>
+            <ol class="doc-steps">
+              <li><p data-i18n="installLinux.step1">Close OBS Studio before extracting the archive.</p></li>
+              <li><p data-i18n="installLinux.step2">Extract <code>Emberstage-Linux.tar.gz</code> into <code>~/.config/obs-studio/plugins/</code> (for native packages) or your Flatpak OBS plugins directory.</p></li>
+              <li><p data-i18n="installLinux.step3">Start OBS Studio and open <strong>Docks &gt; Emberstage</strong> to verify the plugin loaded.</p></li>
+            </ol>
+          </section>
+
+          <section class="doc-section" id="pairing">
+            <h2 data-i18n="pairing.title"><span class="index">05</span> Pair OBS Studio with the Account Portal</h2>
+            <p data-i18n="pairing.p1">Pairing links your OBS Studio booth machine to your Emberstage workspace without exposing your account password on the booth computer.</p>
+            <ol class="doc-steps">
+              <li><p data-i18n="pairing.step1">Sign in to the <a href="https://account.emberstage.live/app">Account Portal</a> and open <strong>Devices</strong>.</p></li>
+              <li><p data-i18n="pairing.step2">Generate a single-use pairing code (valid for 10 minutes). Until paired, the device row shows <strong>Pending</strong> and <strong>Set up OBS</strong>.</p></li>
+              <li><p data-i18n="pairing.step3">Paste the pairing code into the Emberstage dock inside OBS Studio and confirm pairing.</p></li>
+              <li><p data-i18n="pairing.step4">Return to Portal <strong>Devices</strong> to confirm the machine is paired and its reusable contribution key is configured.</p></li>
+            </ol>
+            <div class="callout callout-warning">
+              <p class="callout-label" data-i18n="pairing.callout.label">Warning</p>
+              <p data-i18n="pairing.callout.body">Treat your OBS contribution key like a password. Never share it in chats or screenshots, and use <strong>Rotate key</strong> in Portal Devices immediately if it may have been exposed.</p>
+            </div>
+          </section>
+
+          <section class="doc-section" id="go-live">
+            <h2 data-i18n="goLive.title"><span class="index">06</span> Go live and manage keys</h2>
+            <p data-i18n="goLive.p1">Once paired, configure your broadcast destinations under <strong>Channels</strong> in the <a href="/docs/portal-guide">Portal Guide</a>:</p>
+            <ul>
+              <li data-i18n="goLive.li1"><strong>Check destination readiness:</strong> confirm YouTube has a selected broadcast, Facebook privacy is set as intended, and enabled Channel cards read <strong>Standby</strong>.</li>
+              <li data-i18n="goLive.li2"><strong>Start streaming from OBS Studio:</strong> the portal never starts your encoder remotely — press <strong>Start Streaming</strong> in OBS Studio when you are ready.</li>
+              <li data-i18n="goLive.li3"><strong>Monitor Incoming Preview and Channel cards:</strong> verify frames arrive in Incoming Preview and confirm each Channel card transitions to <strong>Live</strong>.</li>
+              <li data-i18n="goLive.li4"><strong>Recover quickly:</strong> if the dock does not appear, a pairing code expires, or a destination fails to connect, follow the <a href="/docs/troubleshooting">Troubleshooting guide</a>.</li>
+            </ul>
+          </section>
+
+          <nav class="prev-next" aria-label="Guide navigation" data-i18n-aria-label="guideNav.ariaLabel">
+            <div class="back-center"><a href="/docs" data-i18n="prevNext.back">Back to all docs</a></div>
+            <div class="pn-grid">
+              <a class="pn-card" href="/docs/migration-guide" data-i18n="prevNext.prev">← Previous · Migration Guide</a>
+              <a class="pn-card next" href="/docs/troubleshooting" data-i18n="prevNext.next">Next · Troubleshooting →</a>
+            </div>
+          </nav>
+        </article>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note" data-i18n="footer.note">Emberstage — live streaming and production for streamers. Built first for churches.</p>
+      <nav class="footer-links" aria-label="Footer" data-i18n-aria-label="footer.ariaLabel">
+        <a href="/docs" data-i18n="footer.docs">Docs</a>
+        <a href="/docs/troubleshooting" data-i18n="footer.troubleshooting">Troubleshooting</a>
+        <a href="/downloads" data-i18n="footer.downloads">Downloads</a>
+        <a href="mailto:support@emberstage.live" data-i18n="footer.support">Support</a>
+        <a href="/privacy" data-i18n="footer.privacy">Privacy</a>
+        <a href="/terms" data-i18n="footer.terms">Terms</a>
+      </nav>
+      <nav class="locale-switcher" aria-label="Language" data-i18n-aria-label="footer.languageAriaLabel"><a data-locale-switcher hreflang="en" lang="en" href="/docs/obs-plugin-guide">English</a><a data-locale-switcher hreflang="es" lang="es" href="/es/docs/obs-plugin-guide">Español</a><a data-locale-switcher hreflang="fr" lang="fr" href="/fr/docs/obs-plugin-guide">Français</a><a data-locale-switcher hreflang="pt" lang="pt" href="/pt/docs/obs-plugin-guide">Português</a><a data-locale-switcher hreflang="de" lang="de" href="/de/docs/obs-plugin-guide">Deutsch</a><a data-locale-switcher hreflang="ar" lang="ar" dir="rtl" href="/ar/docs/obs-plugin-guide">العربية</a><a data-locale-switcher hreflang="ha" lang="ha" href="/ha/docs/obs-plugin-guide">Hausa</a><a data-locale-switcher hreflang="ig" lang="ig" href="/ig/docs/obs-plugin-guide">Igbo</a><a data-locale-switcher hreflang="yo" lang="yo" href="/yo/docs/obs-plugin-guide">Yorùbá</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

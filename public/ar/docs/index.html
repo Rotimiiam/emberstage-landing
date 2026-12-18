@@ -18,7 +18,8 @@
   <link rel="alternate" hreflang="yo" href="https://emberstage.live/yo/docs">
   <link rel="alternate" hreflang="x-default" href="https://emberstage.live/docs">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/docs.css?v=20261216-woff2-subset">
+  <link rel="stylesheet" href="/docs.css?v=20261217-docs-search">
+  <script src="/docs-search.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -41,6 +42,20 @@
       <p class="eyebrow">الوثائق</p>
       <h1>أدلة Emberstage</h1>
       <p class="lead">أدلة خطوة بخطوة لـ Desk وبوابة الحساب. Emberstage بث مباشر وإنتاج للبث المباشر — كاميرات ونصوص كتابية وأغانٍ وشرائح وصوت ووكلاء في مكتب واحد، بُني أولًا للكنائس.</p>
+
+      <div class="docs-search docs-search-hub" role="search" data-docs-search>
+        <label class="docs-search-label" for="docs-search-input">ابحث في الوثائق</label>
+        <div class="docs-search-field">
+          <input id="docs-search-input" class="docs-search-input" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="docs-search-results" placeholder="ابحث في الأدلة (مثل scene أو OBS أو dropped frames أو permissions)...">
+        </div>
+        <p class="docs-search-status" id="docs-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <ul class="docs-search-results" id="docs-search-results" role="listbox" aria-label="نتائج البحث" hidden></ul>
+        <span hidden data-search-msg="count">{count} أقسام مطابقة</span>
+        <span hidden data-search-msg="one">قسم واحد مطابق</span>
+        <span hidden data-search-msg="empty">لا توجد أقسام مطابقة</span>
+        <span hidden data-search-msg="loading">جارٍ تحميل فهرس البحث...</span>
+        <span hidden data-search-msg="error">فهرس البحث غير متاح</span>
+      </div>
 
       <div class="cards-2 guides">
         <article class="guide-card">
@@ -83,6 +98,53 @@
           </div>
           <p><a class="arrow-link" href="/ar/docs/portal-guide">ابدأ دليل البوابة <span aria-hidden="true">→</span></a></p>
         </article>
+        <article class="guide-card">
+          <div>
+            <p class="eyebrow">فرق منتقلة</p>
+            <h2>دليل الانتقال</h2>
+            <p class="guide-summary">مقارنة مفاهيم جنبًا إلى جنب وخطوات إعداد للفرق المنتقلة من OBS Studio أو Restream أو ProPresenter.</p>
+            <ol class="toc-list">
+              <li><span class="toc-num">01</span><span>مقارنة المفاهيم</span></li>
+              <li><span class="toc-num">02</span><span>الانتقال من OBS Studio</span></li>
+              <li><span class="toc-num">03</span><span>الانتقال من Restream</span></li>
+              <li><span class="toc-num">04</span><span>الانتقال من ProPresenter</span></li>
+              <li><span class="toc-num">05</span><span>قائمة فحص أول بث</span></li>
+            </ol>
+          </div>
+          <p><a class="arrow-link" href="/ar/docs/migration-guide">اقرأ دليل الانتقال <span aria-hidden="true">→</span></a></p>
+        </article>
+        <article class="guide-card">
+          <div>
+            <p class="eyebrow">Emberstage for OBS</p>
+            <h2>دليل إضافة OBS</h2>
+            <p class="guide-summary">ثبّت Emberstage for OBS على Windows أو macOS أو Linux، واقرن OBS Studio بمساحة عمل البوابة، وأدر مفاتيح المساهمة بأمان.</p>
+            <ol class="toc-list">
+              <li><span class="toc-num">01</span><span>المثبتات المدعومة</span></li>
+              <li><span class="toc-num">02</span><span>التثبيت على Windows</span></li>
+              <li><span class="toc-num">03</span><span>التثبيت على macOS</span></li>
+              <li><span class="toc-num">04</span><span>التثبيت على Linux</span></li>
+              <li><span class="toc-num">05</span><span>الاقتران مع بوابة الحساب</span></li>
+              <li><span class="toc-num">06</span><span>البث المباشر وإدارة المفاتيح</span></li>
+            </ol>
+          </div>
+          <p><a class="arrow-link" href="/ar/docs/obs-plugin-guide">اقرأ دليل إضافة OBS <span aria-hidden="true">→</span></a></p>
+        </article>
+        <article class="guide-card">
+          <div>
+            <p class="eyebrow">استعادة البث</p>
+            <h2>استكشاف الأخطاء</h2>
+            <p class="guide-summary">خطوات سريعة لمعالجة الإطارات المفقودة، وأذونات الكاميرا أو الميكروفون، وأخطاء اتصال الوجهات، ومقاييس الصوت، واقتران OBS.</p>
+            <ol class="toc-list">
+              <li><span class="toc-num">01</span><span>فهرس الأعراض السريع</span></li>
+              <li><span class="toc-num">02</span><span>الإطارات المفقودة والتقطيع</span></li>
+              <li><span class="toc-num">03</span><span>أذونات الكاميرا والميكروفون والشاشة</span></li>
+              <li><span class="toc-num">04</span><span>أخطاء اتصال الوجهات</span></li>
+              <li><span class="toc-num">05</span><span>مقاييس الصوت والمراقبة</span></li>
+              <li><span class="toc-num">06</span><span>اقتران إضافة OBS والمفاتيح</span></li>
+            </ol>
+          </div>
+          <p><a class="arrow-link" href="/ar/docs/troubleshooting">افتح استكشاف الأخطاء <span aria-hidden="true">→</span></a></p>
+        </article>
       </div>
     </div>
   </main>
@@ -91,7 +153,9 @@
       <p class="footer-note">Emberstage — بثّ مباشر وإنتاج للبثّ المباشر. بُني أولًا للكنائس.</p>
       <nav class="footer-links" aria-label="التذييل">
         <a href="/ar/docs" aria-current="page">الوثائق</a>
+        <a href="/ar/docs/troubleshooting">استكشاف الأخطاء</a>
         <a href="/ar/downloads">التنزيلات</a>
+        <a href="mailto:support@emberstage.live">الدعم</a>
         <a href="/ar/privacy">الخصوصية</a>
         <a href="/ar/terms">الشروط</a>
       </nav>

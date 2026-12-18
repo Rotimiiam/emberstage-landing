@@ -1,0 +1,356 @@
+{
+  "lang": "ar",
+  "entries": [
+    {
+      "id": "install-permissions",
+      "pageTitle": "Desk، بالترتيب",
+      "eyebrow": "البداية السريعة لـ Desk",
+      "heading": "التثبيت وأول تشغيل والأذونات",
+      "url": "/ar/docs/desk-quickstart#install-permissions",
+      "snippet": "يفتح Desk على مكتب فارغ وغير مبثوث. تحميل مكتب محفوظ أو استعادته لا ينشّط أبدًا كاميرا أو ميكروفونًا أو التقاط شاشة أو تسجيلًا أو بثًا — يبدأ الجهاز فقط عندما توصّله صراحة. عند...",
+      "text": "يفتح Desk على مكتب فارغ وغير مبثوث. تحميل مكتب محفوظ أو استعادته لا ينشّط أبدًا كاميرا أو ميكروفونًا أو التقاط شاشة أو تسجيلًا أو بثًا — يبدأ الجهاز فقط عندما توصّله صراحة. عند أول تشغيل، يعرض Desk شاشة إعداد مركزية واحدة Capture Permissions بعد إجراء صريح، بدل السؤال لكل مصدر: الكاميرا / الفيديو — يسمح بإدخال الفيديو فقط عندما توصّل مصدر كاميرا صراحة. الميكروفون / الصوت — يسمح بإدخال خلاط الصوت والكلام فقط عندما توصّل ميكروفونًا صراحة. التقاط الشاشة / النافذة — يسمح بعرض شاشة أو نافذة فقط عندما تبدأ الالتقاط. الشكل 1 — شاشة استرداد الخصوصية والأذونات في الإعدادات: يُظهر Camera وMicrophone «ممنوح»، ويُظهر التقاط الشاشة «غير ممنوح». منح الإذن لا يبدأ الالتقاط بحد ذاته أبدًا. يُظهر كل صف حالة نظام التشغيل الحالية. يطلب Continue setup الأذونات؛ ويتخطاها Not now دون مطالبات متكررة. منح الإذن لا يبدأ الالتقاط بحد ذاته أبدًا: مصدر فشل سابقًا لغياب إذن يعيد المحاولة تلقائيًا، وأي شيء آخر ما يزال يحتاج ضغطك على Connect . إذا رُفض الوصول أو أُلغي، غيّره في إعدادات خصوصية نظام التشغيل، ثم استرده من Settings > Privacy & Permissions — سطح الاسترداد المركزي الوحيد. تُعرض حدود المنصة بصدق في تلك الشاشة (على سبيل المثال، قد تحتاج مشاركة شاشة Linux/Wayland إلى موافقة لكل جلسة بوابة). تحذير اختيار "
+    },
+    {
+      "id": "the-window",
+      "pageTitle": "Desk، بالترتيب",
+      "eyebrow": "البداية السريعة لـ Desk",
+      "heading": "النافذة",
+      "url": "/ar/docs/desk-quickstart#the-window",
+      "snippet": "يفتح Desk في نافذة واحدة. المعاينة غير مبثوثة وللمشغّل فقط — حيث تحضّر ما يأتي بعد ذلك. البرنامج هو ما يراه جمهورك، وعلامة البث المباشر تعيش فقط على البرنامج. لا شيء يصبح مباشرًا...",
+      "text": "يفتح Desk في نافذة واحدة. المعاينة غير مبثوثة وللمشغّل فقط — حيث تحضّر ما يأتي بعد ذلك. البرنامج هو ما يراه جمهورك، وعلامة البث المباشر تعيش فقط على البرنامج. لا شيء يصبح مباشرًا حتى تنقله أنت بنفسك إلى هناك. الشكل 2 — نافذة Desk في الخمول. المعاينة على اليسار، البرنامج على اليمين، شريط الانتقال بينهما. المعاينة والبرنامج شاشتان متواضعتان 16:9 جنبًا إلى جنب في أعلى عمود الخلاط. المعاينة غير مبثوثة وللمشغّل فقط؛ البرنامج هو ما يخرج. تحت الإطارات: Cut و Fade وعنصر التحكم في طول Fade. يصل القطع إلى الإطار التالي. Fade قصير (6–15 إطارًا، الافتراضي 8) — لا يوجد انتقال ثالث ولا جدول زمني. شبكة الوسائط/المصادر تحت شريط الانتقال هي قائمة مصادر الخلاط. يجلس Bible وSongs وText بجانب الخلاط. يجلس Filters و حالة البث على اليمين. رصيف الصوت يمتد عبر الأسفل ، وتمتد الأعمدة إليه — لا شريط جانبي على اليسار. الأرصفة قابلة للنقل: اسحب رصيفًا بعنوانه لإعادة ترتيبه أو فصله في نافذته الخاصة، واسحب الفواصل لتغيير حجم الأعمدة. التخطيط حالة تشغيلية، وليس مشهدًا محفوظًا."
+    },
+    {
+      "id": "sources-cameras",
+      "pageTitle": "Desk، بالترتيب",
+      "eyebrow": "البداية السريعة لـ Desk",
+      "heading": "المصادر والكاميرات",
+      "url": "/ar/docs/desk-quickstart#sources-cameras",
+      "snippet": "يوجد خلاط كاميرا واحد بالضبط، بخمسة أنواع مصادر مغلقة: كاميرا، شاشة، صورة، ملف فيديو، بث وارد . ملفات الوسائط (صور وشرائح PDF/PPTX وملفات فيديو) تُضاف ؛ والكاميرات والشاشات...",
+      "text": "يوجد خلاط كاميرا واحد بالضبط، بخمسة أنواع مصادر مغلقة: كاميرا، شاشة، صورة، ملف فيديو، بث وارد . ملفات الوسائط (صور وشرائح PDF/PPTX وملفات فيديو) تُضاف ؛ والكاميرات والشاشات والميكروفونات تُوصَّل . الشكل 3 — إضافة مصدر كاميرا: يسرد الحوار الكاميرات المكتشفة ولا يبدأ شيئًا حتى تضغط Connect. التُقطت هذه اللقطة مع الحوار مفتوحًا فقط — لم تُوصَّل أي كاميرا. الكاميرات تُوصَّل؛ وملفات الوسائط تُضاف. الكاميرا: اختر من الكاميرات التي يسردها نظام التشغيل (USB/UVC أو Continuity Camera أو تطبيق كاميرا افتراضية آخر تظهر ككاميرات أصلية عادية). اضغط Connect لبدء تلك الكاميرا. الاقتصاص عامل تصفية على المصدر — يؤطر اللقطة ولا جدول زمني له. الشاشة: وصّل تغذية شاشة/نافذة فقط عندما تبدأ الالتقاط. كاميرا الهاتف: يظهر هاتف ينضم عبر شبكة الكنيسة المحلية كمصدر لاسلكي، موسومًا كلاسلكي لأنه لن يطابق كابلًا. تُختار عدسات الهاتف (حيث يبلّغ عنها الهاتف) لكل جلسة موصلة فقط — لا تفضيل عدسة محفوظ، ولا عدسة يمكن اختيارها قبل اتصال الهاتف. PTZ: تأخذ إعدادات الجهاز عنوان/منفذ Sony VISCA-over-IP صريحًا. التهيئة لا ترسل شيئًا؛ تصدر اللوحة أوامر حركة/تكبير/إعدادات مسبقة محدودة، ولا تتحدث الحالة المعروضة إلا على أوامر مؤكدة. قد يحمل مصدر الفيديو مسرًّا صوتيًا ؛ أما الميكروفونات نفسها فمدخلات صوت في الخلاط وإعدادات الصوت"
+    },
+    {
+      "id": "canvas-layers-locks",
+      "pageTitle": "Desk، بالترتيب",
+      "eyebrow": "البداية السريعة لـ Desk",
+      "heading": "اللوحة والطبقات والأقفال",
+      "url": "/ar/docs/desk-quickstart#canvas-layers-locks",
+      "snippet": "ليس لدى Desk نموذج مشاهد . مظهر الكنيسة مجرد زوج مرجع كتابي + نص — استدعاؤه يستعيد هذين الحقلين بالضبط، على المعاينة، حتى تقطع. لا يغيّر أبدًا الخطوط أو الألوان أو الأغاني أو...",
+      "text": "ليس لدى Desk نموذج مشاهد . مظهر الكنيسة مجرد زوج مرجع كتابي + نص — استدعاؤه يستعيد هذين الحقلين بالضبط، على المعاينة، حتى تقطع. لا يغيّر أبدًا الخطوط أو الألوان أو الأغاني أو الكاميرات أو الوسائط. ترتيبات النافذة/الرصيف المحفوظة ملفات تعريف منفصلة، ليست مشاهد ولا مظاهر. هل تنتقل من OBS Studio أو Restream أو ProPresenter؟ اتبع دليل الانتقال لمقارنة المفاهيم وخطوات الإعداد. على اللوحة يمكنك وضع المصادر وتطبقيها في المعاينة (الموضع، الملاءمة — احتواء/تغطية/تمدد — وإطار اقتصاص)، وإعادة ترتيبها، وإخفاؤها/إظهارها. الشكل 4 — مصدر مقفل في قائمة المصادر: شارة LOCKED وأيقونة القفل على بطاقة FaceTime HD Camera. مصدر المعاينة موقوف (صورة سوداء)، لذا يُظهر القفل على بطاقة المصدر، لا كحافة لوحة. سلوك القفل: قفل طبقة يثبّت هندستها — لا يمكن بعد تغيير الموضع والملاءمة وإطار الاقتصاص، وتُظهر الطبقات المقفلة حافة ذهبية وشارة قفل على اللوحة. القفل هندسي فقط: تبقى الرؤية وترتيب الطبقات مستجيبين، ولا يُحرَّر البرنامج أبدًا بالقفل. افتح القفل من صف الطبقة أو شريط اللوحة لتحرير الهندسة مجددًا."
+    },
+    {
+      "id": "scripture-songs-slides",
+      "pageTitle": "Desk، بالترتيب",
+      "eyebrow": "البداية السريعة لـ Desk",
+      "heading": "النصوص الكتابية والأغاني والشرائح والاستيراد",
+      "url": "/ar/docs/desk-quickstart#scripture-songs-slides",
+      "snippet": "النصوص الكتابية (مجموعة إشارات) اكتب مرجعًا أو تصفحه، ثم PREV / NEXT للخطوة، TO PVW لوضع الآية المحلولة على المعاينة فقط، أو TAKE LIVE لقطع الآية المُعدّة إلى البرنامج. الاستعلام...",
+      "text": "النصوص الكتابية (مجموعة إشارات) اكتب مرجعًا أو تصفحه، ثم PREV / NEXT للخطوة، TO PVW لوضع الآية المحلولة على المعاينة فقط، أو TAKE LIVE لقطع الآية المُعدّة إلى البرنامج. الاستعلام المعدّل غير المحلول يُرفض من TAKE LIVE بدل أخذ آية قديمة. موضع النص (TOP/MID/LOWER) وحجمه يعيشان في الإعدادات. نص KJV المضمّن كامل؛ تظهر الترجمات الأخرى كغير محمّلة حتى تستورد مجموعة بيانات محلية مخوّلة — المطابقة التلقائية تحل فقط مقابل نص محمّل فعليًا. الشكل 5 — مجموعة إشارات النصوص الكتابية مع آية مُعدّة على المعاينة. TAKE LIVE هو ما يضعها على البرنامج. الآية التلقائية (اختياري) إذا فعّلت AUTO VERSE صراحة بميكروفون مربوط، تُدفع الآيات المكتشفة إلى المعاينة والبرنامج معًا بالقطع (الإطار التالي)، دون بدء بث أو تسجيل. هذه هي الاستثناء التلقائي الوحيد: البحث اليدوي والأوامر المنطوقة وإعادة إعداد اكتشاف يدويًا تبقى دائمًا على المعاينة حتى تضغط TAKE LIVE (أو Cut). الآية التلقائية متوقفة افتراضيًا؛ تفعيلها دون ميكروفون موصل يفتح إعدادات الصوت بدل التظاهر بالاستماع. التسميات التوضيحية عنصر تحكم صريح منفصل بخط/موضع قابلين للاختيار. الأغاني تذهب الأغاني إلى المعاينة؛ القطع يضعها على البرنامج. تعيش مكتبة الأغاني في Settings > Songs ؛ كلمات الأغاني نص يكتبه المشغّل أو يستورده — لا مكتبة كلمات مرخّصة مضمّنة ولا يُدّ"
+    },
+    {
+      "id": "audio",
+      "pageTitle": "Desk، بالترتيب",
+      "eyebrow": "البداية السريعة لـ Desk",
+      "heading": "الصوت",
+      "url": "/ar/docs/desk-quickstart#audio",
+      "snippet": "يحتوي رصيف الصوت عبر الأسفل قناة واحدة لكل إدخال منطقي (ميكروفون المنبر، ميكروفون المكتب، مقطع، …) مع Mute / Solo / مراقبة سماعات الرأس والكسب ومقياس مباشر. تُظهر المقاييس إشارة...",
+      "text": "يحتوي رصيف الصوت عبر الأسفل قناة واحدة لكل إدخال منطقي (ميكروفون المنبر، ميكروفون المكتب، مقطع، …) مع Mute / Solo / مراقبة سماعات الرأس والكسب ومقياس مباشر. تُظهر المقاييس إشارة حقيقية أو n/a للقنوات غير الموصلة — لا مستويات مختلقة أبدًا. إضافة إدخال مكانها الخلاط / إعدادات الصوت: الميكروفون ليس مصدر فيديو. نصيحة مقياس يقرأ n/a يعني عدم اتصال أي قناة هناك. هذا طبيعي — ليس عطلًا، والمستويات لا تُختلق أبدًا. الشكل 7 — رصيف الصوت: مقياس مباشر على القناة المفتوحة، مع STREAM OUTPUT n/a (لا بث موصل). تُظهر المقاييس إشارة حقيقية أو n/a — لا مستويات مختلقة أبدًا. المراقبة متوقفة افتراضيًا وتبدأ فقط من زر سماعات الرأس الصريح؛ التشغيل أو تحميل مكتب أو إظهار مقياس أو بدء كلام لا يبدأ المراقبة أبدًا. الكسب والكتم والمنفرد وحالة المراقبة تنجو من تغييرات تخطيط المقياس (عمودي/أفقي، اتجاه الجلسة فقط)."
+    },
+    {
+      "id": "stream-record",
+      "pageTitle": "Desk، بالترتيب",
+      "eyebrow": "البداية السريعة لـ Desk",
+      "heading": "أساسيات البث والتسجيل",
+      "url": "/ar/docs/desk-quickstart#stream-record",
+      "snippet": "Program Go محلي. ضغط Go يُضيء مصباح البرنامج المحلي؛ لا يبدأ بحد ذاته بثًا منشورًا. يؤدي START STREAM المددار قبول حساب واحد وينشر صورة البرنامج نفسها؛ ويعيش Check stream status و...",
+      "text": "Program Go محلي. ضغط Go يُضيء مصباح البرنامج المحلي؛ لا يبدأ بحد ذاته بثًا منشورًا. يؤدي START STREAM المددار قبول حساب واحد وينشر صورة البرنامج نفسها؛ ويعيش Check stream status و Stop stream في إعدادات البث. تبقى عناوين الإدخال والمفاتيح وإعداد المزود خارج واجهة المشغّل العادية — سجّل الدخول عبر تدفق حساب Emberstage. النقل RTMP أو RTMPS مُتحقَّق منه (مُتحقَّق بالشهادة، دون رجوع للنص الصريح). شهادة سيئة أو مفقودة أو غير مطابقة تفشل قبل إرسال أي بيانات بث. التسجيل يكتب البرنامج المركّب (صورة + صوت مُخلَّط) في MP4 ضمن مجلد تختاره في الإعدادات. تختار مجلدًا مطلقًا موجودًا، لا اسم ملف أبدًا: يولّد Desk اسم ملف بطابع زمني UTC، ولا يكتب أبدًا فوق ملف موجود، ولا يبدأ التسجيل أبدًا بمجرد تحميل الإعدادات. الترميز الأصلي الحالي: macOS يسجّل MP4؛ تسجيل Windows/Linux غير متاح بعد في هذا البناء ويفشل بأمان مع رسالة واضحة. يُظهر مخرج جهاز العرض/العرض التقديمي البرنامج المركّب (بما في ذلك النصوص الكتابية والأغاني وPiP والتسميات) على شاشة تختارها — إنه مخرج للبرنامج، وليس نسخة من نافذة Desk. الشكل 8 — إعدادات البث، حيث يعيش Check stream status وStop stream. Program Go وحده لا يبدأ بثًا منشورًا."
+    },
+    {
+      "id": "agents-mcp",
+      "pageTitle": "Desk، بالترتيب",
+      "eyebrow": "البداية السريعة لـ Desk",
+      "heading": "الوكلاء / MCP (اختياري)",
+      "url": "/ar/docs/desk-quickstart#agents-mcp",
+      "snippet": "الوكلاء متوقفون افتراضيًا . فعّلهم في الإعدادات ( Enable Agents )؛ تفعيل المستمع لا يوافق على أي عميل. يُظهر الطلب الأول بطاقة موافقة — Allow until revoke يمنح حاملًا واحدًا حتى...",
+      "text": "الوكلاء متوقفون افتراضيًا . فعّلهم في الإعدادات ( Enable Agents )؛ تفعيل المستمع لا يوافق على أي عميل. يُظهر الطلب الأول بطاقة موافقة — Allow until revoke يمنح حاملًا واحدًا حتى تلغيه أو تعطّله أو تخرج. يمكن للوكلاء إشارة المصادر/الشرائح/الأغاني/الكتاب إلى المعاينة والقطع والتلاشي وتبديل مصباح Go المحلي بموافقتك؛ لا يبدأون أبدًا أجهزة أو تسجيلًا أو بثًا، ولا يتلقون أبدًا مفاتيح إدخال أو رموز مزود أو بيانات اعتماد حساب. Disable Agents / Revoke في الإعدادات يغلق المستمع فورًا."
+    },
+    {
+      "id": "settings-map",
+      "pageTitle": "Desk، بالترتيب",
+      "eyebrow": "البداية السريعة لـ Desk",
+      "heading": "خريطة الإعدادات",
+      "url": "/ar/docs/desk-quickstart#settings-map",
+      "snippet": "القسم (تعليق الشريط الجانبي) ما يحتويه General السمة (لوحة الواجهة)، موضع/حجم النص الكتابي، قائمة المظاهر، عنصر نائب للتشخيصات Stream حالة الحساب/تسجيل الدخول، الخطة، Check stream...",
+      "text": "القسم (تعليق الشريط الجانبي) ما يحتويه General السمة (لوحة الواجهة)، موضع/حجم النص الكتابي، قائمة المظاهر، عنصر نائب للتشخيصات Stream حالة الحساب/تسجيل الدخول، الخطة، Check stream status، Stop stream Output & Encoding علامات تبويب المخرجات (Streaming، Recording، Audio tracks، Replay buffer)، خيارات المشفّر/التنسيق Audio اختيار جهاز الإدخال، الكسب، الكتم، المراقبة، تنسيق المخرج Video & Canvas افتراضيات اللوحة/الملاءمة، افتراضيات موضع الطبقات Hotkeys اختصارات لوحة المفاتيح Capture & PTZ الأجهزة الموصلة، عنوان/منفذ PTZ VISCA والإعدادات المسبقة Privacy & Permissions صفوف حالة الأذونات، Request capture permissions، Open OS Privacy Settings Church & Presentation حقول نص الكنيسة/العرض، ملاحظة عدد الأغاني، ملاحظات المقاطع/الإظهار-الإخفاء Songs مكتبة الأغاني فقط (إضافة/تحرير/إزالة الأغاني المستوردة) Open docks إظهار/إخفاء وإعادة إرفاق كل رصيف تُصفّي البحث قائمة الأقسام. يُستدعى مظهر محفوظ من General؛ لا قسم مشاهد عمدًا."
+    },
+    {
+      "id": "not-available",
+      "pageTitle": "Desk، بالترتيب",
+      "eyebrow": "البداية السريعة لـ Desk",
+      "heading": "غير متاح في هذا البناء",
+      "url": "/ar/docs/desk-quickstart#not-available",
+      "snippet": "تم نشر Emberstage Desk v0.2.0 لنظام Windows الآن، بينما لم تُنشر مثبّتات macOS وLinux بعد. غرف الكاميرات عبر المرحّل المستضاف والإدخال العام وتدفقات الدفع المدارة غير متاحة...",
+      "text": "تم نشر Emberstage Desk v0.2.0 لنظام Windows الآن، بينما لم تُنشر مثبّتات macOS وLinux بعد. غرف الكاميرات عبر المرحّل المستضاف والإدخال العام وتدفقات الدفع المدارة غير متاحة للتفعيل من Desk، ولا يوجّه هذا الدليل إلى تفعيلها. ما تزال تكافؤ الميزات عبر macOS وWindows وLinux يُستكمل لكل منصة؛ حيث لا يمكن لبناء منصة فعل شيء بعد، يقول Desk ذلك في الواجهة بدل التظاهر. بعد ذلك، أعدّ مساحة عملك وأجهزتك ووجهاتك في دليل البوابة ."
+    },
+    {
+      "id": "sign-in",
+      "pageTitle": "دليل البوابة",
+      "eyebrow": "بوابة الحساب",
+      "heading": "تسجيل الدخول",
+      "url": "/ar/docs/portal-guide#sign-in",
+      "snippet": "يوفّر تسجيل الدخول Continue with Google و Continue with Facebook ، وخيار Email me a sign-in link (رابط تسجيل دخول يُرسل إلى عنوان بريدك)، ونموذج بريد وكلمة مرور — Email Address و...",
+      "text": "يوفّر تسجيل الدخول Continue with Google و Continue with Facebook ، وخيار Email me a sign-in link (رابط تسجيل دخول يُرسل إلى عنوان بريدك)، ونموذج بريد وكلمة مرور — Email Address و Password مع Sign In . إذا لم يكن لديك حساب بعد، يوجد Create an account على الشاشة نفسها. لا تسجيل دخول بحساب Twitch — تُدار اتصالات البث لـ Twitch وYouTube وFacebook منفصلة تحت القنوات ولا تسجّل دخولك أبدًا إلى حساب Emberstage. إنشاء حسابك ومساحة عملك معًا عند أول تسجيل دخول بـ Google أو Facebook؛ لا تُربط الحسابات تلقائيًا ببريد مطابق — الربط يحدث صراحة في إعدادات الحساب. الشكل 1 — تسجيل دخول الإنتاج: Continue with Google، Continue with Facebook، Email me a sign-in link، أو بريد وكلمة مرور. اتصالات البث لا تسجّل الدخول أبدًا."
+    },
+    {
+      "id": "members-roles",
+      "pageTitle": "دليل البوابة",
+      "eyebrow": "بوابة الحساب",
+      "heading": "مساحة العمل والأعضاء والأدوار",
+      "url": "/ar/docs/portal-guide#members-roles",
+      "snippet": "تحتوي مساحة عملك على أعضائك وأجهزتك ووجهاتك وخطتك. تُظهر شريحة الترويسة دائمًا اسم مساحة العمل النشطة وخطتها. تُنشأ مساحات العمل بمعاملة التسجيل — لا إجراء منفصل «إنشاء مساحة عمل...",
+      "text": "تحتوي مساحة عملك على أعضائك وأجهزتك ووجهاتك وخطتك. تُظهر شريحة الترويسة دائمًا اسم مساحة العمل النشطة وخطتها. تُنشأ مساحات العمل بمعاملة التسجيل — لا إجراء منفصل «إنشاء مساحة عمل أخرى». توجد ثلاثة أدوار، بنطاقات ثابتة معروضة في نموذج الدعوة: الدور يمكنه فعل Owner يدير الأعضاء والفوترة والأجهزة والبثوث. لا يمكن إزالة المالك ولا يُعرض أبدًا كخيار دعوة. Operator يدير الأجهزة والبثوث. يبقى الأعضاء والفوترة للقراءة فقط. Finance يدير الفوترة. يبقى الأعضاء والأجهزة للقراءة فقط. تُرسل الدعوات إلى عنوان بريد وتنتهي؛ فتح رابط الدعوة وحده لا يقبلها — تراجعها وتقبلها صراحة. المالكون فقط يديرون الأعضاء. يمكن للمشغّلين مراجعة استخدام الخطة وحدودها وانتهائها، لكن إجراءات الفوترة نفسها للقراءة فقط للمشغّلين. الشكل 2 — قائمة الأعضاء مع المالك (الذي لا يمكن إزالته) وسطر ملخص الأدوار؛ Invite member أسفل. لا يُعرض المالك أبدًا كخيار دعوة."
+    },
+    {
+      "id": "devices-pairing",
+      "pageTitle": "دليل البوابة",
+      "eyebrow": "بوابة الحساب",
+      "heading": "الأجهزة والاقتران وعناية مفتاح الإدخال",
+      "url": "/ar/docs/portal-guide#devices-pairing",
+      "snippet": "في Devices ، ولّد رمز اقتران أحادي الاستخدام (صالح 10 دقائق) وأدخله على جانب Desk/OBS لاقتران ذلك الجهاز بمساحة العمل هذه. راجع الأجهزة المقترنة هنا وألغِ أي جهاز لم تعد تثق به...",
+      "text": "في Devices ، ولّد رمز اقتران أحادي الاستخدام (صالح 10 دقائق) وأدخله على جانب Desk/OBS لاقتران ذلك الجهاز بمساحة العمل هذه. راجع الأجهزة المقترنة هنا وألغِ أي جهاز لم تعد تثق به. يعمل الجهاز المقترن بعد ذلك بمفتاح مساهمة (إدخال) قابل لإعادة الاستخدام. عامِل ذلك المفتاح ككلمة مرور: يُعرض لك عند إعداده أو تدويره، ويُخزَّن على الخادم فقط كتجزئة بالإضافة إلى آخر أربعة أحرف منه، ولا يُشارك أبدًا مع أعضاء آخرين ولا يُلصق في محادثات. Rotate key يُصدر مفتاحًا جديدًا ويبطل القديم — دوّر فورًا إذا قد يكون مفتاحًا انكشف، ثم أعد توصيل الجهاز. حتى يُقترن جهاز ويحصل على مفتاح، يُظهر Set up OBS بدلًا من ذلك. رموز الأجهزة لا تمنح أبدًا إدارة مساحة العمل: الأعضاء والفوترة وإعداد المزود تتطلب دائمًا جلسة تسجيل دخول ويب الخاصة بك. تحذير عامل مفتاح مساهمة جهازك ككلمة مرور — لا تشاركه أبدًا مع أعضاء آخرين ولا تلصقه في محادثات، ودوّره فورًا إذا قد يكون انكشف، ثم أعد توصيل الجهاز. الشكل 3 — عرض الأجهزة مع جهاز معلّق بلا مفتاح بعد: يقرأ STREAM KEY «Not set yet». رموز الاقتران أحادية الاستخدام وصالحة 10 دقائق؛ المفاتيح تُدوَّر ولا تُشارك أبدًا."
+    },
+    {
+      "id": "channels-destinations",
+      "pageTitle": "دليل البوابة",
+      "eyebrow": "بوابة الحساب",
+      "heading": "القنوات والوجهات",
+      "url": "/ar/docs/portal-guide#channels-destinations",
+      "snippet": "يسرد Channels كل وجهة لمساحة العمل — YouTube وFacebook وRTMP مخصص — كلٌّ كبطاقة بحالة اتصالها وموافقتها. اختر وجهات بث؛ البث التلقائي المباشر لكل وجهة، وبمجرد بدء OBS/Desk البث،...",
+      "text": "يسرد Channels كل وجهة لمساحة العمل — YouTube وFacebook وRTMP مخصص — كلٌّ كبطاقة بحالة اتصالها وموافقتها. اختر وجهات بث؛ البث التلقائي المباشر لكل وجهة، وبمجرد بدء OBS/Desk البث، يرحّل Emberstage تلقائيًا إلى كل وجهة مفعّلة وكل بث موافق عليه. YouTube: أكمل الإعداد باختيار أو إنشاء البث الذي ستبث إليه. وجهة في حالة «setup-required» تحتاج ذلك الاختيار أولًا. Facebook: بثوث الملف الشخصي الافتراضية Only Me حتى تتغير الخصوصية على Facebook نفسه؛ تحقق من ذلك قبل خدمة عامة. RTMP مخصص: أضف وجهة RTMP خاصة بك من صفحة القنوات ( Add custom RTMP destination ) عندما لا تستخدم مزودًا موصلًا. تبلّغ كل بطاقة عن حالة المرحّل، وما إذا كانت الوجهة تستقبل، وحالة البث — اقرأ تلك الثلاث منفصلة؛ ليست الإشارة نفسها. الشكل 4 — قنوات بلا شيء موصل بعد: بطاقات YouTube وTwitch وFacebook تقرأ «Not connected»، مع Connect على كلٍّ. بعد التوصيل، تبلّغ كل بطاقة منفصلة عن حالة المرحّل وحالة الاستقبال وحالة البث."
+    },
+    {
+      "id": "test-live-basics",
+      "pageTitle": "دليل البوابة",
+      "eyebrow": "بوابة الحساب",
+      "heading": "أساسيات الاختبار والبث المباشر",
+      "url": "/ar/docs/portal-guide#test-live-basics",
+      "snippet": "قبل خدمة: أكّد أن الجهاز يظهر مقترنًا، وأن كل وجهة تظهر جاهزة/موافقًا عليها، وأن البث التلقائي المباشر مفعّل للوجهات التي تنوي استخدامها. وجهة بلا إشارة بعد تقرأ Standby...",
+      "text": "قبل خدمة: أكّد أن الجهاز يظهر مقترنًا، وأن كل وجهة تظهر جاهزة/موافقًا عليها، وأن البث التلقائي المباشر مفعّل للوجهات التي تنوي استخدامها. وجهة بلا إشارة بعد تقرأ Standby («approved. No signal yet»)؛ يظهر Live فقط عندما تبلّغ الوجهة نفسها عن بثها كمباشر. إذا قالت بطاقة «Connection needs attention»، أعِد توصيلها من القنوات؛ إذا قالت «Choose a broadcast»، أكمل اختيار YouTube أعلاه. لا شيء في البوابة يبدأ مشفّرك نيابة عنك — ضغط Start في Desk/OBS هو ما يرسل البث."
+    },
+    {
+      "id": "incoming-preview",
+      "pageTitle": "دليل البوابة",
+      "eyebrow": "بوابة الحساب",
+      "heading": "المعاينة الواردة — مراقبة فقط",
+      "url": "/ar/docs/portal-guide#incoming-preview",
+      "snippet": "تُظهر صفحة Livestreaming Incoming preview : مراقب مساحة عمل خاص لتغذية المشفّر المقبولة، موسومًا كذلك. استقبال إطارات هنا يعني أن المراقب يرى تغذيتك — لا يعني أبدًا أن أي وجهة...",
+      "text": "تُظهر صفحة Livestreaming Incoming preview : مراقب مساحة عمل خاص لتغذية المشفّر المقبولة، موسومًا كذلك. استقبال إطارات هنا يعني أن المراقب يرى تغذيتك — لا يعني أبدًا أن أي وجهة YouTube أو Facebook مباشرة. حيوية الوجهات هي فقط ما تبلّغ عنه بطاقات القنوات، وتعمل المعاينة مستقلة عن النشر. نصيحة استقبال إطارات في المعاينة الواردة لا يعني أن وجهة مباشرة — تحقق من بطاقات القنوات لذلك. المعاينة مراقب خاص فقط، وتعمل مستقلة عن النشر. تؤثر عناصر تحكم المعاينة (تشغيل/إيقاف، كتم، مستوى صوت، ملء شاشة) على مراقب المتصفح هذا فقط، لا على صوت برنامجك الصادر أبدًا. يبدأ صوت المعاينة مكتومًا. إذا لم تُفعَّل المعاينة لمساحة عملك يعرض المشغّل «Preview unavailable» بدل صورة. توقّع بضع ثوانٍ من تأخير HLS؛ إنه مراقب، وليس تغذية ثقة. الشكل 5 — المعاينة الواردة غير متاحة: «Preview unavailable — Incoming preview is not available for this workspace». الشكل 6 — معاينة واردة تُشغَّل في مراقب البوابة (نمط اختبار معروض). مراقبة فقط: إطارات المعاينة لا تعني أن الوجهات مباشرة."
+    },
+    {
+      "id": "clips-inbox",
+      "pageTitle": "دليل البوابة",
+      "eyebrow": "بوابة الحساب",
+      "heading": "صندوق المقاطع",
+      "url": "/ar/docs/portal-guide#clips-inbox",
+      "snippet": "تظهر المقاطع المنشورة من Desk في صندوق Clips بمساحة العمل كأرشيف للقراءة فقط (عنوان، جهاز مصدر، مدة، درجة، تاريخ). بيانات المقاطع الوصفية متاحة للمالكين والمشغّلين؛ الأدوار الأخرى...",
+      "text": "تظهر المقاطع المنشورة من Desk في صندوق Clips بمساحة العمل كأرشيف للقراءة فقط (عنوان، جهاز مصدر، مدة، درجة، تاريخ). بيانات المقاطع الوصفية متاحة للمالكين والمشغّلين؛ الأدوار الأخرى ترى ملاحظة بذلك. صندوق فارغ يقرأ «No clips published yet. Clips appear here after you publish metadata from Emberstage Desk». افتح Details على صف لسجل ذلك المقطع. الشكل 7 — مقطع منشور في صندوق المقاطع (أعلاه)؛ Details يفتح سجل بياناته الوصفية (أدناه). الشكل 8 — صندوق المقاطع الفارغ: «No clips published yet»."
+    },
+    {
+      "id": "plan-billing",
+      "pageTitle": "دليل البوابة",
+      "eyebrow": "بوابة الحساب",
+      "heading": "الخطة والفوترة",
+      "url": "/ar/docs/portal-guide#plan-billing",
+      "snippet": "يُظهر عرض مساحة العمل خطتك وحدودها وحالة اشتراكك. إجراءات الفوترة مقتصرة على المالكين وأعضاء المالية؛ يرى المشغّلون الاستخدام والانتهاء للقراءة فقط. حافظ على توفر تسجيل الدخول...",
+      "text": "يُظهر عرض مساحة العمل خطتك وحدودها وحالة اشتراكك. إجراءات الفوترة مقتصرة على المالكين وأعضاء المالية؛ يرى المشغّلون الاستخدام والانتهاء للقراءة فقط. حافظ على توفر تسجيل الدخول والحالة والإيقاف حتى بعد انتهاء الوقت المدفوع — تُحفظ إعداداتك وأعضاؤك وتسجيلات أجهزتك لإعادة التفعيل، وتتوقف فقط البثوث المدفوعة الجديدة عن القبول. لا يصف هذا الدليل آليات الدفع."
+    },
+    {
+      "id": "security-sessions",
+      "pageTitle": "دليل البوابة",
+      "eyebrow": "بوابة الحساب",
+      "heading": "أمان الحساب والجلسات",
+      "url": "/ar/docs/portal-guide#security-sessions",
+      "snippet": "يشتمل عرض مساحة العمل على قسم Account security / Account sessions . تدوم جلسات الإطار 24 ساعة ويمكن إلغاؤها على الخادم؛ سجّل الخروج على الأجهزة المشتركة أو المستعارة عند الانتهاء...",
+      "text": "يشتمل عرض مساحة العمل على قسم Account security / Account sessions . تدوم جلسات الإطار 24 ساعة ويمكن إلغاؤها على الخادم؛ سجّل الخروج على الأجهزة المشتركة أو المستعارة عند الانتهاء. لا تشارك أبدًا مفتاح مساهمة جهازك أو أي رمز تسجيل دخول مع شخص آخر — رموز الاقتران أحادية الاستخدام وتنتهي في 10 دقائق تصميمًا. ملاحظة تسجيل العاملين: إعداد وتسجيل العامل الثاني غير متاحَين بعد للتسجيلات الجديدة. إذا كان حسابك مسجّلًا أصلًا، تحتفظ بتحقق رمز المصادقة ورمز النسخ الاحتياطي عند تسجيل الدخول (خطوة «Two-factor verification» مع Verify and sign in / Use a backup code ). إذا لم تسجّل بعد، فلا شيء لتسجيله بعد — لا تتبع تعليمات غير مخوّلة لتفعيله. الشكل 9 — جلسات الحساب في عرض مساحة العمل. سجّل الخروج على الأجهزة المشتركة أو المستعارة عند الانتهاء."
+    },
+    {
+      "id": "not-available",
+      "pageTitle": "دليل البوابة",
+      "eyebrow": "بوابة الحساب",
+      "heading": "غير متاح هنا",
+      "url": "/ar/docs/portal-guide#not-available",
+      "snippet": "تسجيل الدخول بـ Twitch غير متاح (Twitch وجهة فقط). تسجيل غرف الكاميرات والإدخال العام غير متاح من البوابة، ولا يوجّه هذا الدليل إلى تفعيلهما. عندما تكون مستعدًا لجانب الإنتاج،...",
+      "text": "تسجيل الدخول بـ Twitch غير متاح (Twitch وجهة فقط). تسجيل غرف الكاميرات والإدخال العام غير متاح من البوابة، ولا يوجّه هذا الدليل إلى تفعيلهما. عندما تكون مستعدًا لجانب الإنتاج، تابع مع البداية السريعة لـ Desk ."
+    },
+    {
+      "id": "concept-mapping",
+      "pageTitle": "الانتقال من OBS Studio أو Restream أو ProPresenter",
+      "eyebrow": "فرق منتقلة",
+      "heading": "مقارنة المفاهيم",
+      "url": "/ar/docs/migration-guide#concept-mapping",
+      "snippet": "Use this table to translate familiar terms from OBS Studio, Restream, and ProPresenter into Emberstage Desk and the Account Portal. Previous tool concept Emberstage equivalent Key...",
+      "text": "Use this table to translate familiar terms from OBS Studio, Restream, and ProPresenter into Emberstage Desk and the Account Portal. Previous tool concept Emberstage equivalent Key difference OBS Studio scenes Preview / Program canvas + Church looks Desk has no scene model. Stage sources on Preview and Cut or Fade to Program; a church look saves only a Scripture reference + Text pair. OBS Studio Mode Always-on Preview & Program Preview is always off-air and operator-only; nothing reaches Program until you Cut, Fade, or press TAKE LIVE. OBS Scene Collections / Profiles Desk Profiles (dock layouts) Profiles store window and dock arrangements only. Cameras, mics, and streams never auto-start when loading a saved desk. OBS Audio Sources Audio dock channels Microphones are added in the Audio dock / Audio settings, never in the video Sources list. Unconnected channels display n/a . Restream Channels & RTMP targets Portal Channels & Destinations Connect YouTube, Facebook, Twitch, or custom RTMP once in the Account Portal. Pair Desk or OBS Studio with a single contribution key. ProPresenter Playlists & Slides Scripture cue deck, Songs & PDF/PPTX slides Stage verses, imported song lyrics, an"
+    },
+    {
+      "id": "from-obs",
+      "pageTitle": "الانتقال من OBS Studio أو Restream أو ProPresenter",
+      "eyebrow": "فرق منتقلة",
+      "heading": "الانتقال من OBS Studio",
+      "url": "/ar/docs/migration-guide#from-obs",
+      "snippet": "You can move directly to Emberstage Desk on Windows, or keep your existing OBS Studio setup on Windows, macOS, or Linux while routing streams through the Account Portal using the...",
+      "text": "You can move directly to Emberstage Desk on Windows, or keep your existing OBS Studio setup on Windows, macOS, or Linux while routing streams through the Account Portal using the OBS Plugin Guide . Replace scene stacks with one layered canvas: instead of duplicating cameras across ten scenes, connect each camera once in Sources, frame it with crop and fit controls, and lock geometry on static layers so nobody bumps a shot mid-service. Move microphones to the Audio dock: add pulpit, lectern, and room feeds in Settings > Audio . Headphone monitoring stays off by default until you press the monitor button. Sign in instead of pasting stream keys: remove raw YouTube or Facebook stream keys from the booth machine. Connect destinations in the Account Portal and sign in from Settings > Stream . Bridge macOS or Linux booths with Emberstage for OBS: until native Desk installers publish for macOS and Linux, install Emberstage for OBS to pair OBS Studio with your Portal workspace. Tip Remember that loading a saved Desk layout never activates a camera, microphone, or stream automatically. Connect your devices explicitly before rehearsal."
+    },
+    {
+      "id": "from-restream",
+      "pageTitle": "الانتقال من OBS Studio أو Restream أو ProPresenter",
+      "eyebrow": "فرق منتقلة",
+      "heading": "الانتقال من Restream",
+      "url": "/ar/docs/migration-guide#from-restream",
+      "snippet": "Emberstage replaces external multistream relays with workspace-scoped Channels and paired devices in the Account Portal. Reconnect broadcast destinations in Channels: open the...",
+      "text": "Emberstage replaces external multistream relays with workspace-scoped Channels and paired devices in the Account Portal. Reconnect broadcast destinations in Channels: open the Account Portal, go to Channels , and connect YouTube, Facebook, Twitch, or add custom RTMP destinations. Pair your booth encoder: sign in to Emberstage Desk or pair OBS Studio under Devices using a single-use 10-minute pairing code. Rotate the contribution key immediately if it is ever exposed. Verify destination approvals before Sunday: YouTube destinations require choosing or creating a broadcast before going live, and Facebook personal profiles default to Only Me until changed on Facebook. Read Incoming Preview and Channel cards separately: Incoming Preview confirms the portal is receiving your encoder feed, while each Channel card reports relay state, receiving state, and live broadcast status independently."
+    },
+    {
+      "id": "from-propresenter",
+      "pageTitle": "الانتقال من OBS Studio أو Restream أو ProPresenter",
+      "eyebrow": "فرق منتقلة",
+      "heading": "الانتقال من ProPresenter",
+      "url": "/ar/docs/migration-guide#from-propresenter",
+      "snippet": "Churches using ProPresenter alongside a separate video switcher can consolidate Scripture, song lyrics, and static slides inside Desk. Scripture: use the built-in Scripture cue...",
+      "text": "Churches using ProPresenter alongside a separate video switcher can consolidate Scripture, song lyrics, and static slides inside Desk. Scripture: use the built-in Scripture cue deck with bundled KJV text (or import an authorised local dataset). Stage verses with TO PVW and cut to Program with TAKE LIVE . Song lyrics: import or enter your church's lyric text in Settings > Songs . Stage stanzas on Preview and Cut to Program when the worship team cues the next line. Announcements and sermon decks: export static slides as PDF or PPTX and open them in Desk's slide browser (up to 80 page thumbnails). Check for any substituted-font warning before service. House projector output: route Desk's Projector output to your sanctuary display so the room sees the composed Program feed rather than the operator UI."
+    },
+    {
+      "id": "service-checklist",
+      "pageTitle": "الانتقال من OBS Studio أو Restream أو ProPresenter",
+      "eyebrow": "فرق منتقلة",
+      "heading": "قائمة فحص أول بث",
+      "url": "/ar/docs/migration-guide#service-checklist",
+      "snippet": "Run this rehearsal check at least one day before your first live service on Emberstage: Confirm Camera, Microphone, and Screen permissions show Granted in Settings > Privacy &...",
+      "text": "Run this rehearsal check at least one day before your first live service on Emberstage: Confirm Camera, Microphone, and Screen permissions show Granted in Settings > Privacy & Permissions . Connect all cameras and microphones explicitly, verify live audio meter bars (not n/a ), and lock static canvas layers. Stage a sample Scripture verse, song stanza, and PDF/PPTX slide on Preview and Cut to Program. In the Account Portal, verify the booth device is paired and every enabled Channel card reads Standby or ready. Run a 5-minute unlisted test stream and review the Troubleshooting guide if you see dropped frames or destination errors."
+    },
+    {
+      "id": "installers",
+      "pageTitle": "Emberstage for OBS: التثبيت والاقتران",
+      "eyebrow": "Emberstage for OBS",
+      "heading": "المثبتات المدعومة",
+      "url": "/ar/docs/obs-plugin-guide#installers",
+      "snippet": "Download the matching v0.1.0-beta.8 package from the Downloads page before you start. Close OBS Studio completely before installing or upgrading the plugin. Platform Installer...",
+      "text": "Download the matching v0.1.0-beta.8 package from the Downloads page before you start. Close OBS Studio completely before installing or upgrading the plugin. Platform Installer package Install method Windows Emberstage-Setup.exe Guided installer into the OBS Studio plugins folder macOS Emberstage-macOS.dmg Disk image package for OBS Studio on macOS Linux Emberstage-Linux.tar.gz Archive extracted into your OBS Studio plugins directory"
+    },
+    {
+      "id": "install-windows",
+      "pageTitle": "Emberstage for OBS: التثبيت والاقتران",
+      "eyebrow": "Emberstage for OBS",
+      "heading": "التثبيت على Windows",
+      "url": "/ar/docs/obs-plugin-guide#install-windows",
+      "snippet": "Quit OBS Studio so no plugin files are locked in memory. Run Emberstage-Setup.exe and complete the installer prompts using your OBS Studio installation directory. Launch OBS...",
+      "text": "Quit OBS Studio so no plugin files are locked in memory. Run Emberstage-Setup.exe and complete the installer prompts using your OBS Studio installation directory. Launch OBS Studio and open Docks > Emberstage from the top menu bar."
+    },
+    {
+      "id": "install-macos",
+      "pageTitle": "Emberstage for OBS: التثبيت والاقتران",
+      "eyebrow": "Emberstage for OBS",
+      "heading": "التثبيت على macOS",
+      "url": "/ar/docs/obs-plugin-guide#install-macos",
+      "snippet": "Quit OBS Studio completely ( Cmd+Q ). Open Emberstage-macOS.dmg and run the installer or copy the plugin bundle into ~/Library/Application Support/obs-studio/plugins/ . Reopen OBS...",
+      "text": "Quit OBS Studio completely ( Cmd+Q ). Open Emberstage-macOS.dmg and run the installer or copy the plugin bundle into ~/Library/Application Support/obs-studio/plugins/ . Reopen OBS Studio and enable Docks > Emberstage . If macOS Gatekeeper prompts about the plugin bundle, allow it in System Settings > Privacy & Security and restart OBS."
+    },
+    {
+      "id": "install-linux",
+      "pageTitle": "Emberstage for OBS: التثبيت والاقتران",
+      "eyebrow": "Emberstage for OBS",
+      "heading": "التثبيت على Linux",
+      "url": "/ar/docs/obs-plugin-guide#install-linux",
+      "snippet": "Close OBS Studio before extracting the archive. Extract Emberstage-Linux.tar.gz into ~/.config/obs-studio/plugins/ (for native packages) or your Flatpak OBS plugins directory...",
+      "text": "Close OBS Studio before extracting the archive. Extract Emberstage-Linux.tar.gz into ~/.config/obs-studio/plugins/ (for native packages) or your Flatpak OBS plugins directory. Start OBS Studio and open Docks > Emberstage to verify the plugin loaded."
+    },
+    {
+      "id": "pairing",
+      "pageTitle": "Emberstage for OBS: التثبيت والاقتران",
+      "eyebrow": "Emberstage for OBS",
+      "heading": "الاقتران مع بوابة الحساب",
+      "url": "/ar/docs/obs-plugin-guide#pairing",
+      "snippet": "Pairing links your OBS Studio booth machine to your Emberstage workspace without exposing your account password on the booth computer. Sign in to the Account Portal and open...",
+      "text": "Pairing links your OBS Studio booth machine to your Emberstage workspace without exposing your account password on the booth computer. Sign in to the Account Portal and open Devices . Generate a single-use pairing code (valid for 10 minutes). Until paired, the device row shows Pending and Set up OBS . Paste the pairing code into the Emberstage dock inside OBS Studio and confirm pairing. Return to Portal Devices to confirm the machine is paired and its reusable contribution key is configured. Warning Treat your OBS contribution key like a password. Never share it in chats or screenshots, and use Rotate key in Portal Devices immediately if it may have been exposed."
+    },
+    {
+      "id": "go-live",
+      "pageTitle": "Emberstage for OBS: التثبيت والاقتران",
+      "eyebrow": "Emberstage for OBS",
+      "heading": "البث المباشر وإدارة المفاتيح",
+      "url": "/ar/docs/obs-plugin-guide#go-live",
+      "snippet": "Once paired, configure your broadcast destinations under Channels in the Portal Guide : Check destination readiness: confirm YouTube has a selected broadcast, Facebook privacy is...",
+      "text": "Once paired, configure your broadcast destinations under Channels in the Portal Guide : Check destination readiness: confirm YouTube has a selected broadcast, Facebook privacy is set as intended, and enabled Channel cards read Standby . Start streaming from OBS Studio: the portal never starts your encoder remotely — press Start Streaming in OBS Studio when you are ready. Monitor Incoming Preview and Channel cards: verify frames arrive in Incoming Preview and confirm each Channel card transitions to Live . Recover quickly: if the dock does not appear, a pairing code expires, or a destination fails to connect, follow the Troubleshooting guide ."
+    },
+    {
+      "id": "quick-index",
+      "pageTitle": "استعادة أخطاء البث المباشر والأسئلة الشائعة",
+      "eyebrow": "استعادة البث",
+      "heading": "فهرس الأعراض السريع",
+      "url": "/ar/docs/troubleshooting#quick-index",
+      "snippet": "Symptom Most likely cause First recovery step Dropped frames or stream stuttering Upload congestion, Wi-Fi jitter, or bitrate above link headroom Switch to wired Ethernet and...",
+      "text": "Symptom Most likely cause First recovery step Dropped frames or stream stuttering Upload congestion, Wi-Fi jitter, or bitrate above link headroom Switch to wired Ethernet and lower video bitrate in Dropped frames . Camera, mic, or screen shows black or blocked OS capture permission denied or source not explicitly connected Open Settings > Privacy & Permissions in Permissions . Destination stuck on Standby or failed Unselected YouTube broadcast, expired OAuth token, or RTMP/RTMPS mismatch Check each Channel card in Destination errors . Audio meter reads n/a or no headphone sound No audio channel connected yet, or headphone Monitor is off by default Connect input in Audio settings in Audio issues . OBS pairing rejected or dock missing 10-minute pairing code expired or OBS stayed open during install Generate a fresh code in OBS pairing ."
+    },
+    {
+      "id": "dropped-frames",
+      "pageTitle": "استعادة أخطاء البث المباشر والأسئلة الشائعة",
+      "eyebrow": "استعادة البث",
+      "heading": "الإطارات المفقودة والتقطيع",
+      "url": "/ar/docs/troubleshooting#dropped-frames",
+      "snippet": "Dropped frames happen when your booth connection cannot sustain the configured upload bitrate or when the encoder falls behind. Use wired Ethernet: move the streaming computer off...",
+      "text": "Dropped frames happen when your booth connection cannot sustain the configured upload bitrate or when the encoder falls behind. Use wired Ethernet: move the streaming computer off church Wi-Fi onto a wired LAN port so congregation devices do not starve upload bandwidth. Leave upload headroom: keep total video + audio bitrate under 50% of your measured sustained upload speed in Settings > Output & Encoding . Check stream status: open Settings > Stream and press Check stream status to confirm whether your managed session is still admitted. Reduce encoder load: close background browser tabs, screen recorders, or cloud-sync tools competing for CPU/GPU during the service."
+    },
+    {
+      "id": "permissions",
+      "pageTitle": "استعادة أخطاء البث المباشر والأسئلة الشائعة",
+      "eyebrow": "استعادة البث",
+      "heading": "أذونات الكاميرا والميكروفون والشاشة",
+      "url": "/ar/docs/troubleshooting#permissions",
+      "snippet": "Desk never activates a camera, microphone, or screen capture automatically when opening a saved desk. If a source fails to start or stays black: Open Settings > Privacy &...",
+      "text": "Desk never activates a camera, microphone, or screen capture automatically when opening a saved desk. If a source fails to start or stays black: Open Settings > Privacy & Permissions — the single central recovery surface — and check whether Camera, Microphone, and Screen show Granted . If a permission was denied or revoked, click Open OS Privacy Settings , enable access for Emberstage Desk, and return to Desk. Press Connect explicitly on the source (sources that failed due to missing permission retry once granted; other saved sources stay paused until connected). On Linux Wayland sessions, approve the screen-sharing portal prompt when initiating display capture."
+    },
+    {
+      "id": "destination-connection",
+      "pageTitle": "استعادة أخطاء البث المباشر والأسئلة الشائعة",
+      "eyebrow": "استعادة البث",
+      "heading": "أخطاء اتصال الوجهات",
+      "url": "/ar/docs/troubleshooting#destination-connection",
+      "snippet": "Each Channel card in the Account Portal reports three separate signals: relay state , receiving state , and broadcast status . Read all three before restarting your encoder...",
+      "text": "Each Channel card in the Account Portal reports three separate signals: relay state , receiving state , and broadcast status . Read all three before restarting your encoder. Program Go vs START STREAM: pressing local Program Go in Desk does not start a published stream. Press START STREAM in Desk (or Start Streaming in OBS Studio) to send video to the portal. YouTube “Choose a broadcast” or setup-required: open Portal Channels and select or create the target YouTube broadcast before going live. Facebook viewers cannot see the stream: personal-profile broadcasts default to Only Me until changed on Facebook itself. “Connection needs attention”: reconnect the OAuth channel from Portal Channels to refresh expired provider tokens. Custom RTMP / RTMPS failures: verify the server URL and stream key. Verified RTMPS checks TLS certificates strictly and never falls back to plaintext RTMP on a bad or mismatched certificate. Tip Seeing video in Portal Incoming Preview confirms the portal receives your encoder feed, but it does not mean YouTube or Facebook is live. Always verify the Channel cards."
+    },
+    {
+      "id": "audio-issues",
+      "pageTitle": "استعادة أخطاء البث المباشر والأسئلة الشائعة",
+      "eyebrow": "استعادة البث",
+      "heading": "مقاييس الصوت والمراقبة",
+      "url": "/ar/docs/troubleshooting#audio-issues",
+      "snippet": "Meter reads n/a : this means no audio channel is connected there yet — it is normal, not a fault. Add microphones in the Audio dock or Settings > Audio , not in video Sources. No...",
+      "text": "Meter reads n/a : this means no audio channel is connected there yet — it is normal, not a fault. Add microphones in the Audio dock or Settings > Audio , not in video Sources. No headphone audio in the booth: headphone monitoring is off by default. Click the explicit headphone Monitor button on the channel you want to hear. Audience hears silence while meters move: check whether Mute is active or another channel has Solo enabled. Echo on stream: disable duplicate camera audio taps if your console mix already feeds the main microphone input."
+    },
+    {
+      "id": "obs-pairing",
+      "pageTitle": "استعادة أخطاء البث المباشر والأسئلة الشائعة",
+      "eyebrow": "استعادة البث",
+      "heading": "اقتران إضافة OBS والمفاتيح",
+      "url": "/ar/docs/troubleshooting#obs-pairing",
+      "snippet": "Pairing code rejected: pairing codes are single-use and expire after 10 minutes. Generate a new code in Portal Devices and enter it in the OBS Emberstage dock. Device stays...",
+      "text": "Pairing code rejected: pairing codes are single-use and expire after 10 minutes. Generate a new code in Portal Devices and enter it in the OBS Emberstage dock. Device stays Pending (“Not set yet”): finish pairing from the OBS dock, or click Set up OBS in Portal Devices. Stream rejected after key rotation: rotating a contribution key immediately invalidates the previous key. Reconnect the paired device with the newly issued key. Emberstage dock missing in OBS: close OBS completely, reinstall the matching package from the OBS Plugin Guide , and enable Docks > Emberstage ."
+    },
+    {
+      "id": "slides-scripture",
+      "pageTitle": "استعادة أخطاء البث المباشر والأسئلة الشائعة",
+      "eyebrow": "استعادة البث",
+      "heading": "الشرائح والكتاب المقدس و Auto Verse",
+      "url": "/ar/docs/troubleshooting#slides-scripture",
+      "snippet": "TAKE LIVE refuses a Scripture reference: if you edited the query text without resolving a verse, Desk refuses TAKE LIVE instead of flashing a stale verse. Resolve the reference to...",
+      "text": "TAKE LIVE refuses a Scripture reference: if you edited the query text without resolving a verse, Desk refuses TAKE LIVE instead of flashing a stale verse. Resolve the reference to Preview first. Translation shows not loaded: KJV is bundled; other translations require importing an authorised local dataset before manual or automatic matching can resolve them. Auto Verse opens Audio settings: Auto Verse requires an explicitly bound microphone and stays off by default until you connect one. Slide deck fails to open or warns about fonts: Desk accepts static PDF and PPTX decks up to 80 pages and fails closed with a message on unsupported content. Export slides with embedded fonts or as PDF to avoid font substitution."
+    },
+    {
+      "id": "contact-support",
+      "pageTitle": "استعادة أخطاء البث المباشر والأسئلة الشائعة",
+      "eyebrow": "استعادة البث",
+      "heading": "تواصل مع الدعم",
+      "url": "/ar/docs/troubleshooting#contact-support",
+      "snippet": "Still stuck before or after a service? Email support@emberstage.live with your operating system, Emberstage Desk or OBS plugin version, the symptom you saw, and the exact status...",
+      "text": "Still stuck before or after a service? Email support@emberstage.live with your operating system, Emberstage Desk or OBS plugin version, the symptom you saw, and the exact status text from Desk or the Account Portal. Security note Never include your device contribution key, RTMP stream keys, or account password in support emails. If a key was ever shared, rotate it immediately in Portal Devices."
+    }
+  ]
+}

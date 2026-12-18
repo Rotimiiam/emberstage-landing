@@ -65,5 +65,6 @@
   "footer.downloads": "التنزيلات",
   "footer.privacy": "الخصوصية",
   "footer.terms": "الشروط",
-  "footer.languageAriaLabel": "اللغة"
+  "footer.languageAriaLabel": "اللغة",
+  "obs.guideLink": "اقرأ دليل إضافة OBS {arrow}"
 }

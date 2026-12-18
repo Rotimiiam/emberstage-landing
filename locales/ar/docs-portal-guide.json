@@ -76,7 +76,7 @@
   "guideNav.ariaLabel": "تنقل الدليل",
   "prevNext.back": "العودة إلى كل الوثائق",
   "prevNext.prev": "← السابق · البداية السريعة لـ Desk",
-  "prevNext.next": "التالي · كل الوثائق →",
+  "prevNext.next": "التالي · دليل الانتقال →",
   "toc.label": "في هذه الصفحة",
   "toc.ariaLabel": "في هذه الصفحة",
   "toc.li1": "تسجيل الدخول",
@@ -95,5 +95,15 @@
   "footer.downloads": "التنزيلات",
   "footer.privacy": "الخصوصية",
   "footer.terms": "الشروط",
-  "footer.languageAriaLabel": "اللغة"
+  "footer.languageAriaLabel": "اللغة",
+  "search.label": "ابحث في الوثائق",
+  "search.placeholder": "ابحث في الأدلة...",
+  "search.resultsAriaLabel": "نتائج البحث",
+  "search.statusCount": "{count} أقسام مطابقة",
+  "search.statusOne": "قسم واحد مطابق",
+  "search.statusEmpty": "لا توجد أقسام مطابقة",
+  "search.statusLoading": "جارٍ تحميل فهرس البحث...",
+  "search.statusError": "فهرس البحث غير متاح",
+  "footer.troubleshooting": "استكشاف الأخطاء",
+  "footer.support": "الدعم"
 }

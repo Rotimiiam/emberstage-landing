@@ -41,7 +41,7 @@
   "sourcesCameras.li4": "{strong1}PTZ:{endstrong1} Geräteeinstellungen nehmen eine ausdrückliche Sony-VISCA-over-IP-Adresse/-Port entgegen. Das Konfigurieren sendet nichts; das Pad gibt begrenzte Bewegungs-/Zoom-/Preset-Befehle aus, und der angezeigte Zustand aktualisiert sich nur bei bestätigten Befehlen.",
   "sourcesCameras.li5": "Eine Videoquelle kann einen {strong1}Audio-Abgriff{endstrong1} tragen; Mikrofone selbst sind Audioeingänge im Mixer und in den Audio-Einstellungen, niemals Einträge in der Video-Quellenliste.",
   "canvasLayersLocks.title": "{span1}04{endspan1} Canvas, Ebenen und Sperren",
-  "canvasLayersLocks.p1": "Desk hat {strong1}kein Szenenmodell{endstrong1}. Ein {em1}Gemeinde-Look{endem1} ist nur ein Paar aus Schriftreferenz + Text — sein Abrufen stellt genau diese zwei Felder wieder her, auf der Vorschau, bis Sie schneiden. Es ändert niemals Schriften, Farben, Songs, Kameras oder Medien. Gespeicherte Fenster-/Dock-Anordnungen sind separate {em2}Profile{endem2}, keine Szenen und keine Looks.",
+  "canvasLayersLocks.p1": "Desk hat {strong1}kein Szenenmodell{endstrong1}. Ein {em1}Gemeinde-Look{endem1} ist nur ein Paar aus Schriftreferenz + Text — sein Abrufen stellt genau diese zwei Felder wieder her, auf der Vorschau, bis Sie schneiden. Es ändert niemals Schriften, Farben, Songs, Kameras oder Medien. Gespeicherte Fenster-/Dock-Anordnungen sind separate {em2}Profile{endem2}, keine Szenen und keine Looks. Wechsel von OBS Studio, Restream oder ProPresenter? Siehe die {link}Migrationsanleitung{endlink} für Begriffsvergleiche und Einrichtungsschritte.",
   "canvasLayersLocks.p2": "Auf dem Canvas können Sie Quellen in der Vorschau platzieren und schichten (Position, Anpassung — enthalten/abdecken/strecken — und ein Zuschneide-Rahmen), sie umordnen sowie aus- und einblenden.",
   "canvasLayersLocks.fig1.alt": "Vorschau-Monitor über einer Quellenliste, wo die Quellenkarte der FaceTime HD Camera ein LOCKED-Abzeichen und ein Schloss-Symbol zeigt, die Quelle pausiert",
   "canvasLayersLocks.fig1": "Abbildung 4 — Eine gesperrte Quelle in der Quellenliste: Das LOCKED-Abzeichen und Schloss-Symbol auf der Karte der FaceTime HD Camera. Die Vorschau-Quelle ist pausiert (schwarzes Bild), daher wird die Sperre auf der Quellenkarte gezeigt, nicht als Canvas-Kante.",
@@ -126,5 +126,15 @@
   "footer.downloads": "Downloads",
   "footer.privacy": "Datenschutz",
   "footer.terms": "Bedingungen",
-  "footer.languageAriaLabel": "Sprache"
+  "footer.languageAriaLabel": "Sprache",
+  "search.label": "Doku durchsuchen",
+  "search.placeholder": "Anleitungen durchsuchen...",
+  "search.resultsAriaLabel": "Suchergebnisse",
+  "search.statusCount": "{count} passende Abschnitte",
+  "search.statusOne": "1 passender Abschnitt",
+  "search.statusEmpty": "Keine passenden Abschnitte",
+  "search.statusLoading": "Suchindex wird geladen...",
+  "search.statusError": "Suchindex nicht verfügbar",
+  "footer.troubleshooting": "Fehlerbehebung",
+  "footer.support": "Support"
 }

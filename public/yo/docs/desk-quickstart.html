@@ -18,7 +18,8 @@
   <link rel="alternate" hreflang="yo" href="https://emberstage.live/yo/docs/desk-quickstart">
   <link rel="alternate" hreflang="x-default" href="https://emberstage.live/docs/desk-quickstart">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/docs.css?v=20261216-woff2-subset">
+  <link rel="stylesheet" href="/docs.css?v=20261217-docs-search">
+  <script src="/docs-search.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Fo sí akoonu</a>
@@ -41,6 +42,19 @@
       <div class="article-layout">
         <aside class="article-rail">
           <div class="rail-card">
+            <div class="docs-search docs-search-rail" role="search" data-docs-search>
+              <label class="docs-search-label" for="docs-search-input">Ṣàwárí ìtọ́sọ́nà</label>
+              <div class="docs-search-field">
+                <input id="docs-search-input" class="docs-search-input" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="docs-search-results" placeholder="Ṣàwárí ìtọ́sọ́nà...">
+              </div>
+              <p class="docs-search-status" id="docs-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+              <ul class="docs-search-results" id="docs-search-results" role="listbox" aria-label="Àwọn èsì ìṣàwárí" hidden></ul>
+              <span hidden data-search-msg="count">Àwọn abala {count} tí ó báamu</span>
+              <span hidden data-search-msg="one">Abala 1 tí ó báamu</span>
+              <span hidden data-search-msg="empty">Kò sí abala tí ó báamu</span>
+              <span hidden data-search-msg="loading">Ń gbé atọ́ka ìṣàwárí wọlé...</span>
+              <span hidden data-search-msg="error">Atọ́ka ìṣàwárí kò sí</span>
+            </div>
             <details class="toc-disclosure" open>
               <summary class="toc-summary rail-title">Lórí ojú-iwe yìí</summary>
               <nav aria-label="Lórí ojú-iwe yìí">
@@ -125,7 +139,7 @@
 
           <section class="doc-section" id="canvas-layers-locks">
             <h2><span class="index">04</span> Canvas, àwọn fẹ́ẹ́fẹ́ àti ìtìpadà</h2>
-            <p>Desk kò ní <strong>àwòràn ibi</strong>. <em>Ìran ìjọ</em> ni Bíbélì ìtọ́kasì + ọ̀pọ̀ Text nìkan — títún-kíka rẹ̀ máa dá àwọn pápá méjì náà padà ní pàtó, lórí Preview, títí o bá gé. Kì yóò nígbàkígbà yí àwọn font, àwọ̀, orin, kamẹra tàbí media padà. Àwọn ìṣètò fèrèsé/dock tí a fi pamọ́ jẹ́ <em>àwọn profaili</em> ọ̀tọ̀, kì í ṣe àwọn ibi, kì í sì ṣe àwọn ìran.</p>
+            <p>Desk kò ní <strong>àwòràn ibi</strong>. <em>Ìran ìjọ</em> ni Bíbélì ìtọ́kasì + ọ̀pọ̀ Text nìkan — títún-kíka rẹ̀ máa dá àwọn pápá méjì náà padà ní pàtó, lórí Preview, títí o bá gé. Kì yóò nígbàkígbà yí àwọn font, àwọ̀, orin, kamẹra tàbí media padà. Àwọn ìṣètò fèrèsé/dock tí a fi pamọ́ jẹ́ <em>àwọn profaili</em> ọ̀tọ̀, kì í ṣe àwọn ibi, kì í sì ṣe àwọn ìran. Ṣé o ń yípadà láti OBS Studio, Restream, tàbí ProPresenter? Tẹ̀lé <a href="/yo/docs/migration-guide">Ìtọ́sọ́nà Ìyípadà</a> fún tábìlì ìfiwéra àti àwọn ìgbésẹ̀ ìṣètò.</p>
             <p>Lórí canvas o lè gbé àwọn orísun sí Preview kí o sì fi wọn ṣe ìpele (ipò, ìbáamu — contain/cover/stretch — àti fireemu ìkọ́).</p>
             <figure class="figure-slot">
               <div class="slot-frame slot-shot">
@@ -242,7 +256,9 @@
       <p class="footer-note">Emberstage — sisọja laaye àti ìṣẹ̀dá fún àwọn oníṣẹ́ orí ẹ̀rọ. A kọ́ ọ ní àkọ́kọ́ fún àwọn ìjọ.</p>
       <nav class="footer-links" aria-label="Ẹ̀sẹ̀">
         <a href="/yo/docs" aria-current="page">Awọn itọnisọna</a>
+        <a href="/yo/docs/troubleshooting">Ìtúnṣe ìṣòro</a>
         <a href="/yo/downloads">Awọn igbasilẹ</a>
+        <a href="mailto:support@emberstage.live">Ìrànlọ́wọ́</a>
         <a href="/yo/privacy">Ìpamọ́</a>
         <a href="/yo/terms">Àwọn òfin</a>
       </nav>

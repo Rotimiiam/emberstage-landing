@@ -65,5 +65,6 @@
   "footer.downloads": "Downloads",
   "footer.privacy": "Datenschutz",
   "footer.terms": "Bedingungen",
-  "footer.languageAriaLabel": "Sprache"
+  "footer.languageAriaLabel": "Sprache",
+  "obs.guideLink": "OBS-Plugin-Anleitung lesen {arrow}"
 }

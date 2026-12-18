@@ -39,6 +39,7 @@
   "obs.eyebrow": "Emberstage for OBS — a separate product",
   "obs.heading": "Already use OBS Studio?",
   "obs.body": "Emberstage for OBS is the OBS plugin — a different product from Desk, with its own releases. These installers are for OBS Studio only. They are not Desk downloads, and Desk will not appear here.",
+  "obs.guideLink": "Read the OBS Plugin Guide {arrow}",
   "obs.downloadWindows": "Download for Windows",
   "obs.downloadMacos": "Download for macOS",
   "obs.downloadLinux": "Download for Linux",
