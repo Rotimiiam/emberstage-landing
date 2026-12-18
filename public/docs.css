@@ -209,7 +209,8 @@ h1 { font-size: 44px; line-height: 52px; letter-spacing: -.025em; font-weight: 7
 .callout-warning .callout-label { color: var(--warn); }
 .doc-table { width: 100%; margin: 0 0 24px; border-collapse: collapse; font-size: 14px; line-height: 21px; }
 .doc-table th, .doc-table td { padding: 10px 12px; border: 1px solid var(--line); text-align: start; vertical-align: top; color: var(--muted); }
-.doc-table th { color: var(--paper); font-weight: 600; background: var(--card); }
+.doc-table th { color: var(--paper); font-weight: 600; }
+.doc-table thead th { background: var(--card); }
 .doc-table td strong { color: var(--paper); }
 .figure-slot { margin: 0 0 24px; }
 .slot-frame { aspect-ratio: 16 / 9; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 4px; }

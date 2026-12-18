@@ -12,7 +12,6 @@
   "back": "← Volver a Emberstage",
   "heading": "Términos de uso",
   "updated": "Última actualización: {time1}17 de diciembre de 2026{endtime1} · Emberstage",
-  "doc.ariaLabel": "Términos de uso",
   "using.title": "{span1}01.{endspan1} Uso de Emberstage",
   "using.p1": "Estos términos cubren el sitio web de Emberstage y los servicios alojados de cuentas y transmisión gestionada. Las descargas de software y sus componentes también tienen las licencias incluidas con ellas; estos términos no quitan los derechos otorgados por esas licencias. Usa el servicio únicamente donde tengas la autoridad y la capacidad legal para hacerlo.",
   "using.p2": "Emberstage es una herramienta para operadores, no una garantía de que una transmisión haya llegado a sus espectadores. OBS controla su codificador, y los destinos controlan sus propios servicios. Verifica tu salida, la cuenta seleccionada, la visibilidad de la transmisión y la aprobación del destino antes de salir en directo. Los controles locales, las conexiones con proveedores y la activación de la transmisión son acciones distintas.",

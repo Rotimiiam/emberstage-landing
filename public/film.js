@@ -289,13 +289,22 @@
     const nextDisabled=navHidden||chapter===chapters.length-1;if(next.disabled!==nextDisabled)next.disabled=nextDisabled;
   }
   // The approved opening and native scroll input share this single transport.
+  const PLAYBACK_COPY = Object.freeze({
+    pauseLabel: "Pause",
+    playLabel: "Play",
+    pausedAnnouncement: "Story paused.",
+    playingAnnouncement: "Story playing.",
+    holdOnAnnouncement: "Automatic story held. Scrolling still lets you explore.",
+    holdOffAnnouncement: "Automatic story will continue when focus leaves the film.",
+    staticEntryAnnouncement: "Static scenes held. Use the Previous and Next feature controls to explore all six scenes. "
+  });
   const clock = new EmberstageFilmClock();
   const intro = $("opening-intro"), cast = $("opening-cast"), taskCaption = document.querySelector(".caption");
   const openingDownload = $("opening-download");
-  const hold = $("story-hold"), announcement = $("user-announcement");
+  const hold = $("story-hold"), playbackToggle = $("playback-toggle"), announcement = $("user-announcement");
   const now = () => performance.now();
   let lastScroll = scrollY, painted = -1, rafId = null, rafGeneration = 0;
-  let lastIntroOpacity = "", lastCastOpacity = "", lastCaptionOpacity = "", lastCaptionAriaHidden = "", lastFilmReduced = null;
+  let lastIntroOpacity = "", lastIntroFaded = null, lastCastOpacity = "", lastCaptionOpacity = "", lastCaptionAriaHidden = "", lastFilmReduced = null, lastPlaybackPaused = null;
   clock.setGate("reduced", reduced);
   clock.setGate("hidden", document.hidden);
 
@@ -321,8 +330,12 @@
     const openingHasFocus = document.activeElement === openingDownload;
     const introOpacity = String(openingHasFocus ? 1 : 1 - ease(clamp((p - 3.5) / 0.9, 0, 1)));
     if (introOpacity !== lastIntroOpacity) { lastIntroOpacity = introOpacity; intro.style.opacity = introOpacity; }
-    const introHidden = p >= 4.4 && !openingHasFocus;
-    if (intro.hidden !== introHidden) intro.hidden = introHidden;
+    const introFaded = p >= 4.4 && !openingHasFocus;
+    if (introFaded !== lastIntroFaded) {
+      lastIntroFaded = introFaded;
+      intro.classList.toggle("is-faded", introFaded);
+      openingDownload.hidden = introFaded;
+    }
     // A fading action leaves the Tab order; existing focus keeps its promise legible.
     const dlTabIndex = openingHasFocus || p <= 3.5 ? 0 : -1;
     if (openingDownload.tabIndex !== dlTabIndex) openingDownload.tabIndex = dlTabIndex;
@@ -342,12 +355,21 @@
     const navHidden = p < 5 && !navigation.contains(document.activeElement) || navigation.hidden;
     if (navigation.hidden !== navHidden) navigation.hidden = navHidden;
   }
+  function syncPlaybackControl() {
+    if (!playbackToggle) return;
+    const isPaused = clock.held || clock.reduced;
+    if (isPaused === lastPlaybackPaused) return;
+    lastPlaybackPaused = isPaused;
+    playbackToggle.setAttribute("aria-pressed", String(isPaused));
+    playbackToggle.textContent = isPaused ? PLAYBACK_COPY.playLabel : PLAYBACK_COPY.pauseLabel;
+  }
   function paint() {
     time = clock.authored;
     render(time);
     const p = clock.time;
     paintIntroChrome(p);
     paintCaptionChrome(p);
+    syncPlaybackControl();
     setDataset("playhead", p.toFixed(3));
     setDataset("playing", String(!clock.blocked && p < clock.end));
     setDataset("userHeld", String(clock.held));
@@ -389,6 +411,15 @@
   function isModifiedClick(event) {
     return event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || (event.button ?? 0) !== 0;
   }
+  function togglePlayback() {
+    const shouldPause = !(clock.held || clock.reduced);
+    hold.checked = shouldPause;
+    if (!shouldPause && clock.reduced) updateGate("reduced", false);
+    updateGate("held", shouldPause);
+    announcement.textContent = shouldPause ? PLAYBACK_COPY.pausedAnnouncement : PLAYBACK_COPY.playingAnnouncement;
+    paint();
+  }
+  if (playbackToggle) playbackToggle.addEventListener("click", togglePlayback);
   $("static-scene-entry").addEventListener("click", event => {
     if (isModifiedClick(event)) return;
     // Explicit static entry replaces the prototype's removed below-film summaries.
@@ -396,16 +427,19 @@
     hold.checked = true; updateGate("held", true);
     history.pushState(null, "", "#camera");
     seekChapter(0);
-    announcement.textContent = "Static scenes held. Use the Previous and Next feature controls to explore all six scenes. " + $("headline").textContent;
+    announcement.textContent = PLAYBACK_COPY.staticEntryAnnouncement + $("headline").textContent;
   });
   hold.addEventListener("change", () => {
     updateGate("held", hold.checked);
-    announcement.textContent = hold.checked ? "Automatic story held. Scrolling still lets you explore." : "Automatic story will continue when focus leaves the film.";
+    announcement.textContent = hold.checked ? PLAYBACK_COPY.holdOnAnnouncement : PLAYBACK_COPY.holdOffAnnouncement;
     paint();
   });
-  film.addEventListener("focusin", () => { updateGate("focused", true); paint(); });
+  function isFilmFocusHeld(element) {
+    return Boolean(element) && film.contains(element) && (!playbackToggle || !playbackToggle.contains(element));
+  }
+  film.addEventListener("focusin", () => { updateGate("focused", isFilmFocusHeld(document.activeElement)); paint(); });
   film.addEventListener("focusout", () => queueMicrotask(() => {
-    updateGate("focused", film.contains(document.activeElement)); paint();
+    updateGate("focused", isFilmFocusHeld(document.activeElement)); paint();
   }));
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", () => { syncViewport(); lastScroll = scrollY; paint(); });

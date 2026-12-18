@@ -28,7 +28,8 @@ assert.equal(createHash('sha256').update(socialImage).digest('hex'),'c2bb6419e55
 assert.match(html,/id="static-scene-entry" href="#camera">Explore the six scenes without motion/);
 assert.match(html,/aria-live="off"/);assert.match(html,/id="user-announcement" role="status" aria-live="polite"/);
 assert.match(css,/\.story-options:focus-within/);assert.match(css,/html\.film-reduced #film-runway\{height:100svh\}/);
-assert(!/id="(?:pause|play|replay)"/.test(html));
+assert.match(html,/<div class="playback"><button id="playback-toggle" type="button" aria-pressed="false">Pause<\/button><\/div>/,'Persistent visible Pause/Play toggle must ship in hero chrome');
+assert(!/id="replay"/.test(html));
 assert.equal((html.match(/class="monitor-plane"/g)||[]).length,1);
 assert.match(css,/left:180.5px;top:145.5px;width:127px;height:77.5px/);
 assert.match(css,/font:600 76px\/78px "IBM Plex Sans"/);
@@ -215,10 +216,11 @@ const resources=[...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(m=>m[1]).filt
 const srcsetUrls=text=>[...text.matchAll(/\bsrcset="([^"]+)"/g)].flatMap(m=>m[1].split(',').map(entry=>entry.trim().split(/\s+/)[0]).filter(Boolean));
 resources.push(...srcsetUrls(html),...srcsetUrls(filmSource),...[...css.matchAll(/url\("([^"#]+)"\)/g)].map(m=>m[1]),...[...filmSource.matchAll(/src="([^"]+)"/g)].map(m=>m[1]));
 for(const name of new Set(resources))assert(fs.existsSync(path.join(base,name.split('?')[0])),`Missing local asset ${name}`);
-assert(html.includes('film.js?v=20261216-responsive-images'),'Changed film script cache suffix');
+assert(html.includes('film.js?v=20261217-hero-playback'),'Changed film script cache suffix');
+assert(!html.includes('film.js?v=20261216-responsive-images'),'Previous film script cache suffix must not ship');
 assert(!html.includes('film.js?v=20261216-film-lifecycle'),'Previous film script cache suffix must not ship');
 assert(!html.includes('film.js?v=20261204-mobile-story-navigation'),'Stale film script cache suffix must not ship');
-assert(html.includes('film.css?v=20261217-prune-film-css'),'Updated film.css cache suffix after pruning');
+assert(html.includes('film.css?v=20261217-hero-playback'),'Updated film.css cache suffix for hero playback control');
 assert(html.includes('film-clock.js?v=20261203-whole-service'),'Unchanged clock cache suffix');
 function parseUnicodeRanges(spec){
  return spec.split(',').map(part=>part.trim()).filter(Boolean).map(token=>{
@@ -414,24 +416,24 @@ function harness(source,{reduced=false,hash='',width=1440,height=900}={}){
 }
 for(const [width,height] of [[320,568],[390,844]]){
  const opening=harness(filmSource,{width,height});opening.advance(0);
- assert.equal(opening.get('opening-intro').hidden,false);assert.equal(opening.get('opening-download').tabIndex,0);
+ assert.equal(opening.get('opening-intro').hidden,false);assert.equal(opening.get('opening-intro').classList.contains('is-faded'),false);assert.equal(opening.get('opening-download').hidden,false);assert.equal(opening.get('opening-download').tabIndex,0);
  for(let i=0;i<71;i++)opening.advance(50);
  assert.ok(Number(opening.get('opening-intro').style.opacity)<1);assert.equal(opening.get('opening-download').tabIndex,-1,'Fading action is not a Tab stop');
  opening.focus('opening-download');const focused=opening.inspect().playhead,artwork=opening.get('world').style.transform;
  assert.equal(opening.get('opening-intro').style.opacity,'1');assert.equal(opening.get('opening-cast').style.opacity,'1','Mid-fade focus restores legible opening');
  opening.advance(60000);opening.scroll(400);opening.scroll(-200);
  assert.equal(opening.inspect().playhead,focused,'Opening CTA focus holds autoplay and manual scroll seeks');
- assert.equal(opening.get('world').style.transform,artwork);assert.equal(opening.get('opening-intro').hidden,false);assert.equal(opening.ctx.document.activeElement.id,'opening-download');
+ assert.equal(opening.get('world').style.transform,artwork);assert.equal(opening.get('opening-intro').hidden,false);assert.equal(opening.get('opening-intro').classList.contains('is-faded'),false);assert.equal(opening.ctx.document.activeElement.id,'opening-download');
  opening.focus('footer-download');assert.equal(opening.get('opening-download').tabIndex,-1);assert.equal(opening.inspect().blocked,false,'Footer focus releases the film focus gate');
- opening.scroll(400);assert.ok(opening.inspect().playhead>=4.4);assert.equal(opening.get('opening-intro').hidden,true);assert.equal(opening.get('opening-download').tabIndex,-1);
- opening.resize(1440,900);opening.resize(width,height);assert.equal(opening.get('opening-intro').hidden,true,'Resize does not resurrect an expired CTA');
+ opening.scroll(400);assert.ok(opening.inspect().playhead>=4.4);assert.equal(opening.get('opening-intro').hidden,false,'Opening h1 remains exposed to assistive technology after fade');assert.equal(opening.get('opening-intro').classList.contains('is-faded'),true);assert.equal(opening.get('opening-download').hidden,true);assert.equal(opening.get('opening-download').tabIndex,-1);
+ opening.resize(1440,900);opening.resize(width,height);assert.equal(opening.get('opening-intro').hidden,false);assert.equal(opening.get('opening-intro').classList.contains('is-faded'),true);assert.equal(opening.get('opening-download').hidden,true,'Resize does not resurrect an expired CTA');
  opening.scroll(-400);assert.ok(opening.inspect().playhead<4.4);opening.scroll(-400);
- assert.equal(opening.get('opening-intro').hidden,false);assert.equal(opening.get('opening-download').tabIndex,0,'Reverse seek restores the opening action');
+ assert.equal(opening.get('opening-intro').hidden,false);assert.equal(opening.get('opening-intro').classList.contains('is-faded'),false);assert.equal(opening.get('opening-download').hidden,false);assert.equal(opening.get('opening-download').tabIndex,0,'Reverse seek restores the opening action');
  opening.focus('story-hold');const before=opening.inspect().playhead;opening.scroll(200);assert.ok(opening.inspect().playhead>before,'Other film focus still permits native scroll seeking');
- const fading=harness(filmSource,{width,height});fading.advance(0);for(let i=0;i<89;i++)fading.advance(50);assert.equal(fading.get('opening-intro').hidden,true);assert.equal(fading.get('opening-download').tabIndex,-1);
+ const fading=harness(filmSource,{width,height});fading.advance(0);for(let i=0;i<89;i++)fading.advance(50);assert.equal(fading.get('opening-intro').hidden,false,'Opening h1 stays exposed after 4.4s autoplay fade');assert.equal(fading.get('opening-intro').classList.contains('is-faded'),true);assert.equal(fading.get('opening-download').hidden,true);assert.equal(fading.get('opening-download').tabIndex,-1);
 }
 for(const hash of ['#camera','#verse','#media','#song','#captions','#stream']){
- const linked=harness(filmSource,{hash,width:390,height:844});assert.equal(linked.get('opening-intro').hidden,true);assert.equal(linked.get('opening-download').tabIndex,-1,'No deep-link ghost CTA');
+ const linked=harness(filmSource,{hash,width:390,height:844});assert.equal(linked.get('opening-intro').hidden,false,'Deep-link preserves accessible h1');assert.equal(linked.get('opening-intro').classList.contains('is-faded'),true);assert.equal(linked.get('opening-download').hidden,true);assert.equal(linked.get('opening-download').tabIndex,-1,'No deep-link ghost CTA');
 }
 const app=harness(filmSource);app.advance(0);for(let i=0;i<100;i++)app.advance(50);
 assert.ok(Math.abs(app.inspect().playhead-5)<1e-8);assert.equal(app.get('film').dataset.preview,'waiting');assert.equal(app.get('film').dataset.program,'waiting','No hidden intro CUT/feed');
@@ -453,7 +455,8 @@ for(const reduced of [false,true]){
  assert.equal(staticApp.get('static-scene-entry').emit('click',{metaKey:true}).defaultPrevented,false);
  const entry=staticApp.get('static-scene-entry').emit('click');assert.equal(entry.defaultPrevented,true);assert.equal(staticApp.ctx.location.hash,'#camera');
  assert.equal(staticApp.inspect().held,true);assert.equal(staticApp.get('story-hold').checked,true);assert.equal(staticApp.inspect().authored,3.5);assert.equal(staticApp.get('feature-navigation').hidden,false);
- assert.equal(staticApp.get('opening-intro').hidden,true);assert.equal(staticApp.get('opening-download').tabIndex,-1,'Static entry has no ghost CTA');
+ assert.equal(staticApp.get('opening-intro').hidden,false,'Static entry preserves accessible h1');assert.equal(staticApp.get('opening-intro').classList.contains('is-faded'),true);assert.equal(staticApp.get('opening-download').hidden,true);assert.equal(staticApp.get('opening-download').tabIndex,-1,'Static entry has no ghost CTA');
+ assert.equal(staticApp.get('playback-toggle').attrs['aria-pressed'],'true','Static entry syncs playback toggle to paused');assert.equal(staticApp.get('playback-toggle').textContent,'Play');
  staticApp.focus('next');for(let i=0;i<6;i++){
   assert.equal(staticApp.inspect().chapter,chapters[i]);assert.equal(staticApp.inspect().authored,times[i]);const saved=staticApp.inspect().playhead;staticApp.advance(60000);assert.equal(staticApp.inspect().playhead,saved);
   if(i<5){assert.equal(staticApp.get('next').disabled,false);staticApp.get('next').emit('click');}
@@ -652,5 +655,61 @@ function perfHarness(source,{reduced=false,hash='',width=1440,height=900,withCan
  noCancel.advance(50);
  assert.equal(noCancel.metrics().rafCount,rafWhileBlocked,'Stale callback while blocked does not reschedule');
  assert.equal(noCancel.metrics().pendingCount,0);
+}
+// Visible Pause/Play toggle synchronization, focusin exclusion, and zero-rAF pause behavior.
+{
+ const ctrl=perfHarness(filmSource);
+ ctrl.advance(0);ctrl.advance(50);
+ const btn=ctrl.get('playback-toggle');
+ assert.equal(btn.attrs['aria-pressed'],'false','Initial playback toggle is unpressed while playing');
+ assert.equal(btn.textContent,'Pause');
+ // Focusing #playback-toggle inside #film does not stall playback before activation.
+ ctrl.focus('playback-toggle');
+ assert.equal(ctrl.inspect().blocked,false,'Focus on playback toggle does not block playback');
+ assert.equal(ctrl.metrics().pendingCount,1);
+ // Clicking Pause while focused halts rAF immediately and syncs state + announcement.
+ const pausedAt=ctrl.inspect().playhead;
+ btn.emit('click');
+ assert.equal(ctrl.inspect().held,true);
+ assert.equal(ctrl.inspect().blocked,true);
+ assert.equal(ctrl.metrics().pendingCount,0,'Clicking Pause stops rAF immediately');
+ assert.equal(btn.attrs['aria-pressed'],'true');
+ assert.equal(btn.textContent,'Play');
+ assert.equal(ctrl.get('story-hold').checked,true);
+ assert.equal(ctrl.get('user-announcement').textContent,'Story paused.');
+ const rafWhilePaused=ctrl.metrics().rafCount;
+ for(let i=0;i<10;i++)ctrl.advance(500);
+ assert.equal(ctrl.metrics().rafCount,rafWhilePaused,'No idle rAF scheduled while paused via toggle');
+ assert.equal(ctrl.inspect().playhead,pausedAt,'Playhead remains frozen while paused');
+ // Clicking Play while focus remains on #playback-toggle resumes without stalling or jumping.
+ btn.emit('click');
+ assert.equal(ctrl.inspect().held,false);
+ assert.equal(ctrl.inspect().blocked,false,'Clicking Play while focused on toggle unblocks playback');
+ assert.equal(ctrl.metrics().pendingCount,1,'Clicking Play reschedules rAF');
+ assert.equal(btn.attrs['aria-pressed'],'false');
+ assert.equal(btn.textContent,'Pause');
+ assert.equal(ctrl.get('story-hold').checked,false);
+ assert.equal(ctrl.get('user-announcement').textContent,'Story playing.');
+ ctrl.advance(10000);assert.equal(ctrl.inspect().playhead,pausedAt,'No frame jump on Play resume');
+ ctrl.advance(50);assert.ok(ctrl.inspect().playhead>pausedAt,'Playhead advances smoothly after Play');
+ // Sync with #story-hold and prefers-reduced-motion.
+ ctrl.get('story-hold').checked=true;ctrl.get('story-hold').emit('change');
+ assert.equal(btn.attrs['aria-pressed'],'true');assert.equal(btn.textContent,'Play');
+ ctrl.get('story-hold').checked=false;ctrl.get('story-hold').emit('change');
+ assert.equal(btn.attrs['aria-pressed'],'false');assert.equal(btn.textContent,'Pause');
+ ctrl.reduced(true);
+ assert.equal(btn.attrs['aria-pressed'],'true');assert.equal(btn.textContent,'Play');
+ ctrl.reduced(false);
+ assert.equal(btn.attrs['aria-pressed'],'false');assert.equal(btn.textContent,'Pause');
+ // Reduced-motion startup reflects paused state and allows explicit opt-in Play.
+ const redCtrl=perfHarness(filmSource,{reduced:true});
+ assert.equal(redCtrl.get('playback-toggle').attrs['aria-pressed'],'true');
+ assert.equal(redCtrl.get('playback-toggle').textContent,'Play');
+ redCtrl.focus('playback-toggle');
+ redCtrl.get('playback-toggle').emit('click');
+ assert.equal(redCtrl.inspect().blocked,false,'Explicit Play click resumes even after reduced-motion startup');
+ assert.equal(redCtrl.metrics().pendingCount,1);
+ assert.equal(redCtrl.get('playback-toggle').attrs['aria-pressed'],'false');
+ assert.equal(redCtrl.get('playback-toggle').textContent,'Pause');
 }
 console.log('PASS: production metadata/assets/cache paths; mobile intro CTA fade/Tab exclusion, focused autoplay/scroll hold, reverse seek/resize/deep-link/static entry; no review section/bottom row; 5s intro +0.5x one clock; native boost/reverse/quiet/cap; persistent focus/hold; hidden/offscreen/reduced resume; keyboard static entry and all six normal/reduced chapters; original CUT/Start/OFF AIR/planned-song/telemetry; idle rAF stop/resume, zero per-frame layout reads, dirty-checked dataset writes, single scroll paint. Browser pixels, actual keyboard/scroll and accessibility conformance are not verified.');

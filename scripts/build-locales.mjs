@@ -260,13 +260,29 @@ function applyPatternSubstitutions(html, valueFor, where) {
   return html;
 }
 
-function generate({page, lang, meta, source, langDict, enDict}) {
+export function tagUntranslatedSections(html, langDict, enDict, meta) {
+  return html.replace(/<section\b([^>]*)>([\s\S]*?)<\/section>/gi, (match, attrs, inner) => {
+    const keys = [...match.matchAll(/\bdata-i18n(?:-[a-z-]+)?="([^"]+)"/g)].map(m => m[1]);
+    if (!keys.length) return match;
+    const allMatchEnglish = keys.every(key =>
+      enDict[key] !== undefined && (langDict[key] === undefined || langDict[key] === enDict[key]),
+    );
+    if (!allMatchEnglish) return match;
+    let nextAttrs = attrs;
+    if (!/\blang=/i.test(nextAttrs)) nextAttrs += ' lang="en"';
+    if (meta?.dir === 'rtl' && !/\bdir=/i.test(nextAttrs)) nextAttrs += ' dir="ltr"';
+    return `<section${nextAttrs}>${inner}</section>`;
+  });
+}
+
+export function generate({page, lang, meta, source, langDict, enDict}) {
   const where = `${lang}/${page.dict}`;
   const valueFor = key => lookup(langDict, enDict, key, where);
   let html = source;
 
   html = html.replace(/<html lang="en">/, meta.dir ? `<html lang="${lang}" dir="${meta.dir}">` : `<html lang="${lang}">`);
 
+  html = tagUntranslatedSections(html, langDict, enDict, meta);
   html = applyPatternSubstitutions(html, valueFor, where);
 
   html = applyCanonical(html, page, lang);
@@ -283,42 +299,48 @@ function generate({page, lang, meta, source, langDict, enDict}) {
   return html;
 }
 
-const langs = [];
-for (const lang of ORDER.slice(1)) {
-  if (await exists(`locales/${lang}/meta.json`)) langs.push(lang);
-}
-// Generalized discovery (W5a): any further locales/<lang>/meta.json present on
-// disk joins the build after the preferred ORDER above, alphabetically, so
-// adding a locale never requires editing this script or drifting hreflang.
-for (const entry of (await readdir(path.join(root, 'locales'), {withFileTypes: true})).filter(e => e.isDirectory()).map(e => e.name).sort()) {
-  if (entry === 'en' || langs.includes(entry)) continue;
-  if (await exists(`locales/${entry}/meta.json`)) langs.push(entry);
-}
-for (const lang of langs) if (!ORDER.includes(lang)) ORDER.push(lang);
-if (!langs.length) throw new Error('No locale meta.json files found under locales/<lang>/');
+async function main() {
+  const langs = [];
+  for (const lang of ORDER.slice(1)) {
+    if (await exists(`locales/${lang}/meta.json`)) langs.push(lang);
+  }
+  // Generalized discovery (W5a): any further locales/<lang>/meta.json present on
+  // disk joins the build after the preferred ORDER above, alphabetically, so
+  // adding a locale never requires editing this script or drifting hreflang.
+  for (const entry of (await readdir(path.join(root, 'locales'), {withFileTypes: true})).filter(e => e.isDirectory()).map(e => e.name).sort()) {
+    if (entry === 'en' || langs.includes(entry)) continue;
+    if (await exists(`locales/${entry}/meta.json`)) langs.push(entry);
+  }
+  for (const lang of langs) if (!ORDER.includes(lang)) ORDER.push(lang);
+  if (!langs.length) throw new Error('No locale meta.json files found under locales/<lang>/');
 
-let generated = 0;
-for (const page of PAGES) {
-  const source = await readFile(path.join(root, 'public', page.source), 'utf8');
-  const enDict = await readJson(`locales/en/${page.dict}.json`);
-  for (const lang of langs) {
-    const meta = await readJson(`locales/${lang}/meta.json`);
-    const langDict = await readJson(`locales/${lang}/${page.dict}.json`);
-    const html = generate({page, lang, meta, source, langDict, enDict});
-    const out = path.join(root, 'public', outRel(page, lang));
-    await mkdir(path.dirname(out), {recursive: true});
-    await writeFile(out, html);
-    generated++;
-    console.log(`${lang}/${page.source} -> ${outRel(page, lang)} (${Object.keys(enDict).length} keys${meta.beta ? ', beta' : ''})`);
+  let generated = 0;
+  for (const page of PAGES) {
+    const source = await readFile(path.join(root, 'public', page.source), 'utf8');
+    const enDict = await readJson(`locales/en/${page.dict}.json`);
+    for (const lang of langs) {
+      const meta = await readJson(`locales/${lang}/meta.json`);
+      const langDict = await readJson(`locales/${lang}/${page.dict}.json`);
+      const html = generate({page, lang, meta, source, langDict, enDict});
+      const out = path.join(root, 'public', outRel(page, lang));
+      await mkdir(path.dirname(out), {recursive: true});
+      await writeFile(out, html);
+      generated++;
+      console.log(`${lang}/${page.source} -> ${outRel(page, lang)} (${Object.keys(enDict).length} keys${meta.beta ? ', beta' : ''})`);
+    }
+  }
+
+  if (warnings.length) {
+    console.log(`\n${warnings.length} warning(s):`);
+    for (const warning of warnings) console.log(`  WARN ${warning}`);
+  }
+  console.log(`Generated ${generated} locale pages into public/<lang>/.`);
+  if (strict && warnings.length) {
+    console.error(`Strict locale build failed with ${warnings.length} warning(s).`);
+    process.exit(1);
   }
 }
 
-if (warnings.length) {
-  console.log(`\n${warnings.length} warning(s):`);
-  for (const warning of warnings) console.log(`  WARN ${warning}`);
-}
-console.log(`Generated ${generated} locale pages into public/<lang>/.`);
-if (strict && warnings.length) {
-  console.error(`Strict locale build failed with ${warnings.length} warning(s).`);
-  process.exit(1);
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  await main();
 }
