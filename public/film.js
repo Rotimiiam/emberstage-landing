@@ -360,7 +360,6 @@
     const isPaused = clock.held || clock.reduced;
     if (isPaused === lastPlaybackPaused) return;
     lastPlaybackPaused = isPaused;
-    playbackToggle.setAttribute("aria-pressed", String(isPaused));
     playbackToggle.textContent = isPaused ? PLAYBACK_COPY.playLabel : PLAYBACK_COPY.pauseLabel;
   }
   function paint() {
