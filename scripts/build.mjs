@@ -30,7 +30,7 @@ for (const lang of derivedLangs) {
     assert(files.includes(name), `Missing generated locale page ${name} in assets.json`);
     const text = await readFile(path.join('public', name), 'utf8');
     const scriptCheckText = page === 'downloads'
-      ? text.replace(/<script src="\/downloads\.js" defer><\/script>/, '')
+      ? text.replace(/<script src="\/downloads\.js\?v=[a-zA-Z0-9._-]+" defer><\/script>/, '')
       : text;
     assert(!/<script\b|<form\b/i.test(scriptCheckText), `${name} must stay script/form-free`);
     assert(!/data-i18n/.test(text), `${name} must not ship data-i18n attributes`);
@@ -53,4 +53,29 @@ const version = {
   assets: files.length,
 };
 await writeFile(path.join('dist', 'version.json'), JSON.stringify(version, null, 2) + '\n');
+// Cloudflare Pages edge headers. Emitted only into dist/ (never into public/
+// or assets.json) so structure checks and Pages details.files stay unchanged.
+// No catch-all /* Cache-Control rule so Cloudflare does not append duplicate
+// header values; unversioned /downloads/Emberstage-Camera.apk is omitted.
+const headers = [
+  '/*.woff2',
+  '  Cache-Control: public, max-age=31536000, immutable',
+  '',
+  '/*.webp',
+  '  Cache-Control: public, max-age=31536000, immutable',
+  '',
+  '/*.css',
+  '  Cache-Control: public, max-age=31536000, immutable',
+  '',
+  '/*.js',
+  '  Cache-Control: public, max-age=31536000, immutable',
+  '',
+  '/*.html',
+  '  Cache-Control: public, max-age=0, must-revalidate',
+  '',
+  '/version.json',
+  '  Cache-Control: public, max-age=0, must-revalidate',
+  '',
+].join('\n');
+await writeFile(path.join('dist', '_headers'), headers);
 console.log(`Built ${files.length} static assets; no network or runtime configuration.`);
