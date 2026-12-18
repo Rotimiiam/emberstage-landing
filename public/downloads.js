@@ -44,5 +44,83 @@
     }
   }
 
-  highlightOs(typeof document !== 'undefined' ? document : null, typeof navigator !== 'undefined' ? navigator : null);
+  function showCopied(btn) {
+    var copyLabel = typeof btn.querySelector === 'function' ? btn.querySelector('[data-copy-label]') : null;
+    var copiedLabel = typeof btn.querySelector === 'function' ? btn.querySelector('[data-copied-label]') : null;
+    if (copyLabel && copiedLabel) {
+      copyLabel.hidden = true;
+      copiedLabel.hidden = false;
+    }
+    if (btn.classList && typeof btn.classList.add === 'function') {
+      btn.classList.add('is-copied');
+    }
+    if (typeof setTimeout === 'function') {
+      if (btn._copyTimer && typeof clearTimeout === 'function') {
+        clearTimeout(btn._copyTimer);
+      }
+      btn._copyTimer = setTimeout(function () {
+        if (copyLabel && copiedLabel) {
+          copyLabel.hidden = false;
+          copiedLabel.hidden = true;
+        }
+        if (btn.classList && typeof btn.classList.remove === 'function') {
+          btn.classList.remove('is-copied');
+        }
+        btn._copyTimer = null;
+      }, 2000);
+    }
+  }
+
+  function selectFallback(btn, doc, win) {
+    var container = btn.parentNode;
+    var codeEl = container && typeof container.querySelector === 'function' ? container.querySelector('code') : null;
+    if (!codeEl || typeof doc.createRange !== 'function' || !win || typeof win.getSelection !== 'function') return;
+    var range = doc.createRange();
+    if (typeof range.selectNodeContents !== 'function') return;
+    range.selectNodeContents(codeEl);
+    var sel = win.getSelection();
+    if (sel && typeof sel.removeAllRanges === 'function' && typeof sel.addRange === 'function') {
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+  }
+
+  function bindSha256Copy(doc, nav, win) {
+    if (!doc || typeof doc.addEventListener !== 'function') return;
+    doc.addEventListener('click', function (event) {
+      var target = event && event.target;
+      if (!target) return;
+      var btn = typeof target.closest === 'function'
+        ? target.closest('[data-copy-sha256]')
+        : (typeof target.getAttribute === 'function' && target.getAttribute('data-copy-sha256') ? target : null);
+      if (!btn) return;
+      var hash = btn.getAttribute('data-copy-sha256');
+      if (!hash) return;
+
+      if (nav && nav.clipboard && typeof nav.clipboard.writeText === 'function') {
+        try {
+          var result = nav.clipboard.writeText(hash);
+          if (result && typeof result.then === 'function') {
+            result.then(function () {
+              showCopied(btn);
+            }, function () {
+              selectFallback(btn, doc, win);
+            });
+          } else {
+            showCopied(btn);
+          }
+        } catch (_err) {
+          selectFallback(btn, doc, win);
+        }
+      } else {
+        selectFallback(btn, doc, win);
+      }
+    });
+  }
+
+  var docRef = typeof document !== 'undefined' ? document : null;
+  var navRef = typeof navigator !== 'undefined' ? navigator : null;
+  var winRef = typeof window !== 'undefined' ? window : null;
+  highlightOs(docRef, navRef);
+  bindSha256Copy(docRef, navRef, winRef);
 })();

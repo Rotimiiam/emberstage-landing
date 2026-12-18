@@ -57,6 +57,18 @@ assert.equal((downloads.match(/href="#obs-heading"/g)||[]).length,2,'macOS and L
 assert.equal((downloads.match(/data-os-badge hidden/g)||[]).length,6,'All three Desk cards and three OBS rows must include pre-rendered hidden detected-OS badges');
 const releaseDownloads=['https://github.com/Rotimiiam/emberstage-landing/releases/download/desk-windows-v0.2.0/EmberstageDesk-Windows-0.2.0.zip','https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-Setup.exe','https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-macOS.dmg','https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-Linux.tar.gz'];
 assert.deepEqual([...downloads.matchAll(/href="(https:\/\/github\.com\/[^"]*\/releases\/download\/[^"]*)"/g)].map(match=>match[1]),releaseDownloads,'Only the verified Desk Windows and three OBS plugin release links may appear on Downloads');
+const expectedSha256=[
+ 'd0b5036b4d5a1c87e2b1c4b696a73d121521f0d01e776cba16f005d33c6e1a6d',
+ '3b81e88c9b45ca4cf558cdfdc2d20c4e194ea6083cba32f9891600fe67c65101',
+ 'd98ef96c8e31bfdbda9e19cc2989ddc13576a3b0ac723fb19a11af1e9ff55f11',
+ '8af99b16b8f5bb808ecc79f3602a4fbe7275143a591c163bd0cf4efe2eedb296',
+];
+assert.match(downloads,/href="https:\/\/github\.com\/Rotimiiam\/emberstage-landing\/releases\/tag\/desk-windows-v0\.2\.0"/,'Windows Desk card must link to desk-windows-v0.2.0 release notes');
+assert.match(downloads,/Windows 10\/11 \(x64\), WebView2, 8 GB RAM, DirectX 12 \/ Vulkan GPU, 1\.5 GB free disk/,'Windows Desk card must list architecture, WebView2, RAM, GPU, and disk requirements');
+for(const size of ['18.1 MB','30.8 MB','23.4 MB'])assert.ok(downloads.includes(size),`Downloads page must list OBS installer size ${size}`);
+assert.equal((downloads.match(/OBS Studio 31\+/g)||[]).length,3,'All three OBS plugin rows must list OBS Studio 31+ requirement');
+assert.deepEqual([...downloads.matchAll(/data-copy-sha256="([0-9a-f]{64})"/g)].map(match=>match[1]),expectedSha256,'Desk Windows and all three OBS rows must expose verified SHA-256 copy buttons');
+for(const hash of expectedSha256)assert.ok(downloads.includes(`<code class="sha256-value">${hash}</code>`),`Downloads page must render SHA-256 ${hash} in <code>`);
 assert.match(downloads,/href="mailto:support@emberstage\.live"/,'Verified support alias must ship on Downloads');
 assert.match(downloads,/href="docs\.css\?v=20261216-woff2-subset"/,'Downloads page stylesheet');
 for(const guide of ['docs/index.html','docs/desk-quickstart.html','docs/portal-guide.html']){
@@ -226,6 +238,72 @@ for(const rel of ['docs/desk-quickstart.html',...localeLangs.map(lang=>`${lang}/
    assert.equal(node.classes.has('os-match'),shouldMatch,`downloads.js os-match mismatch for ${JSON.stringify(nav)} on ${node.os}`);
    assert.equal(node.badge.hidden,!shouldMatch,`downloads.js badge visibility mismatch for ${JSON.stringify(nav)} on ${node.os}`);
   }
+ }
+ // Copy-button behavior: clipboard write + label toggle + fallback selection.
+ function runDownloadsCopy(clipboardMock){
+  const hash='d0b5036b4d5a1c87e2b1c4b696a73d121521f0d01e776cba16f005d33c6e1a6d';
+  const copyLabel={hidden:false};
+  const copiedLabel={hidden:true};
+  const classes=new Set();
+  const codeNode={tagName:'CODE',textContent:hash};
+  const parentNode={querySelector:sel=>sel==='code'?codeNode:null};
+  const btn={
+   parentNode,
+   getAttribute:name=>name==='data-copy-sha256'?hash:null,
+   querySelector:sel=>sel==='[data-copy-label]'?copyLabel:sel==='[data-copied-label]'?copiedLabel:null,
+   classList:{add:c=>classes.add(c),remove:c=>classes.delete(c),contains:c=>classes.has(c)},
+  };
+  const childSpan={closest:sel=>sel==='[data-copy-sha256]'?btn:null};
+  const listeners={};
+  let selectedNode=null;
+  const ranges=[];
+  const selection={removeAllRanges(){ranges.length=0;},addRange(r){ranges.push(r);}};
+  const timers=[];
+  const document={
+   querySelectorAll:()=>[],
+   addEventListener:(type,fn)=>(listeners[type]??=[]).push(fn),
+   createRange:()=>({selectNodeContents(n){selectedNode=n;}}),
+  };
+  const win={getSelection:()=>selection};
+  const ctx={
+   document,
+   window:win,
+   navigator:clipboardMock?{clipboard:clipboardMock}:{},
+   setTimeout:(fn,ms)=>{timers.push({fn,ms});return timers.length;},
+   clearTimeout:()=>{},
+  };
+  vm.createContext(ctx);
+  vm.runInContext(downloadsJs,ctx);
+  return {
+   click(){for(const fn of listeners.click??[])fn({target:childSpan});},
+   copyLabel,copiedLabel,classes,timers,
+   getSelectedNode:()=>selectedNode,
+   getRangeCount:()=>ranges.length,
+   codeNode,hash,
+  };
+ }
+ // 1. Sync/Promise clipboard write toggles localized labels and resets on timer.
+ {
+  const written=[];
+  const syncCopy=runDownloadsCopy({writeText:val=>{written.push(val);}});
+  syncCopy.click();
+  assert.deepEqual(written,[syncCopy.hash],'downloads.js copy button must write data-copy-sha256 to clipboard');
+  assert.equal(syncCopy.copyLabel.hidden,true,'Copy label hides after copy');
+  assert.equal(syncCopy.copiedLabel.hidden,false,'Copied label shows after copy');
+  assert.equal(syncCopy.classes.has('is-copied'),true,'Button receives is-copied class');
+  assert.equal(syncCopy.timers.length,1,'Reset timer scheduled');
+  syncCopy.timers[0].fn();
+  assert.equal(syncCopy.copyLabel.hidden,false,'Copy label restores after timeout');
+  assert.equal(syncCopy.copiedLabel.hidden,true,'Copied label hides after timeout');
+  assert.equal(syncCopy.classes.has('is-copied'),false,'is-copied class removed after timeout');
+ }
+ // 2. Fallback selects sibling <code> when navigator.clipboard is unavailable.
+ {
+  const noClipboard=runDownloadsCopy(null);
+  noClipboard.click();
+  assert.equal(noClipboard.getSelectedNode(),noClipboard.codeNode,'Fallback selects sibling <code> text when clipboard is unavailable');
+  assert.equal(noClipboard.getRangeCount(),1,'Fallback adds selection range');
+  assert.equal(noClipboard.copyLabel.hidden,false,'Copy label stays visible on fallback');
  }
 }
 // First-visit redirect lives only in the index film code and is beta-gated.
