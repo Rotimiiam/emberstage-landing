@@ -163,6 +163,27 @@ for(const rel of ['docs/desk-quickstart.html',...localeLangs.map(lang=>`${lang}/
  assert(!staleDeskCopy.test(qsHtml),`public/${rel} must not claim all Desk installers are unpublished`);
  assert.match(qsHtml,/Emberstage Desk v0\.2\.0/,`public/${rel} must reference published Windows v0.2.0 Desk build`);
 }
+// WCAG 2.2 SC 1.3.1 / SC 2.1.1 / SC 2.4.7: docs tables must stay display: table inside a focusable scroll region.
+{
+ const docsCss=read('docs.css');
+ assert.match(docsCss,/\.doc-table-wrap\s*\{[^}]*overflow-x:\s*auto\b/,`public/docs.css must define .doc-table-wrap with overflow-x: auto`);
+ assert.match(docsCss,/\.doc-table-wrap:focus-visible[^{]*\{[^}]*outline:/,`public/docs.css must style .doc-table-wrap:focus-visible with a visible outline`);
+ assert(!/\.doc-table\s*\{[^}]*display:\s*block\b/.test(docsCss),`public/docs.css must not set display: block on .doc-table`);
+ for(const [docRel,sectionId,headingId] of [
+  ['docs/desk-quickstart.html','settings-map','settings-map-heading'],
+  ['docs/portal-guide.html','members-roles','members-roles-heading'],
+ ]){
+  for(const rel of [docRel,...localeLangs.map(lang=>`${lang}/${docRel}`)]){
+   const docHtml=read(rel);
+   const tableCount=(docHtml.match(/<table\s+class="doc-table">/g)||[]).length;
+   assert(tableCount>0,`public/${rel} must contain at least one .doc-table`);
+   const wrappedCount=(docHtml.match(new RegExp(`<div class="doc-table-wrap" tabindex="0" role="region" aria-labelledby="${headingId}">\\s*<table class="doc-table">[\\s\\S]*?<\\/table>\\s*<\\/div>`,'g'))||[]).length;
+   assert.equal(wrappedCount,tableCount,`public/${rel} must wrap every .doc-table in <div class="doc-table-wrap" tabindex="0" role="region" aria-labelledby="${headingId}">`);
+   assert.match(docHtml,new RegExp(`<section class="doc-section" id="${sectionId}">`),`public/${rel} must preserve section id="${sectionId}" for TOC links`);
+   assert.match(docHtml,new RegExp(`<h2 id="${headingId}"[\\s>]`),`public/${rel} must define <h2 id="${headingId}"> matching aria-labelledby`);
+  }
+ }
+}
 // Downloads progressive-enhancement OS detection checks (mock DOM via vm).
 {
  const downloadsJs=read('downloads.js');
