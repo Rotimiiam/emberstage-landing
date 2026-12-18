@@ -92,17 +92,19 @@
           </section>
 
           <section class="doc-section" id="members-roles">
-            <h2><span class="index">02</span> Espace de travail, membres et rôles</h2>
+            <h2 id="members-roles-heading"><span class="index">02</span> Espace de travail, membres et rôles</h2>
             <p>Votre espace de travail contient vos membres, appareils, destinations et abonnement. La puce d'en-tête affiche toujours le nom et l'abonnement de l'espace de travail actif. Les espaces de travail sont créés par la transaction d'inscription — il n'existe aucune action distincte de « créer un autre espace de travail ».</p>
             <p>Il existe trois rôles, avec des périmètres fixes affichés sur le formulaire d'invitation :</p>
-            <table class="doc-table">
-              <thead><tr><th scope="col">Rôle</th><th scope="col">Peut faire</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Owner</th><td>Gère les membres, la facturation, les appareils et les flux. Le propriétaire ne peut pas être retiré et n'est jamais proposé comme choix d'invitation.</td></tr>
-                <tr><th scope="row">Operator</th><td>Gère les appareils et les flux. Les membres et la facturation restent en lecture seule.</td></tr>
-                <tr><th scope="row">Finance</th><td>Gère la facturation. Les membres et les appareils restent en lecture seule.</td></tr>
-              </tbody>
-            </table>
+            <div class="doc-table-wrap" tabindex="0" role="region" aria-labelledby="members-roles-heading">
+              <table class="doc-table">
+                <thead><tr><th scope="col">Rôle</th><th scope="col">Peut faire</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Owner</th><td>Gère les membres, la facturation, les appareils et les flux. Le propriétaire ne peut pas être retiré et n'est jamais proposé comme choix d'invitation.</td></tr>
+                  <tr><th scope="row">Operator</th><td>Gère les appareils et les flux. Les membres et la facturation restent en lecture seule.</td></tr>
+                  <tr><th scope="row">Finance</th><td>Gère la facturation. Les membres et les appareils restent en lecture seule.</td></tr>
+                </tbody>
+              </table>
+            </div>
             <p>Les invitations sont envoyées à une adresse e-mail et expirent ; l'ouverture du lien d'invitation seule ne l'accepte pas — vous la lisez et l'acceptez explicitement. Seuls les propriétaires gèrent les membres. Les opérateurs peuvent consulter l'utilisation, les limites et l'expiration de l'abonnement, mais les actions de facturation elles-mêmes restent en lecture seule pour les opérateurs.</p>
             <figure class="figure-slot">
               <div class="slot-frame slot-shot">

@@ -29,7 +29,7 @@ assert.equal(createHash('sha256').update(socialImage).digest('hex'),'c2bb6419e55
 assert.match(html,/id="static-scene-entry" href="#camera">Explore the six scenes without motion/);
 assert.match(html,/aria-live="off"/);assert.match(html,/id="user-announcement" role="status" aria-live="polite"/);
 assert.match(css,/\.story-options:focus-within/);assert.match(css,/html\.film-reduced #film-runway\{height:100svh\}/);
-assert.match(html,/<div class="playback"><button id="playback-toggle" type="button" aria-pressed="false">Pause<\/button><\/div>/,'Persistent visible Pause/Play toggle must ship in hero chrome');
+assert.match(html,/<div class="playback"><button id="playback-toggle" type="button">Pause<\/button><\/div>/,'Persistent visible Pause/Play button must ship in hero chrome without aria-pressed');
 assert(!/id="replay"/.test(html));
 assert.equal((html.match(/class="monitor-plane"/g)||[]).length,1);
 assert.match(css,/left:180.5px;top:145.5px;width:127px;height:77.5px/);
@@ -57,6 +57,18 @@ assert.equal((downloads.match(/href="#obs-heading"/g)||[]).length,2,'macOS and L
 assert.equal((downloads.match(/data-os-badge hidden/g)||[]).length,6,'All three Desk cards and three OBS rows must include pre-rendered hidden detected-OS badges');
 const releaseDownloads=['https://github.com/Rotimiiam/emberstage-landing/releases/download/desk-windows-v0.2.0/EmberstageDesk-Windows-0.2.0.zip','https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-Setup.exe','https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-macOS.dmg','https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-Linux.tar.gz'];
 assert.deepEqual([...downloads.matchAll(/href="(https:\/\/github\.com\/[^"]*\/releases\/download\/[^"]*)"/g)].map(match=>match[1]),releaseDownloads,'Only the verified Desk Windows and three OBS plugin release links may appear on Downloads');
+const expectedSha256=[
+ 'd0b5036b4d5a1c87e2b1c4b696a73d121521f0d01e776cba16f005d33c6e1a6d',
+ '3b81e88c9b45ca4cf558cdfdc2d20c4e194ea6083cba32f9891600fe67c65101',
+ 'd98ef96c8e31bfdbda9e19cc2989ddc13576a3b0ac723fb19a11af1e9ff55f11',
+ '8af99b16b8f5bb808ecc79f3602a4fbe7275143a591c163bd0cf4efe2eedb296',
+];
+assert.match(downloads,/href="https:\/\/github\.com\/Rotimiiam\/emberstage-landing\/releases\/tag\/desk-windows-v0\.2\.0"/,'Windows Desk card must link to desk-windows-v0.2.0 release notes');
+assert.match(downloads,/Windows 10\/11 \(x64\), WebView2, 8 GB RAM, DirectX 12 \/ Vulkan GPU, 1\.5 GB free disk/,'Windows Desk card must list architecture, WebView2, RAM, GPU, and disk requirements');
+for(const size of ['18.1 MB','30.8 MB','23.4 MB'])assert.ok(downloads.includes(size),`Downloads page must list OBS installer size ${size}`);
+assert.equal((downloads.match(/OBS Studio 31\+/g)||[]).length,3,'All three OBS plugin rows must list OBS Studio 31+ requirement');
+assert.deepEqual([...downloads.matchAll(/data-copy-sha256="([0-9a-f]{64})"/g)].map(match=>match[1]),expectedSha256,'Desk Windows and all three OBS rows must expose verified SHA-256 copy buttons');
+for(const hash of expectedSha256)assert.ok(downloads.includes(`<code class="sha256-value">${hash}</code>`),`Downloads page must render SHA-256 ${hash} in <code>`);
 assert.match(downloads,/href="mailto:support@emberstage\.live"/,'Verified support alias must ship on Downloads');
 assert.match(downloads,/href="\/docs\/obs-plugin-guide"/,'Downloads OBS panel must link to /docs/obs-plugin-guide');
 assert.match(downloads,/href="docs\.css\?v=20261217-docs-search"/,'Downloads page stylesheet');
@@ -177,6 +189,27 @@ for(const rel of ['docs/desk-quickstart.html',...localeLangs.map(lang=>`${lang}/
  assert(!staleDeskCopy.test(qsHtml),`public/${rel} must not claim all Desk installers are unpublished`);
  assert.match(qsHtml,/Emberstage Desk v0\.2\.0/,`public/${rel} must reference published Windows v0.2.0 Desk build`);
 }
+// WCAG 2.2 SC 1.3.1 / SC 2.1.1 / SC 2.4.7: docs tables must stay display: table inside a focusable scroll region.
+{
+ const docsCss=read('docs.css');
+ assert.match(docsCss,/\.doc-table-wrap\s*\{[^}]*overflow-x:\s*auto\b/,`public/docs.css must define .doc-table-wrap with overflow-x: auto`);
+ assert.match(docsCss,/\.doc-table-wrap:focus-visible[^{]*\{[^}]*outline:/,`public/docs.css must style .doc-table-wrap:focus-visible with a visible outline`);
+ assert(!/\.doc-table\s*\{[^}]*display:\s*block\b/.test(docsCss),`public/docs.css must not set display: block on .doc-table`);
+ for(const [docRel,sectionId,headingId] of [
+  ['docs/desk-quickstart.html','settings-map','settings-map-heading'],
+  ['docs/portal-guide.html','members-roles','members-roles-heading'],
+ ]){
+  for(const rel of [docRel,...localeLangs.map(lang=>`${lang}/${docRel}`)]){
+   const docHtml=read(rel);
+   const tableCount=(docHtml.match(/<table\s+class="doc-table">/g)||[]).length;
+   assert(tableCount>0,`public/${rel} must contain at least one .doc-table`);
+   const wrappedCount=(docHtml.match(new RegExp(`<div class="doc-table-wrap" tabindex="0" role="region" aria-labelledby="${headingId}">\\s*<table class="doc-table">[\\s\\S]*?<\\/table>\\s*<\\/div>`,'g'))||[]).length;
+   assert.equal(wrappedCount,tableCount,`public/${rel} must wrap every .doc-table in <div class="doc-table-wrap" tabindex="0" role="region" aria-labelledby="${headingId}">`);
+   assert.match(docHtml,new RegExp(`<section class="doc-section" id="${sectionId}">`),`public/${rel} must preserve section id="${sectionId}" for TOC links`);
+   assert.match(docHtml,new RegExp(`<h2 id="${headingId}"[\\s>]`),`public/${rel} must define <h2 id="${headingId}"> matching aria-labelledby`);
+  }
+ }
+}
 // Downloads progressive-enhancement OS detection checks (mock DOM via vm).
 {
  const downloadsJs=read('downloads.js');
@@ -219,6 +252,72 @@ for(const rel of ['docs/desk-quickstart.html',...localeLangs.map(lang=>`${lang}/
    assert.equal(node.classes.has('os-match'),shouldMatch,`downloads.js os-match mismatch for ${JSON.stringify(nav)} on ${node.os}`);
    assert.equal(node.badge.hidden,!shouldMatch,`downloads.js badge visibility mismatch for ${JSON.stringify(nav)} on ${node.os}`);
   }
+ }
+ // Copy-button behavior: clipboard write + label toggle + fallback selection.
+ function runDownloadsCopy(clipboardMock){
+  const hash='d0b5036b4d5a1c87e2b1c4b696a73d121521f0d01e776cba16f005d33c6e1a6d';
+  const copyLabel={hidden:false};
+  const copiedLabel={hidden:true};
+  const classes=new Set();
+  const codeNode={tagName:'CODE',textContent:hash};
+  const parentNode={querySelector:sel=>sel==='code'?codeNode:null};
+  const btn={
+   parentNode,
+   getAttribute:name=>name==='data-copy-sha256'?hash:null,
+   querySelector:sel=>sel==='[data-copy-label]'?copyLabel:sel==='[data-copied-label]'?copiedLabel:null,
+   classList:{add:c=>classes.add(c),remove:c=>classes.delete(c),contains:c=>classes.has(c)},
+  };
+  const childSpan={closest:sel=>sel==='[data-copy-sha256]'?btn:null};
+  const listeners={};
+  let selectedNode=null;
+  const ranges=[];
+  const selection={removeAllRanges(){ranges.length=0;},addRange(r){ranges.push(r);}};
+  const timers=[];
+  const document={
+   querySelectorAll:()=>[],
+   addEventListener:(type,fn)=>(listeners[type]??=[]).push(fn),
+   createRange:()=>({selectNodeContents(n){selectedNode=n;}}),
+  };
+  const win={getSelection:()=>selection};
+  const ctx={
+   document,
+   window:win,
+   navigator:clipboardMock?{clipboard:clipboardMock}:{},
+   setTimeout:(fn,ms)=>{timers.push({fn,ms});return timers.length;},
+   clearTimeout:()=>{},
+  };
+  vm.createContext(ctx);
+  vm.runInContext(downloadsJs,ctx);
+  return {
+   click(){for(const fn of listeners.click??[])fn({target:childSpan});},
+   copyLabel,copiedLabel,classes,timers,
+   getSelectedNode:()=>selectedNode,
+   getRangeCount:()=>ranges.length,
+   codeNode,hash,
+  };
+ }
+ // 1. Sync/Promise clipboard write toggles localized labels and resets on timer.
+ {
+  const written=[];
+  const syncCopy=runDownloadsCopy({writeText:val=>{written.push(val);}});
+  syncCopy.click();
+  assert.deepEqual(written,[syncCopy.hash],'downloads.js copy button must write data-copy-sha256 to clipboard');
+  assert.equal(syncCopy.copyLabel.hidden,true,'Copy label hides after copy');
+  assert.equal(syncCopy.copiedLabel.hidden,false,'Copied label shows after copy');
+  assert.equal(syncCopy.classes.has('is-copied'),true,'Button receives is-copied class');
+  assert.equal(syncCopy.timers.length,1,'Reset timer scheduled');
+  syncCopy.timers[0].fn();
+  assert.equal(syncCopy.copyLabel.hidden,false,'Copy label restores after timeout');
+  assert.equal(syncCopy.copiedLabel.hidden,true,'Copied label hides after timeout');
+  assert.equal(syncCopy.classes.has('is-copied'),false,'is-copied class removed after timeout');
+ }
+ // 2. Fallback selects sibling <code> when navigator.clipboard is unavailable.
+ {
+  const noClipboard=runDownloadsCopy(null);
+  noClipboard.click();
+  assert.equal(noClipboard.getSelectedNode(),noClipboard.codeNode,'Fallback selects sibling <code> text when clipboard is unavailable');
+  assert.equal(noClipboard.getRangeCount(),1,'Fallback adds selection range');
+  assert.equal(noClipboard.copyLabel.hidden,false,'Copy label stays visible on fallback');
  }
 }
 // Docs build-time search index and deferred client search checks (all 9 locales + mock DOM via vm).
@@ -555,7 +654,7 @@ for(const reduced of [false,true]){
  const entry=staticApp.get('static-scene-entry').emit('click');assert.equal(entry.defaultPrevented,true);assert.equal(staticApp.ctx.location.hash,'#camera');
  assert.equal(staticApp.inspect().held,true);assert.equal(staticApp.get('story-hold').checked,true);assert.equal(staticApp.inspect().authored,3.5);assert.equal(staticApp.get('feature-navigation').hidden,false);
  assert.equal(staticApp.get('opening-intro').hidden,false,'Static entry preserves accessible h1');assert.equal(staticApp.get('opening-intro').classList.contains('is-faded'),true);assert.equal(staticApp.get('opening-download').hidden,true);assert.equal(staticApp.get('opening-download').tabIndex,-1,'Static entry has no ghost CTA');
- assert.equal(staticApp.get('playback-toggle').attrs['aria-pressed'],'true','Static entry syncs playback toggle to paused');assert.equal(staticApp.get('playback-toggle').textContent,'Play');
+ assert.equal(staticApp.get('playback-toggle').attrs['aria-pressed'],undefined,'Static entry does not set aria-pressed on playback button');assert.equal(staticApp.get('playback-toggle').textContent,'Play');
  staticApp.focus('next');for(let i=0;i<6;i++){
   assert.equal(staticApp.inspect().chapter,chapters[i]);assert.equal(staticApp.inspect().authored,times[i]);const saved=staticApp.inspect().playhead;staticApp.advance(60000);assert.equal(staticApp.inspect().playhead,saved);
   if(i<5){assert.equal(staticApp.get('next').disabled,false);staticApp.get('next').emit('click');}
@@ -760,7 +859,7 @@ function perfHarness(source,{reduced=false,hash='',width=1440,height=900,withCan
  const ctrl=perfHarness(filmSource);
  ctrl.advance(0);ctrl.advance(50);
  const btn=ctrl.get('playback-toggle');
- assert.equal(btn.attrs['aria-pressed'],'false','Initial playback toggle is unpressed while playing');
+ assert.equal(btn.attrs['aria-pressed'],undefined,'Initial playback button omits aria-pressed while playing');
  assert.equal(btn.textContent,'Pause');
  // Focusing #playback-toggle inside #film does not stall playback before activation.
  ctrl.focus('playback-toggle');
@@ -772,7 +871,7 @@ function perfHarness(source,{reduced=false,hash='',width=1440,height=900,withCan
  assert.equal(ctrl.inspect().held,true);
  assert.equal(ctrl.inspect().blocked,true);
  assert.equal(ctrl.metrics().pendingCount,0,'Clicking Pause stops rAF immediately');
- assert.equal(btn.attrs['aria-pressed'],'true');
+ assert.equal(btn.attrs['aria-pressed'],undefined);
  assert.equal(btn.textContent,'Play');
  assert.equal(ctrl.get('story-hold').checked,true);
  assert.equal(ctrl.get('user-announcement').textContent,'Story paused.');
@@ -785,7 +884,7 @@ function perfHarness(source,{reduced=false,hash='',width=1440,height=900,withCan
  assert.equal(ctrl.inspect().held,false);
  assert.equal(ctrl.inspect().blocked,false,'Clicking Play while focused on toggle unblocks playback');
  assert.equal(ctrl.metrics().pendingCount,1,'Clicking Play reschedules rAF');
- assert.equal(btn.attrs['aria-pressed'],'false');
+ assert.equal(btn.attrs['aria-pressed'],undefined);
  assert.equal(btn.textContent,'Pause');
  assert.equal(ctrl.get('story-hold').checked,false);
  assert.equal(ctrl.get('user-announcement').textContent,'Story playing.');
@@ -793,22 +892,22 @@ function perfHarness(source,{reduced=false,hash='',width=1440,height=900,withCan
  ctrl.advance(50);assert.ok(ctrl.inspect().playhead>pausedAt,'Playhead advances smoothly after Play');
  // Sync with #story-hold and prefers-reduced-motion.
  ctrl.get('story-hold').checked=true;ctrl.get('story-hold').emit('change');
- assert.equal(btn.attrs['aria-pressed'],'true');assert.equal(btn.textContent,'Play');
+ assert.equal(btn.attrs['aria-pressed'],undefined);assert.equal(btn.textContent,'Play');
  ctrl.get('story-hold').checked=false;ctrl.get('story-hold').emit('change');
- assert.equal(btn.attrs['aria-pressed'],'false');assert.equal(btn.textContent,'Pause');
+ assert.equal(btn.attrs['aria-pressed'],undefined);assert.equal(btn.textContent,'Pause');
  ctrl.reduced(true);
- assert.equal(btn.attrs['aria-pressed'],'true');assert.equal(btn.textContent,'Play');
+ assert.equal(btn.attrs['aria-pressed'],undefined);assert.equal(btn.textContent,'Play');
  ctrl.reduced(false);
- assert.equal(btn.attrs['aria-pressed'],'false');assert.equal(btn.textContent,'Pause');
+ assert.equal(btn.attrs['aria-pressed'],undefined);assert.equal(btn.textContent,'Pause');
  // Reduced-motion startup reflects paused state and allows explicit opt-in Play.
  const redCtrl=perfHarness(filmSource,{reduced:true});
- assert.equal(redCtrl.get('playback-toggle').attrs['aria-pressed'],'true');
+ assert.equal(redCtrl.get('playback-toggle').attrs['aria-pressed'],undefined);
  assert.equal(redCtrl.get('playback-toggle').textContent,'Play');
  redCtrl.focus('playback-toggle');
  redCtrl.get('playback-toggle').emit('click');
  assert.equal(redCtrl.inspect().blocked,false,'Explicit Play click resumes even after reduced-motion startup');
  assert.equal(redCtrl.metrics().pendingCount,1);
- assert.equal(redCtrl.get('playback-toggle').attrs['aria-pressed'],'false');
+ assert.equal(redCtrl.get('playback-toggle').attrs['aria-pressed'],undefined);
  assert.equal(redCtrl.get('playback-toggle').textContent,'Pause');
 }
 // Build output check: dist/_headers must ship immutable + revalidation rules
