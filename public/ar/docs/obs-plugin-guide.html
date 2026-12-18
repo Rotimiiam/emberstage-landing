@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>دليل إضافة OBS — وثائق Emberstage</title>
+  <meta name="description" content="ثبّت Emberstage for OBS على Windows أو macOS أو Linux، واقرن OBS Studio بمساحة عمل البوابة، وأدر مفاتيح المساهمة بأمان.">
+  <link rel="canonical" href="https://emberstage.live/ar/docs/obs-plugin-guide">
+  <link rel="alternate" hreflang="en" href="https://emberstage.live/docs/obs-plugin-guide">
+  <link rel="alternate" hreflang="es" href="https://emberstage.live/es/docs/obs-plugin-guide">
+  <link rel="alternate" hreflang="fr" href="https://emberstage.live/fr/docs/obs-plugin-guide">
+  <link rel="alternate" hreflang="pt" href="https://emberstage.live/pt/docs/obs-plugin-guide">
+  <link rel="alternate" hreflang="de" href="https://emberstage.live/de/docs/obs-plugin-guide">
+  <link rel="alternate" hreflang="ar" href="https://emberstage.live/ar/docs/obs-plugin-guide">
+  <link rel="alternate" hreflang="ha" href="https://emberstage.live/ha/docs/obs-plugin-guide">
+  <link rel="alternate" hreflang="ig" href="https://emberstage.live/ig/docs/obs-plugin-guide">
+  <link rel="alternate" hreflang="yo" href="https://emberstage.live/yo/docs/obs-plugin-guide">
+  <link rel="alternate" hreflang="x-default" href="https://emberstage.live/docs/obs-plugin-guide">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs.css?v=20261217-docs-search">
+  <script src="/docs-search.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="الصفحة الرئيسية لـ Emberstage">
+        <img src="/emberstage-mark.svg" width="28" height="28" alt="">
+        <span>Emberstage</span>
+      </a>
+      <nav class="primary-nav" aria-label="التنقّل الرئيسي">
+        <a href="/ar/pricing">الأسعار</a>
+        <a href="/ar/docs" aria-current="page">الوثائق</a>
+        <a href="https://account.emberstage.live/app">الحساب</a>
+        <a class="nav-cta" href="/ar/downloads">تنزيل Desk</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <div class="article-layout">
+        <aside class="article-rail">
+          <div class="rail-card">
+            <div class="docs-search docs-search-rail" role="search" data-docs-search>
+              <label class="docs-search-label" for="docs-search-input">ابحث في الوثائق</label>
+              <div class="docs-search-field">
+                <input id="docs-search-input" class="docs-search-input" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="docs-search-results" placeholder="ابحث في الأدلة...">
+              </div>
+              <p class="docs-search-status" id="docs-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+              <ul class="docs-search-results" id="docs-search-results" role="listbox" aria-label="نتائج البحث" hidden></ul>
+              <span hidden data-search-msg="count">{count} أقسام مطابقة</span>
+              <span hidden data-search-msg="one">قسم واحد مطابق</span>
+              <span hidden data-search-msg="empty">لا توجد أقسام مطابقة</span>
+              <span hidden data-search-msg="loading">جارٍ تحميل فهرس البحث...</span>
+              <span hidden data-search-msg="error">فهرس البحث غير متاح</span>
+            </div>
+            <details class="toc-disclosure" open>
+              <summary class="toc-summary rail-title">في هذه الصفحة</summary>
+              <nav aria-label="في هذه الصفحة">
+                <ol class="rail-list">
+                  <li><a href="#installers"><span>01</span><span>المثبتات المدعومة</span></a></li>
+                  <li><a href="#install-windows"><span>02</span><span>التثبيت على Windows</span></a></li>
+                  <li><a href="#install-macos"><span>03</span><span>التثبيت على macOS</span></a></li>
+                  <li><a href="#install-linux"><span>04</span><span>التثبيت على Linux</span></a></li>
+                  <li><a href="#pairing"><span>05</span><span>الاقتران مع بوابة الحساب</span></a></li>
+                  <li><a href="#go-live"><span>06</span><span>البث المباشر وإدارة المفاتيح</span></a></li>
+                </ol>
+              </nav>
+            </details>
+          </div>
+        </aside>
+        <article class="article-main">
+          <a class="back-to-docs" href="/ar/docs">← كل الوثائق</a>
+          <p class="eyebrow">Emberstage for OBS</p>
+          <h1>Emberstage for OBS: التثبيت والاقتران</h1>
+          <p>Emberstage for OBS is a separate plugin product for OBS Studio. It pairs your existing OBS Studio setup with your Emberstage Account Portal workspace so you can relay to YouTube, Facebook, Twitch, and custom RTMP destinations without juggling individual stream keys in OBS.</p>
+
+          <section class="doc-section" id="installers">
+            <h2><span class="index">01</span> المثبتات المدعومة</h2>
+            <p>Download the matching <code>v0.1.0-beta.8</code> package from the <a href="/ar/downloads#obs-heading">Downloads page</a> before you start. Close OBS Studio completely before installing or upgrading the plugin.</p>
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th scope="col">Platform</th>
+                  <th scope="col">Installer package</th>
+                  <th scope="col">Install method</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Windows</th>
+                  <td><code>Emberstage-Setup.exe</code></td>
+                  <td>Guided installer into the OBS Studio plugins folder</td>
+                </tr>
+                <tr>
+                  <th scope="row">macOS</th>
+                  <td><code>Emberstage-macOS.dmg</code></td>
+                  <td>Disk image package for OBS Studio on macOS</td>
+                </tr>
+                <tr>
+                  <th scope="row">Linux</th>
+                  <td><code>Emberstage-Linux.tar.gz</code></td>
+                  <td>Archive extracted into your OBS Studio plugins directory</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="doc-section" id="install-windows">
+            <h2><span class="index">02</span> التثبيت على Windows</h2>
+            <ol class="doc-steps">
+              <li><p>Quit OBS Studio so no plugin files are locked in memory.</p></li>
+              <li><p>Run <code>Emberstage-Setup.exe</code> and complete the installer prompts using your OBS Studio installation directory.</p></li>
+              <li><p>Launch OBS Studio and open <strong>Docks &gt; Emberstage</strong> from the top menu bar.</p></li>
+            </ol>
+          </section>
+
+          <section class="doc-section" id="install-macos">
+            <h2><span class="index">03</span> التثبيت على macOS</h2>
+            <ol class="doc-steps">
+              <li><p>Quit OBS Studio completely (<code>Cmd+Q</code>).</p></li>
+              <li><p>Open <code>Emberstage-macOS.dmg</code> and run the installer or copy the plugin bundle into <code>~/Library/Application Support/obs-studio/plugins/</code>.</p></li>
+              <li><p>Reopen OBS Studio and enable <strong>Docks &gt; Emberstage</strong>. If macOS Gatekeeper prompts about the plugin bundle, allow it in <strong>System Settings &gt; Privacy &amp; Security</strong> and restart OBS.</p></li>
+            </ol>
+          </section>
+
+          <section class="doc-section" id="install-linux">
+            <h2><span class="index">04</span> التثبيت على Linux</h2>
+            <ol class="doc-steps">
+              <li><p>Close OBS Studio before extracting the archive.</p></li>
+              <li><p>Extract <code>Emberstage-Linux.tar.gz</code> into <code>~/.config/obs-studio/plugins/</code> (for native packages) or your Flatpak OBS plugins directory.</p></li>
+              <li><p>Start OBS Studio and open <strong>Docks &gt; Emberstage</strong> to verify the plugin loaded.</p></li>
+            </ol>
+          </section>
+
+          <section class="doc-section" id="pairing">
+            <h2><span class="index">05</span> الاقتران مع بوابة الحساب</h2>
+            <p>Pairing links your OBS Studio booth machine to your Emberstage workspace without exposing your account password on the booth computer.</p>
+            <ol class="doc-steps">
+              <li><p>Sign in to the <a href="https://account.emberstage.live/app">Account Portal</a> and open <strong>Devices</strong>.</p></li>
+              <li><p>Generate a single-use pairing code (valid for 10 minutes). Until paired, the device row shows <strong>Pending</strong> and <strong>Set up OBS</strong>.</p></li>
+              <li><p>Paste the pairing code into the Emberstage dock inside OBS Studio and confirm pairing.</p></li>
+              <li><p>Return to Portal <strong>Devices</strong> to confirm the machine is paired and its reusable contribution key is configured.</p></li>
+            </ol>
+            <div class="callout callout-warning">
+              <p class="callout-label">Warning</p>
+              <p>Treat your OBS contribution key like a password. Never share it in chats or screenshots, and use <strong>Rotate key</strong> in Portal Devices immediately if it may have been exposed.</p>
+            </div>
+          </section>
+
+          <section class="doc-section" id="go-live">
+            <h2><span class="index">06</span> البث المباشر وإدارة المفاتيح</h2>
+            <p>Once paired, configure your broadcast destinations under <strong>Channels</strong> in the <a href="/ar/docs/portal-guide">Portal Guide</a>:</p>
+            <ul>
+              <li><strong>Check destination readiness:</strong> confirm YouTube has a selected broadcast, Facebook privacy is set as intended, and enabled Channel cards read <strong>Standby</strong>.</li>
+              <li><strong>Start streaming from OBS Studio:</strong> the portal never starts your encoder remotely — press <strong>Start Streaming</strong> in OBS Studio when you are ready.</li>
+              <li><strong>Monitor Incoming Preview and Channel cards:</strong> verify frames arrive in Incoming Preview and confirm each Channel card transitions to <strong>Live</strong>.</li>
+              <li><strong>Recover quickly:</strong> if the dock does not appear, a pairing code expires, or a destination fails to connect, follow the <a href="/ar/docs/troubleshooting">Troubleshooting guide</a>.</li>
+            </ul>
+          </section>
+
+          <nav class="prev-next" aria-label="تنقل الدليل">
+            <div class="back-center"><a href="/ar/docs">العودة إلى كل الوثائق</a></div>
+            <div class="pn-grid">
+              <a class="pn-card" href="/ar/docs/migration-guide">← السابق · دليل الانتقال</a>
+              <a class="pn-card next" href="/ar/docs/troubleshooting">التالي · استكشاف الأخطاء →</a>
+            </div>
+          </nav>
+        </article>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">Emberstage — بثّ مباشر وإنتاج للبثّ المباشر. بُني أولًا للكنائس.</p>
+      <nav class="footer-links" aria-label="التذييل">
+        <a href="/ar/docs">الوثائق</a>
+        <a href="/ar/docs/troubleshooting">استكشاف الأخطاء</a>
+        <a href="/ar/downloads">التنزيلات</a>
+        <a href="mailto:support@emberstage.live">الدعم</a>
+        <a href="/ar/privacy">الخصوصية</a>
+        <a href="/ar/terms">الشروط</a>
+      </nav>
+      <nav class="locale-switcher" aria-label="اللغة"><a hreflang="en" lang="en" href="/docs/obs-plugin-guide">English</a><a hreflang="es" lang="es" href="/es/docs/obs-plugin-guide">Español</a><a hreflang="fr" lang="fr" href="/fr/docs/obs-plugin-guide">Français</a><a hreflang="pt" lang="pt" href="/pt/docs/obs-plugin-guide">Português</a><a hreflang="de" lang="de" href="/de/docs/obs-plugin-guide">Deutsch</a><a hreflang="ar" lang="ar" dir="rtl" href="/ar/docs/obs-plugin-guide">العربية</a><a hreflang="ha" lang="ha" href="/ha/docs/obs-plugin-guide">Hausa</a><a hreflang="ig" lang="ig" href="/ig/docs/obs-plugin-guide">Igbo</a><a hreflang="yo" lang="yo" href="/yo/docs/obs-plugin-guide">Yorùbá</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

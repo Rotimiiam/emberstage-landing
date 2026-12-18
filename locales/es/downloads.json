@@ -60,5 +60,6 @@
   "footer.downloads": "Descargas",
   "footer.privacy": "Privacidad",
   "footer.terms": "Términos",
-  "footer.languageAriaLabel": "Idioma"
+  "footer.languageAriaLabel": "Idioma",
+  "obs.guideLink": "Leer la Guía del plugin de OBS {arrow}"
 }

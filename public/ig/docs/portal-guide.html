@@ -18,7 +18,8 @@
   <link rel="alternate" hreflang="yo" href="https://emberstage.live/yo/docs/portal-guide">
   <link rel="alternate" hreflang="x-default" href="https://emberstage.live/docs/portal-guide">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/docs.css?v=20261216-woff2-subset">
+  <link rel="stylesheet" href="/docs.css?v=20261217-docs-search">
+  <script src="/docs-search.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Wụli elu gaa ọdịnaya</a>
@@ -41,6 +42,19 @@
       <div class="article-layout">
         <aside class="article-rail">
           <div class="rail-card">
+            <div class="docs-search docs-search-rail" role="search" data-docs-search>
+              <label class="docs-search-label" for="docs-search-input">Chọọ nduzi</label>
+              <div class="docs-search-field">
+                <input id="docs-search-input" class="docs-search-input" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="docs-search-results" placeholder="Chọọ nduzi...">
+              </div>
+              <p class="docs-search-status" id="docs-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+              <ul class="docs-search-results" id="docs-search-results" role="listbox" aria-label="Nsonaazụ ọchụchọ" hidden></ul>
+              <span hidden data-search-msg="count">Ngalaba {count} dabara</span>
+              <span hidden data-search-msg="one">Ngalaba 1 dabara</span>
+              <span hidden data-search-msg="empty">Enweghị ngalaba dabara</span>
+              <span hidden data-search-msg="loading">Na-ebu ndepụta ọchụchọ...</span>
+              <span hidden data-search-msg="error">Ndepụta ọchụchọ adịghị</span>
+            </div>
             <details class="toc-disclosure" open>
               <summary class="toc-summary rail-title">Na peeji a</summary>
               <nav aria-label="Na peeji a">
@@ -203,7 +217,7 @@
             <div class="back-center"><a href="/ig/docs">Laghachi na ntuziaka niile</a></div>
             <div class="pn-grid">
               <a class="pn-card" href="/ig/docs/desk-quickstart">← Nke gara aga · Ozi Desk Ngwa Ngwa</a>
-              <a class="pn-card next" href="/ig/docs">Na-esote · Ntuziaka niile →</a>
+              <a class="pn-card next" href="/ig/docs/migration-guide">Osote · Nduzi Mbufe →</a>
             </div>
           </nav>
         </article>
@@ -215,7 +229,9 @@
       <p class="footer-note">Emberstage — mgbasa dị ndụ na mmepụta maka ndị na-agbasa. A wuru ya buru ụzọ maka ụka.</p>
       <nav class="footer-links" aria-label="Ụkwụ">
         <a href="/ig/docs" aria-current="page">Ntuziaka</a>
+        <a href="/ig/docs/troubleshooting">Nhazi nsogbu</a>
         <a href="/ig/downloads">Budata</a>
+        <a href="mailto:support@emberstage.live">Nkwado</a>
         <a href="/ig/privacy">Nzuzo</a>
         <a href="/ig/terms">Usoro</a>
       </nav>

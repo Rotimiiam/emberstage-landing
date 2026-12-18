@@ -164,6 +164,27 @@ h1 { font-size: 44px; line-height: 52px; letter-spacing: -.025em; font-weight: 7
 .help-card h3 { margin: 0 0 8px; font-size: 20px; line-height: 28px; font-weight: 600; }
 .help-card p { margin: 0 0 16px; color: var(--muted); }
 
+/* Docs search (logical properties for LTR + RTL Arabic) */
+.docs-search { position: relative; }
+.docs-search-hub { margin-top: 32px; max-width: 720px; }
+.docs-search-rail { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.docs-search-label { display: block; margin: 0 0 8px; font: 700 10px/12px "JetBrains Mono", "Noto Sans", "Noto Sans Arabic", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.docs-search-field { position: relative; }
+.docs-search-input { width: 100%; min-height: 44px; padding-block: 10px; padding-inline: 14px; background: var(--card-high); border: 1px solid var(--control-border); border-radius: 4px; color: var(--paper); font: 15px/22px "IBM Plex Sans", "Noto Sans", "Noto Sans Arabic", sans-serif; text-align: start; }
+.docs-search-input::placeholder { color: var(--muted); opacity: 0.85; }
+.docs-search-input:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; border-color: var(--ember); }
+.docs-search-status { min-height: 20px; margin: 8px 0 0; font: 500 11px/16px "JetBrains Mono", "Noto Sans", "Noto Sans Arabic", monospace; color: var(--muted); text-align: start; }
+.docs-search-status:empty { display: none; }
+.docs-search-results { position: relative; z-index: 20; margin: 8px 0 0; padding: 4px; list-style: none; background: var(--card-high); border: 1px solid var(--line-high); border-radius: 4px; max-height: 360px; overflow-y: auto; }
+.docs-search-results[hidden] { display: none; }
+.docs-search-item + .docs-search-item { border-top: 1px solid var(--line); }
+.docs-search-link { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 44px; padding-block: 10px; padding-inline: 12px; border-inline-start: 2px solid transparent; border-radius: 2px; text-decoration: none; text-align: start; color: var(--paper); }
+.docs-search-link:hover, .docs-search-item[aria-selected="true"] .docs-search-link { background: var(--card); border-inline-start-color: var(--ember); color: var(--paper); }
+.docs-search-link:focus-visible { outline: 2px solid var(--ember); outline-offset: -2px; }
+.docs-search-item-title { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--paper); }
+.docs-search-item-meta { font: 700 10px/14px "JetBrains Mono", "Noto Sans", "Noto Sans Arabic", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--ember); }
+.docs-search-item-snippet { font-size: 12px; line-height: 18px; color: var(--muted); }
+
 /* Docs landing */
 .cards-2.guides { margin-top: 40px; }
 .guide-card { display: flex; flex-direction: column; justify-content: space-between; padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 4px; }

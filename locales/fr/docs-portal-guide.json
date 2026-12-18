@@ -76,7 +76,7 @@
   "guideNav.ariaLabel": "Navigation du guide",
   "prevNext.back": "Retour à toute la documentation",
   "prevNext.prev": "← Précédent · Guide rapide Desk",
-  "prevNext.next": "Suivant · Toute la documentation →",
+  "prevNext.next": "Suivant · Guide de migration →",
   "toc.label": "Sur cette page",
   "toc.ariaLabel": "Sur cette page",
   "toc.li1": "Se connecter",
@@ -95,5 +95,15 @@
   "footer.downloads": "Téléchargements",
   "footer.privacy": "Confidentialité",
   "footer.terms": "Conditions",
-  "footer.languageAriaLabel": "Langue"
+  "footer.languageAriaLabel": "Langue",
+  "search.label": "Rechercher",
+  "search.placeholder": "Rechercher des guides...",
+  "search.resultsAriaLabel": "Résultats de recherche",
+  "search.statusCount": "{count} sections correspondantes",
+  "search.statusOne": "1 section correspondante",
+  "search.statusEmpty": "Aucune section correspondante",
+  "search.statusLoading": "Chargement de l’index de recherche...",
+  "search.statusError": "Index de recherche indisponible",
+  "footer.troubleshooting": "Dépannage",
+  "footer.support": "Assistance"
 }

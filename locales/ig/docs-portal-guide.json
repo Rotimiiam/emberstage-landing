@@ -76,7 +76,7 @@
   "guideNav.ariaLabel": "Njikọ ntuziaka",
   "prevNext.back": "Laghachi na ntuziaka niile",
   "prevNext.prev": "← Nke gara aga · Ozi Desk Ngwa Ngwa",
-  "prevNext.next": "Na-esote · Ntuziaka niile →",
+  "prevNext.next": "Osote · Nduzi Mbufe →",
   "toc.label": "Na peeji a",
   "toc.ariaLabel": "Na peeji a",
   "toc.li1": "Banye",
@@ -95,5 +95,15 @@
   "footer.downloads": "Budata",
   "footer.privacy": "Nzuzo",
   "footer.terms": "Usoro",
-  "footer.languageAriaLabel": "Asụsụ"
+  "footer.languageAriaLabel": "Asụsụ",
+  "search.label": "Chọọ nduzi",
+  "search.placeholder": "Chọọ nduzi...",
+  "search.resultsAriaLabel": "Nsonaazụ ọchụchọ",
+  "search.statusCount": "Ngalaba {count} dabara",
+  "search.statusOne": "Ngalaba 1 dabara",
+  "search.statusEmpty": "Enweghị ngalaba dabara",
+  "search.statusLoading": "Na-ebu ndepụta ọchụchọ...",
+  "search.statusError": "Ndepụta ọchụchọ adịghị",
+  "footer.troubleshooting": "Nhazi nsogbu",
+  "footer.support": "Nkwado"
 }

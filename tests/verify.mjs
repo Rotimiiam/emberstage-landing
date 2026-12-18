@@ -58,11 +58,17 @@ assert.equal((downloads.match(/data-os-badge hidden/g)||[]).length,6,'All three 
 const releaseDownloads=['https://github.com/Rotimiiam/emberstage-landing/releases/download/desk-windows-v0.2.0/EmberstageDesk-Windows-0.2.0.zip','https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-Setup.exe','https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-macOS.dmg','https://github.com/Rotimiiam/emberstage-landing/releases/download/obs-v0.1.0-beta.8/Emberstage-Linux.tar.gz'];
 assert.deepEqual([...downloads.matchAll(/href="(https:\/\/github\.com\/[^"]*\/releases\/download\/[^"]*)"/g)].map(match=>match[1]),releaseDownloads,'Only the verified Desk Windows and three OBS plugin release links may appear on Downloads');
 assert.match(downloads,/href="mailto:support@emberstage\.live"/,'Verified support alias must ship on Downloads');
-assert.match(downloads,/href="docs\.css\?v=20261216-woff2-subset"/,'Downloads page stylesheet');
-for(const guide of ['docs/index.html','docs/desk-quickstart.html','docs/portal-guide.html']){
- const page=read(guide);assert(!/<script\b|<form\b|support@emberstage\.live/i.test(page),`${guide} must not ship script, form or the unverified support alias`);
- assert.match(page,/href="(?:\.\.\/)?docs\.css\?v=20261216-woff2-subset"/,`${guide} stylesheet`);
+assert.match(downloads,/href="\/docs\/obs-plugin-guide"/,'Downloads OBS panel must link to /docs/obs-plugin-guide');
+assert.match(downloads,/href="docs\.css\?v=20261217-docs-search"/,'Downloads page stylesheet');
+for(const guide of ['docs/index.html','docs/desk-quickstart.html','docs/portal-guide.html','docs/migration-guide.html','docs/obs-plugin-guide.html','docs/troubleshooting.html']){
+ const page=read(guide);
+ assert.match(page,/<script src="\/docs-search\.js" defer><\/script>/,`${guide} must load deferred /docs-search.js`);
+ assert(!/<script\b|<form\b/i.test(page.replace(/<script src="\/docs-search\.js" defer><\/script>/,'')),`${guide} must not ship inline/extra scripts or forms`);
+ assert.match(page,/href="\/docs\/troubleshooting"/,`${guide} footer must link to /docs/troubleshooting`);
+ assert.match(page,/href="mailto:support@emberstage\.live"/,`${guide} footer must include mailto:support@emberstage.live`);
+ assert.match(page,/href="(?:\.\.\/)?docs\.css\?v=20261217-docs-search"/,`${guide} stylesheet`);
 }
+assert.match(read('docs/desk-quickstart.html'),/href="\/docs\/migration-guide"/,'Desk Quickstart must link to /docs/migration-guide');
 // Localization W1/W2 + RTL wave: generated locale trees (AI-draft beta;
 // ar ships dir="rtl", all other locales dir="ltr"; EN sources carry no dir
 // attribute, i.e. the LTR default).
@@ -79,6 +85,9 @@ const localePageSpecs=[
  {dict:'docs-index',source:'docs/index.html',canonical:'docs',out:'docs/index.html'},
  {dict:'docs-desk-quickstart',source:'docs/desk-quickstart.html',canonical:'docs/desk-quickstart',out:'docs/desk-quickstart.html'},
  {dict:'docs-portal-guide',source:'docs/portal-guide.html',canonical:'docs/portal-guide',out:'docs/portal-guide.html'},
+ {dict:'docs-migration-guide',source:'docs/migration-guide.html',canonical:'docs/migration-guide',out:'docs/migration-guide.html'},
+ {dict:'docs-obs-plugin-guide',source:'docs/obs-plugin-guide.html',canonical:'docs/obs-plugin-guide',out:'docs/obs-plugin-guide.html'},
+ {dict:'docs-troubleshooting',source:'docs/troubleshooting.html',canonical:'docs/troubleshooting',out:'docs/troubleshooting.html'},
  {dict:'privacy',source:'privacy.html',canonical:'privacy',out:'privacy.html'},
  {dict:'terms',source:'terms.html',canonical:'terms',out:'terms.html'},
 ];
@@ -112,10 +121,15 @@ for(const spec of localePageSpecs){
   if(spec.dict==='downloads'){
    assert.match(text,/<script src="\/downloads\.js\?v=20261217-cache-headers" defer><\/script>/,`${lang}/${page} must load versioned external /downloads.js with defer`);
    assert(!/<script\b|<form\b/i.test(text.replace(/<script src="\/downloads\.js\?v=20261217-cache-headers" defer><\/script>/,'')),`${lang}/${page} must not ship inline/extra scripts or forms`);
+   assert.match(text,new RegExp(`href="/${lang}/docs/obs-plugin-guide"`),`${lang}/${page} must link localized OBS Plugin Guide`);
+  }else if(spec.canonical.startsWith('docs')){
+   assert.match(text,/<script src="\/docs-search\.js" defer><\/script>/,`${lang}/${page} must load deferred /docs-search.js`);
+   assert(!/<script\b|<form\b/i.test(text.replace(/<script src="\/docs-search\.js" defer><\/script>/,'')),`${lang}/${page} must not ship inline/extra scripts or forms`);
+   assert.match(text,new RegExp(`href="/${lang}/docs/troubleshooting"`),`${lang}/${page} footer must link localized Troubleshooting`);
+   assert.match(text,/href="mailto:support@emberstage\.live"/,`${lang}/${page} footer must include mailto:support@emberstage.live`);
   }else{
    assert(!/<script\b|<form\b/i.test(text),`${lang}/${page} must stay script/form-free`);
   }
-  if(spec.canonical.startsWith('docs'))assert(!/support@emberstage\.live/i.test(text),`${lang}/${page} must not ship the support alias`);
   assert(!/data-i18n/.test(text),`${lang}/${page} must not ship data-i18n attributes`);
   if(spec.dict!=='privacy')assert(!/paystack/i.test(text),`${lang}/${page} must not leak payment-processor names`);
   assert.deepEqual(codeBlocksOf(text),enCodeBlocks,`${lang}/${page}: <code>/<pre> contents must be byte-identical to EN`);
@@ -206,6 +220,90 @@ for(const rel of ['docs/desk-quickstart.html',...localeLangs.map(lang=>`${lang}/
    assert.equal(node.badge.hidden,!shouldMatch,`downloads.js badge visibility mismatch for ${JSON.stringify(nav)} on ${node.os}`);
   }
  }
+}
+// Docs build-time search index and deferred client search checks (all 9 locales + mock DOM via vm).
+{
+ const docsSearchJs=read('docs-search.js');
+ assert(!/[^\x00-\x7F]/.test(docsSearchJs),'public/docs-search.js must remain strictly ASCII');
+ for(const lang of ['en',...localeLangs]){
+  const rel=lang==='en'?'docs/search-index.json':`${lang}/docs/search-index.json`;
+  const idx=JSON.parse(read(rel));
+  assert.equal(idx.lang,lang,`${rel}: lang field must match ${lang}`);
+  assert(Array.isArray(idx.entries)&&idx.entries.length>=35,`${rel}: expected >=35 indexed sections`);
+  const expectedPrefix=lang==='en'?'/docs/':`/${lang}/docs/`;
+  for(const entry of idx.entries){
+   assert(entry.id&&entry.pageTitle&&entry.heading&&entry.snippet,`${rel}: incomplete entry ${JSON.stringify(entry)}`);
+   assert(entry.url.startsWith(expectedPrefix)&&entry.url.includes(`#${entry.id}`),`${rel}: invalid section url ${entry.url}`);
+  }
+ }
+ const enIndex=JSON.parse(read('docs/search-index.json'));
+ const makeEl=tag=>{
+  const el={tag,className:'',id:'',textContent:'',innerHTML:'',hidden:false,value:'',attrs:{},children:[],listeners:{},
+   setAttribute(k,v){this.attrs[k]=String(v);},
+   getAttribute(k){return this.attrs[k]??null;},
+   removeAttribute(k){delete this.attrs[k];},
+   appendChild(child){this.children.push(child);return child;},
+   addEventListener(type,fn){(this.listeners[type]??=[]).push(fn);},
+   emit(type,ev={}){const e={defaultPrevented:false,preventDefault(){this.defaultPrevented=true;},...ev};for(const fn of this.listeners[type]??[])fn(e);return e;},
+  };
+  return el;
+ };
+ const input=makeEl('input');
+ const list=makeEl('ul');list.hidden=true;
+ const status=makeEl('p');
+ const msgNodes=[
+  ['count','{count} matching sections'],['one','1 matching section'],['empty','No matching sections'],['loading','Loading search index...'],['error','Search index unavailable']
+ ].map(([k,t])=>{const s=makeEl('span');s.setAttribute('data-search-msg',k);s.textContent=t;return s;});
+ const widget={
+  querySelector:sel=>sel==='.docs-search-input'?input:sel==='.docs-search-results'?list:sel==='.docs-search-status'?status:null,
+  querySelectorAll:sel=>sel==='[data-search-msg]'?msgNodes:[],
+  contains:()=>true,
+ };
+ let fetchCalls=[];
+ const doc={
+  documentElement:{lang:'en'},
+  createElement:makeEl,
+  querySelectorAll:sel=>sel==='[data-docs-search]'?[widget]:[],
+  addEventListener:()=>{},
+ };
+ const navigated=[];
+ const win={
+  document:doc,
+  location:{pathname:'/docs',assign:u=>navigated.push(u)},
+  fetch:url=>{fetchCalls.push(url);return Promise.resolve({ok:true,json:()=>Promise.resolve(enIndex)});},
+ };
+ win.window=win;
+ const searchCtx=vm.createContext(win);
+ vm.runInContext(docsSearchJs,searchCtx);
+ assert.equal(fetchCalls.length,0,'docs-search.js must load index on demand, not eagerly on script load');
+ const {searchIndex,resolveIndexUrl}=win.__emberstageDocsSearch;
+ assert.equal(resolveIndexUrl({documentElement:{lang:'ar'}},{pathname:'/ar/docs'}),'/ar/docs/search-index.json');
+ assert.equal(resolveIndexUrl({documentElement:{lang:'en'}},{pathname:'/docs'}),'/docs/search-index.json');
+ for(const [query,expectedUrlPart] of [
+  ['scene','/docs/'],
+  ['OBS','/docs/obs-plugin-guide#'],
+  ['dropped frames','/docs/troubleshooting#dropped-frames'],
+  ['permissions','permissions'],
+ ]){
+  const hits=searchIndex(enIndex.entries,query);
+  assert(hits.length>0,`docs-search.js must return matches for "${query}"`);
+  assert(hits[0].url.includes(expectedUrlPart),`docs-search.js top match for "${query}" should include "${expectedUrlPart}", got "${hits[0].url}"`);
+ }
+ input.value='dropped frames';
+ input.emit('input');
+ await new Promise(r=>setTimeout(r,10));
+ assert.deepEqual(fetchCalls,['/docs/search-index.json'],'docs-search.js must fetch active locale index on first query');
+ assert.equal(list.hidden,false,'Results list must open on matching query');
+ assert.equal(input.getAttribute('aria-expanded'),'true');
+ assert.match(status.textContent,/matching section/,'Live region status must announce result count');
+ input.emit('keydown',{key:'ArrowDown'});
+ assert.equal(input.getAttribute('aria-activedescendant'),'docs-search-option-0');
+ assert.equal(list.children[0].getAttribute('aria-selected'),'true');
+ input.emit('keydown',{key:'Enter'});
+ assert.equal(navigated[0],'/docs/troubleshooting#dropped-frames','Enter must navigate to active result anchor');
+ input.emit('keydown',{key:'Escape'});
+ assert.equal(list.hidden,true,'Escape must close search results');
+ assert.equal(input.getAttribute('aria-expanded'),'false');
 }
 // First-visit redirect lives only in the index film code and is beta-gated.
 assert.match(filmSource,/BETA_LOCALES/);

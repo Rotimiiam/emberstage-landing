@@ -18,7 +18,8 @@
   <link rel="alternate" hreflang="yo" href="https://emberstage.live/yo/docs/portal-guide">
   <link rel="alternate" hreflang="x-default" href="https://emberstage.live/docs/portal-guide">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/docs.css?v=20261216-woff2-subset">
+  <link rel="stylesheet" href="/docs.css?v=20261217-docs-search">
+  <script src="/docs-search.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -41,6 +42,19 @@
       <div class="article-layout">
         <aside class="article-rail">
           <div class="rail-card">
+            <div class="docs-search docs-search-rail" role="search" data-docs-search>
+              <label class="docs-search-label" for="docs-search-input">Buscar documentación</label>
+              <div class="docs-search-field">
+                <input id="docs-search-input" class="docs-search-input" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="docs-search-results" placeholder="Buscar guías...">
+              </div>
+              <p class="docs-search-status" id="docs-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+              <ul class="docs-search-results" id="docs-search-results" role="listbox" aria-label="Resultados de búsqueda" hidden></ul>
+              <span hidden data-search-msg="count">{count} secciones coincidentes</span>
+              <span hidden data-search-msg="one">1 sección coincidente</span>
+              <span hidden data-search-msg="empty">No hay secciones coincidentes</span>
+              <span hidden data-search-msg="loading">Cargando índice de búsqueda...</span>
+              <span hidden data-search-msg="error">Índice de búsqueda no disponible</span>
+            </div>
             <details class="toc-disclosure" open>
               <summary class="toc-summary rail-title">En esta página</summary>
               <nav aria-label="En esta página">
@@ -203,7 +217,7 @@
             <div class="back-center"><a href="/es/docs">Volver a toda la documentación</a></div>
             <div class="pn-grid">
               <a class="pn-card" href="/es/docs/desk-quickstart">← Anterior · Guía rápida de Desk</a>
-              <a class="pn-card next" href="/es/docs">Siguiente · Toda la documentación →</a>
+              <a class="pn-card next" href="/es/docs/migration-guide">Siguiente · Guía de migración →</a>
             </div>
           </nav>
         </article>
@@ -215,7 +229,9 @@
       <p class="footer-note">Emberstage — transmisión y producción en vivo para streamers. Creada primero para iglesias.</p>
       <nav class="footer-links" aria-label="Pie de página">
         <a href="/es/docs" aria-current="page">Documentación</a>
+        <a href="/es/docs/troubleshooting">Solución de problemas</a>
         <a href="/es/downloads">Descargas</a>
+        <a href="mailto:support@emberstage.live">Soporte</a>
         <a href="/es/privacy">Privacidad</a>
         <a href="/es/terms">Términos</a>
       </nav>

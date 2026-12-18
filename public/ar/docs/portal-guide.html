@@ -18,7 +18,8 @@
   <link rel="alternate" hreflang="yo" href="https://emberstage.live/yo/docs/portal-guide">
   <link rel="alternate" hreflang="x-default" href="https://emberstage.live/docs/portal-guide">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/docs.css?v=20261216-woff2-subset">
+  <link rel="stylesheet" href="/docs.css?v=20261217-docs-search">
+  <script src="/docs-search.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -41,6 +42,19 @@
       <div class="article-layout">
         <aside class="article-rail">
           <div class="rail-card">
+            <div class="docs-search docs-search-rail" role="search" data-docs-search>
+              <label class="docs-search-label" for="docs-search-input">ابحث في الوثائق</label>
+              <div class="docs-search-field">
+                <input id="docs-search-input" class="docs-search-input" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="docs-search-results" placeholder="ابحث في الأدلة...">
+              </div>
+              <p class="docs-search-status" id="docs-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+              <ul class="docs-search-results" id="docs-search-results" role="listbox" aria-label="نتائج البحث" hidden></ul>
+              <span hidden data-search-msg="count">{count} أقسام مطابقة</span>
+              <span hidden data-search-msg="one">قسم واحد مطابق</span>
+              <span hidden data-search-msg="empty">لا توجد أقسام مطابقة</span>
+              <span hidden data-search-msg="loading">جارٍ تحميل فهرس البحث...</span>
+              <span hidden data-search-msg="error">فهرس البحث غير متاح</span>
+            </div>
             <details class="toc-disclosure" open>
               <summary class="toc-summary rail-title">في هذه الصفحة</summary>
               <nav aria-label="في هذه الصفحة">
@@ -203,7 +217,7 @@
             <div class="back-center"><a href="/ar/docs">العودة إلى كل الوثائق</a></div>
             <div class="pn-grid">
               <a class="pn-card" href="/ar/docs/desk-quickstart">← السابق · البداية السريعة لـ Desk</a>
-              <a class="pn-card next" href="/ar/docs">التالي · كل الوثائق →</a>
+              <a class="pn-card next" href="/ar/docs/migration-guide">التالي · دليل الانتقال →</a>
             </div>
           </nav>
         </article>
@@ -215,7 +229,9 @@
       <p class="footer-note">Emberstage — بثّ مباشر وإنتاج للبثّ المباشر. بُني أولًا للكنائس.</p>
       <nav class="footer-links" aria-label="التذييل">
         <a href="/ar/docs" aria-current="page">الوثائق</a>
+        <a href="/ar/docs/troubleshooting">استكشاف الأخطاء</a>
         <a href="/ar/downloads">التنزيلات</a>
+        <a href="mailto:support@emberstage.live">الدعم</a>
         <a href="/ar/privacy">الخصوصية</a>
         <a href="/ar/terms">الشروط</a>
       </nav>

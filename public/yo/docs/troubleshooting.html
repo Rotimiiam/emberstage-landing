@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="yo" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Ìtúnṣe ìṣòro — Ìwé Emberstage</title>
+  <meta name="description" content="Àwọn ìgbésẹ̀ kíákíá fún dropped frames, ìyọ̀ǹda kámẹ́rà tàbí máíkì, àṣìṣe ìsopọ̀ ibi ìfihàn, mítà ohùn, àti ìsopọ̀ OBS.">
+  <link rel="canonical" href="https://emberstage.live/yo/docs/troubleshooting">
+  <link rel="alternate" hreflang="en" href="https://emberstage.live/docs/troubleshooting">
+  <link rel="alternate" hreflang="es" href="https://emberstage.live/es/docs/troubleshooting">
+  <link rel="alternate" hreflang="fr" href="https://emberstage.live/fr/docs/troubleshooting">
+  <link rel="alternate" hreflang="pt" href="https://emberstage.live/pt/docs/troubleshooting">
+  <link rel="alternate" hreflang="de" href="https://emberstage.live/de/docs/troubleshooting">
+  <link rel="alternate" hreflang="ar" href="https://emberstage.live/ar/docs/troubleshooting">
+  <link rel="alternate" hreflang="ha" href="https://emberstage.live/ha/docs/troubleshooting">
+  <link rel="alternate" hreflang="ig" href="https://emberstage.live/ig/docs/troubleshooting">
+  <link rel="alternate" hreflang="yo" href="https://emberstage.live/yo/docs/troubleshooting">
+  <link rel="alternate" hreflang="x-default" href="https://emberstage.live/docs/troubleshooting">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs.css?v=20261217-docs-search">
+  <script src="/docs-search.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Fo sí akoonu</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Ilé Emberstage">
+        <img src="/emberstage-mark.svg" width="28" height="28" alt="">
+        <span>Emberstage</span>
+      </a>
+      <nav class="primary-nav" aria-label="Akọ́rí">
+        <a href="/yo/pricing">Iye owo</a>
+        <a href="/yo/docs" aria-current="page">Awọn itọnisọna</a>
+        <a href="https://account.emberstage.live/app">Akọọlẹ</a>
+        <a class="nav-cta" href="/yo/downloads">Gba Desk silẹ</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <div class="article-layout">
+        <aside class="article-rail">
+          <div class="rail-card">
+            <div class="docs-search docs-search-rail" role="search" data-docs-search>
+              <label class="docs-search-label" for="docs-search-input">Ṣàwárí ìtọ́sọ́nà</label>
+              <div class="docs-search-field">
+                <input id="docs-search-input" class="docs-search-input" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="docs-search-results" placeholder="Ṣàwárí ìtọ́sọ́nà...">
+              </div>
+              <p class="docs-search-status" id="docs-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+              <ul class="docs-search-results" id="docs-search-results" role="listbox" aria-label="Àwọn èsì ìṣàwárí" hidden></ul>
+              <span hidden data-search-msg="count">Àwọn abala {count} tí ó báamu</span>
+              <span hidden data-search-msg="one">Abala 1 tí ó báamu</span>
+              <span hidden data-search-msg="empty">Kò sí abala tí ó báamu</span>
+              <span hidden data-search-msg="loading">Ń gbé atọ́ka ìṣàwárí wọlé...</span>
+              <span hidden data-search-msg="error">Atọ́ka ìṣàwárí kò sí</span>
+            </div>
+            <details class="toc-disclosure" open>
+              <summary class="toc-summary rail-title">Lórí ojú-iwe yìí</summary>
+              <nav aria-label="Lórí ojú-iwe yìí">
+                <ol class="rail-list">
+                  <li><a href="#quick-index"><span>01</span><span>Àtọ́ka àmì kíákíá</span></a></li>
+                  <li><a href="#dropped-frames"><span>02</span><span>Dropped frames àti ìdádúró</span></a></li>
+                  <li><a href="#permissions"><span>03</span><span>Ìyọ̀ǹda kámẹ́rà, máíkì àti ìbòjú</span></a></li>
+                  <li><a href="#destination-connection"><span>04</span><span>Àwọn àṣìṣe ìsopọ̀ ibi ìfihàn</span></a></li>
+                  <li><a href="#audio-issues"><span>05</span><span>Mítà ohùn àti ìtẹ́tísílẹ̀</span></a></li>
+                  <li><a href="#obs-pairing"><span>06</span><span>Ìsopọ̀ OBS àti àwọn kọ́kọ́rọ́</span></a></li>
+                  <li><a href="#slides-scripture"><span>07</span><span>Slides, Ìwé Mímọ́ àti Auto Verse</span></a></li>
+                  <li><a href="#contact-support"><span>08</span><span>Kàn sí ìrànlọ́wọ́</span></a></li>
+                </ol>
+              </nav>
+            </details>
+          </div>
+        </aside>
+        <article class="article-main">
+          <a class="back-to-docs" href="/yo/docs">← Gbogbo awọn itọnisọna</a>
+          <p class="eyebrow">Ìtúnṣe àṣìṣe</p>
+          <h1>Ìtúnṣe àṣìṣe ìgbóhùnsáfẹ́fẹ́ láàyè àti àwọn ìbéèrè</h1>
+          <p>Use this recovery guide during rehearsal or live service to fix dropped frames, missing device permissions, destination connection failures, audio meter issues, and OBS plugin pairing errors.</p>
+
+          <section class="doc-section" id="quick-index">
+            <h2><span class="index">01</span> Àtọ́ka àmì kíákíá</h2>
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th scope="col">Symptom</th>
+                  <th scope="col">Most likely cause</th>
+                  <th scope="col">First recovery step</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Dropped frames or stream stuttering</th>
+                  <td>Upload congestion, Wi-Fi jitter, or bitrate above link headroom</td>
+                  <td>Switch to wired Ethernet and lower video bitrate in <a href="#dropped-frames">Dropped frames</a>.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Camera, mic, or screen shows black or blocked</th>
+                  <td>OS capture permission denied or source not explicitly connected</td>
+                  <td>Open <strong>Settings &gt; Privacy &amp; Permissions</strong> in <a href="#permissions">Permissions</a>.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Destination stuck on Standby or failed</th>
+                  <td>Unselected YouTube broadcast, expired OAuth token, or RTMP/RTMPS mismatch</td>
+                  <td>Check each Channel card in <a href="#destination-connection">Destination errors</a>.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Audio meter reads <code>n/a</code> or no headphone sound</th>
+                  <td>No audio channel connected yet, or headphone Monitor is off by default</td>
+                  <td>Connect input in Audio settings in <a href="#audio-issues">Audio issues</a>.</td>
+                </tr>
+                <tr>
+                  <th scope="row">OBS pairing rejected or dock missing</th>
+                  <td>10-minute pairing code expired or OBS stayed open during install</td>
+                  <td>Generate a fresh code in <a href="#obs-pairing">OBS pairing</a>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="doc-section" id="dropped-frames">
+            <h2><span class="index">02</span> Dropped frames àti ìdádúró</h2>
+            <p>Dropped frames happen when your booth connection cannot sustain the configured upload bitrate or when the encoder falls behind.</p>
+            <ol class="doc-steps">
+              <li><p><strong>Use wired Ethernet:</strong> move the streaming computer off church Wi-Fi onto a wired LAN port so congregation devices do not starve upload bandwidth.</p></li>
+              <li><p><strong>Leave upload headroom:</strong> keep total video + audio bitrate under 50% of your measured sustained upload speed in <strong>Settings &gt; Output &amp; Encoding</strong>.</p></li>
+              <li><p><strong>Check stream status:</strong> open <strong>Settings &gt; Stream</strong> and press <strong>Check stream status</strong> to confirm whether your managed session is still admitted.</p></li>
+              <li><p><strong>Reduce encoder load:</strong> close background browser tabs, screen recorders, or cloud-sync tools competing for CPU/GPU during the service.</p></li>
+            </ol>
+          </section>
+
+          <section class="doc-section" id="permissions">
+            <h2><span class="index">03</span> Ìyọ̀ǹda kámẹ́rà, máíkì àti ìbòjú</h2>
+            <p>Desk never activates a camera, microphone, or screen capture automatically when opening a saved desk. If a source fails to start or stays black:</p>
+            <ol class="doc-steps">
+              <li><p>Open <strong>Settings &gt; Privacy &amp; Permissions</strong> — the single central recovery surface — and check whether Camera, Microphone, and Screen show <strong>Granted</strong>.</p></li>
+              <li><p>If a permission was denied or revoked, click <strong>Open OS Privacy Settings</strong>, enable access for Emberstage Desk, and return to Desk.</p></li>
+              <li><p>Press <strong>Connect</strong> explicitly on the source (sources that failed due to missing permission retry once granted; other saved sources stay paused until connected).</p></li>
+              <li><p>On Linux Wayland sessions, approve the screen-sharing portal prompt when initiating display capture.</p></li>
+            </ol>
+          </section>
+
+          <section class="doc-section" id="destination-connection">
+            <h2><span class="index">04</span> Àwọn àṣìṣe ìsopọ̀ ibi ìfihàn</h2>
+            <p>Each Channel card in the Account Portal reports three separate signals: <strong>relay state</strong>, <strong>receiving state</strong>, and <strong>broadcast status</strong>. Read all three before restarting your encoder.</p>
+            <ul>
+              <li><strong>Program Go vs START STREAM:</strong> pressing local Program Go in Desk does not start a published stream. Press <strong>START STREAM</strong> in Desk (or Start Streaming in OBS Studio) to send video to the portal.</li>
+              <li><strong>YouTube “Choose a broadcast” or setup-required:</strong> open Portal <strong>Channels</strong> and select or create the target YouTube broadcast before going live.</li>
+              <li><strong>Facebook viewers cannot see the stream:</strong> personal-profile broadcasts default to <strong>Only Me</strong> until changed on Facebook itself.</li>
+              <li><strong>“Connection needs attention”:</strong> reconnect the OAuth channel from Portal <strong>Channels</strong> to refresh expired provider tokens.</li>
+              <li><strong>Custom RTMP / RTMPS failures:</strong> verify the server URL and stream key. Verified RTMPS checks TLS certificates strictly and never falls back to plaintext RTMP on a bad or mismatched certificate.</li>
+            </ul>
+            <div class="callout">
+              <p class="callout-label">Tip</p>
+              <p>Seeing video in Portal <strong>Incoming Preview</strong> confirms the portal receives your encoder feed, but it does not mean YouTube or Facebook is live. Always verify the Channel cards.</p>
+            </div>
+          </section>
+
+          <section class="doc-section" id="audio-issues">
+            <h2><span class="index">05</span> Mítà ohùn àti ìtẹ́tísílẹ̀</h2>
+            <ul>
+              <li><strong>Meter reads <code>n/a</code>:</strong> this means no audio channel is connected there yet — it is normal, not a fault. Add microphones in the Audio dock or <strong>Settings &gt; Audio</strong>, not in video Sources.</li>
+              <li><strong>No headphone audio in the booth:</strong> headphone monitoring is off by default. Click the explicit headphone <strong>Monitor</strong> button on the channel you want to hear.</li>
+              <li><strong>Audience hears silence while meters move:</strong> check whether <strong>Mute</strong> is active or another channel has <strong>Solo</strong> enabled.</li>
+              <li><strong>Echo on stream:</strong> disable duplicate camera audio taps if your console mix already feeds the main microphone input.</li>
+            </ul>
+          </section>
+
+          <section class="doc-section" id="obs-pairing">
+            <h2><span class="index">06</span> Ìsopọ̀ OBS àti àwọn kọ́kọ́rọ́</h2>
+            <ul>
+              <li><strong>Pairing code rejected:</strong> pairing codes are single-use and expire after 10 minutes. Generate a new code in Portal <strong>Devices</strong> and enter it in the OBS Emberstage dock.</li>
+              <li><strong>Device stays Pending (“Not set yet”):</strong> finish pairing from the OBS dock, or click <strong>Set up OBS</strong> in Portal Devices.</li>
+              <li><strong>Stream rejected after key rotation:</strong> rotating a contribution key immediately invalidates the previous key. Reconnect the paired device with the newly issued key.</li>
+              <li><strong>Emberstage dock missing in OBS:</strong> close OBS completely, reinstall the matching package from the <a href="/yo/docs/obs-plugin-guide">OBS Plugin Guide</a>, and enable <strong>Docks &gt; Emberstage</strong>.</li>
+            </ul>
+          </section>
+
+          <section class="doc-section" id="slides-scripture">
+            <h2><span class="index">07</span> Slides, Ìwé Mímọ́ àti Auto Verse</h2>
+            <ul>
+              <li><strong>TAKE LIVE refuses a Scripture reference:</strong> if you edited the query text without resolving a verse, Desk refuses TAKE LIVE instead of flashing a stale verse. Resolve the reference to Preview first.</li>
+              <li><strong>Translation shows not loaded:</strong> KJV is bundled; other translations require importing an authorised local dataset before manual or automatic matching can resolve them.</li>
+              <li><strong>Auto Verse opens Audio settings:</strong> Auto Verse requires an explicitly bound microphone and stays off by default until you connect one.</li>
+              <li><strong>Slide deck fails to open or warns about fonts:</strong> Desk accepts static PDF and PPTX decks up to 80 pages and fails closed with a message on unsupported content. Export slides with embedded fonts or as PDF to avoid font substitution.</li>
+            </ul>
+          </section>
+
+          <section class="doc-section" id="contact-support">
+            <h2><span class="index">08</span> Kàn sí ìrànlọ́wọ́</h2>
+            <p>Still stuck before or after a service? Email <a href="mailto:support@emberstage.live">support@emberstage.live</a> with your operating system, Emberstage Desk or OBS plugin version, the symptom you saw, and the exact status text from Desk or the Account Portal.</p>
+            <div class="callout callout-warning">
+              <p class="callout-label">Security note</p>
+              <p>Never include your device contribution key, RTMP stream keys, or account password in support emails. If a key was ever shared, rotate it immediately in Portal Devices.</p>
+            </div>
+          </section>
+
+          <nav class="prev-next" aria-label="Ìfàwọlé itọnisọna">
+            <div class="back-center"><a href="/yo/docs">Pada sí gbogbo awọn itọnisọna</a></div>
+            <div class="pn-grid">
+              <a class="pn-card" href="/yo/docs/obs-plugin-guide">← Tẹ́lẹ̀ · Ìtọ́sọ́nà OBS Plugin</a>
+              <a class="pn-card next" href="/yo/docs">Tókàn · Gbogbo ìwé ìtọ́sọ́nà →</a>
+            </div>
+          </nav>
+        </article>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">Emberstage — sisọja laaye àti ìṣẹ̀dá fún àwọn oníṣẹ́ orí ẹ̀rọ. A kọ́ ọ ní àkọ́kọ́ fún àwọn ìjọ.</p>
+      <nav class="footer-links" aria-label="Ẹ̀sẹ̀">
+        <a href="/yo/docs">Awọn itọnisọna</a>
+        <a href="/yo/docs/troubleshooting" aria-current="page">Ìtúnṣe ìṣòro</a>
+        <a href="/yo/downloads">Awọn igbasilẹ</a>
+        <a href="mailto:support@emberstage.live">Ìrànlọ́wọ́</a>
+        <a href="/yo/privacy">Ìpamọ́</a>
+        <a href="/yo/terms">Àwọn òfin</a>
+      </nav>
+      <nav class="locale-switcher" aria-label="Èdè"><a hreflang="en" lang="en" href="/docs/troubleshooting">English</a><a hreflang="es" lang="es" href="/es/docs/troubleshooting">Español</a><a hreflang="fr" lang="fr" href="/fr/docs/troubleshooting">Français</a><a hreflang="pt" lang="pt" href="/pt/docs/troubleshooting">Português</a><a hreflang="de" lang="de" href="/de/docs/troubleshooting">Deutsch</a><a hreflang="ar" lang="ar" dir="rtl" href="/ar/docs/troubleshooting">العربية</a><a hreflang="ha" lang="ha" href="/ha/docs/troubleshooting">Hausa</a><a hreflang="ig" lang="ig" href="/ig/docs/troubleshooting">Igbo</a><a hreflang="yo" lang="yo" href="/yo/docs/troubleshooting">Yorùbá</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

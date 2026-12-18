@@ -41,7 +41,7 @@
   "sourcesCameras.li4": "{strong1}PTZ:{endstrong1} Àwọn ètò ẹ̀rọ máa mú àdírẹsì/port Sony VISCA-over-IP ní kedere. Ṣíṣètò kì yóò fi ohunkóhun ránṣẹ́; pádì náà máa ṣe àwọn ìlànà ìṣípòpadà/zoom/preset tí ó ní ààlà, ipò tí a fi hàn sì máa yípadà nígbà tí àwọn ìlànà bá ṣẹ ní ìmúdájú.",
   "sourcesCameras.li5": "Orísun fidio lè ní {strong1}ohun tí a fi tẹ̀pẹ̀{endstrong1}; àwọn mikirófóònù fúnra wọn ni àwọn ìgbàwọlé ohun nínú ìdàpọ̀ àti Ètò Ohun, kì í ṣe àwọn ìgbà ní àtòjọ Sources fidio.",
   "canvasLayersLocks.title": "{span1}04{endspan1} Canvas, àwọn fẹ́ẹ́fẹ́ àti ìtìpadà",
-  "canvasLayersLocks.p1": "Desk kò ní {strong1}àwòràn ibi{endstrong1}. {em1}Ìran ìjọ{endem1} ni Bíbélì ìtọ́kasì + ọ̀pọ̀ Text nìkan — títún-kíka rẹ̀ máa dá àwọn pápá méjì náà padà ní pàtó, lórí Preview, títí o bá gé. Kì yóò nígbàkígbà yí àwọn font, àwọ̀, orin, kamẹra tàbí media padà. Àwọn ìṣètò fèrèsé/dock tí a fi pamọ́ jẹ́ {em2}àwọn profaili{endem2} ọ̀tọ̀, kì í ṣe àwọn ibi, kì í sì ṣe àwọn ìran.",
+  "canvasLayersLocks.p1": "Desk kò ní {strong1}àwòràn ibi{endstrong1}. {em1}Ìran ìjọ{endem1} ni Bíbélì ìtọ́kasì + ọ̀pọ̀ Text nìkan — títún-kíka rẹ̀ máa dá àwọn pápá méjì náà padà ní pàtó, lórí Preview, títí o bá gé. Kì yóò nígbàkígbà yí àwọn font, àwọ̀, orin, kamẹra tàbí media padà. Àwọn ìṣètò fèrèsé/dock tí a fi pamọ́ jẹ́ {em2}àwọn profaili{endem2} ọ̀tọ̀, kì í ṣe àwọn ibi, kì í sì ṣe àwọn ìran. Ṣé o ń yípadà láti OBS Studio, Restream, tàbí ProPresenter? Tẹ̀lé {link}Ìtọ́sọ́nà Ìyípadà{endlink} fún tábìlì ìfiwéra àti àwọn ìgbésẹ̀ ìṣètò.",
   "canvasLayersLocks.p2": "Lórí canvas o lè gbé àwọn orísun sí Preview kí o sì fi wọn ṣe ìpele (ipò, ìbáamu — contain/cover/stretch — àti fireemu ìkọ́).",
   "canvasLayersLocks.fig1.alt": "Preview monitor lókè àtòjọ Sources níbi tí káárì orísun FaceTime HD Camera fi àmì LOCKED àti àwòrán títìpadà hàn, pẹ̀lú orísun tí ó ti dúró",
   "canvasLayersLocks.fig1": "Ìṣàwòrán 4 — Orísun tí a tìpadà nínú àtòjọ Sources: àmì LOCKED àti àwòrán títìpadà lórí káárì FaceTime HD Camera. Orísun Preview ti dúró (àwòrán dúdú), nítorí náà a fi títìpadà hàn lórí káárì orísun, kì í ṣe gẹ́gẹ́ bí etí canvas.",
@@ -126,5 +126,15 @@
   "footer.downloads": "Awọn igbasilẹ",
   "footer.privacy": "Ìpamọ́",
   "footer.terms": "Àwọn òfin",
-  "footer.languageAriaLabel": "Èdè"
+  "footer.languageAriaLabel": "Èdè",
+  "search.label": "Ṣàwárí ìtọ́sọ́nà",
+  "search.placeholder": "Ṣàwárí ìtọ́sọ́nà...",
+  "search.resultsAriaLabel": "Àwọn èsì ìṣàwárí",
+  "search.statusCount": "Àwọn abala {count} tí ó báamu",
+  "search.statusOne": "Abala 1 tí ó báamu",
+  "search.statusEmpty": "Kò sí abala tí ó báamu",
+  "search.statusLoading": "Ń gbé atọ́ka ìṣàwárí wọlé...",
+  "search.statusError": "Atọ́ka ìṣàwárí kò sí",
+  "footer.troubleshooting": "Ìtúnṣe ìṣòro",
+  "footer.support": "Ìrànlọ́wọ́"
 }

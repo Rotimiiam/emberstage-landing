@@ -76,7 +76,7 @@
   "guideNav.ariaLabel": "Kewayawar jagora",
   "prevNext.back": "Koma duk jagorori",
   "prevNext.prev": "← Na baya · Farkon Desk",
-  "prevNext.next": "Na gaba · Duk jagorori →",
+  "prevNext.next": "Na gaba · Jagorar Komawa →",
   "toc.label": "A wannan shafin",
   "toc.ariaLabel": "A wannan shafin",
   "toc.li1": "Shiga",
@@ -95,5 +95,15 @@
   "footer.downloads": "Saukewa",
   "footer.privacy": "Sirri",
   "footer.terms": "Sharuɗɗa",
-  "footer.languageAriaLabel": "Harshe"
+  "footer.languageAriaLabel": "Harshe",
+  "search.label": "Bincika jagora",
+  "search.placeholder": "Bincika jagorori...",
+  "search.resultsAriaLabel": "Sakamakon bincike",
+  "search.statusCount": "Sassan da suka dace: {count}",
+  "search.statusOne": "Sashe 1 da ya dace",
+  "search.statusEmpty": "Babu sashen da ya dace",
+  "search.statusLoading": "Ana loda ma’anar bincike...",
+  "search.statusError": "Bincike bai samu ba",
+  "footer.troubleshooting": "Warware matsala",
+  "footer.support": "Tallafi"
 }

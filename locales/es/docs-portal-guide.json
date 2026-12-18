@@ -76,7 +76,7 @@
   "guideNav.ariaLabel": "Navegación de la guía",
   "prevNext.back": "Volver a toda la documentación",
   "prevNext.prev": "← Anterior · Guía rápida de Desk",
-  "prevNext.next": "Siguiente · Toda la documentación →",
+  "prevNext.next": "Siguiente · Guía de migración →",
   "toc.label": "En esta página",
   "toc.ariaLabel": "En esta página",
   "toc.li1": "Iniciar sesión",
@@ -95,5 +95,15 @@
   "footer.downloads": "Descargas",
   "footer.privacy": "Privacidad",
   "footer.terms": "Términos",
-  "footer.languageAriaLabel": "Idioma"
+  "footer.languageAriaLabel": "Idioma",
+  "search.label": "Buscar documentación",
+  "search.placeholder": "Buscar guías...",
+  "search.resultsAriaLabel": "Resultados de búsqueda",
+  "search.statusCount": "{count} secciones coincidentes",
+  "search.statusOne": "1 sección coincidente",
+  "search.statusEmpty": "No hay secciones coincidentes",
+  "search.statusLoading": "Cargando índice de búsqueda...",
+  "search.statusError": "Índice de búsqueda no disponible",
+  "footer.troubleshooting": "Solución de problemas",
+  "footer.support": "Soporte"
 }

@@ -18,7 +18,8 @@
   <link rel="alternate" hreflang="yo" href="https://emberstage.live/yo/docs/desk-quickstart">
   <link rel="alternate" hreflang="x-default" href="https://emberstage.live/docs/desk-quickstart">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/docs.css?v=20261216-woff2-subset">
+  <link rel="stylesheet" href="/docs.css?v=20261217-docs-search">
+  <script src="/docs-search.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Aller au contenu</a>
@@ -41,6 +42,19 @@
       <div class="article-layout">
         <aside class="article-rail">
           <div class="rail-card">
+            <div class="docs-search docs-search-rail" role="search" data-docs-search>
+              <label class="docs-search-label" for="docs-search-input">Rechercher</label>
+              <div class="docs-search-field">
+                <input id="docs-search-input" class="docs-search-input" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="docs-search-results" placeholder="Rechercher des guides...">
+              </div>
+              <p class="docs-search-status" id="docs-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+              <ul class="docs-search-results" id="docs-search-results" role="listbox" aria-label="Résultats de recherche" hidden></ul>
+              <span hidden data-search-msg="count">{count} sections correspondantes</span>
+              <span hidden data-search-msg="one">1 section correspondante</span>
+              <span hidden data-search-msg="empty">Aucune section correspondante</span>
+              <span hidden data-search-msg="loading">Chargement de l’index de recherche...</span>
+              <span hidden data-search-msg="error">Index de recherche indisponible</span>
+            </div>
             <details class="toc-disclosure" open>
               <summary class="toc-summary rail-title">Sur cette page</summary>
               <nav aria-label="Sur cette page">
@@ -125,7 +139,7 @@
 
           <section class="doc-section" id="canvas-layers-locks">
             <h2><span class="index">04</span> Canevas, calques et verrous</h2>
-            <p>Desk n'a <strong>aucun modèle de scène</strong>. Un <em>aspect d'église</em> n'est qu'une paire référence d'Écriture + Texte — le rappeler restaure exactement ces deux champs, sur l'Aperçu, jusqu'à la coupe. Il ne modifie jamais les polices, couleurs, chants, caméras ni médias. Les dispositions de fenêtre/docks enregistrées sont des <em>profils</em> distincts, et non des scènes ni des aspects.</p>
+            <p>Desk n'a <strong>aucun modèle de scène</strong>. Un <em>aspect d'église</em> n'est qu'une paire référence d'Écriture + Texte — le rappeler restaure exactement ces deux champs, sur l'Aperçu, jusqu'à la coupe. Il ne modifie jamais les polices, couleurs, chants, caméras ni médias. Les dispositions de fenêtre/docks enregistrées sont des <em>profils</em> distincts, et non des scènes ni des aspects. Vous venez d’OBS Studio, Restream ou ProPresenter ? Suivez le <a href="/fr/docs/migration-guide">Guide de migration</a> pour la correspondance des concepts et la configuration.</p>
             <p>Sur le canevas, vous pouvez placer et superposer des sources dans l'Aperçu (position, ajustement — contenir/couvrir/étirer — et un cadre de recadrage), les réordonner, et les masquer/afficher.</p>
             <figure class="figure-slot">
               <div class="slot-frame slot-shot">
@@ -240,7 +254,9 @@
       <p class="footer-note">Emberstage — diffusion et production en direct pour les streamers. Conçu d'abord pour les églises.</p>
       <nav class="footer-links" aria-label="Pied de page">
         <a href="/fr/docs" aria-current="page">Documentation</a>
+        <a href="/fr/docs/troubleshooting">Dépannage</a>
         <a href="/fr/downloads">Téléchargements</a>
+        <a href="mailto:support@emberstage.live">Assistance</a>
         <a href="/fr/privacy">Confidentialité</a>
         <a href="/fr/terms">Conditions</a>
       </nav>

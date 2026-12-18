@@ -18,7 +18,8 @@
   <link rel="alternate" hreflang="yo" href="https://emberstage.live/yo/docs/portal-guide">
   <link rel="alternate" hreflang="x-default" href="https://emberstage.live/docs/portal-guide">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../docs.css?v=20261216-woff2-subset">
+  <link rel="stylesheet" href="../docs.css?v=20261217-docs-search">
+  <script src="/docs-search.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
@@ -41,6 +42,19 @@
       <div class="article-layout">
         <aside class="article-rail">
           <div class="rail-card">
+            <div class="docs-search docs-search-rail" role="search" data-docs-search>
+              <label class="docs-search-label" for="docs-search-input" data-i18n="search.label">Search docs</label>
+              <div class="docs-search-field">
+                <input id="docs-search-input" class="docs-search-input" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="docs-search-results" placeholder="Search guides..." data-i18n-placeholder="search.placeholder">
+              </div>
+              <p class="docs-search-status" id="docs-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+              <ul class="docs-search-results" id="docs-search-results" role="listbox" aria-label="Search results" data-i18n-aria-label="search.resultsAriaLabel" hidden></ul>
+              <span hidden data-search-msg="count" data-i18n="search.statusCount">{count} matching sections</span>
+              <span hidden data-search-msg="one" data-i18n="search.statusOne">1 matching section</span>
+              <span hidden data-search-msg="empty" data-i18n="search.statusEmpty">No matching sections</span>
+              <span hidden data-search-msg="loading" data-i18n="search.statusLoading">Loading search index...</span>
+              <span hidden data-search-msg="error" data-i18n="search.statusError">Search index unavailable</span>
+            </div>
             <details class="toc-disclosure" open>
               <summary class="toc-summary rail-title" data-i18n="toc.label">On this page</summary>
               <nav aria-label="On this page" data-i18n-aria-label="toc.ariaLabel">
@@ -203,7 +217,7 @@
             <div class="back-center"><a href="/docs" data-i18n="prevNext.back">Back to all docs</a></div>
             <div class="pn-grid">
               <a class="pn-card" href="/docs/desk-quickstart" data-i18n="prevNext.prev">← Previous · Desk Quickstart</a>
-              <a class="pn-card next" href="/docs" data-i18n="prevNext.next">Next · All docs →</a>
+              <a class="pn-card next" href="/docs/migration-guide" data-i18n="prevNext.next">Next · Migration Guide →</a>
             </div>
           </nav>
         </article>
@@ -215,7 +229,9 @@
       <p class="footer-note" data-i18n="footer.note">Emberstage — live streaming and production for streamers. Built first for churches.</p>
       <nav class="footer-links" aria-label="Footer" data-i18n-aria-label="footer.ariaLabel">
         <a href="/docs" aria-current="page" data-i18n="footer.docs">Docs</a>
+        <a href="/docs/troubleshooting" data-i18n="footer.troubleshooting">Troubleshooting</a>
         <a href="/downloads" data-i18n="footer.downloads">Downloads</a>
+        <a href="mailto:support@emberstage.live" data-i18n="footer.support">Support</a>
         <a href="/privacy" data-i18n="footer.privacy">Privacy</a>
         <a href="/terms" data-i18n="footer.terms">Terms</a>
       </nav>

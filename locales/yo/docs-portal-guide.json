@@ -76,7 +76,7 @@
   "guideNav.ariaLabel": "Ìfàwọlé itọnisọna",
   "prevNext.back": "Pada sí gbogbo awọn itọnisọna",
   "prevNext.prev": "← Ìṣáájú · Ìtọ́sọ́nà Desk kíkan",
-  "prevNext.next": "Tẹ̀lé · Gbogbo awọn itọnisọna →",
+  "prevNext.next": "Tókàn · Ìtọ́sọ́nà Ìyípadà →",
   "toc.label": "Lórí ojú-iwe yìí",
   "toc.ariaLabel": "Lórí ojú-iwe yìí",
   "toc.li1": "Wọlé",
@@ -95,5 +95,15 @@
   "footer.downloads": "Awọn igbasilẹ",
   "footer.privacy": "Ìpamọ́",
   "footer.terms": "Àwọn òfin",
-  "footer.languageAriaLabel": "Èdè"
+  "footer.languageAriaLabel": "Èdè",
+  "search.label": "Ṣàwárí ìtọ́sọ́nà",
+  "search.placeholder": "Ṣàwárí ìtọ́sọ́nà...",
+  "search.resultsAriaLabel": "Àwọn èsì ìṣàwárí",
+  "search.statusCount": "Àwọn abala {count} tí ó báamu",
+  "search.statusOne": "Abala 1 tí ó báamu",
+  "search.statusEmpty": "Kò sí abala tí ó báamu",
+  "search.statusLoading": "Ń gbé atọ́ka ìṣàwárí wọlé...",
+  "search.statusError": "Atọ́ka ìṣàwárí kò sí",
+  "footer.troubleshooting": "Ìtúnṣe ìṣòro",
+  "footer.support": "Ìrànlọ́wọ́"
 }

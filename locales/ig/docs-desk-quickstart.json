@@ -41,7 +41,7 @@
   "sourcesCameras.li4": "{strong1}PTZ:{endstrong1} Ntọala ngwaọrụ na-ewe adreesi/ọdụ ụgbọ mmiri Sony VISCA-over-IP nke ọma. Nhazi anaghị eziga ihe ọ bụla; paadị ahụ na-ebipụta iwu mmegharị/zoom/preset nwere oke, ọnọdụ egosiri na-emekwa ọhụrụ naanị na iwu akwadoro.",
   "sourcesCameras.li5": "Isi iyi vidiyo nwere ike iburu {strong1}tap ụda{endstrong1}; maịkrofon n'onwe ha bụ itinye ụda n'ime igweformer na Ntọala Ụda, ọ bụghị ụlọ ahịa na ndepụta Sources vidiyo.",
   "canvasLayersLocks.title": "{span1}04{endspan1} Canvas, oge na ọkpụkpọ",
-  "canvasLayersLocks.p1": "Desk enweghị {strong1}ụdị ebe{endstrong1}. {em1}Ọdịdị ụka{endem1} bụ naanị ntụaka Akwụkwọ Nsọ + ụzọ Text — ịkpọ ya ọzọ na-eweghachi ọhịa ahụ abụọ ahụ kpọmkwem, na Preview, ruo mgbe ị bee ya. Ọ naghị agbanwe ọtụtụ oge font, agba, abụ, igwefoto ma ọ bụ media. Nhazi windo/dok echekwara bụ {em2}profaịlụ{endem2} dị iche, ọ bụghị ebe na ọ bụghị ọdịdị.",
+  "canvasLayersLocks.p1": "Desk enweghị {strong1}ụdị ebe{endstrong1}. {em1}Ọdịdị ụka{endem1} bụ naanị ntụaka Akwụkwọ Nsọ + ụzọ Text — ịkpọ ya ọzọ na-eweghachi ọhịa ahụ abụọ ahụ kpọmkwem, na Preview, ruo mgbe ị bee ya. Ọ naghị agbanwe ọtụtụ oge font, agba, abụ, igwefoto ma ọ bụ media. Nhazi windo/dok echekwara bụ {em2}profaịlụ{endem2} dị iche, ọ bụghị ebe na ọ bụghị ọdịdị. Ị na-esi na OBS Studio, Restream, ma ọ bụ ProPresenter abịa? Soro {link}Nduzi Mbufe{endlink} maka tebụl ntụnyere na nzọụkwụ nhazi.",
   "canvasLayersLocks.p2": "Na canvas ị nwere ike tinye isi iyi ma hazie ha na Preview (ọnọdụ, dabara — contain/cover/stretch — na fremu ịkpụ), hazie ha ọzọ, ma zoro/egosi ha.",
   "canvasLayersLocks.fig1.alt": "Nlekota Preview n'elu ndepụta Sources ebe kaadị isi iyi FaceTime HD Camera na-egosi akara LOCKED na akara ọkpụkpọ, isi iyi ahụ kwụsịrị",
   "canvasLayersLocks.fig1": "Onyonyo 4 — Isi iyi akpọchiri na ndepụta Sources: akara LOCKED na akara ọkpụkpọ na kaadị FaceTime HD Camera. Isi iyi Preview kwụsịrị (onyonyo ojii), yabụ ọkpụkpọ ahụ gosiri na kaadị isi iyi, ọ bụghị dị ka nsọtụ canvas.",
@@ -126,5 +126,15 @@
   "footer.downloads": "Budata",
   "footer.privacy": "Nzuzo",
   "footer.terms": "Usoro",
-  "footer.languageAriaLabel": "Asụsụ"
+  "footer.languageAriaLabel": "Asụsụ",
+  "search.label": "Chọọ nduzi",
+  "search.placeholder": "Chọọ nduzi...",
+  "search.resultsAriaLabel": "Nsonaazụ ọchụchọ",
+  "search.statusCount": "Ngalaba {count} dabara",
+  "search.statusOne": "Ngalaba 1 dabara",
+  "search.statusEmpty": "Enweghị ngalaba dabara",
+  "search.statusLoading": "Na-ebu ndepụta ọchụchọ...",
+  "search.statusError": "Ndepụta ọchụchọ adịghị",
+  "footer.troubleshooting": "Nhazi nsogbu",
+  "footer.support": "Nkwado"
 }

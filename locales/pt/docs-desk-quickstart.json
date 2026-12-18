@@ -41,7 +41,7 @@
   "sourcesCameras.li4": "{strong1}PTZ:{endstrong1} as configurações do dispositivo aceitam um endereço/porta Sony VISCA-over-IP explícito. Configurar não envia nada; o painel emite comandos limitados de movimento/zoom/predefinições, e o estado exibido só atualiza em comandos confirmados.",
   "sourcesCameras.li5": "Uma fonte de vídeo pode carregar uma {strong1}derivação de áudio{endstrong1}; os microfones em si são entradas de áudio no mixer e nas configurações de Áudio, nunca entradas na lista de Fontes de vídeo.",
   "canvasLayersLocks.title": "{span1}04{endspan1} Tela, camadas e bloqueios",
-  "canvasLayersLocks.p1": "O Desk {strong1}não tem modelo de cenas{endstrong1}. Um {em1}visual de igreja{endem1} é apenas um par de referência bíblica + Texto — recordá-lo restaura exatamente esses dois campos, na Prévia, até você cortar. Ele nunca muda fontes, cores, músicas, câmeras ou mídia. Arranjos salvos de janela/painéis são {em2}perfis{endem2} separados, não cenas nem visuais.",
+  "canvasLayersLocks.p1": "O Desk {strong1}não tem modelo de cenas{endstrong1}. Um {em1}visual de igreja{endem1} é apenas um par de referência bíblica + Texto — recordá-lo restaura exatamente esses dois campos, na Prévia, até você cortar. Ele nunca muda fontes, cores, músicas, câmeras ou mídia. Arranjos salvos de janela/painéis são {em2}perfis{endem2} separados, não cenas nem visuais. Migrando do OBS Studio, Restream ou ProPresenter? Siga o {link}Guia de migração{endlink} para o mapeamento de conceitos e passos de configuração.",
   "canvasLayersLocks.p2": "Na tela, você pode posicionar e sobrepor fontes na Prévia (posição, ajuste — conter/cobrir/esticar — e um quadro de recorte), reordená-las e ocultá-las/exibi-las.",
   "canvasLayersLocks.fig1.alt": "Monitor de Prévia acima de uma lista de Fontes onde o cartão da fonte FaceTime HD Camera mostra um selo LOCKED e o ícone de cadeado, com a fonte pausada",
   "canvasLayersLocks.fig1": "Figura 4 — Uma fonte bloqueada na lista de Fontes: o selo LOCKED e o ícone de cadeado no cartão da FaceTime HD Camera. A fonte da Prévia está pausada (imagem preta), então o bloqueio é mostrado no cartão da fonte, não como uma borda da tela.",
@@ -126,5 +126,15 @@
   "footer.downloads": "Downloads",
   "footer.privacy": "Privacidade",
   "footer.terms": "Termos",
-  "footer.languageAriaLabel": "Idioma"
+  "footer.languageAriaLabel": "Idioma",
+  "search.label": "Pesquisar documentação",
+  "search.placeholder": "Pesquisar guias...",
+  "search.resultsAriaLabel": "Resultados da pesquisa",
+  "search.statusCount": "{count} seções correspondentes",
+  "search.statusOne": "1 seção correspondente",
+  "search.statusEmpty": "Nenhuma seção correspondente",
+  "search.statusLoading": "Carregando índice de pesquisa...",
+  "search.statusError": "Índice de pesquisa indisponível",
+  "footer.troubleshooting": "Solução de problemas",
+  "footer.support": "Suporte"
 }

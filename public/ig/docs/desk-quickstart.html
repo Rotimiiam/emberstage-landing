@@ -18,7 +18,8 @@
   <link rel="alternate" hreflang="yo" href="https://emberstage.live/yo/docs/desk-quickstart">
   <link rel="alternate" hreflang="x-default" href="https://emberstage.live/docs/desk-quickstart">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/docs.css?v=20261216-woff2-subset">
+  <link rel="stylesheet" href="/docs.css?v=20261217-docs-search">
+  <script src="/docs-search.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Wụli elu gaa ọdịnaya</a>
@@ -41,6 +42,19 @@
       <div class="article-layout">
         <aside class="article-rail">
           <div class="rail-card">
+            <div class="docs-search docs-search-rail" role="search" data-docs-search>
+              <label class="docs-search-label" for="docs-search-input">Chọọ nduzi</label>
+              <div class="docs-search-field">
+                <input id="docs-search-input" class="docs-search-input" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="docs-search-results" placeholder="Chọọ nduzi...">
+              </div>
+              <p class="docs-search-status" id="docs-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+              <ul class="docs-search-results" id="docs-search-results" role="listbox" aria-label="Nsonaazụ ọchụchọ" hidden></ul>
+              <span hidden data-search-msg="count">Ngalaba {count} dabara</span>
+              <span hidden data-search-msg="one">Ngalaba 1 dabara</span>
+              <span hidden data-search-msg="empty">Enweghị ngalaba dabara</span>
+              <span hidden data-search-msg="loading">Na-ebu ndepụta ọchụchọ...</span>
+              <span hidden data-search-msg="error">Ndepụta ọchụchọ adịghị</span>
+            </div>
             <details class="toc-disclosure" open>
               <summary class="toc-summary rail-title">Na peeji a</summary>
               <nav aria-label="Na peeji a">
@@ -125,7 +139,7 @@
 
           <section class="doc-section" id="canvas-layers-locks">
             <h2><span class="index">04</span> Canvas, oge na ọkpụkpọ</h2>
-            <p>Desk enweghị <strong>ụdị ebe</strong>. <em>Ọdịdị ụka</em> bụ naanị ntụaka Akwụkwọ Nsọ + ụzọ Text — ịkpọ ya ọzọ na-eweghachi ọhịa ahụ abụọ ahụ kpọmkwem, na Preview, ruo mgbe ị bee ya. Ọ naghị agbanwe ọtụtụ oge font, agba, abụ, igwefoto ma ọ bụ media. Nhazi windo/dok echekwara bụ <em>profaịlụ</em> dị iche, ọ bụghị ebe na ọ bụghị ọdịdị.</p>
+            <p>Desk enweghị <strong>ụdị ebe</strong>. <em>Ọdịdị ụka</em> bụ naanị ntụaka Akwụkwọ Nsọ + ụzọ Text — ịkpọ ya ọzọ na-eweghachi ọhịa ahụ abụọ ahụ kpọmkwem, na Preview, ruo mgbe ị bee ya. Ọ naghị agbanwe ọtụtụ oge font, agba, abụ, igwefoto ma ọ bụ media. Nhazi windo/dok echekwara bụ <em>profaịlụ</em> dị iche, ọ bụghị ebe na ọ bụghị ọdịdị. Ị na-esi na OBS Studio, Restream, ma ọ bụ ProPresenter abịa? Soro <a href="/ig/docs/migration-guide">Nduzi Mbufe</a> maka tebụl ntụnyere na nzọụkwụ nhazi.</p>
             <p>Na canvas ị nwere ike tinye isi iyi ma hazie ha na Preview (ọnọdụ, dabara — contain/cover/stretch — na fremu ịkpụ), hazie ha ọzọ, ma zoro/egosi ha.</p>
             <figure class="figure-slot">
               <div class="slot-frame slot-shot">
@@ -240,7 +254,9 @@
       <p class="footer-note">Emberstage — mgbasa dị ndụ na mmepụta maka ndị na-agbasa. A wuru ya buru ụzọ maka ụka.</p>
       <nav class="footer-links" aria-label="Ụkwụ">
         <a href="/ig/docs" aria-current="page">Ntuziaka</a>
+        <a href="/ig/docs/troubleshooting">Nhazi nsogbu</a>
         <a href="/ig/downloads">Budata</a>
+        <a href="mailto:support@emberstage.live">Nkwado</a>
         <a href="/ig/privacy">Nzuzo</a>
         <a href="/ig/terms">Usoro</a>
       </nav>

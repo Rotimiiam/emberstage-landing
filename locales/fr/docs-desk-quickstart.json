@@ -41,7 +41,7 @@
   "sourcesCameras.li4": "{strong1}PTZ :{endstrong1} les réglages de l'appareil acceptent une adresse/port Sony VISCA-over-IP explicite. La configuration n'envoie rien ; le pavé émet des commandes de mouvement/zoom/préréglages bornées, et l'état affiché ne se met à jour que sur des commandes confirmées.",
   "sourcesCameras.li5": "Une source vidéo peut porter une {strong1}dérivation audio{endstrong1} ; les microphones eux-mêmes sont des entrées audio dans le mixeur et les réglages Audio, jamais des entrées dans la liste Sources vidéo.",
   "canvasLayersLocks.title": "{span1}04{endspan1} Canevas, calques et verrous",
-  "canvasLayersLocks.p1": "Desk n'a {strong1}aucun modèle de scène{endstrong1}. Un {em1}aspect d'église{endem1} n'est qu'une paire référence d'Écriture + Texte — le rappeler restaure exactement ces deux champs, sur l'Aperçu, jusqu'à la coupe. Il ne modifie jamais les polices, couleurs, chants, caméras ni médias. Les dispositions de fenêtre/docks enregistrées sont des {em2}profils{endem2} distincts, et non des scènes ni des aspects.",
+  "canvasLayersLocks.p1": "Desk n'a {strong1}aucun modèle de scène{endstrong1}. Un {em1}aspect d'église{endem1} n'est qu'une paire référence d'Écriture + Texte — le rappeler restaure exactement ces deux champs, sur l'Aperçu, jusqu'à la coupe. Il ne modifie jamais les polices, couleurs, chants, caméras ni médias. Les dispositions de fenêtre/docks enregistrées sont des {em2}profils{endem2} distincts, et non des scènes ni des aspects. Vous venez d’OBS Studio, Restream ou ProPresenter ? Suivez le {link}Guide de migration{endlink} pour la correspondance des concepts et la configuration.",
   "canvasLayersLocks.p2": "Sur le canevas, vous pouvez placer et superposer des sources dans l'Aperçu (position, ajustement — contenir/couvrir/étirer — et un cadre de recadrage), les réordonner, et les masquer/afficher.",
   "canvasLayersLocks.fig1.alt": "Moniteur Aperçu au-dessus d'une liste Sources où la carte de la source FaceTime HD Camera affiche un badge LOCKED et une icône de cadenas, la source étant en pause",
   "canvasLayersLocks.fig1": "Figure 4 — Une source verrouillée dans la liste Sources : le badge LOCKED et l'icône de cadenas sur la carte FaceTime HD Camera. La source d'Aperçu est en pause (image noire), le verrou est donc indiqué sur la carte de la source, et non comme un bord du canevas.",
@@ -126,5 +126,15 @@
   "footer.downloads": "Téléchargements",
   "footer.privacy": "Confidentialité",
   "footer.terms": "Conditions",
-  "footer.languageAriaLabel": "Langue"
+  "footer.languageAriaLabel": "Langue",
+  "search.label": "Rechercher",
+  "search.placeholder": "Rechercher des guides...",
+  "search.resultsAriaLabel": "Résultats de recherche",
+  "search.statusCount": "{count} sections correspondantes",
+  "search.statusOne": "1 section correspondante",
+  "search.statusEmpty": "Aucune section correspondante",
+  "search.statusLoading": "Chargement de l’index de recherche...",
+  "search.statusError": "Index de recherche indisponible",
+  "footer.troubleshooting": "Dépannage",
+  "footer.support": "Assistance"
 }

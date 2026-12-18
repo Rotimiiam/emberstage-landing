@@ -76,7 +76,7 @@
   "guideNav.ariaLabel": "Anleitungsnavigation",
   "prevNext.back": "Zurück zu aller Dokumentation",
   "prevNext.prev": "← Zurück · Desk-Schnellstart",
-  "prevNext.next": "Weiter · Alle Dokumentation →",
+  "prevNext.next": "Weiter · Migrationsanleitung →",
   "toc.label": "Auf dieser Seite",
   "toc.ariaLabel": "Auf dieser Seite",
   "toc.li1": "Anmelden",
@@ -95,5 +95,15 @@
   "footer.downloads": "Downloads",
   "footer.privacy": "Datenschutz",
   "footer.terms": "Bedingungen",
-  "footer.languageAriaLabel": "Sprache"
+  "footer.languageAriaLabel": "Sprache",
+  "search.label": "Doku durchsuchen",
+  "search.placeholder": "Anleitungen durchsuchen...",
+  "search.resultsAriaLabel": "Suchergebnisse",
+  "search.statusCount": "{count} passende Abschnitte",
+  "search.statusOne": "1 passender Abschnitt",
+  "search.statusEmpty": "Keine passenden Abschnitte",
+  "search.statusLoading": "Suchindex wird geladen...",
+  "search.statusError": "Suchindex nicht verfügbar",
+  "footer.troubleshooting": "Fehlerbehebung",
+  "footer.support": "Support"
 }

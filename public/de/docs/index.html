@@ -18,7 +18,8 @@
   <link rel="alternate" hreflang="yo" href="https://emberstage.live/yo/docs">
   <link rel="alternate" hreflang="x-default" href="https://emberstage.live/docs">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/docs.css?v=20261216-woff2-subset">
+  <link rel="stylesheet" href="/docs.css?v=20261217-docs-search">
+  <script src="/docs-search.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -41,6 +42,20 @@
       <p class="eyebrow">Dokumentation</p>
       <h1>Anleitungen für Emberstage</h1>
       <p class="lead">Schritt-für-Schritt-Anleitungen für Desk und das Account-Portal. Emberstage ist Live-Streaming und Produktion für Streamer — Kameras, Bibelverse, Songs, Folien, Audio und Agenten an einem Schreibtisch, zuerst für Gemeinden entwickelt.</p>
+
+      <div class="docs-search docs-search-hub" role="search" data-docs-search>
+        <label class="docs-search-label" for="docs-search-input">Dokumentation durchsuchen</label>
+        <div class="docs-search-field">
+          <input id="docs-search-input" class="docs-search-input" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="docs-search-results" placeholder="Anleitungen durchsuchen (z. B. Szene, OBS, verworfene Frames, Berechtigungen)...">
+        </div>
+        <p class="docs-search-status" id="docs-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <ul class="docs-search-results" id="docs-search-results" role="listbox" aria-label="Suchergebnisse" hidden></ul>
+        <span hidden data-search-msg="count">{count} passende Abschnitte</span>
+        <span hidden data-search-msg="one">1 passender Abschnitt</span>
+        <span hidden data-search-msg="empty">Keine passenden Abschnitte</span>
+        <span hidden data-search-msg="loading">Suchindex wird geladen...</span>
+        <span hidden data-search-msg="error">Suchindex nicht verfügbar</span>
+      </div>
 
       <div class="cards-2 guides">
         <article class="guide-card">
@@ -83,6 +98,53 @@
           </div>
           <p><a class="arrow-link" href="/de/docs/portal-guide">Portal-Anleitung beginnen <span aria-hidden="true">→</span></a></p>
         </article>
+        <article class="guide-card">
+          <div>
+            <p class="eyebrow">Umstieg für Teams</p>
+            <h2>Migrationsanleitung</h2>
+            <p class="guide-summary">Direkter Begriffsvergleich und Schritt-für-Schritt-Einrichtung für Teams, die von OBS Studio, Restream oder ProPresenter wechseln.</p>
+            <ol class="toc-list">
+              <li><span class="toc-num">01</span><span>Begriffsvergleich</span></li>
+              <li><span class="toc-num">02</span><span>Umstieg von OBS Studio</span></li>
+              <li><span class="toc-num">03</span><span>Umstieg von Restream</span></li>
+              <li><span class="toc-num">04</span><span>Umstieg von ProPresenter</span></li>
+              <li><span class="toc-num">05</span><span>Checkliste vor dem ersten Gottesdienst</span></li>
+            </ol>
+          </div>
+          <p><a class="arrow-link" href="/de/docs/migration-guide">Migrationsanleitung lesen <span aria-hidden="true">→</span></a></p>
+        </article>
+        <article class="guide-card">
+          <div>
+            <p class="eyebrow">Emberstage for OBS</p>
+            <h2>OBS-Plugin-Anleitung</h2>
+            <p class="guide-summary">Installiere Emberstage for OBS unter Windows, macOS oder Linux, kopple OBS Studio mit deinem Portal-Arbeitsbereich und verwalte Ingest-Schlüssel.</p>
+            <ol class="toc-list">
+              <li><span class="toc-num">01</span><span>Unterstützte Installer</span></li>
+              <li><span class="toc-num">02</span><span>Installation unter Windows</span></li>
+              <li><span class="toc-num">03</span><span>Installation unter macOS</span></li>
+              <li><span class="toc-num">04</span><span>Installation unter Linux</span></li>
+              <li><span class="toc-num">05</span><span>Mit dem Portal koppeln</span></li>
+              <li><span class="toc-num">06</span><span>Live gehen &amp; Schlüssel verwalten</span></li>
+            </ol>
+          </div>
+          <p><a class="arrow-link" href="/de/docs/obs-plugin-guide">OBS-Plugin-Anleitung lesen <span aria-hidden="true">→</span></a></p>
+        </article>
+        <article class="guide-card">
+          <div>
+            <p class="eyebrow">Fehlerbehebung</p>
+            <h2>Fehlerbehebung</h2>
+            <p class="guide-summary">Schnelle Hilfe bei verworfenen Frames, fehlenden Kamera- oder Mikrofonberechtigungen, Verbindungsfehlern zu Zielen, Audiopegeln und OBS-Kopplung.</p>
+            <ol class="toc-list">
+              <li><span class="toc-num">01</span><span>Schnellübersicht der Symptome</span></li>
+              <li><span class="toc-num">02</span><span>Verworfene Frames &amp; Pufferung</span></li>
+              <li><span class="toc-num">03</span><span>Kamera-, Mikrofon- &amp; Bildschirmrechte</span></li>
+              <li><span class="toc-num">04</span><span>Zielverbindungsfehler</span></li>
+              <li><span class="toc-num">05</span><span>Audiopegel &amp; Monitoring</span></li>
+              <li><span class="toc-num">06</span><span>OBS-Kopplung &amp; Schlüssel</span></li>
+            </ol>
+          </div>
+          <p><a class="arrow-link" href="/de/docs/troubleshooting">Fehlerbehebung öffnen <span aria-hidden="true">→</span></a></p>
+        </article>
       </div>
     </div>
   </main>
@@ -91,7 +153,9 @@
       <p class="footer-note">Emberstage — Live-Streaming und Produktion für Streamer. Zuerst für Gemeinden entwickelt.</p>
       <nav class="footer-links" aria-label="Fußzeile">
         <a href="/de/docs" aria-current="page">Dokumentation</a>
+        <a href="/de/docs/troubleshooting">Fehlerbehebung</a>
         <a href="/de/downloads">Downloads</a>
+        <a href="mailto:support@emberstage.live">Support</a>
         <a href="/de/privacy">Datenschutz</a>
         <a href="/de/terms">Bedingungen</a>
       </nav>

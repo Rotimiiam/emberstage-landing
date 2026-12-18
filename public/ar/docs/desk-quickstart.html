@@ -18,7 +18,8 @@
   <link rel="alternate" hreflang="yo" href="https://emberstage.live/yo/docs/desk-quickstart">
   <link rel="alternate" hreflang="x-default" href="https://emberstage.live/docs/desk-quickstart">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/docs.css?v=20261216-woff2-subset">
+  <link rel="stylesheet" href="/docs.css?v=20261217-docs-search">
+  <script src="/docs-search.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -41,6 +42,19 @@
       <div class="article-layout">
         <aside class="article-rail">
           <div class="rail-card">
+            <div class="docs-search docs-search-rail" role="search" data-docs-search>
+              <label class="docs-search-label" for="docs-search-input">ابحث في الوثائق</label>
+              <div class="docs-search-field">
+                <input id="docs-search-input" class="docs-search-input" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="docs-search-results" placeholder="ابحث في الأدلة...">
+              </div>
+              <p class="docs-search-status" id="docs-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+              <ul class="docs-search-results" id="docs-search-results" role="listbox" aria-label="نتائج البحث" hidden></ul>
+              <span hidden data-search-msg="count">{count} أقسام مطابقة</span>
+              <span hidden data-search-msg="one">قسم واحد مطابق</span>
+              <span hidden data-search-msg="empty">لا توجد أقسام مطابقة</span>
+              <span hidden data-search-msg="loading">جارٍ تحميل فهرس البحث...</span>
+              <span hidden data-search-msg="error">فهرس البحث غير متاح</span>
+            </div>
             <details class="toc-disclosure" open>
               <summary class="toc-summary rail-title">في هذه الصفحة</summary>
               <nav aria-label="في هذه الصفحة">
@@ -125,7 +139,7 @@
 
           <section class="doc-section" id="canvas-layers-locks">
             <h2><span class="index">04</span> اللوحة والطبقات والأقفال</h2>
-            <p>ليس لدى Desk <strong>نموذج مشاهد</strong>. <em>مظهر الكنيسة</em> مجرد زوج مرجع كتابي + نص — استدعاؤه يستعيد هذين الحقلين بالضبط، على المعاينة، حتى تقطع. لا يغيّر أبدًا الخطوط أو الألوان أو الأغاني أو الكاميرات أو الوسائط. ترتيبات النافذة/الرصيف المحفوظة <em>ملفات تعريف</em> منفصلة، ليست مشاهد ولا مظاهر.</p>
+            <p>ليس لدى Desk <strong>نموذج مشاهد</strong>. <em>مظهر الكنيسة</em> مجرد زوج مرجع كتابي + نص — استدعاؤه يستعيد هذين الحقلين بالضبط، على المعاينة، حتى تقطع. لا يغيّر أبدًا الخطوط أو الألوان أو الأغاني أو الكاميرات أو الوسائط. ترتيبات النافذة/الرصيف المحفوظة <em>ملفات تعريف</em> منفصلة، ليست مشاهد ولا مظاهر. هل تنتقل من OBS Studio أو Restream أو ProPresenter؟ اتبع <a href="/ar/docs/migration-guide">دليل الانتقال</a> لمقارنة المفاهيم وخطوات الإعداد.</p>
             <p>على اللوحة يمكنك وضع المصادر وتطبقيها في المعاينة (الموضع، الملاءمة — احتواء/تغطية/تمدد — وإطار اقتصاص)، وإعادة ترتيبها، وإخفاؤها/إظهارها.</p>
             <figure class="figure-slot">
               <div class="slot-frame slot-shot">
@@ -240,7 +254,9 @@
       <p class="footer-note">Emberstage — بثّ مباشر وإنتاج للبثّ المباشر. بُني أولًا للكنائس.</p>
       <nav class="footer-links" aria-label="التذييل">
         <a href="/ar/docs" aria-current="page">الوثائق</a>
+        <a href="/ar/docs/troubleshooting">استكشاف الأخطاء</a>
         <a href="/ar/downloads">التنزيلات</a>
+        <a href="mailto:support@emberstage.live">الدعم</a>
         <a href="/ar/privacy">الخصوصية</a>
         <a href="/ar/terms">الشروط</a>
       </nav>

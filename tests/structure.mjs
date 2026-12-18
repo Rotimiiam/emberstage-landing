@@ -9,7 +9,7 @@ for (const file of files) {
 }
 // Derived from locales/<lang>/meta.json presence (W5a generalization).
 const derivedLangs = readdirSync('locales', {withFileTypes: true}).filter(e => e.isDirectory() && e.name !== 'en' && existsSync(`locales/${e.name}/meta.json`)).map(e => e.name);
-const localePages = derivedLangs.flatMap(lang => [`${lang}/pricing`, `${lang}/downloads`, `${lang}/docs/index`, `${lang}/docs/desk-quickstart`, `${lang}/docs/portal-guide`, `${lang}/privacy`, `${lang}/terms`]);
+const localePages = derivedLangs.flatMap(lang => [`${lang}/pricing`, `${lang}/downloads`, `${lang}/docs/index`, `${lang}/docs/desk-quickstart`, `${lang}/docs/portal-guide`, `${lang}/docs/migration-guide`, `${lang}/docs/obs-plugin-guide`, `${lang}/docs/troubleshooting`, `${lang}/privacy`, `${lang}/terms`]);
 function assertLocalResource(rawUrl, dir, page) {
   const url = rawUrl.split(/[?#]/)[0];
   if (!url || /^(https?:|mailto:|tel:|\/\/)/.test(url)) return;
@@ -21,7 +21,7 @@ function assertLocalResource(rawUrl, dir, page) {
   const local = parts.join('/') || 'index.html';
   assert(files.includes(local) || files.includes(`${local}.html`) || files.includes(`${local}/index.html`), `${page}: missing local resource ${url}`);
 }
-for (const page of ['privacy', 'terms', 'pricing', 'downloads', 'docs/index', 'docs/desk-quickstart', 'docs/portal-guide', ...localePages]) {
+for (const page of ['privacy', 'terms', 'pricing', 'downloads', 'docs/index', 'docs/desk-quickstart', 'docs/portal-guide', 'docs/migration-guide', 'docs/obs-plugin-guide', 'docs/troubleshooting', ...localePages]) {
   const text = readFileSync(`public/${page}.html`, 'utf8');
   assert.match(text, /<!doctype html>/i);
   assert.match(text, /<h1\b/i);
@@ -112,7 +112,9 @@ for (const [name, sheet] of [['docs.css', docsCss], ['legal.css', legalCss], ['p
   assert.match(sheet, /\.locale-switcher\s*\{[^}]*flex-wrap:\s*wrap/, `${name} must style .locale-switcher with flex-wrap`);
   assert.match(sheet, /\.locale-switcher a\s*\{[^}]*min-height:\s*44px/, `${name} must style .locale-switcher a with min-height: 44px`);
 }
-for (const docPage of ['docs/desk-quickstart', 'docs/portal-guide', ...derivedLangs.flatMap(l => [`${l}/docs/desk-quickstart`, `${l}/docs/portal-guide`])]) {
+assert.match(docsCss, /\.docs-search-input\s*\{[^}]*min-height:\s*44px[^}]*padding-inline:/, 'docs.css must style .docs-search-input with >=44px height and logical padding-inline');
+assert.match(docsCss, /\.docs-search-link\s*\{[^}]*min-height:\s*44px[^}]*padding-inline:[^}]*border-inline-start:/, 'docs.css must style .docs-search-link with >=44px height and logical inline properties');
+for (const docPage of ['docs/desk-quickstart', 'docs/portal-guide', 'docs/migration-guide', 'docs/obs-plugin-guide', 'docs/troubleshooting', ...derivedLangs.flatMap(l => [`${l}/docs/desk-quickstart`, `${l}/docs/portal-guide`, `${l}/docs/migration-guide`, `${l}/docs/obs-plugin-guide`, `${l}/docs/troubleshooting`])]) {
   const docHtml = readFileSync(`public/${docPage}.html`, 'utf8');
   assert(docHtml.indexOf('<aside class="article-rail">') !== -1 && docHtml.indexOf('<aside class="article-rail">') < docHtml.indexOf('<article class="article-main">'),
     `${docPage}: <aside class="article-rail"> must precede <article class="article-main">`);
@@ -167,7 +169,7 @@ for (const [index, [, cardInner]] of pluginCards.entries()) {
   assert(refs.includes(headingId), `store-site/index.html: #${linkId} aria-labelledby must reference heading #${headingId}`);
   for (const ref of refs) assert(storeIds.has(ref), `store-site/index.html: #${linkId} aria-labelledby references missing id #${ref}`);
 }
-for (const page of ['privacy', 'terms', 'pricing', 'downloads', 'docs/index', 'docs/desk-quickstart', 'docs/portal-guide', ...localePages]) {
+for (const page of ['privacy', 'terms', 'pricing', 'downloads', 'docs/index', 'docs/desk-quickstart', 'docs/portal-guide', 'docs/migration-guide', 'docs/obs-plugin-guide', 'docs/troubleshooting', ...localePages]) {
   const text = readFileSync(`public/${page}.html`, 'utf8');
   const navMatch = text.match(/<nav class="locale-switcher" aria-label="([^"]+)"[^>]*>([\s\S]*?)<\/nav>/);
   assert(navMatch, `${page}: must wrap locale links in <nav class="locale-switcher" aria-label="...">`);
@@ -234,7 +236,7 @@ for (const pricingPage of ['pricing', ...derivedLangs.map(l => `${l}/pricing`)])
 // WCAG 2.2 SC 1.3.1: semantic <th scope="row"> row headers in docs tables.
 assert.match(docsCss, /\.doc-table thead th\s*\{\s*background:\s*var\(--card\);\s*\}/, 'docs.css must scope card background to .doc-table thead th');
 assert(!/\.doc-table th\s*\{[^}]*background:\s*var\(--card\)/.test(docsCss), 'docs.css must not apply card background to all .doc-table th');
-for (const [docBase, expectedRows] of [['docs/desk-quickstart', 11], ['docs/portal-guide', 3]]) {
+for (const [docBase, expectedRows] of [['docs/desk-quickstart', 11], ['docs/portal-guide', 3], ['docs/migration-guide', 7], ['docs/obs-plugin-guide', 3], ['docs/troubleshooting', 5]]) {
   for (const docPage of [docBase, ...derivedLangs.map(l => `${l}/${docBase}`)]) {
     const docHtml = readFileSync(`public/${docPage}.html`, 'utf8');
     const tbody = docHtml.match(/<table class="doc-table">[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/)?.[1] ?? '';
