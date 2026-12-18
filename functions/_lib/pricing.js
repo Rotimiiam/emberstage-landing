@@ -54,6 +54,15 @@ const EXPECTED_CURRENCY = Object.freeze({
   usd11_annual: 'USD'
 });
 
+const WHOLE_NUMBER_FORMATTER = new Intl.NumberFormat('en-US', {
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 0
+});
+const FRACTIONAL_NUMBER_FORMATTER = new Intl.NumberFormat('en-US', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+});
+
 const defaultCache = new Map();
 const inflightByCache = new WeakMap();
 
@@ -148,10 +157,7 @@ export function formatPlanAmount(plan) {
   if (!Number.isFinite(minor) || minor <= 0) return '₦5,000';
   const major = minor / 100;
   const whole = minor % 100 === 0;
-  const formatted = new Intl.NumberFormat('en-US', {
-    minimumFractionDigits: whole ? 0 : 2,
-    maximumFractionDigits: whole ? 0 : 2
-  }).format(major);
+  const formatted = (whole ? WHOLE_NUMBER_FORMATTER : FRACTIONAL_NUMBER_FORMATTER).format(major);
   if (currency === 'NGN') return `₦${formatted}`;
   if (currency === 'USD') return `$${formatted}`;
   return `${currency} ${formatted}`;
@@ -163,7 +169,7 @@ export function formatMonthlyEquivalent(plan) {
   if (!Number.isFinite(minor) || minor <= 0) return '₦4,167';
   if (currency === 'NGN') {
     const monthlyMajor = Math.round(minor / 1200);
-    return `₦${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(monthlyMajor)}`;
+    return `₦${WHOLE_NUMBER_FORMATTER.format(monthlyMajor)}`;
   }
   const monthlyMinor = Math.round(minor / 12);
   return formatPlanAmount({ currency, amount: monthlyMinor });

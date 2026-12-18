@@ -8,6 +8,8 @@ import {
   FALLBACK_ANNUAL_PLANS,
   FALLBACK_PLANS,
   fetchLivePricing,
+  formatMonthlyEquivalent,
+  formatPlanAmount,
   handlePricingRequest,
   injectLivePricingHtml,
   tierForCountry
@@ -660,6 +662,88 @@ assert.equal(tierForCountry(null), 'ngn');
     assert.equal(unhandled.length, 0, `Expected 0 unhandled rejections, got ${unhandled.length}`);
   } finally {
     process.off('unhandledRejection', onUnhandled);
+  }
+}
+
+// 14. Cached Intl.NumberFormat instances preserve byte-identical formatting and avoid per-call construction
+{
+  // Equivalence across NGN, USD, other currencies, fractional minor units, and invalid fallback amounts
+  assert.equal(formatPlanAmount({ currency: 'NGN', amount: 500000 }), '₦5,000');
+  assert.equal(formatPlanAmount({ currency: 'NGN', amount: 5000000 }), '₦50,000');
+  assert.equal(formatPlanAmount({ currency: 'NGN', amount: 500050 }), '₦5,000.50');
+  assert.equal(formatPlanAmount({ currency: 'USD', amount: 1000 }), '$10');
+  assert.equal(formatPlanAmount({ currency: 'USD', amount: 1050 }), '$10.50');
+  assert.equal(formatPlanAmount({ currency: 'USD', amount: 123456 }), '$1,234.56');
+  assert.equal(formatPlanAmount({ currency: 'EUR', amount: 1200 }), 'EUR 12');
+  assert.equal(formatPlanAmount({ currency: 'EUR', amount: 1250 }), 'EUR 12.50');
+  assert.equal(formatPlanAmount({ currency: 'gbp', amount: 99999 }), 'GBP 999.99');
+  assert.equal(formatPlanAmount({ currency: 'USD', amount: 0 }), '₦5,000');
+  assert.equal(formatPlanAmount({ currency: 'USD', amount: -500 }), '₦5,000');
+  assert.equal(formatPlanAmount({ currency: 'NGN', amount: Number.NaN }), '₦5,000');
+  assert.equal(formatPlanAmount({ currency: 'NGN', amount: Number.POSITIVE_INFINITY }), '₦5,000');
+  assert.equal(formatPlanAmount(null), '₦5,000');
+
+  assert.equal(formatMonthlyEquivalent({ currency: 'NGN', amount: 5000000 }), '₦4,167');
+  assert.equal(formatMonthlyEquivalent({ currency: 'NGN', amount: 12000000 }), '₦10,000');
+  assert.equal(formatMonthlyEquivalent({ currency: 'USD', amount: 10000 }), '$8.33');
+  assert.equal(formatMonthlyEquivalent({ currency: 'USD', amount: 12000 }), '$10');
+  assert.equal(formatMonthlyEquivalent({ currency: 'EUR', amount: 10000 }), 'EUR 8.33');
+  assert.equal(formatMonthlyEquivalent({ currency: 'USD', amount: 0 }), '₦4,167');
+  assert.equal(formatMonthlyEquivalent({ currency: 'NGN', amount: -100 }), '₦4,167');
+  assert.equal(formatMonthlyEquivalent({ currency: 'NGN', amount: Number.NaN }), '₦4,167');
+  assert.equal(formatMonthlyEquivalent(undefined), '₦4,167');
+
+  // Seed warm cache before spying on Intl.NumberFormat construction
+  const warmCache = new Map();
+  await fetchLivePricing({
+    country: 'US',
+    interval: 'annually',
+    cache: warmCache,
+    now: 1000,
+    fetchImpl: livePayloadFetch(LIVE_PLANS_WITH_ANNUAL)
+  });
+
+  const OriginalNumberFormat = Intl.NumberFormat;
+  let constructorCalls = 0;
+  function SpyNumberFormat(...args) {
+    constructorCalls++;
+    return new OriginalNumberFormat(...args);
+  }
+  SpyNumberFormat.supportedLocalesOf = OriginalNumberFormat.supportedLocalesOf;
+  Intl.NumberFormat = SpyNumberFormat;
+
+  try {
+    for (let i = 0; i < 5; i++) {
+      assert.equal(formatPlanAmount({ currency: 'NGN', amount: 500000 }), '₦5,000');
+      assert.equal(formatPlanAmount({ currency: 'USD', amount: 1050 }), '$10.50');
+      assert.equal(formatPlanAmount({ currency: 'EUR', amount: 1250 }), 'EUR 12.50');
+      assert.equal(formatMonthlyEquivalent({ currency: 'NGN', amount: 5000000 }), '₦4,167');
+      assert.equal(formatMonthlyEquivalent({ currency: 'USD', amount: 10000 }), '$8.33');
+
+      const monthly = await fetchLivePricing({
+        country: 'NG',
+        interval: 'monthly',
+        cache: warmCache,
+        now: 2000,
+        fetchImpl: livePayloadFetch(LIVE_PLANS_WITH_ANNUAL)
+      });
+      assert.equal(monthly.source, 'live');
+      assert.equal(monthly.formattedAmount, '₦5,000');
+
+      const annual = await fetchLivePricing({
+        country: 'US',
+        interval: 'annually',
+        cache: warmCache,
+        now: 2000,
+        fetchImpl: livePayloadFetch(LIVE_PLANS_WITH_ANNUAL)
+      });
+      assert.equal(annual.source, 'live');
+      assert.equal(annual.formattedAmount, '$100');
+      assert.equal(annual.formattedMonthlyEquiv, '$8.33');
+    }
+    assert.equal(constructorCalls, 0, `Expected 0 Intl.NumberFormat constructions, got ${constructorCalls}`);
+  } finally {
+    Intl.NumberFormat = OriginalNumberFormat;
   }
 }
 
