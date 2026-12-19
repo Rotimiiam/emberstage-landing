@@ -74,8 +74,8 @@ assert.match(downloads,/href="\/docs\/obs-plugin-guide"/,'Downloads OBS panel mu
 assert.match(downloads,/href="docs\.css\?v=20261217-docs-search"/,'Downloads page stylesheet');
 for(const guide of ['docs/index.html','docs/desk-quickstart.html','docs/portal-guide.html','docs/migration-guide.html','docs/obs-plugin-guide.html','docs/troubleshooting.html']){
  const page=read(guide);
- assert.match(page,/<script src="\/docs-search\.js" defer><\/script>/,`${guide} must load deferred /docs-search.js`);
- assert(!/<script\b|<form\b/i.test(page.replace(/<script src="\/docs-search\.js" defer><\/script>/,'')),`${guide} must not ship inline/extra scripts or forms`);
+ assert.match(page,/<script src="\/docs-search\.js\?v=20261218-search-index" defer><\/script>/,`${guide} must load versioned deferred /docs-search.js`);
+ assert(!/<script\b|<form\b/i.test(page.replace(/<script src="\/docs-search\.js\?v=20261218-search-index" defer><\/script>/,'')),`${guide} must not ship inline/extra scripts or forms`);
  assert.match(page,/href="\/docs\/troubleshooting"/,`${guide} footer must link to /docs/troubleshooting`);
  assert.match(page,/href="mailto:support@emberstage\.live"/,`${guide} footer must include mailto:support@emberstage.live`);
  assert.match(page,/href="(?:\.\.\/)?docs\.css\?v=20261217-docs-search"/,`${guide} stylesheet`);
@@ -135,8 +135,8 @@ for(const spec of localePageSpecs){
    assert(!/<script\b|<form\b/i.test(text.replace(/<script src="\/downloads\.js\?v=20261217-cache-headers" defer><\/script>/,'')),`${lang}/${page} must not ship inline/extra scripts or forms`);
    assert.match(text,new RegExp(`href="/${lang}/docs/obs-plugin-guide"`),`${lang}/${page} must link localized OBS Plugin Guide`);
   }else if(spec.canonical.startsWith('docs')){
-   assert.match(text,/<script src="\/docs-search\.js" defer><\/script>/,`${lang}/${page} must load deferred /docs-search.js`);
-   assert(!/<script\b|<form\b/i.test(text.replace(/<script src="\/docs-search\.js" defer><\/script>/,'')),`${lang}/${page} must not ship inline/extra scripts or forms`);
+   assert.match(text,/<script src="\/docs-search\.js\?v=20261218-search-index" defer><\/script>/,`${lang}/${page} must load versioned deferred /docs-search.js`);
+   assert(!/<script\b|<form\b/i.test(text.replace(/<script src="\/docs-search\.js\?v=20261218-search-index" defer><\/script>/,'')),`${lang}/${page} must not ship inline/extra scripts or forms`);
    assert.match(text,new RegExp(`href="/${lang}/docs/troubleshooting"`),`${lang}/${page} footer must link localized Troubleshooting`);
    assert.match(text,/href="mailto:support@emberstage\.live"/,`${lang}/${page} footer must include mailto:support@emberstage.live`);
   }else{
@@ -376,20 +376,32 @@ for(const rel of ['docs/desk-quickstart.html',...localeLangs.map(lang=>`${lang}/
 {
  const docsSearchJs=read('docs-search.js');
  assert(!/[^\x00-\x7F]/.test(docsSearchJs),'public/docs-search.js must remain strictly ASCII');
+ let totalIndexBytes=0;
  for(const lang of ['en',...localeLangs]){
   const rel=lang==='en'?'docs/search-index.json':`${lang}/docs/search-index.json`;
-  const idx=JSON.parse(read(rel));
+  const raw=read(rel);
+  const rawBytes=Buffer.byteLength(raw,'utf8');
+  totalIndexBytes+=rawBytes;
+  const idx=JSON.parse(raw);
+  assert.equal(raw,JSON.stringify(idx),`${rel}: search-index.json must be minified without pretty-print whitespace`);
+  assert(rawBytes<=52_000,`${rel}: raw size ${rawBytes} B exceeds 52,000 B per-locale budget`);
+  if(lang==='en')assert(rawBytes<=40_000,`${rel}: EN raw size ${rawBytes} B exceeds 40,000 B budget`);
   assert.equal(idx.lang,lang,`${rel}: lang field must match ${lang}`);
   assert(Array.isArray(idx.entries)&&idx.entries.length>=35,`${rel}: expected >=35 indexed sections`);
   const expectedPrefix=lang==='en'?'/docs/':`/${lang}/docs/`;
   for(const entry of idx.entries){
-   assert(entry.id&&entry.pageTitle&&entry.heading&&entry.snippet,`${rel}: incomplete entry ${JSON.stringify(entry)}`);
-   assert(entry.url.startsWith(expectedPrefix)&&entry.url.includes(`#${entry.id}`),`${rel}: invalid section url ${entry.url}`);
+   assert(!('id' in entry)&&!('snippet' in entry),`${rel}: slim entry must omit redundant id/snippet fields ${JSON.stringify(entry)}`);
+   assert(entry.pageTitle&&entry.heading&&entry.text&&typeof entry.eyebrow==='string',`${rel}: incomplete entry ${JSON.stringify(entry)}`);
+   assert(entry.url.startsWith(expectedPrefix)&&/#[a-z0-9-]+$/i.test(entry.url),`${rel}: invalid section url ${entry.url}`);
   }
  }
+ assert(totalIndexBytes<=385_000,`All 9 docs search indexes combined (${totalIndexBytes} B) exceed 385,000 B budget`);
  const enIndex=JSON.parse(read('docs/search-index.json'));
  const makeEl=tag=>{
-  const el={tag,className:'',id:'',textContent:'',innerHTML:'',hidden:false,value:'',attrs:{},children:[],listeners:{},
+  let htmlVal='';
+  const el={tag,className:'',id:'',textContent:'',hidden:false,value:'',attrs:{},children:[],listeners:{},
+   get innerHTML(){return htmlVal;},
+   set innerHTML(v){htmlVal=String(v);if(htmlVal==='')this.children=[];},
    setAttribute(k,v){this.attrs[k]=String(v);},
    getAttribute(k){return this.attrs[k]??null;},
    removeAttribute(k){delete this.attrs[k];},
@@ -405,10 +417,15 @@ for(const rel of ['docs/desk-quickstart.html',...localeLangs.map(lang=>`${lang}/
  const msgNodes=[
   ['count','{count} matching sections'],['one','1 matching section'],['empty','No matching sections'],['loading','Loading search index...'],['error','Search index unavailable']
  ].map(([k,t])=>{const s=makeEl('span');s.setAttribute('data-search-msg',k);s.textContent=t;return s;});
+ const insideNode=makeEl('div');
+ const outsideNode=makeEl('a');
  const widget={
+  listeners:{},
   querySelector:sel=>sel==='.docs-search-input'?input:sel==='.docs-search-results'?list:sel==='.docs-search-status'?status:null,
   querySelectorAll:sel=>sel==='[data-search-msg]'?msgNodes:[],
-  contains:()=>true,
+  contains:node=>node===input||node===list||node===status||node===insideNode||list.children.includes(node),
+  addEventListener(type,fn){(this.listeners[type]??=[]).push(fn);},
+  emit(type,ev={}){const e={defaultPrevented:false,preventDefault(){this.defaultPrevented=true;},...ev};for(const fn of this.listeners[type]??[])fn(e);return e;},
  };
  let fetchCalls=[];
  const doc={
@@ -427,19 +444,70 @@ for(const rel of ['docs/desk-quickstart.html',...localeLangs.map(lang=>`${lang}/
  const searchCtx=vm.createContext(win);
  vm.runInContext(docsSearchJs,searchCtx);
  assert.equal(fetchCalls.length,0,'docs-search.js must load index on demand, not eagerly on script load');
- const {searchIndex,resolveIndexUrl}=win.__emberstageDocsSearch;
+ assert.equal(list.getAttribute('tabindex'),'-1','Results listbox must set tabindex="-1" so scrollable overflow is not tab-focusable');
+ const {searchIndex,resolveIndexUrl,prepareIndex,makeSnippet}=win.__emberstageDocsSearch;
+ assert.equal(typeof prepareIndex,'function','docs-search.js must expose prepareIndex on __emberstageDocsSearch');
  assert.equal(resolveIndexUrl({documentElement:{lang:'ar'}},{pathname:'/ar/docs'}),'/ar/docs/search-index.json');
  assert.equal(resolveIndexUrl({documentElement:{lang:'en'}},{pathname:'/docs'}),'/docs/search-index.json');
+ assert.equal(makeSnippet('Short text.',180),'Short text.');
+ const longSample='One two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty twenty-one twenty-two twenty-three twenty-four twenty-five twenty-six twenty-seven';
+ const truncatedSample=makeSnippet(longSample,180);
+ assert(truncatedSample.length<=183&&truncatedSample.endsWith('...'),`makeSnippet must truncate at word boundary with ASCII ellipsis, got "${truncatedSample}"`);
+ const preparedEn=prepareIndex(enIndex.entries);
  for(const [query,expectedUrlPart] of [
   ['scene','/docs/'],
   ['OBS','/docs/obs-plugin-guide#'],
   ['dropped frames','/docs/troubleshooting#dropped-frames'],
   ['permissions','permissions'],
+  ['  dropped   frames  ','/docs/troubleshooting#dropped-frames'],
+  ['nonexistent-query-xyz',''],
  ]){
   const hits=searchIndex(enIndex.entries,query);
-  assert(hits.length>0,`docs-search.js must return matches for "${query}"`);
-  assert(hits[0].url.includes(expectedUrlPart),`docs-search.js top match for "${query}" should include "${expectedUrlPart}", got "${hits[0].url}"`);
+  const preparedHits=searchIndex(preparedEn,query);
+  assert.deepEqual(preparedHits,hits,`Prepared EN searchIndex must match raw results and order for "${query}"`);
+  for(let idx=0;idx<hits.length;idx++)assert.strictEqual(preparedHits[idx],hits[idx],`Prepared EN searchIndex must unwrap original entry object for "${query}"`);
+  if(expectedUrlPart){
+   assert(hits.length>0,`docs-search.js must return matches for "${query}"`);
+   assert(hits[0].url.includes(expectedUrlPart),`docs-search.js top match for "${query}" should include "${expectedUrlPart}", got "${hits[0].url}"`);
+  }
  }
+ const arIndex=JSON.parse(read('ar/docs/search-index.json'));
+ const preparedAr=prepareIndex(arIndex.entries);
+ for(const query of ['المعاينة','كاميرا','OBS','بث','nonexistent-ar-xyz']){
+  const rawArHits=searchIndex(arIndex.entries,query);
+  const prepArHits=searchIndex(preparedAr,query);
+  assert.deepEqual(prepArHits,rawArHits,`Prepared AR searchIndex must match raw results and order for "${query}"`);
+  for(let idx=0;idx<rawArHits.length;idx++)assert.strictEqual(prepArHits[idx],rawArHits[idx],`Prepared AR searchIndex must unwrap original AR entry object for "${query}"`);
+ }
+ // Verify prepared entries (including ones with empty text fields) are not re-normalized on repeated queries.
+ {
+  let fieldReads=0;
+  const trackedEntries=[
+   {url:'/docs/empty#a',heading:'',pageTitle:'Alpha',eyebrow:'',snippet:'',text:''},
+   {url:'/docs/obs#b',heading:'OBS Plugin',pageTitle:'Guide',eyebrow:'Setup',snippet:'Connect OBS',text:'Connect OBS to Desk'},
+  ].map(item=>{
+   const obj={url:item.url};
+   for(const key of ['heading','pageTitle','eyebrow','snippet','text']){
+    Object.defineProperty(obj,key,{enumerable:true,get(){fieldReads++;return item[key];}});
+   }
+   return obj;
+  });
+  const preparedTracked=prepareIndex(trackedEntries);
+  assert(fieldReads>0,'prepareIndex must read raw fields once during preparation');
+  const readsAfterPrepare=fieldReads;
+  assert.strictEqual(prepareIndex(preparedTracked)[0],preparedTracked[0],'prepareIndex must be idempotent for already-prepared entries');
+  assert.equal(fieldReads,readsAfterPrepare,'prepareIndex must not re-read fields on already-prepared entries');
+  const firstHits=searchIndex(preparedTracked,'obs');
+  const secondHits=searchIndex(preparedTracked,'alpha');
+  const thirdHits=searchIndex(preparedTracked,'connect obs');
+  assert.equal(firstHits.length,1);
+  assert.strictEqual(firstHits[0],trackedEntries[1]);
+  assert.equal(secondHits.length,1);
+  assert.strictEqual(secondHits[0],trackedEntries[0]);
+  assert.equal(thirdHits.length,1);
+  assert.equal(fieldReads,readsAfterPrepare,'searchIndex must not re-read or re-normalize prepared entries on repeated queries');
+ }
+ const hasAnchorDescendant=node=>node.tag==='a'||(node.children||[]).some(hasAnchorDescendant);
  input.value='dropped frames';
  input.emit('input');
  await new Promise(r=>setTimeout(r,10));
@@ -447,6 +515,17 @@ for(const rel of ['docs/desk-quickstart.html',...localeLangs.map(lang=>`${lang}/
  assert.equal(list.hidden,false,'Results list must open on matching query');
  assert.equal(input.getAttribute('aria-expanded'),'true');
  assert.match(status.textContent,/matching section/,'Live region status must announce result count');
+ assert(list.children.length>0,'Results list must render option items');
+ for(const opt of list.children){
+  assert.equal(opt.getAttribute('role'),'option','Rendered list item must have role="option"');
+  assert.equal(hasAnchorDescendant(opt),false,'role="option" must not contain nested <a> elements');
+  assert.equal(opt.children[0]?.tag,'span','Option wrapper must be a presentational <span>');
+  assert.equal(opt.children[0]?.className,'docs-search-link','Option wrapper must keep .docs-search-link class');
+ }
+ const topEntry=searchIndex(enIndex.entries,'dropped frames')[0];
+ const renderedSnippet=list.children[0].children[0].children[2].textContent;
+ assert.equal(renderedSnippet,makeSnippet(topEntry.text,180),'Rendered snippet must be computed from entry.text when entry.snippet is omitted');
+ assert(renderedSnippet.length>0&&renderedSnippet.length<=183,'Rendered snippet must be non-empty and bounded');
  input.emit('keydown',{key:'ArrowDown'});
  assert.equal(input.getAttribute('aria-activedescendant'),'docs-search-option-0');
  assert.equal(list.children[0].getAttribute('aria-selected'),'true');
@@ -455,6 +534,62 @@ for(const rel of ['docs/desk-quickstart.html',...localeLangs.map(lang=>`${lang}/
  input.emit('keydown',{key:'Escape'});
  assert.equal(list.hidden,true,'Escape must close search results');
  assert.equal(input.getAttribute('aria-expanded'),'false');
+ // Pointer click navigation with multiple results (mousedown prevents blur, click navigates to clicked option).
+ input.value='scene';
+ input.emit('input');
+ await new Promise(r=>setTimeout(r,10));
+ assert(list.children.length>=2,'Query "scene" must render multiple results to verify per-option click binding');
+ const sceneHits=searchIndex(enIndex.entries,'scene');
+ const mdEvent=list.children[0].emit('mousedown');
+ assert.equal(mdEvent.defaultPrevented,true,'Option mousedown must call preventDefault so blur does not close listbox before click');
+ list.children[0].emit('click');
+ assert.equal(navigated[1],sceneHits[0].url,'Option click must navigate to the clicked option URL');
+ assert.equal(list.hidden,true,'Option click must close search results');
+ assert.equal(input.getAttribute('aria-expanded'),'false');
+ // Tab closes listbox without preventing default focus movement.
+ input.value='dropped frames';
+ input.emit('input');
+ await new Promise(r=>setTimeout(r,10));
+ assert.equal(list.hidden,false,'Results list must reopen before Tab check');
+ const tabEvent=input.emit('keydown',{key:'Tab'});
+ assert.equal(tabEvent.defaultPrevented,false,'Tab must not call preventDefault');
+ assert.equal(list.hidden,true,'Tab must close search results');
+ assert.equal(input.getAttribute('aria-expanded'),'false');
+ // Focusout inside container keeps listbox open; focusout outside or to null closes it.
+ input.emit('input');
+ await new Promise(r=>setTimeout(r,10));
+ assert.equal(list.hidden,false,'Results list must reopen before focusout check');
+ widget.emit('focusout',{relatedTarget:insideNode});
+ assert.equal(list.hidden,false,'Focusout staying inside container must keep search results open');
+ assert.equal(input.getAttribute('aria-expanded'),'true');
+ widget.emit('focusout',{relatedTarget:outsideNode});
+ assert.equal(list.hidden,true,'Focusout leaving container must close search results');
+ assert.equal(input.getAttribute('aria-expanded'),'false');
+ input.emit('input');
+ await new Promise(r=>setTimeout(r,10));
+ widget.emit('focusout',{relatedTarget:null});
+ assert.equal(list.hidden,true,'Focusout with null relatedTarget must close search results');
+ assert.equal(input.getAttribute('aria-expanded'),'false');
+ // Backward compatibility: cached pre-deploy index entries carrying explicit snippet still render it.
+ {
+  const compatInput=makeEl('input');
+  const compatList=makeEl('ul');compatList.hidden=true;
+  const compatStatus=makeEl('p');
+  const compatWidget={
+   querySelector:sel=>sel==='.docs-search-input'?compatInput:sel==='.docs-search-results'?compatList:sel==='.docs-search-status'?compatStatus:null,
+   querySelectorAll:sel=>sel==='[data-search-msg]'?msgNodes:[],
+   contains:()=>true,
+  };
+  const legacyEntries=[{pageTitle:'Guide',eyebrow:'Docs',heading:'Cached heading',url:'/docs/troubleshooting#cached',snippet:'Precomputed cached snippet',text:'Different longer body text for cached entry'}];
+  win.__emberstageDocsSearch.initSearchWidget(compatWidget,doc,{
+   location:{pathname:'/docs'},
+   fetch:()=>Promise.resolve({ok:true,json:()=>Promise.resolve({lang:'en',entries:legacyEntries})}),
+  });
+  compatInput.value='cached';
+  compatInput.emit('input');
+  await new Promise(r=>setTimeout(r,10));
+  assert.equal(compatList.children[0].children[0].children[2].textContent,'Precomputed cached snippet','Pre-deploy cached entry.snippet must remain supported');
+ }
 }
 // First-visit redirect lives only in the index film code and is beta-gated.
 assert.match(filmSource,/BETA_LOCALES/);
@@ -984,6 +1119,9 @@ function perfHarness(source,{reduced=false,hash='',width=1440,height=900,withCan
  for(const revalidatePath of ['/*.html','/version.json']){
   assert.deepEqual(rules.get(revalidatePath),['Cache-Control: public, max-age=0, must-revalidate'],`dist/_headers must set revalidation Cache-Control for ${revalidatePath}`);
  }
- assert.equal(rules.size,6,'dist/_headers must contain only the six expected cache rules');
+ for(const searchIndexPath of ['/docs/search-index.json','/*/docs/search-index.json']){
+  assert.deepEqual(rules.get(searchIndexPath),['Cache-Control: public, max-age=3600, stale-while-revalidate=86400'],`dist/_headers must set SWR Cache-Control for ${searchIndexPath}`);
+ }
+ assert.equal(rules.size,8,'dist/_headers must contain only the eight expected cache rules');
 }
 console.log('PASS: production metadata/assets/cache paths; mobile intro CTA fade/Tab exclusion, focused autoplay/scroll hold, reverse seek/resize/deep-link/static entry; no review section/bottom row; 5s intro +0.5x one clock; native boost/reverse/quiet/cap; persistent focus/hold; hidden/offscreen/reduced resume; keyboard static entry and all six normal/reduced chapters; original CUT/Start/OFF AIR/planned-song/telemetry; idle rAF stop/resume, zero per-frame layout reads, dirty-checked dataset writes, single scroll paint. Browser pixels, actual keyboard/scroll and accessibility conformance are not verified.');

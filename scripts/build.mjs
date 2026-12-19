@@ -33,7 +33,7 @@ for (const lang of derivedLangs) {
     const scriptCheckText = page === 'downloads'
       ? text.replace(/<script src="\/downloads\.js\?v=[a-zA-Z0-9._-]+" defer><\/script>/, '')
       : page.startsWith('docs/')
-        ? text.replace(/<script src="\/docs-search\.js" defer><\/script>/, '')
+        ? text.replace(/<script src="\/docs-search\.js\?v=[a-zA-Z0-9._-]+" defer><\/script>/, '')
         : text;
     assert(!/<script\b|<form\b/i.test(scriptCheckText), `${name} must stay script/form-free`);
     assert(!/data-i18n/.test(text), `${name} must not ship data-i18n attributes`);
@@ -75,6 +75,12 @@ const headers = [
   '',
   '/*.html',
   '  Cache-Control: public, max-age=0, must-revalidate',
+  '',
+  '/docs/search-index.json',
+  '  Cache-Control: public, max-age=3600, stale-while-revalidate=86400',
+  '',
+  '/*/docs/search-index.json',
+  '  Cache-Control: public, max-age=3600, stale-while-revalidate=86400',
   '',
   '/version.json',
   '  Cache-Control: public, max-age=0, must-revalidate',
