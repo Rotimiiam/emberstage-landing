@@ -144,7 +144,12 @@ export function tierForCountry(country) {
   if (!code || code === 'NG') return 'ngn';
   if (EUROPE_COUNTRIES.has(code)) return 'usd11';
   if (AMERICAS_COUNTRIES.has(code)) return 'usd10';
-  return 'ngn';
+  return 'usd10';
+}
+
+export function normalizeRegion(value) {
+  const code = typeof value === 'string' ? value.trim().toLowerCase() : '';
+  return Object.hasOwn(REGION_LABELS, code) ? code : null;
 }
 
 export function normalizeInterval(value) {
@@ -234,6 +239,7 @@ export async function fetchLivePricing({
   billingApiBase = DEFAULT_BILLING_API_BASE,
   country = null,
   interval = 'monthly',
+  region = null,
   fetchImpl = globalThis.fetch,
   now = Date.now(),
   cache = defaultCache,
@@ -242,6 +248,7 @@ export async function fetchLivePricing({
   waitUntil
 } = {}) {
   const activeInterval = normalizeInterval(interval);
+  const overrideRegion = normalizeRegion(region);
   const endpoint = `${String(billingApiBase).replace(/\/+$/, '')}/api/billing/plan`;
   const cached = cache.get(endpoint);
   let monthlyPlans = null;
@@ -284,7 +291,7 @@ export async function fetchLivePricing({
       || FALLBACK_ANNUAL_PLANS.find((item) => item.key === key);
   });
   const effectivePlans = activeInterval === 'annually' ? effectiveAnnual : effectiveMonthly;
-  const requestedRegion = country ? tierForCountry(country) : (apiRegion || 'ngn');
+  const requestedRegion = overrideRegion || (country ? tierForCountry(country) : (apiRegion || 'ngn'));
   // Validated live plans always contain every region. If one somehow does
   // not, fall back to the registry plan for the requested region — never
   // substitute whichever tier happens to be first in the list.
@@ -324,6 +331,21 @@ function setTagHidden(tag, shouldHide) {
   return shouldHide ? withoutHidden.replace(/>$/, ' hidden>') : withoutHidden;
 }
 
+function setElementActiveClass(tag, isActive) {
+  if (/\bclass="[^"]*"/i.test(tag)) {
+    return tag.replace(/\bclass="([^"]*)"/i, (_, cls) => {
+      const parts = cls.split(/\s+/).filter((c) => c && c !== 'is-active');
+      if (isActive) parts.push('is-active');
+      return parts.length ? `class="${parts.join(' ')}"` : '';
+    }).replace(/\s+>/g, '>');
+  }
+  return isActive ? tag.replace(/>$/, ' class="is-active">') : tag;
+}
+
+function setHref(tag, nextHref) {
+  return tag.replace(/\bhref="([^"]*)"/i, `href="${escapeHtml(nextHref)}"`);
+}
+
 function setSwitcherState(tag, isActive) {
   let next = tag.replace(/\s+aria-current="[^"]*"/i, '');
   next = next.replace(/\bclass="([^"]*)"/i, (_, cls) => {
@@ -335,7 +357,7 @@ function setSwitcherState(tag, isActive) {
   return next;
 }
 
-function updateProCtaHref(tag, interval) {
+function updateProCtaHref(tag, interval, region) {
   return tag.replace(/\bhref="([^"]*)"/i, (_, rawHref) => {
     const decoded = rawHref.replace(/&amp;/g, '&');
     let nextHref;
@@ -343,9 +365,10 @@ function updateProCtaHref(tag, interval) {
       const url = new URL(decoded);
       url.searchParams.set('plan', 'pro');
       url.searchParams.set('interval', interval);
+      url.searchParams.set('region', region);
       nextHref = url.toString();
     } catch {
-      nextHref = `https://account.emberstage.live/app?plan=pro&interval=${interval}`;
+      nextHref = `https://account.emberstage.live/app?plan=pro&interval=${interval}&region=${region}`;
     }
     return `href="${escapeHtml(nextHref)}"`;
   });
@@ -354,6 +377,7 @@ function updateProCtaHref(tag, interval) {
 export function injectLivePricingHtml(html, pricing) {
   let out = String(html);
   const interval = normalizeInterval(pricing.interval);
+  const region = normalizeRegion(pricing.region) || 'ngn';
   const isAnnual = interval === 'annually';
 
   out = out.replace(
@@ -374,6 +398,14 @@ export function injectLivePricingHtml(html, pricing) {
     }
   );
 
+  out = out.replace(/<span\b[^>]*\bdata-pricing-region-label="(ngn|usd10|usd11)"[^>]*>/gi, (tag, targetRegion) => {
+    return setTagHidden(tag, targetRegion.toLowerCase() !== region);
+  });
+
+  out = out.replace(/<li\b[^>]*\bdata-pricing-rate-item="(ngn|usd10|usd11)"[^>]*>/gi, (tag, targetRegion) => {
+    return setElementActiveClass(tag, targetRegion.toLowerCase() === region);
+  });
+
   if (pricing.formattedMonthlyEquiv) {
     out = out.replace(
       /(<span\b[^>]*\bdata-pricing-monthly-equiv\b[^>]*>)([\s\S]*?)(<\/span>)/i,
@@ -390,11 +422,19 @@ export function injectLivePricingHtml(html, pricing) {
   });
 
   out = out.replace(/<a\b[^>]*\bdata-pricing-interval="(monthly|annually)"[^>]*>/gi, (tag, targetInterval) => {
-    return setSwitcherState(tag, targetInterval.toLowerCase() === interval);
+    const normalizedTarget = targetInterval.toLowerCase();
+    const updated = setHref(tag, `?interval=${normalizedTarget}&region=${region}`);
+    return setSwitcherState(updated, normalizedTarget === interval);
+  });
+
+  out = out.replace(/<a\b[^>]*\bdata-pricing-region="(ngn|usd10|usd11)"[^>]*>/gi, (tag, targetRegion) => {
+    const normalizedTarget = targetRegion.toLowerCase();
+    const updated = setHref(tag, `?region=${normalizedTarget}&interval=${interval}`);
+    return setSwitcherState(updated, normalizedTarget === region);
   });
 
   out = out.replace(/<a\b[^>]*\bdata-pricing-cta="pro"[^>]*>/gi, (tag) => {
-    return updateProCtaHref(tag, interval);
+    return updateProCtaHref(tag, interval, region);
   });
 
   out = out.replace(
@@ -413,9 +453,19 @@ function requestInterval(request) {
   }
 }
 
+function requestRegion(request) {
+  try {
+    if (!request?.url) return null;
+    return normalizeRegion(new URL(request.url).searchParams.get('region'));
+  } catch {
+    return null;
+  }
+}
+
 export async function handlePricingRequest(context, options = {}) {
   const country = context.request?.cf?.country || null;
   const interval = requestInterval(context.request);
+  const region = requestRegion(context.request);
   const billingApiBase = context.env?.BILLING_API_BASE_URL || DEFAULT_BILLING_API_BASE;
   const waitUntil = typeof options.waitUntil === 'function'
     ? options.waitUntil
@@ -426,6 +476,7 @@ export async function handlePricingRequest(context, options = {}) {
     billingApiBase,
     country,
     interval,
+    region,
     fetchImpl: options.fetchImpl || globalThis.fetch,
     cache: options.cache || defaultCache,
     now: options.now,
