@@ -10,6 +10,7 @@ import {
   formatUtcTimestamp,
   handleStatusRequest,
   injectStatusHtml,
+  probeEndpoint,
   probePlatformStatus,
   resolveIncidentNotice
 } from '../functions/_lib/status.js';
@@ -222,6 +223,100 @@ assert(FAILURE_COOLDOWN_MS >= 5_000, 'FAILURE_COOLDOWN_MS must be positive');
   const body = await res.text();
   assert.match(body, /2026-12-18 22:30:00 UTC/);
   assert(!/<script\b|<form\b/i.test(body));
+}
+
+// 8. ReadableStream probe response bodies are cancelled immediately on 2xx, non-2xx, and rejecting cancel()
+{
+  const makeTrackedResponse = (status) => {
+    let cancelled = false;
+    const stream = new ReadableStream({
+      start(controller) {
+        controller.enqueue(new Uint8Array([123, 125]));
+      },
+      cancel() {
+        cancelled = true;
+      }
+    });
+    return {
+      response: new Response(stream, { status }),
+      isCancelled: () => cancelled
+    };
+  };
+
+  // 8a. All 4 probe streams cancel on 2xx responses
+  {
+    const cache = new Map();
+    const trackers = [];
+    const fetchImpl = async () => {
+      const tracked = makeTrackedResponse(200);
+      trackers.push(tracked);
+      return tracked.response;
+    };
+    const snap = await probePlatformStatus({ fetchImpl, cache, now: 30_000 });
+    assert.equal(snap.overall, 'operational');
+    assert.equal(trackers.length, 4);
+    assert.equal(
+      trackers.filter((entry) => entry.isCancelled()).length,
+      4,
+      'All 4 probe response bodies must be cancelled on 2xx responses'
+    );
+  }
+
+  // 8b. All 4 probe streams cancel on non-2xx responses (HTTP 503)
+  {
+    const cache = new Map();
+    const trackers = [];
+    const fetchImpl = async () => {
+      const tracked = makeTrackedResponse(503);
+      trackers.push(tracked);
+      return tracked.response;
+    };
+    const snap = await probePlatformStatus({ fetchImpl, cache, now: 40_000 });
+    assert.equal(snap.overall, 'outage');
+    assert.equal(trackers.length, 4);
+    assert.equal(
+      trackers.filter((entry) => entry.isCancelled()).length,
+      4,
+      'All 4 probe response bodies must be cancelled on non-2xx responses'
+    );
+  }
+
+  // 8c. Rejecting body.cancel() and null bodies do not fail a valid probe or inflate latencyMs
+  {
+    let t = 1_000;
+    let cancelAttempts = 0;
+    const probe = await probeEndpoint({
+      url: 'https://account.emberstage.live/app',
+      nowFn: () => t,
+      fetchImpl: async () => {
+        t += 18;
+        return {
+          ok: true,
+          status: 200,
+          body: {
+            cancel: async () => {
+              cancelAttempts++;
+              t += 250;
+              throw new Error('stream cancel failed');
+            }
+          }
+        };
+      }
+    });
+    assert.equal(cancelAttempts, 1, 'body.cancel() should be invoked once');
+    assert.equal(probe.ok, true, 'Rejecting body.cancel() must not fail a valid probe');
+    assert.equal(probe.status, 200);
+    assert.equal(probe.latencyMs, 18, 'Stream cancellation must not inflate reported latencyMs');
+    assert.equal(probe.error, null);
+
+    const nullBodyProbe = await probeEndpoint({
+      url: 'https://emberstage.live/version.json',
+      fetchImpl: async () => new Response(null, { status: 204 })
+    });
+    assert.equal(nullBodyProbe.ok, true);
+    assert.equal(nullBodyProbe.status, 204);
+    assert.equal(nullBodyProbe.error, null);
+  }
 }
 
 console.log('PASS: edge status prober, 45s TTL caching, coalescing, SWR, failure cooldown, timeout degradation, incident banner, and script-free localized HTML injection.');
