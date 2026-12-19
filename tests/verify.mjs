@@ -1142,4 +1142,51 @@ function perfHarness(source,{reduced=false,hash='',width=1440,height=900,withCan
  }
  assert.equal(rules.size,8,'dist/_headers must contain only the eight expected cache rules');
 }
+// Font preload check: every HTML page in assets.json must preload IBMPlexSans.woff2
+// with as="font", type="font/woff2", and crossorigin before its stylesheet link.
+{
+ const repoRoot=path.resolve(base,'..');
+ const assetFiles=JSON.parse(fs.readFileSync(path.join(repoRoot,'assets.json'),'utf8'));
+ assert(fs.existsSync(path.join(base,'IBMPlexSans.woff2')),'Missing public/IBMPlexSans.woff2 on disk');
+ const derivedLangs=fs.readdirSync(path.join(repoRoot,'locales'),{withFileTypes:true})
+  .filter(e=>e.isDirectory()&&e.name!=='en'&&fs.existsSync(path.join(repoRoot,'locales',e.name,'meta.json')))
+  .map(e=>e.name);
+ const resolveLocalHref=(name,href)=>{
+  if(href.startsWith('/'))return href.slice(1);
+  const parts=name.includes('/')?name.slice(0,name.lastIndexOf('/')).split('/'):[];
+  for(const seg of href.split('/')){
+   if(seg==='..')parts.pop();
+   else if(seg&&seg!=='.')parts.push(seg);
+  }
+  return parts.join('/');
+ };
+ const assertFontPreload=(name,text,{localized=false}={})=>{
+  const head=text.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1];
+  assert(head,`${name}: missing <head>`);
+  const preloads=[...head.matchAll(/<link\b[^>]*\brel="preload"[^>]*>/gi)];
+  assert.equal(preloads.length,1,`${name}: expected exactly one font preload link, found ${preloads.length}`);
+  const tag=preloads[0][0];
+  const href=tag.match(/\bhref="([^"]+)"/i)?.[1]??'';
+  assert.equal(resolveLocalHref(name,href),'IBMPlexSans.woff2',`${name}: preload must target IBMPlexSans.woff2, got "${href}"`);
+  if(localized)assert.equal(href,'/IBMPlexSans.woff2',`${name}: localized preload href must be "/IBMPlexSans.woff2", got "${href}"`);
+  assert(/\bas="font"/i.test(tag),`${name}: font preload missing as="font"`);
+  assert(/\btype="font\/woff2"/i.test(tag),`${name}: font preload missing type="font/woff2"`);
+  assert(/\bcrossorigin(?:\s*=\s*"(?:|anonymous)")?(?=[\s>])/i.test(tag),`${name}: font preload missing crossorigin`);
+  const stylesheetIndex=head.search(/<link\b[^>]*\brel="stylesheet"[^>]*>/i);
+  assert(stylesheetIndex!==-1,`${name}: missing stylesheet link`);
+  assert(preloads[0].index<stylesheetIndex,`${name}: font preload must precede stylesheet link`);
+ };
+ const htmlFiles=assetFiles.filter(name=>name.endsWith('.html'));
+ assert(htmlFiles.length>=91,`Expected at least 91 HTML pages in assets.json, found ${htmlFiles.length}`);
+ for(const name of htmlFiles){
+  const localized=derivedLangs.some(lang=>name.startsWith(`${lang}/`));
+  assertFontPreload(name,fs.readFileSync(path.join(base,name),'utf8'),{localized});
+ }
+ const sampleIndex=fs.readFileSync(path.join(base,'index.html'),'utf8');
+ const samplePricing=fs.readFileSync(path.join(base,'pricing.html'),'utf8');
+ assert.throws(()=>assertFontPreload('index.html',sampleIndex.replace(/<link\b[^>]*\brel="preload"[^>]*>/i,'')),/preload/);
+ assert.throws(()=>assertFontPreload('index.html',sampleIndex.replace(/\bcrossorigin\b/i,'')),/crossorigin/);
+ assert.throws(()=>assertFontPreload('pricing.html',samplePricing.replace(/(<link\b[^>]*\brel="preload"[^>]*>)\s*(<link\b[^>]*\brel="stylesheet"[^>]*>)/i,'$2\n  $1')),/precede stylesheet/);
+ assert.throws(()=>assertFontPreload('es/pricing.html',samplePricing,{localized:true}),/\/IBMPlexSans\.woff2/);
+}
 console.log('PASS: production metadata/assets/cache paths; mobile intro CTA fade/Tab exclusion, focused autoplay/scroll hold, reverse seek/resize/deep-link/static entry; no review section/bottom row; 5s intro +0.5x one clock; native boost/reverse/quiet/cap; persistent focus/hold; hidden/offscreen/reduced resume; keyboard static entry and all six normal/reduced chapters; original CUT/Start/OFF AIR/planned-song/telemetry; idle rAF stop/resume, zero per-frame layout reads, dirty-checked dataset writes, single scroll paint. Browser pixels, actual keyboard/scroll and accessibility conformance are not verified.');
