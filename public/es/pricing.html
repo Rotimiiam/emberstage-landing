@@ -23,17 +23,34 @@
 </head>
 <body class="destination-page">
   <a class="skip-link" href="#main">Saltar al contenido</a>
-  <header class="destination-header">
-    <div class="brand"><img src="/emberstage-mark.svg" width="28" height="28" alt=""><span>Emberstage</span></div>
-    <a class="back-link" href="/">Volver al recorrido</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Inicio de Emberstage">
+        <img src="/emberstage-mark.svg" width="28" height="28" alt="">
+        <span>Emberstage</span>
+      </a>
+      <nav class="primary-nav" aria-label="Navegación principal">
+        <a href="/es/pricing" aria-current="page">Precios</a>
+        <a href="/es/docs">Documentación</a>
+        <a href="https://account.emberstage.live/app">Cuenta</a>
+        <a class="nav-cta" href="/es/downloads">Descargar Desk</a>
+      </nav>
+    </div>
   </header>
   <main id="main" class="destination-content pricing-page" tabindex="-1">
     <p class="eyebrow">Streaming gestionado</p>
     <h1>Precios</h1>
-    <nav class="billing-switcher" aria-label="Ciclo de facturación" data-pricing-switcher>
-      <a class="billing-switcher-link is-active" href="?interval=monthly" aria-current="page" data-pricing-interval="monthly">Mensual</a>
-      <a class="billing-switcher-link" href="?interval=annually" data-pricing-interval="annually">Anual · Ahorra 17%</a>
-    </nav>
+    <div class="pricing-controls">
+      <nav class="billing-switcher" aria-label="Ciclo de facturación" data-pricing-switcher>
+        <a class="billing-switcher-link is-active" href="?interval=monthly&amp;region=ngn" aria-current="page" data-pricing-interval="monthly">Mensual</a>
+        <a class="billing-switcher-link" href="?interval=annually&amp;region=ngn" data-pricing-interval="annually">Anual · Ahorra 17%</a>
+      </nav>
+      <nav class="billing-switcher region-switcher" aria-label="Región y moneda" data-pricing-region-switcher>
+        <a class="billing-switcher-link is-active" href="?region=ngn&amp;interval=monthly" aria-current="page" data-pricing-region="ngn">Nigeria (NGN)</a>
+        <a class="billing-switcher-link" href="?region=usd10&amp;interval=monthly" data-pricing-region="usd10">América y global (USD)</a>
+        <a class="billing-switcher-link" href="?region=usd11&amp;interval=monthly" data-pricing-region="usd11">Europa (USD)</a>
+      </nav>
+    </div>
     <div class="pricing-grid">
       <section class="pricing-card" aria-labelledby="starter-plan-name">
         <h2 id="starter-plan-name">Starter Free</h2>
@@ -50,14 +67,19 @@
       <section class="pricing-card pricing-card-pro" aria-labelledby="plan-name">
         <h2 id="plan-name">Emberstage Pro</h2>
         <div class="plan-price-block">
+          <p class="plan-active-region" data-pricing-active-region>
+            <span data-pricing-region-label="ngn">Mostrando Nigeria · NGN</span>
+            <span data-pricing-region-label="usd10" hidden>Mostrando América y global · USD</span>
+            <span data-pricing-region-label="usd11" hidden>Mostrando Europa · USD</span>
+          </p>
           <p class="plan-price"><span data-pricing-amount>₦5,000</span> <span data-pricing-period="monthly">/ mes</span><span data-pricing-period="annually" hidden>/ año</span></p>
           <p class="plan-price-sub" data-pricing-sub-wrap hidden><span data-pricing-monthly-equiv>₦4,167</span> <span>/ mes facturado anualmente</span></p>
         </div>
         <p class="plan-trial">Incluye una prueba Pro gratuita de 14 días para nuevos espacios de trabajo — sin tarjeta de crédito.</p>
         <ul class="plan-regional-rates" data-pricing-rates>
-          <li><span>Nigeria</span>: <span data-pricing-rate="ngn">₦5,000</span> <span data-pricing-period="monthly">/ mes</span><span data-pricing-period="annually" hidden>/ año</span></li>
-          <li><span>América</span>: <span data-pricing-rate="usd10">$10</span> <span data-pricing-period="monthly">/ mes</span><span data-pricing-period="annually" hidden>/ año</span></li>
-          <li><span>Europa</span>: <span data-pricing-rate="usd11">$11</span> <span data-pricing-period="monthly">/ mes</span><span data-pricing-period="annually" hidden>/ año</span></li>
+          <li data-pricing-rate-item="ngn" class="is-active"><span>Nigeria</span>: <span data-pricing-rate="ngn">₦5,000</span> <span data-pricing-period="monthly">/ mes</span><span data-pricing-period="annually" hidden>/ año</span></li>
+          <li data-pricing-rate-item="usd10"><span>América</span>: <span data-pricing-rate="usd10">$10</span> <span data-pricing-period="monthly">/ mes</span><span data-pricing-period="annually" hidden>/ año</span></li>
+          <li data-pricing-rate-item="usd11"><span>Europa</span>: <span data-pricing-rate="usd11">$11</span> <span data-pricing-period="monthly">/ mes</span><span data-pricing-period="annually" hidden>/ año</span></li>
         </ul>
         <ul class="plan-limits">
           <li>3 dispositivos</li>
@@ -118,16 +140,42 @@
         </details>
         <details class="pricing-faq-item">
           <summary>¿Cómo se elige mi precio regional?</summary>
-          <p>El precio regional se ajusta al país de facturación de tu espacio de trabajo para que veas la tarifa de tu región, y el propietario puede cambiar la región de facturación en cualquier momento en el Portal de cuentas.</p>
+          <p>El precio regional se ajusta a tu país de facturación: Nigeria se factura en NGN, Europa en la tarifa de $11 USD, y América junto con el resto del mundo usan por defecto la tarifa internacional de $10 USD. Puedes previsualizar cualquier región arriba y cambiar la región de facturación en cualquier momento desde el Portal de cuenta.</p>
         </details>
         <details class="pricing-faq-item">
           <summary>¿Puedo cancelar en cualquier momento?</summary>
           <p>Sí. Puedes cancelar tu suscripción en cualquier momento desde la configuración de facturación de tu espacio de trabajo y conservarás el acceso Pro hasta el final de tu período de facturación actual.</p>
         </details>
+        <details class="pricing-faq-item">
+          <summary>¿Cuál es la política de reembolsos?</summary>
+          <p>Los cargos iniciales de suscripción a Emberstage Pro pueden recibir un reembolso completo dentro de los 7 días posteriores al pago. Para solicitarlo, escribe a <a href="mailto:support@emberstage.live">support@emberstage.live</a> desde el correo del propietario del espacio de trabajo indicando el nombre del espacio y la fecha del cobro; los reembolsos aprobados se devuelven al método de pago original en un plazo de 5 a 10 días hábiles. Las renovaciones no son reembolsables una vez procesadas, salvo que la ley aplicable exija lo contrario.</p>
+        </details>
+        <details class="pricing-faq-item">
+          <summary>¿Qué métodos de pago se aceptan?</summary>
+          <p>Aceptamos las principales tarjetas de débito y crédito (Visa y Mastercard en todo el mundo, además de tarjetas Verve y métodos bancarios o móviles locales compatibles en Nigeria según tu moneda de facturación). Todos los pagos los procesa de forma segura nuestro procesador de pagos y Emberstage no almacena números completos de tarjeta.</p>
+        </details>
+        <details class="pricing-faq-item">
+          <summary>¿Qué ocurre con mis dispositivos, destinos y ajustes si bajo a Starter Free?</summary>
+          <p>No se elimina nada. Cuando termina tu prueba Pro o finaliza el período de una suscripción cancelada, tu espacio de trabajo pasa a Starter Free conservando tus dispositivos vinculados, destinos conectados, clips y ajustes guardados. Se aplican los límites de Starter Free (1 dispositivo activo, 1 destino activo, emisiones de 30 minutos y 30 min / mes de transcripción de voz) hasta que vuelvas a actualizar.</p>
+        </details>
       </div>
     </section>
     <p class="pricing-note">Estos planes corresponden al servicio de streaming gestionado, no a una compra ni licencia de Desk. La región de facturación se configura en el Portal de cuentas.</p>
   </main>
-  <footer class="site-footer" aria-label="Enlaces de Emberstage"><a href="/es/docs">Documentación</a><a href="/es/downloads">Descargas</a><a href="/es/status">Estado</a><a href="/es/support">Soporte</a><a href="/es/privacy">Privacidad</a><a href="/es/terms">Términos</a><nav class="locale-switcher" aria-label="Idioma"><a hreflang="en" lang="en" href="/pricing">English</a><a hreflang="es" lang="es" href="/es/pricing">Español</a><a hreflang="fr" lang="fr" href="/fr/pricing">Français</a><a hreflang="pt" lang="pt" href="/pt/pricing">Português</a><a hreflang="de" lang="de" href="/de/pricing">Deutsch</a><a hreflang="ar" lang="ar" dir="rtl" href="/ar/pricing">العربية</a><a hreflang="ha" lang="ha" href="/ha/pricing">Hausa</a><a hreflang="ig" lang="ig" href="/ig/pricing">Igbo</a><a hreflang="yo" lang="yo" href="/yo/pricing">Yorùbá</a></nav></footer>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">Emberstage — transmisión y producción en vivo para streamers. Creada primero para iglesias.</p>
+      <nav class="footer-links" aria-label="Pie de página">
+        <a href="/es/docs">Documentación</a>
+        <a href="/es/docs/troubleshooting">Solución de problemas</a>
+        <a href="/es/downloads">Descargas</a>
+        <a href="/es/status">Estado</a>
+        <a href="/es/support">Soporte</a>
+        <a href="/es/privacy">Privacidad</a>
+        <a href="/es/terms">Términos</a>
+      </nav>
+      <nav class="locale-switcher" aria-label="Idioma"><a hreflang="en" lang="en" href="/pricing">English</a><a hreflang="es" lang="es" href="/es/pricing">Español</a><a hreflang="fr" lang="fr" href="/fr/pricing">Français</a><a hreflang="pt" lang="pt" href="/pt/pricing">Português</a><a hreflang="de" lang="de" href="/de/pricing">Deutsch</a><a hreflang="ar" lang="ar" dir="rtl" href="/ar/pricing">العربية</a><a hreflang="ha" lang="ha" href="/ha/pricing">Hausa</a><a hreflang="ig" lang="ig" href="/ig/pricing">Igbo</a><a hreflang="yo" lang="yo" href="/yo/pricing">Yorùbá</a></nav>
+    </div>
+  </footer>
 </body>
 </html>
