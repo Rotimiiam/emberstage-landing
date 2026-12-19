@@ -296,7 +296,7 @@ export function generate({page, lang, meta, source, langDict, enDict}) {
   const scriptCheckHtml = page.dict === 'downloads'
     ? html.replace(/<script src="\/downloads\.js\?v=[a-zA-Z0-9._-]+" defer><\/script>/, '')
     : page.canonical.startsWith('docs')
-      ? html.replace(/<script src="\/docs-search\.js" defer><\/script>/, '')
+      ? html.replace(/<script src="\/docs-search\.js\?v=[a-zA-Z0-9._-]+" defer><\/script>/, '')
       : html;
   if (/<script\b|<form\b/i.test(scriptCheckHtml)) throw new Error(`${where}: generated page must stay script/form-free`);
   if (/data-i18n/.test(html)) throw new Error(`${where}: data-i18n attribute leaked into output`);
