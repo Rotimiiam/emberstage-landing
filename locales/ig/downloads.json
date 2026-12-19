@@ -32,6 +32,8 @@
   "meta.sha256": "SHA-256",
   "meta.copy": "Detuo",
   "meta.copied": "Edeturu",
+  "meta.sha256Copied": "Edeturu koodu nlele SHA-256 na bọọdụ nchekwa.",
+  "meta.sha256Selected": "Ahọpụtara koodu nlele SHA-256. Pịa Ctrl+C ma ọ bụ Cmd+C ka i detuo.",
   "meta.size": "Nha",
   "meta.requirements": "Ihe achọrọ",
   "meta.unpublished": "— (a ga-egosi mgbe etinye ya ọhụrụ)",
