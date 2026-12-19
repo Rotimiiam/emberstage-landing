@@ -13,6 +13,16 @@
     return clean.split(' ').filter(Boolean);
   }
 
+  function makeSnippet(text, maxLength) {
+    var value = String(text || '');
+    var limit = maxLength || 180;
+    if (value.length <= limit) return value;
+    var sliced = value.slice(0, limit);
+    var boundary = sliced.lastIndexOf(' ');
+    var trimmed = boundary > 80 ? sliced.slice(0, boundary) : sliced;
+    return trimmed.replace(/[,:;.\-\s]+$/, '') + '...';
+  }
+
   function resolveIndexUrl(doc, loc) {
     var lang = doc && doc.documentElement ? String(doc.documentElement.lang || '').trim().toLowerCase() : '';
     if (lang && lang !== 'en') return '/' + lang + '/docs/search-index.json';
@@ -182,7 +192,7 @@
 
         var snippet = doc.createElement('span');
         snippet.className = 'docs-search-item-snippet';
-        snippet.textContent = item.snippet;
+        snippet.textContent = item.snippet || makeSnippet(item.text, 180);
 
         link.appendChild(meta);
         link.appendChild(title);
@@ -289,6 +299,7 @@
     window.__emberstageDocsSearch = {
       resolveIndexUrl: resolveIndexUrl,
       searchIndex: searchIndex,
+      makeSnippet: makeSnippet,
       initSearchWidget: initSearchWidget
     };
   }
