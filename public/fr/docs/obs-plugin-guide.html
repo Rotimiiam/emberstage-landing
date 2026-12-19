@@ -18,8 +18,9 @@
   <link rel="alternate" hreflang="yo" href="https://emberstage.live/yo/docs/obs-plugin-guide">
   <link rel="alternate" hreflang="x-default" href="https://emberstage.live/docs/obs-plugin-guide">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/IBMPlexSans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/docs.css?v=20261217-docs-search">
-  <script src="/docs-search.js" defer></script>
+  <script src="/docs-search.js?v=20261218-search-index" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Aller au contenu</a>
@@ -77,34 +78,36 @@
           <p>Emberstage for OBS is a separate plugin product for OBS Studio. It pairs your existing OBS Studio setup with your Emberstage Account Portal workspace so you can relay to YouTube, Facebook, Twitch, and custom RTMP destinations without juggling individual stream keys in OBS.</p>
 
           <section class="doc-section" id="installers">
-            <h2><span class="index">01</span> Installateurs pris en charge</h2>
+            <h2 id="installers-heading"><span class="index">01</span> Installateurs pris en charge</h2>
             <p>Download the matching <code>v0.1.0-beta.8</code> package from the <a href="/fr/downloads#obs-heading">Downloads page</a> before you start. Close OBS Studio completely before installing or upgrading the plugin.</p>
-            <table class="doc-table">
-              <thead>
-                <tr>
-                  <th scope="col">Platform</th>
-                  <th scope="col">Installer package</th>
-                  <th scope="col">Install method</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Windows</th>
-                  <td><code>Emberstage-Setup.exe</code></td>
-                  <td>Guided installer into the OBS Studio plugins folder</td>
-                </tr>
-                <tr>
-                  <th scope="row">macOS</th>
-                  <td><code>Emberstage-macOS.dmg</code></td>
-                  <td>Disk image package for OBS Studio on macOS</td>
-                </tr>
-                <tr>
-                  <th scope="row">Linux</th>
-                  <td><code>Emberstage-Linux.tar.gz</code></td>
-                  <td>Archive extracted into your OBS Studio plugins directory</td>
-                </tr>
-              </tbody>
-            </table>
+            <div class="doc-table-wrap" tabindex="0" role="region" aria-labelledby="installers-heading">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Platform</th>
+                    <th scope="col">Installer package</th>
+                    <th scope="col">Install method</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Windows</th>
+                    <td><code>Emberstage-Setup.exe</code></td>
+                    <td>Guided installer into the OBS Studio plugins folder</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">macOS</th>
+                    <td><code>Emberstage-macOS.dmg</code></td>
+                    <td>Disk image package for OBS Studio on macOS</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Linux</th>
+                    <td><code>Emberstage-Linux.tar.gz</code></td>
+                    <td>Archive extracted into your OBS Studio plugins directory</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </section>
 
           <section class="doc-section" id="install-windows">

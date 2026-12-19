@@ -44,7 +44,36 @@
     }
   }
 
-  function showCopied(btn) {
+  function getCopyMessage(doc, key, fallback) {
+    if (doc && typeof doc.querySelector === 'function') {
+      var msgEl = doc.querySelector('[data-copy-msg="' + key + '"]');
+      if (msgEl && typeof msgEl.textContent === 'string' && msgEl.textContent.trim()) {
+        return msgEl.textContent.trim();
+      }
+    }
+    return fallback;
+  }
+
+  function announceStatus(doc, message) {
+    if (!doc || typeof doc.querySelector !== 'function' || !message) return;
+    var statusEl = doc.querySelector('[data-copy-status]');
+    if (!statusEl) return;
+    if (statusEl._announceTimer && typeof clearTimeout === 'function') {
+      clearTimeout(statusEl._announceTimer);
+      statusEl._announceTimer = null;
+    }
+    statusEl.textContent = '';
+    if (typeof setTimeout === 'function') {
+      statusEl._announceTimer = setTimeout(function () {
+        statusEl.textContent = message;
+        statusEl._announceTimer = null;
+      }, 0);
+    } else {
+      statusEl.textContent = message;
+    }
+  }
+
+  function showCopied(btn, doc) {
     var copyLabel = typeof btn.querySelector === 'function' ? btn.querySelector('[data-copy-label]') : null;
     var copiedLabel = typeof btn.querySelector === 'function' ? btn.querySelector('[data-copied-label]') : null;
     if (copyLabel && copiedLabel) {
@@ -54,6 +83,7 @@
     if (btn.classList && typeof btn.classList.add === 'function') {
       btn.classList.add('is-copied');
     }
+    announceStatus(doc, getCopyMessage(doc, 'copied', 'SHA-256 checksum copied to clipboard.'));
     if (typeof setTimeout === 'function') {
       if (btn._copyTimer && typeof clearTimeout === 'function') {
         clearTimeout(btn._copyTimer);
@@ -82,6 +112,7 @@
     if (sel && typeof sel.removeAllRanges === 'function' && typeof sel.addRange === 'function') {
       sel.removeAllRanges();
       sel.addRange(range);
+      announceStatus(doc, getCopyMessage(doc, 'selected', 'SHA-256 checksum selected. Press Ctrl+C or Cmd+C to copy.'));
     }
   }
 
@@ -102,12 +133,12 @@
           var result = nav.clipboard.writeText(hash);
           if (result && typeof result.then === 'function') {
             result.then(function () {
-              showCopied(btn);
+              showCopied(btn, doc);
             }, function () {
               selectFallback(btn, doc, win);
             });
           } else {
-            showCopied(btn);
+            showCopied(btn, doc);
           }
         } catch (_err) {
           selectFallback(btn, doc, win);
