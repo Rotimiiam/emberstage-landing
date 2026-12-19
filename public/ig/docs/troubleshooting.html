@@ -77,7 +77,7 @@
           <a class="back-to-docs" href="/ig/docs">← Ntuziaka niile</a>
           <p class="eyebrow">Ndozi njehie</p>
           <h1>Ndozi njehie mgbasa ozi na ajụjụ a na-ajụkarị</h1>
-          <p>Use this recovery guide during rehearsal or live service to fix dropped frames, missing device permissions, destination connection failures, audio meter issues, and OBS plugin pairing errors.</p>
+          <p>Jiri ntuziaka ndozi a n'oge nkwadebe ma ọ bụ ofufe dị ndụ iji dozie dropped frames, ikike ngwaọrụ na-efu, njehie njikọ ebe mgbasa ozi, nsogbu mita ụda, na njehie njikọ plugin OBS.</p>
 
           <section class="doc-section" id="quick-index">
             <h2 id="quick-index-heading"><span class="index">01</span> Ndepụta mgbaàmà ngwa ngwa</h2>
@@ -85,36 +85,36 @@
               <table class="doc-table">
                 <thead>
                   <tr>
-                    <th scope="col">Symptom</th>
-                    <th scope="col">Most likely cause</th>
-                    <th scope="col">First recovery step</th>
+                    <th scope="col">Mgbaàmà</th>
+                    <th scope="col">Ihe kpatara ya kacha sie ike</th>
+                    <th scope="col">Nzọụkwụ ndozi mbụ</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <th scope="row">Dropped frames or stream stuttering</th>
-                    <td>Upload congestion, Wi-Fi jitter, or bitrate above link headroom</td>
-                    <td>Switch to wired Ethernet and lower video bitrate in <a href="#dropped-frames">Dropped frames</a>.</td>
+                    <th scope="row">Dropped frames ma ọ bụ mgbasa ozi na-akwụsị akwụsị</th>
+                    <td>Mkpọchi nbulite, mgbanwe Wi-Fi, ma ọ bụ bitrate karịrị ike njikọ</td>
+                    <td>Gbanwee gaa na Ethernet nwere waya ma belata bitrate vidiyo na <a href="#dropped-frames">Dropped frames</a>.</td>
                   </tr>
                   <tr>
-                    <th scope="row">Camera, mic, or screen shows black or blocked</th>
-                    <td>OS capture permission denied or source not explicitly connected</td>
-                    <td>Open <strong>Settings &gt; Privacy &amp; Permissions</strong> in <a href="#permissions">Permissions</a>.</td>
+                    <th scope="row">Igwefoto, igweokwu, ma ọ bụ ihuenyo na-egosi oji ma ọ bụ gbochie ya</th>
+                    <td>A jụrụ ikike njide nke OS ma ọ bụ ejikọtaghị isi iyi ahụ kpọmkwem</td>
+                    <td>Mepee <strong>Settings &gt; Privacy &amp; Permissions</strong> na <a href="#permissions">Ikike</a>.</td>
                   </tr>
                   <tr>
-                    <th scope="row">Destination stuck on Standby or failed</th>
-                    <td>Unselected YouTube broadcast, expired OAuth token, or RTMP/RTMPS mismatch</td>
-                    <td>Check each Channel card in <a href="#destination-connection">Destination errors</a>.</td>
+                    <th scope="row">Ebe mgbasa ozi rapaara na Standby ma ọ bụ daa ada</th>
+                    <td>Ahọpụtaghị mgbasa ozi YouTube, token OAuth agwụla, ma ọ bụ ndakọrịtaghị RTMP/RTMPS</td>
+                    <td>Lelee kaadị Channel ọ bụla na <a href="#destination-connection">Njehie ebe mgbasa ozi</a>.</td>
                   </tr>
                   <tr>
-                    <th scope="row">Audio meter reads <code>n/a</code> or no headphone sound</th>
-                    <td>No audio channel connected yet, or headphone Monitor is off by default</td>
-                    <td>Connect input in Audio settings in <a href="#audio-issues">Audio issues</a>.</td>
+                    <th scope="row">Mita ụda na-egosi <code>n/a</code> ma ọ bụ enweghị ụda na ekwe ntị</th>
+                    <td>Ejikọbeghị ọwa ụda ọ bụla, ma ọ bụ agbanyụrụ Monitor ekwe ntị na ndabara</td>
+                    <td>Jikọọ ntinye na ntọala Audio na <a href="#audio-issues">Nsogbu ụda</a>.</td>
                   </tr>
                   <tr>
-                    <th scope="row">OBS pairing rejected or dock missing</th>
-                    <td>10-minute pairing code expired or OBS stayed open during install</td>
-                    <td>Generate a fresh code in <a href="#obs-pairing">OBS pairing</a>.</td>
+                    <th scope="row">A jụrụ njikọ OBS ma ọ bụ dock adịghị</th>
+                    <td>Koodu njikọ nkeji 10 agwụla ma ọ bụ OBS mepere n'oge ntinye</td>
+                    <td>Mepụta koodu ọhụrụ na <a href="#obs-pairing">Njikọ OBS</a>.</td>
                   </tr>
                 </tbody>
               </table>
@@ -123,69 +123,69 @@
 
           <section class="doc-section" id="dropped-frames">
             <h2><span class="index">02</span> Dropped frames na nkwụsị</h2>
-            <p>Dropped frames happen when your booth connection cannot sustain the configured upload bitrate or when the encoder falls behind.</p>
+            <p>Dropped frames na-eme mgbe njikọ ụlọ nchịkwa enweghị ike ijide bitrate nbulite a họọrọ ma ọ bụ mgbe encoder dara azụ.</p>
             <ol class="doc-steps">
-              <li><p><strong>Use wired Ethernet:</strong> move the streaming computer off church Wi-Fi onto a wired LAN port so congregation devices do not starve upload bandwidth.</p></li>
-              <li><p><strong>Leave upload headroom:</strong> keep total video + audio bitrate under 50% of your measured sustained upload speed in <strong>Settings &gt; Output &amp; Encoding</strong>.</p></li>
-              <li><p><strong>Check stream status:</strong> open <strong>Settings &gt; Stream</strong> and press <strong>Check stream status</strong> to confirm whether your managed session is still admitted.</p></li>
-              <li><p><strong>Reduce encoder load:</strong> close background browser tabs, screen recorders, or cloud-sync tools competing for CPU/GPU during the service.</p></li>
+              <li><p><strong>Jiri Ethernet nwere waya:</strong> wepụ kọmputa mgbasa ozi na Wi-Fi ụka gaa na ọdụ LAN nwere waya ka ngwaọrụ ọgbakọ ghara iripịa bandwit nbulite.</p></li>
+              <li><p><strong>Hapụ ohere nbulite:</strong> debe ngụkọta bitrate vidiyo + ụda n'okpuru 50% nke ọsọ nbulite kwụsiri ike a tụrụ na <strong>Settings &gt; Output &amp; Encoding</strong>.</p></li>
+              <li><p><strong>Lelee ọnọdụ mgbasa ozi:</strong> mepee <strong>Settings &gt; Stream</strong> ma pịa <strong>Check stream status</strong> iji kwado ma a ka na-anabata nnọkọ gị.</p></li>
+              <li><p><strong>Belata ibu encoder:</strong> mechie taabụ ihe nchọgharị na-agba n'azụ, ngwa ndekọ ihuenyo, ma ọ bụ ngwa mmekọrịta ígwé ojii na-asọ mpi CPU/GPU n'oge ofufe.</p></li>
             </ol>
           </section>
 
           <section class="doc-section" id="permissions">
             <h2><span class="index">03</span> Ikike igwefoto, igweokwu na ihuenyo</h2>
-            <p>Desk never activates a camera, microphone, or screen capture automatically when opening a saved desk. If a source fails to start or stays black:</p>
+            <p>Desk anaghị agbanye igwefoto, igweokwu, ma ọ bụ njide ihuenyo na-akpaghị aka mgbe ị mepere tebụl echekwara. Ọ bụrụ na isi iyi agaghị amalịte ma ọ bụ nọgide na-oji:</p>
             <ol class="doc-steps">
-              <li><p>Open <strong>Settings &gt; Privacy &amp; Permissions</strong> — the single central recovery surface — and check whether Camera, Microphone, and Screen show <strong>Granted</strong>.</p></li>
-              <li><p>If a permission was denied or revoked, click <strong>Open OS Privacy Settings</strong>, enable access for Emberstage Desk, and return to Desk.</p></li>
-              <li><p>Press <strong>Connect</strong> explicitly on the source (sources that failed due to missing permission retry once granted; other saved sources stay paused until connected).</p></li>
-              <li><p>On Linux Wayland sessions, approve the screen-sharing portal prompt when initiating display capture.</p></li>
+              <li><p>Mepee <strong>Settings &gt; Privacy &amp; Permissions</strong> — otu ebe etiti maka ndozi — ma lelee ma Camera, Microphone, na Screen na-egosi <strong>Granted</strong>.</p></li>
+              <li><p>Ọ bụrụ na a jụrụ ma ọ bụ wepụ ikike, pịa <strong>Open OS Privacy Settings</strong>, nye Emberstage Desk ohere, wee laghachi na Desk.</p></li>
+              <li><p>Pịa <strong>Connect</strong> kpọmkwem na isi iyi ahụ (isi iyi dara n'ihi enweghị ikike ga-anwale ọzọ ozugbo e nyere ya; isi iyi ndị ọzọ echekwara ga-akwụsị ruo mgbe ejikọrọ ha).</p></li>
+              <li><p>Na nnọkọ Linux Wayland, kwado arịrịọ nkesa ihuenyo mgbe ị malitere njide ihuenyo.</p></li>
             </ol>
           </section>
 
           <section class="doc-section" id="destination-connection">
             <h2><span class="index">04</span> Njehie njikọ ebe mgbasa ozi</h2>
-            <p>Each Channel card in the Account Portal reports three separate signals: <strong>relay state</strong>, <strong>receiving state</strong>, and <strong>broadcast status</strong>. Read all three before restarting your encoder.</p>
+            <p>Kaadị Channel ọ bụla na Account Portal na-akọ akara atọ dị iche iche: <strong>ọnọdụ relay</strong>, <strong>ọnọdụ nnata</strong>, na <strong>ọnọdụ mgbasa ozi</strong>. Gụọ ha atọ tupu ị malitegharịa encoder gị.</p>
             <ul>
-              <li><strong>Program Go vs START STREAM:</strong> pressing local Program Go in Desk does not start a published stream. Press <strong>START STREAM</strong> in Desk (or Start Streaming in OBS Studio) to send video to the portal.</li>
-              <li><strong>YouTube “Choose a broadcast” or setup-required:</strong> open Portal <strong>Channels</strong> and select or create the target YouTube broadcast before going live.</li>
-              <li><strong>Facebook viewers cannot see the stream:</strong> personal-profile broadcasts default to <strong>Only Me</strong> until changed on Facebook itself.</li>
-              <li><strong>“Connection needs attention”:</strong> reconnect the OAuth channel from Portal <strong>Channels</strong> to refresh expired provider tokens.</li>
-              <li><strong>Custom RTMP / RTMPS failures:</strong> verify the server URL and stream key. Verified RTMPS checks TLS certificates strictly and never falls back to plaintext RTMP on a bad or mismatched certificate.</li>
+              <li><strong>Program Go na START STREAM:</strong> ịpị Program Go na Desk anaghị amalite mgbasa ozi ọha. Pịa <strong>START STREAM</strong> na Desk (ma ọ bụ Start Streaming na OBS Studio) iji zipu vidiyo na portal.</li>
+              <li><strong>YouTube “Choose a broadcast” ma ọ bụ nhazi dị mkpa:</strong> mepee <strong>Channels</strong> na Portal ma họrọ ma ọ bụ mepụta mgbasa ozi YouTube tupu ị gaa live.</li>
+              <li><strong>Ndị na-ekiri Facebook ahụghị mgbasa ozi:</strong> mgbasa ozi profaịlụ nkeonwe na-amalite na <strong>Only Me</strong> na ndabara ruo mgbe ị gbanwere ya na Facebook.</li>
+              <li><strong>“Connection needs attention”:</strong> jikọgharịa ọwa OAuth site na <strong>Channels</strong> na Portal iji mee ka token ndị gwụrụ agwụ dị ọhụrụ.</li>
+              <li><strong>Njehie RTMP / RTMPS omenala:</strong> lelee URL sava na igodo mgbasa ozi. RTMPS a kwadoro na-enyocha asambodo TLS nke ọma ma anaghị alaghachi na RTMP nkịtị mgbe asambodo dị njọ ma ọ bụ ekwekọghị.</li>
             </ul>
             <div class="callout">
-              <p class="callout-label">Tip</p>
-              <p>Seeing video in Portal <strong>Incoming Preview</strong> confirms the portal receives your encoder feed, but it does not mean YouTube or Facebook is live. Always verify the Channel cards.</p>
+              <p class="callout-label">Ndụmọdụ</p>
+              <p>Ịhụ vidiyo na <strong>Incoming Preview</strong> na Portal na-egosi na portal na-enweta vidiyo sitere na encoder gị, mana ọ pụtaghị na YouTube ma ọ bụ Facebook dị live. Na-elele kaadị Channel mgbe niile.</p>
             </div>
           </section>
 
           <section class="doc-section" id="audio-issues">
             <h2><span class="index">05</span> Mita ụda na nleba anya</h2>
             <ul>
-              <li><strong>Meter reads <code>n/a</code>:</strong> this means no audio channel is connected there yet — it is normal, not a fault. Add microphones in the Audio dock or <strong>Settings &gt; Audio</strong>, not in video Sources.</li>
-              <li><strong>No headphone audio in the booth:</strong> headphone monitoring is off by default. Click the explicit headphone <strong>Monitor</strong> button on the channel you want to hear.</li>
-              <li><strong>Audience hears silence while meters move:</strong> check whether <strong>Mute</strong> is active or another channel has <strong>Solo</strong> enabled.</li>
-              <li><strong>Echo on stream:</strong> disable duplicate camera audio taps if your console mix already feeds the main microphone input.</li>
+              <li><strong>Mita na-egosi <code>n/a</code>:</strong> nke a pụtara na ejikọbeghị ọwa ụda ebe ahụ — ọ bụ ihe kwesịrị ekwesị, ọ bụghị njehie. Tinye igweokwu na dock Audio ma ọ bụ <strong>Settings &gt; Audio</strong>, ọ bụghị na Sources vidiyo.</li>
+              <li><strong>Enweghị ụda ekwe ntị n'ụlọ nchịkwa:</strong> nleba anya ekwe ntị agbanyụrụ na ndabara. Pịa bọtịnụ ekwe ntị <strong>Monitor</strong> kpọmkwem n'ọwa ịchọrọ ịnụ.</li>
+              <li><strong>Ndị na-ekiri anaghị anụ ụda mgbe mita na-agagharị:</strong> lelee ma <strong>Mute</strong> dị ọkụ ma ọ bụ ma ọwa ọzọ nwere <strong>Solo</strong> agbanyere.</li>
+              <li><strong>Nkwughachi ụda na mgbasa ozi:</strong> gbanyụọ ụda igwefoto abụọ ma ọ bụrụ na ngwakọta console gị na-enyezi ntinye igweokwu bụ isi.</li>
             </ul>
           </section>
 
           <section class="doc-section" id="obs-pairing">
             <h2><span class="index">06</span> Njikọ OBS na igodo</h2>
             <ul>
-              <li><strong>Pairing code rejected:</strong> pairing codes are single-use and expire after 10 minutes. Generate a new code in Portal <strong>Devices</strong> and enter it in the OBS Emberstage dock.</li>
-              <li><strong>Device stays Pending (“Not set yet”):</strong> finish pairing from the OBS dock, or click <strong>Set up OBS</strong> in Portal Devices.</li>
-              <li><strong>Stream rejected after key rotation:</strong> rotating a contribution key immediately invalidates the previous key. Reconnect the paired device with the newly issued key.</li>
-              <li><strong>Emberstage dock missing in OBS:</strong> close OBS completely, reinstall the matching package from the <a href="/ig/docs/obs-plugin-guide">OBS Plugin Guide</a>, and enable <strong>Docks &gt; Emberstage</strong>.</li>
+              <li><strong>A jụrụ koodu njikọ:</strong> koodu njikọ bụ maka otu ojiji ma na-agwụ mgbe nkeji 10 gachara. Mepụta koodu ọhụrụ na <strong>Devices</strong> na Portal ma tinye ya na dock Emberstage dị na OBS.</li>
+              <li><strong>Ngwaọrụ nọgidere na Pending (“Not set yet”):</strong> mechaa njikọ site na dock OBS, ma ọ bụ pịa <strong>Set up OBS</strong> na Devices nke Portal.</li>
+              <li><strong>A jụrụ mgbasa ozi mgbe agbanwere igodo:</strong> ịtụgharị igodo ntinye na-eme ka igodo gara aga ghara ịrụ ọrụ ozugbo. Jikọgharịa ngwaọrụ jikọtara na igodo ọhụrụ e nyere.</li>
+              <li><strong>Dock Emberstage na-efu na OBS:</strong> mechie OBS kpamkpam, tinyegharịa ngwugwu dabara adaba site na <a href="/ig/docs/obs-plugin-guide">Ntuziaka Plugin OBS</a>, ma gbanye <strong>Docks &gt; Emberstage</strong>.</li>
             </ul>
           </section>
 
           <section class="doc-section" id="slides-scripture">
             <h2><span class="index">07</span> Slides, Akwụkwọ Nsọ na Auto Verse</h2>
             <ul>
-              <li><strong>TAKE LIVE refuses a Scripture reference:</strong> if you edited the query text without resolving a verse, Desk refuses TAKE LIVE instead of flashing a stale verse. Resolve the reference to Preview first.</li>
-              <li><strong>Translation shows not loaded:</strong> KJV is bundled; other translations require importing an authorised local dataset before manual or automatic matching can resolve them.</li>
-              <li><strong>Auto Verse opens Audio settings:</strong> Auto Verse requires an explicitly bound microphone and stays off by default until you connect one.</li>
-              <li><strong>Slide deck fails to open or warns about fonts:</strong> Desk accepts static PDF and PPTX decks up to 80 pages and fails closed with a message on unsupported content. Export slides with embedded fonts or as PDF to avoid font substitution.</li>
+              <li><strong>TAKE LIVE jụrụ amaokwu Akwụkwọ Nsọ:</strong> ọ bụrụ na ị dezigharịrị ederede ọchụchọ n'emeghị ka amaokwu pụta, Desk na-ajụ TAKE LIVE kama igosi amaokwu ochie. Buru ụzọ weta amaokwu ahụ na Preview.</li>
+              <li><strong>Nsụgharị na-egosi na ebughị ya:</strong> e tinyere KJV na ya; nsụgharị ndị ọzọ chọrọ ibubata data mpaghara nwere ikike tupu ọchụchọ aka ma ọ bụ akpaghị aka enwee ike ịchọta ha.</li>
+              <li><strong>Auto Verse na-emeghe ntọala Audio:</strong> Auto Verse chọrọ igweokwu ejikọtara kpọmkwem ma na-agbanyụ na ndabara ruo mgbe ị jikọtara otu.</li>
+              <li><strong>Slides ekweghị emeghe ma ọ bụ na-adọ aka ná ntị maka mkpụrụedemede:</strong> Desk na-anabata PDF na PPTX kwụ ọtọ ruru peeji 80 ma jiri ozi kwụsị ọdịnaya a na-akwadoghị. Bupụ slides nwere mkpụrụedemede etinyere ma ọ bụ dị ka PDF iji zere mgbanwe mkpụrụedemede.</li>
             </ul>
           </section>
 
@@ -193,8 +193,8 @@
             <h2><span class="index">08</span> Kpọtụrụ nkwado</h2>
             <p>Ọ ka nwere nsogbu tupu ma ọ bụ mgbe mgbasa ozi gasịrị? Buru ụzọ lelee <a href="/ig/status">Ọnọdụ ikpo okwu</a>, wee jiri <a href="/ig/support">ebe nkwado</a> kwadebe akụkọ nyocha — ma ọ bụ zitere ozi-e ozugbo na <a href="mailto:support@emberstage.live">support@emberstage.live</a> nwere sistemụ arụmọrụ gị, ụdị Emberstage Desk ma ọ bụ plugin OBS, mgbaàmà ị hụrụ, na ederede ọnọdụ kpọmkwem sitere na Desk ma ọ bụ Account Portal.</p>
             <div class="callout callout-warning">
-              <p class="callout-label">Security note</p>
-              <p>Never include your device contribution key, RTMP stream keys, or account password in support emails. If a key was ever shared, rotate it immediately in Portal Devices.</p>
+              <p class="callout-label">Ndụmọdụ nchekwa</p>
+              <p>Etinyela igodo ntinye ngwaọrụ gị, igodo mgbasa ozi RTMP, ma ọ bụ okwuntughe akaụntụ gị na ozi-e nkwado. Ọ bụrụ na e kesara igodo ọ bụla, tụgharịa ya ozugbo na Devices nke Portal.</p>
             </div>
           </section>
 

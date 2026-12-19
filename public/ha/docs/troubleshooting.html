@@ -77,7 +77,7 @@
           <a class="back-to-docs" href="/ha/docs">← Duk jagorori</a>
           <p class="eyebrow">Gyara kuskure</p>
           <h1>Gyara kuskuren watsa kai tsaye da tambayoyi</h1>
-          <p>Use this recovery guide during rehearsal or live service to fix dropped frames, missing device permissions, destination connection failures, audio meter issues, and OBS plugin pairing errors.</p>
+          <p>Yi amfani da wannan jagorar gyara matsala yayin gwaji ko ibada ta kai tsaye don magance faɗuwar firam, rashin izinin na'ura, gazawar haɗin tasha, matsalolin mitar sauti, da kuskuren haɗa ƙarin OBS.</p>
 
           <section class="doc-section" id="quick-index">
             <h2 id="quick-index-heading"><span class="index">01</span> Jerin alamomi cikin sauri</h2>
@@ -85,36 +85,36 @@
               <table class="doc-table">
                 <thead>
                   <tr>
-                    <th scope="col">Symptom</th>
-                    <th scope="col">Most likely cause</th>
-                    <th scope="col">First recovery step</th>
+                    <th scope="col">Alama</th>
+                    <th scope="col">Dalilin da aka fi zargi</th>
+                    <th scope="col">Matakin gyara na farko</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <th scope="row">Dropped frames or stream stuttering</th>
-                    <td>Upload congestion, Wi-Fi jitter, or bitrate above link headroom</td>
-                    <td>Switch to wired Ethernet and lower video bitrate in <a href="#dropped-frames">Dropped frames</a>.</td>
+                    <th scope="row">Faɗuwar firam ko katsewar watsa kai tsaye</th>
+                    <td>Cunkoson lodawa, rashin zaman Wi-Fi, ko ƙimar bitrate fiye da ƙarfin layi</td>
+                    <td>Koma kan kebul na Ethernet kuma rage bitrate na bidiyo a <a href="#dropped-frames">Faɗuwar firam</a>.</td>
                   </tr>
                   <tr>
-                    <th scope="row">Camera, mic, or screen shows black or blocked</th>
-                    <td>OS capture permission denied or source not explicitly connected</td>
-                    <td>Open <strong>Settings &gt; Privacy &amp; Permissions</strong> in <a href="#permissions">Permissions</a>.</td>
+                    <th scope="row">Kyamara, makirufo, ko allo yana nuna baƙi ko an toshe shi</th>
+                    <td>An hana izinin ɗauka na tsarin aiki ko ba a haɗa tushe da gangan ba</td>
+                    <td>Buɗe <strong>Settings &gt; Privacy &amp; Permissions</strong> a <a href="#permissions">Izini</a>.</td>
                   </tr>
                   <tr>
-                    <th scope="row">Destination stuck on Standby or failed</th>
-                    <td>Unselected YouTube broadcast, expired OAuth token, or RTMP/RTMPS mismatch</td>
-                    <td>Check each Channel card in <a href="#destination-connection">Destination errors</a>.</td>
+                    <th scope="row">Tasha ta makale a Standby ko ta kasa</th>
+                    <td>Ba a zaɓi watsa YouTube ba, alamar OAuth ta ƙare, ko rashin daidaiton RTMP/RTMPS</td>
+                    <td>Duba kowane katin Channel a <a href="#destination-connection">Kuskuren tasha</a>.</td>
                   </tr>
                   <tr>
-                    <th scope="row">Audio meter reads <code>n/a</code> or no headphone sound</th>
-                    <td>No audio channel connected yet, or headphone Monitor is off by default</td>
-                    <td>Connect input in Audio settings in <a href="#audio-issues">Audio issues</a>.</td>
+                    <th scope="row">Mitar sauti tana nuna <code>n/a</code> ko babu sauti a belun kunne</th>
+                    <td>Ba a haɗa tashar sauti ba tukuna, ko kuma Monitor na belun kunne yana kashe ta tsohuwa</td>
+                    <td>Haɗa shigarwar sauti a saitunan Audio a <a href="#audio-issues">Matsalolin sauti</a>.</td>
                   </tr>
                   <tr>
-                    <th scope="row">OBS pairing rejected or dock missing</th>
-                    <td>10-minute pairing code expired or OBS stayed open during install</td>
-                    <td>Generate a fresh code in <a href="#obs-pairing">OBS pairing</a>.</td>
+                    <th scope="row">An ƙi haɗin OBS ko allon dock ya ɓace</th>
+                    <td>Lambar haɗawa ta minti 10 ta ƙare ko OBS yana buɗe yayin girkawa</td>
+                    <td>Ƙirƙiri sabuwar lamba a <a href="#obs-pairing">Haɗin OBS</a>.</td>
                   </tr>
                 </tbody>
               </table>
@@ -123,69 +123,69 @@
 
           <section class="doc-section" id="dropped-frames">
             <h2><span class="index">02</span> Faɗuwar firam da jinkiri</h2>
-            <p>Dropped frames happen when your booth connection cannot sustain the configured upload bitrate or when the encoder falls behind.</p>
+            <p>Faɗuwar firam tana faruwa ne lokacin da haɗin intanet na ɗakin watsawa ya kasa ɗaukar bitrate ɗin lodawa da aka saita ko lokacin da mai sarrafa bidiyo ya makara.</p>
             <ol class="doc-steps">
-              <li><p><strong>Use wired Ethernet:</strong> move the streaming computer off church Wi-Fi onto a wired LAN port so congregation devices do not starve upload bandwidth.</p></li>
-              <li><p><strong>Leave upload headroom:</strong> keep total video + audio bitrate under 50% of your measured sustained upload speed in <strong>Settings &gt; Output &amp; Encoding</strong>.</p></li>
-              <li><p><strong>Check stream status:</strong> open <strong>Settings &gt; Stream</strong> and press <strong>Check stream status</strong> to confirm whether your managed session is still admitted.</p></li>
-              <li><p><strong>Reduce encoder load:</strong> close background browser tabs, screen recorders, or cloud-sync tools competing for CPU/GPU during the service.</p></li>
+              <li><p><strong>Yi amfani da kebul na Ethernet:</strong> cire kwamfutar watsawa daga Wi-Fi na coci ka haɗa ta da tashar LAN mai kebul domin na'urorin jama'a kada su cinye ƙarfin lodawa.</p></li>
+              <li><p><strong>Bar sararin lodawa:</strong> kiyaye jimillar bitrate na bidiyo + sauti ƙasa da kashi 50% na saurin lodawa mai ɗorewa da aka auna a <strong>Settings &gt; Output &amp; Encoding</strong>.</p></li>
+              <li><p><strong>Duba matsayin watsawa:</strong> buɗe <strong>Settings &gt; Stream</strong> ka danna <strong>Check stream status</strong> don tabbatar ko zaman watsawarka yana nan lafiya.</p></li>
+              <li><p><strong>Rage nauyin na'ura:</strong> rufe shafukan burauza a bango, masu ɗaukar allo, ko kayan ajiyar gajimare da ke gasar CPU/GPU yayin ibada.</p></li>
             </ol>
           </section>
 
           <section class="doc-section" id="permissions">
             <h2><span class="index">03</span> Izinin kyamara, makirufo da allo</h2>
-            <p>Desk never activates a camera, microphone, or screen capture automatically when opening a saved desk. If a source fails to start or stays black:</p>
+            <p>Desk ba ya kunna kyamara, makirufo, ko ɗaukar allo ta atomatik yayin buɗe tebur da aka adana. Idan tushe ya kasa farawa ko ya yi baƙi:</p>
             <ol class="doc-steps">
-              <li><p>Open <strong>Settings &gt; Privacy &amp; Permissions</strong> — the single central recovery surface — and check whether Camera, Microphone, and Screen show <strong>Granted</strong>.</p></li>
-              <li><p>If a permission was denied or revoked, click <strong>Open OS Privacy Settings</strong>, enable access for Emberstage Desk, and return to Desk.</p></li>
-              <li><p>Press <strong>Connect</strong> explicitly on the source (sources that failed due to missing permission retry once granted; other saved sources stay paused until connected).</p></li>
-              <li><p>On Linux Wayland sessions, approve the screen-sharing portal prompt when initiating display capture.</p></li>
+              <li><p>Buɗe <strong>Settings &gt; Privacy &amp; Permissions</strong> — wuri guda na gyara izini — ka duba ko Camera, Microphone, da Screen suna nuna <strong>Granted</strong>.</p></li>
+              <li><p>Idan an hana ko an soke izini, danna <strong>Open OS Privacy Settings</strong>, ba Emberstage Desk dama, sannan ka koma Desk.</p></li>
+              <li><p>Danna <strong>Connect</strong> kai tsaye a kan tushen (tushen da suka kasa saboda rashin izini za su sake gwadawa da zarar an ba su dama; sauran tushen da aka adana za su tsaya har sai an haɗa su).</p></li>
+              <li><p>A zaman Linux Wayland, amince da buƙatar raba allo lokacin fara ɗaukar hoto na allo.</p></li>
             </ol>
           </section>
 
           <section class="doc-section" id="destination-connection">
             <h2><span class="index">04</span> Kuskuren haɗin tasha</h2>
-            <p>Each Channel card in the Account Portal reports three separate signals: <strong>relay state</strong>, <strong>receiving state</strong>, and <strong>broadcast status</strong>. Read all three before restarting your encoder.</p>
+            <p>Kowane katin Channel a Account Portal yana nuna alamomi uku daban-daban: <strong>yanayin relay</strong>, <strong>yanayin karɓa</strong>, da <strong>matsayin watsawa</strong>. Karanta duka ukun kafin sake kunna encoder.</p>
             <ul>
-              <li><strong>Program Go vs START STREAM:</strong> pressing local Program Go in Desk does not start a published stream. Press <strong>START STREAM</strong> in Desk (or Start Streaming in OBS Studio) to send video to the portal.</li>
-              <li><strong>YouTube “Choose a broadcast” or setup-required:</strong> open Portal <strong>Channels</strong> and select or create the target YouTube broadcast before going live.</li>
-              <li><strong>Facebook viewers cannot see the stream:</strong> personal-profile broadcasts default to <strong>Only Me</strong> until changed on Facebook itself.</li>
-              <li><strong>“Connection needs attention”:</strong> reconnect the OAuth channel from Portal <strong>Channels</strong> to refresh expired provider tokens.</li>
-              <li><strong>Custom RTMP / RTMPS failures:</strong> verify the server URL and stream key. Verified RTMPS checks TLS certificates strictly and never falls back to plaintext RTMP on a bad or mismatched certificate.</li>
+              <li><strong>Program Go da START STREAM:</strong> danna Program Go a cikin Desk ba ya fara watsawa zuwa jama'a. Danna <strong>START STREAM</strong> a Desk (ko Start Streaming a OBS Studio) don tura bidiyo zuwa portal.</li>
+              <li><strong>YouTube “Choose a broadcast” ko buƙatar saiti:</strong> buɗe <strong>Channels</strong> a Portal ka zaɓi ko ƙirƙiri watsa YouTube kafin fara kai tsaye.</li>
+              <li><strong>Masu kallo a Facebook ba sa ganin watsawa:</strong> watsawar asusun mutum yana farawa a <strong>Only Me</strong> ta tsohuwa har sai an canza shi a Facebook.</li>
+              <li><strong>“Connection needs attention”:</strong> sake haɗa tashar OAuth daga <strong>Channels</strong> a Portal don sabunta alamun shiga da suka ƙare.</li>
+              <li><strong>Kuskuren RTMP / RTMPS na musamman:</strong> tabbatar da adireshin uwar garke da maɓallin watsawa. RTMPS mai tabbaci yana bincika takaddun TLS sosai kuma ba ya komawa RTMP marar tsaro idan takardar ba ta dace ba.</li>
             </ul>
             <div class="callout">
-              <p class="callout-label">Tip</p>
-              <p>Seeing video in Portal <strong>Incoming Preview</strong> confirms the portal receives your encoder feed, but it does not mean YouTube or Facebook is live. Always verify the Channel cards.</p>
+              <p class="callout-label">Shawara</p>
+              <p>Ganin bidiyo a <strong>Incoming Preview</strong> a Portal yana tabbatar cewa portal yana karɓar bidiyon encoder ɗinka, amma ba ya nufin YouTube ko Facebook sun fara kai tsaye. Koyaushe duba katunan Channel.</p>
             </div>
           </section>
 
           <section class="doc-section" id="audio-issues">
             <h2><span class="index">05</span> Mitar sauti da saurare</h2>
             <ul>
-              <li><strong>Meter reads <code>n/a</code>:</strong> this means no audio channel is connected there yet — it is normal, not a fault. Add microphones in the Audio dock or <strong>Settings &gt; Audio</strong>, not in video Sources.</li>
-              <li><strong>No headphone audio in the booth:</strong> headphone monitoring is off by default. Click the explicit headphone <strong>Monitor</strong> button on the channel you want to hear.</li>
-              <li><strong>Audience hears silence while meters move:</strong> check whether <strong>Mute</strong> is active or another channel has <strong>Solo</strong> enabled.</li>
-              <li><strong>Echo on stream:</strong> disable duplicate camera audio taps if your console mix already feeds the main microphone input.</li>
+              <li><strong>Mita tana nuna <code>n/a</code>:</strong> wannan yana nufin ba a haɗa tashar sauti a nan ba tukuna — abu ne na al'ada, ba matsala ba. Ƙara makirufo a dock ɗin Audio ko <strong>Settings &gt; Audio</strong>, ba a cikin Sources na bidiyo ba.</li>
+              <li><strong>Babu sauti a belun kunne a ɗakin watsawa:</strong> saurare da belun kunne yana kashe ta tsohuwa. Danna maɓallin belun kunne na <strong>Monitor</strong> a tashar da kake son ji.</li>
+              <li><strong>Masu kallo suna jin shiru yayin da mita ke motsi:</strong> duba ko <strong>Mute</strong> yana kunne ko wata tasha tana da <strong>Solo</strong> a kunne.</li>
+              <li><strong>Amo ko maimaitawar sauti a watsawa:</strong> kashe ƙarin sautin kyamara idan na'urar haɗa sauti tana ciyar da babban shigarwar makirufo tuni.</li>
             </ul>
           </section>
 
           <section class="doc-section" id="obs-pairing">
             <h2><span class="index">06</span> Haɗin OBS da maɓallai</h2>
             <ul>
-              <li><strong>Pairing code rejected:</strong> pairing codes are single-use and expire after 10 minutes. Generate a new code in Portal <strong>Devices</strong> and enter it in the OBS Emberstage dock.</li>
-              <li><strong>Device stays Pending (“Not set yet”):</strong> finish pairing from the OBS dock, or click <strong>Set up OBS</strong> in Portal Devices.</li>
-              <li><strong>Stream rejected after key rotation:</strong> rotating a contribution key immediately invalidates the previous key. Reconnect the paired device with the newly issued key.</li>
-              <li><strong>Emberstage dock missing in OBS:</strong> close OBS completely, reinstall the matching package from the <a href="/ha/docs/obs-plugin-guide">OBS Plugin Guide</a>, and enable <strong>Docks &gt; Emberstage</strong>.</li>
+              <li><strong>An ƙi lambar haɗawa:</strong> lambobin haɗawa na amfani guda ɗaya ne kuma suna ƙarewa bayan minti 10. Ƙirƙiri sabuwar lamba a <strong>Devices</strong> a Portal ka shigar da ita a dock ɗin Emberstage na OBS.</li>
+              <li><strong>Na'ura ta tsaya a Pending (“Not set yet”):</strong> kammala haɗawa daga dock ɗin OBS, ko danna <strong>Set up OBS</strong> a Devices na Portal.</li>
+              <li><strong>An ƙi watsawa bayan canza maɓalli:</strong> jujjuya maɓallin gudunmawa yana soke tsohon maɓalli nan take. Sake haɗa na'urar da sabon maɓallin da aka bayar.</li>
+              <li><strong>Dock ɗin Emberstage ya ɓace a OBS:</strong> rufe OBS gaba ɗaya, sake girka fakitin da ya dace daga <a href="/ha/docs/obs-plugin-guide">Jagorar Ƙarin OBS</a>, sannan ka kunna <strong>Docks &gt; Emberstage</strong>.</li>
             </ul>
           </section>
 
           <section class="doc-section" id="slides-scripture">
             <h2><span class="index">07</span> Slayid, Littafi Mai Tsarki da Auto Verse</h2>
             <ul>
-              <li><strong>TAKE LIVE refuses a Scripture reference:</strong> if you edited the query text without resolving a verse, Desk refuses TAKE LIVE instead of flashing a stale verse. Resolve the reference to Preview first.</li>
-              <li><strong>Translation shows not loaded:</strong> KJV is bundled; other translations require importing an authorised local dataset before manual or automatic matching can resolve them.</li>
-              <li><strong>Auto Verse opens Audio settings:</strong> Auto Verse requires an explicitly bound microphone and stays off by default until you connect one.</li>
-              <li><strong>Slide deck fails to open or warns about fonts:</strong> Desk accepts static PDF and PPTX decks up to 80 pages and fails closed with a message on unsupported content. Export slides with embedded fonts or as PDF to avoid font substitution.</li>
+              <li><strong>TAKE LIVE ya ƙi nuna ayar Littafi Mai Tsarki:</strong> idan ka gyara rubutun bincike ba tare da zaɓar aya ba, Desk yana ƙin TAKE LIVE maimakon nuna tsohuwar aya. Fara da daidaita ayar zuwa Preview.</li>
+              <li><strong>Fassara tana nuna ba a loda ba:</strong> an haɗa KJV a ciki; sauran fassarori suna buƙatar shigo da bayanan gida masu izini kafin bincike na hannu ko na atomatik ya samo su.</li>
+              <li><strong>Auto Verse yana buɗe saitunan Audio:</strong> Auto Verse yana buƙatar makirufo da aka haɗa kai tsaye kuma yana kashe ta tsohuwa har sai ka haɗa ɗaya.</li>
+              <li><strong>Fayil ɗin slayid ya kasa buɗewa ko ya yi gargaɗi kan rubutu:</strong> Desk yana karɓar fayilolin PDF da PPTX marasa motsi har zuwa shafuka 80 kuma yana dakatar da abin da ba a tallafawa tare da saƙo. Fitar da slayid tare da haruffa a ciki ko a matsayin PDF don guje wa sauya rubutu.</li>
             </ul>
           </section>
 
@@ -193,8 +193,8 @@
             <h2><span class="index">08</span> Tuntuɓi tallafi</h2>
             <p>Har yanzu kana fuskantar matsala kafin ko bayan watsawa? Fara duba <a href="/ha/status">Matsayin dandali</a>, sannan ka yi amfani da <a href="/ha/support">cibiyar tallafi</a> don shirya rahoton bincike — ko aika imel kai tsaye zuwa <a href="mailto:support@emberstage.live">support@emberstage.live</a> tare da tsarin aiki, sigar Emberstage Desk ko plugin na OBS, alamar matsalar, da ainihin rubutun matsayin daga Desk ko Account Portal.</p>
             <div class="callout callout-warning">
-              <p class="callout-label">Security note</p>
-              <p>Never include your device contribution key, RTMP stream keys, or account password in support emails. If a key was ever shared, rotate it immediately in Portal Devices.</p>
+              <p class="callout-label">Lura kan tsaro</p>
+              <p>Kada ka taɓa sanya maɓallin gudunmawar na'ura, maɓallan watsa RTMP, ko kalmar sirrin asusunka a imel ɗin tallafi. Idan an taɓa raba maɓalli, jujjuya shi nan take a Devices na Portal.</p>
             </div>
           </section>
 

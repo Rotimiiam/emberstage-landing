@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync, lstatSync, readdirSync} from 'node:fs';
-import {tagUntranslatedSections} from '../scripts/build-locales.mjs';
+import {tagUntranslatedSections, findUntranslatedKeys, isAllowlistedUntranslated} from '../scripts/build-locales.mjs';
 const files = JSON.parse(readFileSync('assets.json'));
 assert.equal(new Set(files).size, files.length);
 for (const file of files) {
@@ -238,6 +238,31 @@ for (const page of ['privacy', 'terms', 'pricing', 'downloads', 'status', 'suppo
     tagUntranslatedSections(sampleSection, {'dmca.title': 'DMCA', 'dmca.p1': 'Traduit'}, enSample, {dir: 'ltr'}),
     /^<section id="dmca">/,
     'build-locales: partially translated section must not receive lang="en"',
+  );
+  // Untranslated key check unit tests: flags verbatim English prose, allows OS/proper nouns & locale cognates.
+  assert.equal(isAllowlistedUntranslated('es', 'Windows'), true, 'Windows OS name must be allowlisted');
+  assert.equal(isAllowlistedUntranslated('ar', 'macOS'), true, 'macOS OS name must be allowlisted');
+  assert.equal(isAllowlistedUntranslated('fr', 'Linux'), true, 'Linux OS name must be allowlisted');
+  assert.equal(isAllowlistedUntranslated('de', 'Downloads'), true, 'German cognate Downloads must be allowlisted');
+  assert.equal(isAllowlistedUntranslated('ar', 'Downloads'), false, 'Arabic Downloads must not be allowlisted');
+  const untranslatedHits = findUntranslatedKeys({
+    lang: 'es',
+    dict: 'docs-troubleshooting',
+    enDict: {
+      'installers.row1.platform': 'Windows',
+      'intro.p1': 'Use this recovery guide during rehearsal.',
+      'heading': 'Live stream error recovery',
+    },
+    langDict: {
+      'installers.row1.platform': 'Windows',
+      'intro.p1': 'Use this recovery guide during rehearsal.',
+      'heading': 'Recuperación de errores en directo',
+    },
+  });
+  assert.deepEqual(
+    untranslatedHits.map(hit => `${hit.lang}/${hit.dict}:${hit.key}`),
+    ['es/docs-troubleshooting:intro.p1'],
+    'findUntranslatedKeys must flag non-allowlisted verbatim English strings and ignore allowlisted/translated ones',
   );
 }
 const enTermsDict = JSON.parse(readFileSync('locales/en/terms.json', 'utf8'));
