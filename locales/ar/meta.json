@@ -3,5 +3,6 @@
   "nativeLabel": "العربية",
   "beta": true,
   "status": "ai-draft",
-  "dir": "rtl"
+  "dir": "rtl",
+  "preloadFont": "NotoSansArabic-Regular.woff2"
 }

@@ -28,15 +28,18 @@ function resolveLocalHref(name, href) {
   return parts.join('/');
 }
 
-function assertFontPreload(name, text, {localized = false} = {}) {
+const DEFAULT_PRELOAD_FONT = 'IBMPlexSans.woff2';
+
+function assertFontPreload(name, text, {localized = false, preloadFont = DEFAULT_PRELOAD_FONT} = {}) {
+  const expectedFont = preloadFont.replace(/^\/+/, '');
   const head = text.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1];
   assert(head, `${name} missing <head>`);
   const preloads = [...head.matchAll(/<link\b[^>]*\brel="preload"[^>]*>/gi)];
   assert.equal(preloads.length, 1, `${name} must declare exactly one font preload link`);
   const tag = preloads[0][0];
   const href = tag.match(/\bhref="([^"]+)"/i)?.[1] ?? '';
-  assert.equal(resolveLocalHref(name, href), 'IBMPlexSans.woff2', `${name} preload must target IBMPlexSans.woff2`);
-  if (localized) assert.equal(href, '/IBMPlexSans.woff2', `${name} localized preload href must be /IBMPlexSans.woff2`);
+  assert.equal(resolveLocalHref(name, href), expectedFont, `${name} preload must target ${expectedFont}`);
+  if (localized) assert.equal(href, `/${expectedFont}`, `${name} localized preload href must be /${expectedFont}`);
   assert(/\bas="font"/i.test(tag), `${name} font preload missing as="font"`);
   assert(/\btype="font\/woff2"/i.test(tag), `${name} font preload missing type="font/woff2"`);
   assert(/\bcrossorigin(?:\s*=\s*"(?:|anonymous)")?(?=[\s>])/i.test(tag), `${name} font preload missing crossorigin`);
@@ -53,6 +56,8 @@ for (const entry of await readdir('locales', {withFileTypes: true})) {
 }
 for (const lang of derivedLangs) {
   const meta = JSON.parse(await readFile(path.join('locales', lang, 'meta.json'), 'utf8'));
+  const preloadFont = (meta.preloadFont || DEFAULT_PRELOAD_FONT).replace(/^\/+/, '');
+  assert(files.includes(preloadFont), `Missing preload font ${preloadFont} for ${lang} in assets.json`);
   assert(files.includes(`${lang}/docs/search-index.json`), `Missing generated search index ${lang}/docs/search-index.json in assets.json`);
   for (const page of ['pricing', 'downloads', 'docs/index', 'docs/desk-quickstart', 'docs/portal-guide', 'docs/migration-guide', 'docs/obs-plugin-guide', 'docs/troubleshooting', 'status', 'support', 'privacy', 'terms']) {
     const name = `${lang}/${page}.html`;
@@ -69,7 +74,7 @@ for (const lang of derivedLangs) {
     assert(!/data-i18n/.test(text), `${name} must not ship data-i18n attributes`);
     assert(text.includes(`<html lang="${lang}"`), `${name} missing lang="${lang}"`);
     assert(text.includes(`dir="${meta.dir}"`), `${name} missing dir="${meta.dir}" from locales/${lang}/meta.json`);
-    assertFontPreload(name, text, {localized: true});
+    assertFontPreload(name, text, {localized: true, preloadFont});
   }
 }
 for (const name of files) {

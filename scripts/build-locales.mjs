@@ -280,6 +280,17 @@ export function tagUntranslatedSections(html, langDict, enDict, meta) {
   });
 }
 
+const DEFAULT_PRELOAD_FONT = 'IBMPlexSans.woff2';
+
+function applyFontPreload(html, meta) {
+  const preloadFont = (meta?.preloadFont || DEFAULT_PRELOAD_FONT).replace(/^\/+/, '');
+  if (preloadFont === DEFAULT_PRELOAD_FONT) return html;
+  return html.replace(
+    /<link\b[^>]*\brel="preload"[^>]*>/i,
+    tag => tag.replace(/\bhref="[^"]*"/i, `href="/${preloadFont}"`),
+  );
+}
+
 export function generate({page, lang, meta, source, langDict, enDict}) {
   const where = `${lang}/${page.dict}`;
   const valueFor = key => lookup(langDict, enDict, key, where);
@@ -292,6 +303,7 @@ export function generate({page, lang, meta, source, langDict, enDict}) {
 
   html = applyCanonical(html, page, lang);
   html = applyLinkResolution(html, page, lang);
+  html = applyFontPreload(html, meta);
 
   html = html.replace(/\sdata-i18n(?:-[a-z-]+)?="[^"]*"/g, '').replace(/\sdata-locale-switcher(?=[\s>])/g, '');
 
