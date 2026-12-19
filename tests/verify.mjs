@@ -375,18 +375,63 @@ for(const rel of ['docs/desk-quickstart.html',...localeLangs.map(lang=>`${lang}/
  const searchCtx=vm.createContext(win);
  vm.runInContext(docsSearchJs,searchCtx);
  assert.equal(fetchCalls.length,0,'docs-search.js must load index on demand, not eagerly on script load');
- const {searchIndex,resolveIndexUrl}=win.__emberstageDocsSearch;
+ const {searchIndex,resolveIndexUrl,prepareIndex}=win.__emberstageDocsSearch;
+ assert.equal(typeof prepareIndex,'function','docs-search.js must expose prepareIndex on __emberstageDocsSearch');
  assert.equal(resolveIndexUrl({documentElement:{lang:'ar'}},{pathname:'/ar/docs'}),'/ar/docs/search-index.json');
  assert.equal(resolveIndexUrl({documentElement:{lang:'en'}},{pathname:'/docs'}),'/docs/search-index.json');
+ const preparedEn=prepareIndex(enIndex.entries);
  for(const [query,expectedUrlPart] of [
   ['scene','/docs/'],
   ['OBS','/docs/obs-plugin-guide#'],
   ['dropped frames','/docs/troubleshooting#dropped-frames'],
   ['permissions','permissions'],
+  ['  dropped   frames  ','/docs/troubleshooting#dropped-frames'],
+  ['nonexistent-query-xyz',''],
  ]){
   const hits=searchIndex(enIndex.entries,query);
-  assert(hits.length>0,`docs-search.js must return matches for "${query}"`);
-  assert(hits[0].url.includes(expectedUrlPart),`docs-search.js top match for "${query}" should include "${expectedUrlPart}", got "${hits[0].url}"`);
+  const preparedHits=searchIndex(preparedEn,query);
+  assert.deepEqual(preparedHits,hits,`Prepared EN searchIndex must match raw results and order for "${query}"`);
+  for(let idx=0;idx<hits.length;idx++)assert.strictEqual(preparedHits[idx],hits[idx],`Prepared EN searchIndex must unwrap original entry object for "${query}"`);
+  if(expectedUrlPart){
+   assert(hits.length>0,`docs-search.js must return matches for "${query}"`);
+   assert(hits[0].url.includes(expectedUrlPart),`docs-search.js top match for "${query}" should include "${expectedUrlPart}", got "${hits[0].url}"`);
+  }
+ }
+ const arIndex=JSON.parse(read('ar/docs/search-index.json'));
+ const preparedAr=prepareIndex(arIndex.entries);
+ for(const query of ['المعاينة','كاميرا','OBS','بث','nonexistent-ar-xyz']){
+  const rawArHits=searchIndex(arIndex.entries,query);
+  const prepArHits=searchIndex(preparedAr,query);
+  assert.deepEqual(prepArHits,rawArHits,`Prepared AR searchIndex must match raw results and order for "${query}"`);
+  for(let idx=0;idx<rawArHits.length;idx++)assert.strictEqual(prepArHits[idx],rawArHits[idx],`Prepared AR searchIndex must unwrap original AR entry object for "${query}"`);
+ }
+ // Verify prepared entries (including ones with empty text fields) are not re-normalized on repeated queries.
+ {
+  let fieldReads=0;
+  const trackedEntries=[
+   {url:'/docs/empty#a',heading:'',pageTitle:'Alpha',eyebrow:'',snippet:'',text:''},
+   {url:'/docs/obs#b',heading:'OBS Plugin',pageTitle:'Guide',eyebrow:'Setup',snippet:'Connect OBS',text:'Connect OBS to Desk'},
+  ].map(item=>{
+   const obj={url:item.url};
+   for(const key of ['heading','pageTitle','eyebrow','snippet','text']){
+    Object.defineProperty(obj,key,{enumerable:true,get(){fieldReads++;return item[key];}});
+   }
+   return obj;
+  });
+  const preparedTracked=prepareIndex(trackedEntries);
+  assert(fieldReads>0,'prepareIndex must read raw fields once during preparation');
+  const readsAfterPrepare=fieldReads;
+  assert.strictEqual(prepareIndex(preparedTracked)[0],preparedTracked[0],'prepareIndex must be idempotent for already-prepared entries');
+  assert.equal(fieldReads,readsAfterPrepare,'prepareIndex must not re-read fields on already-prepared entries');
+  const firstHits=searchIndex(preparedTracked,'obs');
+  const secondHits=searchIndex(preparedTracked,'alpha');
+  const thirdHits=searchIndex(preparedTracked,'connect obs');
+  assert.equal(firstHits.length,1);
+  assert.strictEqual(firstHits[0],trackedEntries[1]);
+  assert.equal(secondHits.length,1);
+  assert.strictEqual(secondHits[0],trackedEntries[0]);
+  assert.equal(thirdHits.length,1);
+  assert.equal(fieldReads,readsAfterPrepare,'searchIndex must not re-read or re-normalize prepared entries on repeated queries');
  }
  input.value='dropped frames';
  input.emit('input');
