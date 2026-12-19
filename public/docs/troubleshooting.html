@@ -18,8 +18,9 @@
   <link rel="alternate" hreflang="yo" href="https://emberstage.live/yo/docs/troubleshooting">
   <link rel="alternate" hreflang="x-default" href="https://emberstage.live/docs/troubleshooting">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../IBMPlexSans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../docs.css?v=20261217-docs-search">
-  <script src="/docs-search.js" defer></script>
+  <script src="/docs-search.js?v=20261218-search-index" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
@@ -79,43 +80,45 @@
           <p data-i18n="intro.p1">Use this recovery guide during rehearsal or live service to fix dropped frames, missing device permissions, destination connection failures, audio meter issues, and OBS plugin pairing errors.</p>
 
           <section class="doc-section" id="quick-index">
-            <h2 data-i18n="quickIndex.title"><span class="index">01</span> Symptom quick index</h2>
-            <table class="doc-table">
-              <thead>
-                <tr>
-                  <th scope="col" data-i18n="quickIndex.col1">Symptom</th>
-                  <th scope="col" data-i18n="quickIndex.col2">Most likely cause</th>
-                  <th scope="col" data-i18n="quickIndex.col3">First recovery step</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row" data-i18n="quickIndex.row1.symptom">Dropped frames or stream stuttering</th>
-                  <td data-i18n="quickIndex.row1.cause">Upload congestion, Wi-Fi jitter, or bitrate above link headroom</td>
-                  <td data-i18n="quickIndex.row1.fix">Switch to wired Ethernet and lower video bitrate in <a href="#dropped-frames">Dropped frames</a>.</td>
-                </tr>
-                <tr>
-                  <th scope="row" data-i18n="quickIndex.row2.symptom">Camera, mic, or screen shows black or blocked</th>
-                  <td data-i18n="quickIndex.row2.cause">OS capture permission denied or source not explicitly connected</td>
-                  <td data-i18n="quickIndex.row2.fix">Open <strong>Settings &gt; Privacy &amp; Permissions</strong> in <a href="#permissions">Permissions</a>.</td>
-                </tr>
-                <tr>
-                  <th scope="row" data-i18n="quickIndex.row3.symptom">Destination stuck on Standby or failed</th>
-                  <td data-i18n="quickIndex.row3.cause">Unselected YouTube broadcast, expired OAuth token, or RTMP/RTMPS mismatch</td>
-                  <td data-i18n="quickIndex.row3.fix">Check each Channel card in <a href="#destination-connection">Destination errors</a>.</td>
-                </tr>
-                <tr>
-                  <th scope="row" data-i18n="quickIndex.row4.symptom">Audio meter reads <code>n/a</code> or no headphone sound</th>
-                  <td data-i18n="quickIndex.row4.cause">No audio channel connected yet, or headphone Monitor is off by default</td>
-                  <td data-i18n="quickIndex.row4.fix">Connect input in Audio settings in <a href="#audio-issues">Audio issues</a>.</td>
-                </tr>
-                <tr>
-                  <th scope="row" data-i18n="quickIndex.row5.symptom">OBS pairing rejected or dock missing</th>
-                  <td data-i18n="quickIndex.row5.cause">10-minute pairing code expired or OBS stayed open during install</td>
-                  <td data-i18n="quickIndex.row5.fix">Generate a fresh code in <a href="#obs-pairing">OBS pairing</a>.</td>
-                </tr>
-              </tbody>
-            </table>
+            <h2 id="quick-index-heading" data-i18n="quickIndex.title"><span class="index">01</span> Symptom quick index</h2>
+            <div class="doc-table-wrap" tabindex="0" role="region" aria-labelledby="quick-index-heading">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="quickIndex.col1">Symptom</th>
+                    <th scope="col" data-i18n="quickIndex.col2">Most likely cause</th>
+                    <th scope="col" data-i18n="quickIndex.col3">First recovery step</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row" data-i18n="quickIndex.row1.symptom">Dropped frames or stream stuttering</th>
+                    <td data-i18n="quickIndex.row1.cause">Upload congestion, Wi-Fi jitter, or bitrate above link headroom</td>
+                    <td data-i18n="quickIndex.row1.fix">Switch to wired Ethernet and lower video bitrate in <a href="#dropped-frames">Dropped frames</a>.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="quickIndex.row2.symptom">Camera, mic, or screen shows black or blocked</th>
+                    <td data-i18n="quickIndex.row2.cause">OS capture permission denied or source not explicitly connected</td>
+                    <td data-i18n="quickIndex.row2.fix">Open <strong>Settings &gt; Privacy &amp; Permissions</strong> in <a href="#permissions">Permissions</a>.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="quickIndex.row3.symptom">Destination stuck on Standby or failed</th>
+                    <td data-i18n="quickIndex.row3.cause">Unselected YouTube broadcast, expired OAuth token, or RTMP/RTMPS mismatch</td>
+                    <td data-i18n="quickIndex.row3.fix">Check each Channel card in <a href="#destination-connection">Destination errors</a>.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="quickIndex.row4.symptom">Audio meter reads <code>n/a</code> or no headphone sound</th>
+                    <td data-i18n="quickIndex.row4.cause">No audio channel connected yet, or headphone Monitor is off by default</td>
+                    <td data-i18n="quickIndex.row4.fix">Connect input in Audio settings in <a href="#audio-issues">Audio issues</a>.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="quickIndex.row5.symptom">OBS pairing rejected or dock missing</th>
+                    <td data-i18n="quickIndex.row5.cause">10-minute pairing code expired or OBS stayed open during install</td>
+                    <td data-i18n="quickIndex.row5.fix">Generate a fresh code in <a href="#obs-pairing">OBS pairing</a>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </section>
 
           <section class="doc-section" id="dropped-frames">

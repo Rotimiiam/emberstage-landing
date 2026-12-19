@@ -136,6 +136,12 @@ const downloadLinkContext = [
   ['obs-download-macos', 'obs-product'],
   ['obs-download-linux', 'obs-product'],
 ];
+const copyButtonContext = [
+  ['desk-copy-sha256-windows', 'desk-sha256-windows', 'desk-platform-windows', 'desk-platforms'],
+  ['obs-copy-sha256-windows', 'obs-sha256-windows', 'obs-platform-windows', 'obs-product'],
+  ['obs-copy-sha256-macos', 'obs-sha256-macos', 'obs-platform-macos', 'obs-product'],
+  ['obs-copy-sha256-linux', 'obs-sha256-linux', 'obs-platform-linux', 'obs-product'],
+];
 for (const dlPage of ['downloads', ...derivedLangs.map(l => `${l}/downloads`)]) {
   const dlHtml = readFileSync(`public/${dlPage}.html`, 'utf8');
   const ids = assertUniqueIds(dlHtml, `public/${dlPage}.html`);
@@ -150,6 +156,32 @@ for (const dlPage of ['downloads', ...derivedLangs.map(l => `${l}/downloads`)]) 
     const labelledBy = anchorMatch[0].match(/\baria-labelledby="([^"]+)"/)?.[1];
     assert.equal(labelledBy, `${linkId} ${productId}`, `${dlPage}: #${linkId} must use self-first aria-labelledby="${linkId} ${productId}"`);
   }
+  const copyButtons = [...dlHtml.matchAll(/<button\b[^>]*class="[^"]*\bcopy-sha256\b[^"]*"[^>]*>/g)];
+  assert.equal(copyButtons.length, copyButtonContext.length, `${dlPage}: expected ${copyButtonContext.length} .copy-sha256 buttons`);
+  for (const [btnTag] of copyButtons) {
+    assert(!/\baria-live=/.test(btnTag), `${dlPage}: .copy-sha256 button must not set aria-live`);
+  }
+  for (const [btnId, shaKeyId, platformId, productId] of copyButtonContext) {
+    for (const ref of [btnId, shaKeyId, platformId, productId]) {
+      assert(ids.has(ref), `${dlPage}: missing copy-button context #${ref}`);
+    }
+    const btnMatch = dlHtml.match(new RegExp(`<button\\b[^>]*\\bid="${btnId}"[^>]*>`));
+    assert(btnMatch, `${dlPage}: #${btnId} must be a <button> element`);
+    const expectedLabelledBy = `${btnId} ${shaKeyId} ${platformId} ${productId}`;
+    const labelledBy = btnMatch[0].match(/\baria-labelledby="([^"]+)"/)?.[1];
+    assert.equal(labelledBy, expectedLabelledBy, `${dlPage}: #${btnId} must use self-first aria-labelledby="${expectedLabelledBy}"`);
+  }
+  const mainHtml = dlHtml.match(/<main id="main">([\s\S]*?)<\/main>/)?.[1] ?? '';
+  assert(mainHtml, `${dlPage}: missing <main id="main">`);
+  assert.match(
+    mainHtml,
+    /<div class="sr-only" id="copy-status" role="status" aria-live="polite" aria-atomic="true" data-copy-status><\/div>/,
+    `${dlPage}: <main id="main"> must contain dedicated .sr-only role="status" live region`,
+  );
+  const copiedMsg = mainHtml.match(/<span hidden data-copy-msg="copied"[^>]*>([^<]+)<\/span>/)?.[1]?.trim();
+  const selectedMsg = mainHtml.match(/<span hidden data-copy-msg="selected"[^>]*>([^<]+)<\/span>/)?.[1]?.trim();
+  assert(copiedMsg, `${dlPage}: missing localized copied status message`);
+  assert(selectedMsg, `${dlPage}: missing localized selected fallback status message`);
 }
 const storeHtml = readFileSync('store-site/index.html', 'utf8');
 const storeIds = assertUniqueIds(storeHtml, 'store-site/index.html');
