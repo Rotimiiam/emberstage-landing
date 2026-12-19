@@ -32,6 +32,8 @@
   "meta.sha256": "SHA-256",
   "meta.copy": "Copiar",
   "meta.copied": "Copiado",
+  "meta.sha256Copied": "Suma de verificación SHA-256 copiada al portapapeles.",
+  "meta.sha256Selected": "Suma de verificación SHA-256 seleccionada. Pulsa Ctrl+C o Cmd+C para copiar.",
   "meta.size": "Tamaño",
   "meta.requirements": "Requisitos",
   "meta.unpublished": "— (se mostrará cuando se publique)",
