@@ -12,6 +12,7 @@ import {
   formatPlanAmount,
   handlePricingRequest,
   injectLivePricingHtml,
+  normalizeRegion,
   tierForCountry
 } from '../functions/_lib/pricing.js';
 
@@ -260,7 +261,7 @@ assert.equal(tierForCountry(null), 'ngn');
   assert.match(esAnnualBody, /<span data-pricing-rate="ngn">₦50,000<\/span>/);
   assert.match(esAnnualBody, /<span>América<\/span>: <span data-pricing-rate="usd10">\$100<\/span>/);
   assert.match(esAnnualBody, /class="billing-switcher-link is-active"[^>]*data-pricing-interval="annually"[^>]*aria-current="page"/);
-  assert.match(esAnnualBody, /href="https:\/\/account\.emberstage\.live\/app\?plan=pro&amp;interval=annually&amp;lang=es"/);
+  assert.match(esAnnualBody, /href="https:\/\/account\.emberstage\.live\/app\?plan=pro&amp;interval=annually&amp;lang=es&amp;region=usd10"/);
   assert(!/<script\b|<form\b/i.test(esAnnualBody), 'Annual ES pricing page must stay script/form-free');
 }
 
@@ -747,4 +748,105 @@ assert.equal(tierForCountry(null), 'ngn');
   }
 }
 
-console.log('PASS: edge pricing resolver, short-TTL caching, coalescing, failure cooldown, SWR, PLAN_REGISTRY fallback, complete-plan validation, annual interval switching, localized script-free HTML injection, and concurrent HTML/pricing fetches.');
+// 15. Rest-of-World USD fallback, ?region= query override, invalid region fallback,
+// and synchronized switcher/active-region/CTA links across locales
+{
+  // RoW countries default to usd10 instead of ngn
+  for (const code of ['GH', 'IN', 'AU', 'AE', 'KE', 'ZA', 'SG', 'JP']) {
+    assert.equal(tierForCountry(code), 'usd10', `RoW country ${code} must map to usd10`);
+  }
+  assert.equal(normalizeRegion('NGN'), 'ngn');
+  assert.equal(normalizeRegion(' usd10 '), 'usd10');
+  assert.equal(normalizeRegion('usd11'), 'usd11');
+  assert.equal(normalizeRegion('eur'), null);
+  assert.equal(normalizeRegion(''), null);
+  assert.equal(normalizeRegion(null), null);
+
+  // Request from RoW country (GH) renders usd10 ($10) by default
+  const ghRes = await handlePricingRequest({
+    request: { url: 'https://emberstage.live/pricing', cf: { country: 'GH' } },
+    env: { BILLING_API_BASE_URL: 'https://account.emberstage.live' },
+    next: async () => new Response(enPricingHtml, {
+      status: 200,
+      headers: { 'content-type': 'text/html; charset=utf-8' }
+    })
+  }, {
+    cache: new Map(),
+    fetchImpl: livePayloadFetch(LIVE_PLANS_WITH_ANNUAL)
+  });
+  assert.equal(ghRes.status, 200);
+  assert.equal(ghRes.headers.get('cache-control'), 'public, max-age=60, s-maxage=300');
+  assert.equal(ghRes.headers.get('vary'), 'CF-IPCountry');
+  const ghBody = await ghRes.text();
+  assert.match(ghBody, /<span data-pricing-amount>\$10<\/span>/);
+  assert.match(ghBody, /<span data-pricing-region-label="usd10"(?!\b[^>]*\bhidden\b)[^>]*>Showing Americas &amp; Global · USD<\/span>/);
+  assert.match(ghBody, /<span data-pricing-region-label="ngn"[^>]*\bhidden>/);
+  assert.match(ghBody, /<li data-pricing-rate-item="usd10" class="is-active">/);
+  assert.match(ghBody, /class="billing-switcher-link is-active" href="\?region=usd10&amp;interval=monthly" data-pricing-region="usd10"[^>]*aria-current="page"/);
+  assert.match(ghBody, /class="billing-switcher-link" href="\?interval=annually&amp;region=usd10" data-pricing-interval="annually"/);
+  assert.match(ghBody, /href="https:\/\/account\.emberstage\.live\/app\?plan=pro&amp;interval=monthly&amp;region=usd10"/);
+
+  // ?region=ngn&interval=annually overrides GeoIP (e.g. US) and preserves both params everywhere
+  const overrideRes = await handlePricingRequest({
+    request: { url: 'https://emberstage.live/pricing?region=ngn&interval=annually', cf: { country: 'US' } },
+    env: { BILLING_API_BASE_URL: 'https://account.emberstage.live' },
+    next: async () => new Response(enPricingHtml, {
+      status: 200,
+      headers: { 'content-type': 'text/html; charset=utf-8' }
+    })
+  }, {
+    cache: new Map(),
+    fetchImpl: livePayloadFetch(LIVE_PLANS_WITH_ANNUAL)
+  });
+  assert.equal(overrideRes.status, 200);
+  const overrideBody = await overrideRes.text();
+  assert.match(overrideBody, /<span data-pricing-amount>₦50,000<\/span>/);
+  assert.match(overrideBody, /<span data-pricing-monthly-equiv>₦4,167<\/span>/);
+  assert.match(overrideBody, /<span data-pricing-region-label="ngn"(?!\b[^>]*\bhidden\b)[^>]*>Showing Nigeria · NGN<\/span>/);
+  assert.match(overrideBody, /<li data-pricing-rate-item="ngn" class="is-active">/);
+  assert.match(overrideBody, /class="billing-switcher-link is-active" href="\?interval=annually&amp;region=ngn" data-pricing-interval="annually"[^>]*aria-current="page"/);
+  assert.match(overrideBody, /class="billing-switcher-link" href="\?interval=monthly&amp;region=ngn" data-pricing-interval="monthly"/);
+  assert.match(overrideBody, /class="billing-switcher-link is-active" href="\?region=ngn&amp;interval=annually" data-pricing-region="ngn"[^>]*aria-current="page"/);
+  assert.match(overrideBody, /class="billing-switcher-link" href="\?region=usd11&amp;interval=annually" data-pricing-region="usd11"/);
+  assert.match(overrideBody, /href="https:\/\/account\.emberstage\.live\/app\?plan=pro&amp;interval=annually&amp;region=ngn"/);
+
+  // Invalid ?region= falls back cleanly to GeoIP country resolution (AU -> usd10)
+  const invalidRegionRes = await handlePricingRequest({
+    request: { url: 'https://emberstage.live/pricing?region=bogus&interval=monthly', cf: { country: 'AU' } },
+    env: { BILLING_API_BASE_URL: 'https://account.emberstage.live' },
+    next: async () => new Response(enPricingHtml, {
+      status: 200,
+      headers: { 'content-type': 'text/html; charset=utf-8' }
+    })
+  }, {
+    cache: new Map(),
+    fetchImpl: livePayloadFetch(LIVE_PLANS_WITH_ANNUAL)
+  });
+  assert.equal(invalidRegionRes.status, 200);
+  const invalidRegionBody = await invalidRegionRes.text();
+  assert.match(invalidRegionBody, /<span data-pricing-amount>\$10<\/span>/);
+  assert.match(invalidRegionBody, /class="billing-switcher-link is-active" href="\?region=usd10&amp;interval=monthly" data-pricing-region="usd10"[^>]*aria-current="page"/);
+
+  // Arabic (RTL) locale with ?region=usd11&interval=annually keeps localized labels and lang=ar
+  const arPricingHtml = fs.readFileSync(path.join(root, 'public/ar/pricing.html'), 'utf8');
+  const arRes = await handlePricingRequest({
+    request: { url: 'https://emberstage.live/ar/pricing?region=usd11&interval=annually', cf: { country: 'NG' } },
+    env: { BILLING_API_BASE_URL: 'https://account.emberstage.live' },
+    next: async () => new Response(arPricingHtml, {
+      status: 200,
+      headers: { 'content-type': 'text/html; charset=utf-8' }
+    })
+  }, {
+    cache: new Map(),
+    fetchImpl: livePayloadFetch(LIVE_PLANS_WITH_ANNUAL)
+  });
+  assert.equal(arRes.status, 200);
+  const arBody = await arRes.text();
+  assert.match(arBody, /<html lang="ar" dir="rtl">/);
+  assert.match(arBody, /<span data-pricing-amount>\$110<\/span>/);
+  assert.match(arBody, /<span data-pricing-region-label="usd11">يتم عرض أوروبا · USD<\/span>/);
+  assert.match(arBody, /href="https:\/\/account\.emberstage\.live\/app\?plan=pro&amp;interval=annually&amp;lang=ar&amp;region=usd11"/);
+  assert(!/<script\b|<form\b/i.test(arBody), 'Arabic pricing page must stay script/form-free');
+}
+
+console.log('PASS: edge pricing resolver, short-TTL caching, coalescing, failure cooldown, SWR, PLAN_REGISTRY fallback, complete-plan validation, annual interval switching, region switching, RoW USD fallback, localized script-free HTML injection, and concurrent HTML/pricing fetches.');

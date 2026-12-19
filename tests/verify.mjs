@@ -41,6 +41,15 @@ assert.match(pricing,/href="pricing\.css\?v=20261217-pricing-css"/,'Pricing page
 assert(!/film\.css/.test(pricing),'Pricing page must not reference film.css');
 assert.match(pricing,/₦5,000/);assert.match(pricing,/\$10/);assert.match(pricing,/\$11/);
 assert(!/₦3,000|Paid checkout is not available yet\./i.test(pricing),'Pricing page must not ship stale ₦3,000 or unavailable checkout copy');
+const termsHtml=read('terms.html');
+for(const [label,pageHtml] of [['pricing.html',pricing],['terms.html',termsHtml]]){
+ assert.match(pageHtml,/7 days/i,`${label} must publish 7-day refund window`);
+ assert.match(pageHtml,/5 to 10 business days/i,`${label} must publish 5 to 10 business day refund timeline`);
+ assert.match(pageHtml,/Visa[\s\S]*Mastercard[\s\S]*Verve/i,`${label} must publish accepted payment methods`);
+ assert.match(pageHtml,/Starter Free/i,`${label} must describe Starter Free downgrade behavior`);
+ assert.match(pageHtml,/support@emberstage\.live/i,`${label} must include support@emberstage.live refund contact`);
+}
+assert.match(termsHtml,/Americas and Rest of World/i,'terms.html must publish Rest-of-World USD billing rule');
 // Downloads (approved Stitch 07a86c84ce8c46568626cafd48e425d6): Desk for Windows
 // v0.2.0 is published via GitHub Releases on this repo; macOS/Linux Desk installers
 // remain unpublished. No checkout/script/form may ship there. The Desk Windows

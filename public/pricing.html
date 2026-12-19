@@ -22,17 +22,34 @@
 </head>
 <body class="destination-page">
   <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
-  <header class="destination-header">
-    <div class="brand"><img src="emberstage-mark.svg" width="28" height="28" alt=""><span>Emberstage</span></div>
-    <a class="back-link" href="/" data-i18n="nav.back">Back to walkthrough</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Emberstage home" data-i18n-aria-label="brand.homeAriaLabel">
+        <img src="emberstage-mark.svg" width="28" height="28" alt="">
+        <span>Emberstage</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary" data-i18n-aria-label="nav.ariaLabel">
+        <a href="/pricing" aria-current="page" data-i18n="nav.pricing">Pricing</a>
+        <a href="/docs" data-i18n="nav.docs">Docs</a>
+        <a href="https://account.emberstage.live/app" data-i18n="nav.account">Account</a>
+        <a class="nav-cta" href="/downloads" data-i18n="nav.downloadDesk">Download Desk</a>
+      </nav>
+    </div>
   </header>
   <main id="main" class="destination-content pricing-page" tabindex="-1">
     <p class="eyebrow" data-i18n="eyebrow">Managed streaming</p>
     <h1 data-i18n="heading">Pricing</h1>
-    <nav class="billing-switcher" aria-label="Billing cycle" data-i18n-aria-label="switcher.ariaLabel" data-pricing-switcher>
-      <a class="billing-switcher-link is-active" href="?interval=monthly" aria-current="page" data-pricing-interval="monthly" data-i18n="switcher.monthly">Monthly</a>
-      <a class="billing-switcher-link" href="?interval=annually" data-pricing-interval="annually" data-i18n="switcher.annual">Annual · Save 17%</a>
-    </nav>
+    <div class="pricing-controls">
+      <nav class="billing-switcher" aria-label="Billing cycle" data-i18n-aria-label="switcher.ariaLabel" data-pricing-switcher>
+        <a class="billing-switcher-link is-active" href="?interval=monthly&amp;region=ngn" aria-current="page" data-pricing-interval="monthly" data-i18n="switcher.monthly">Monthly</a>
+        <a class="billing-switcher-link" href="?interval=annually&amp;region=ngn" data-pricing-interval="annually" data-i18n="switcher.annual">Annual · Save 17%</a>
+      </nav>
+      <nav class="billing-switcher region-switcher" aria-label="Region and currency" data-i18n-aria-label="regionSwitcher.ariaLabel" data-pricing-region-switcher>
+        <a class="billing-switcher-link is-active" href="?region=ngn&amp;interval=monthly" aria-current="page" data-pricing-region="ngn" data-i18n="regionSwitcher.ngn">Nigeria (NGN)</a>
+        <a class="billing-switcher-link" href="?region=usd10&amp;interval=monthly" data-pricing-region="usd10" data-i18n="regionSwitcher.usd10">Americas &amp; Global (USD)</a>
+        <a class="billing-switcher-link" href="?region=usd11&amp;interval=monthly" data-pricing-region="usd11" data-i18n="regionSwitcher.usd11">Europe (USD)</a>
+      </nav>
+    </div>
     <div class="pricing-grid">
       <section class="pricing-card" aria-labelledby="starter-plan-name">
         <h2 id="starter-plan-name" data-i18n="free.name">Starter Free</h2>
@@ -49,14 +66,19 @@
       <section class="pricing-card pricing-card-pro" aria-labelledby="plan-name">
         <h2 id="plan-name" data-i18n="plan.name">Emberstage Pro</h2>
         <div class="plan-price-block">
+          <p class="plan-active-region" data-pricing-active-region>
+            <span data-pricing-region-label="ngn" data-i18n="plan.activeRegionNgn">Showing Nigeria · NGN</span>
+            <span data-pricing-region-label="usd10" data-i18n="plan.activeRegionUsd10" hidden>Showing Americas &amp; Global · USD</span>
+            <span data-pricing-region-label="usd11" data-i18n="plan.activeRegionUsd11" hidden>Showing Europe · USD</span>
+          </p>
           <p class="plan-price"><span data-pricing-amount>₦5,000</span> <span data-pricing-period="monthly" data-i18n="plan.pricePeriod">/ month</span><span data-pricing-period="annually" data-i18n="plan.pricePeriodAnnual" hidden>/ year</span></p>
           <p class="plan-price-sub" data-pricing-sub-wrap hidden><span data-pricing-monthly-equiv>₦4,167</span> <span data-i18n="plan.billedAnnually">/ mo billed annually</span></p>
         </div>
         <p class="plan-trial" data-i18n="plan.trial">Includes a 14-day free Pro trial for new workspaces — no credit card required.</p>
         <ul class="plan-regional-rates" data-pricing-rates>
-          <li><span data-i18n="plan.regionNigeria">Nigeria</span>: <span data-pricing-rate="ngn">₦5,000</span> <span data-pricing-period="monthly" data-i18n="plan.pricePeriod">/ month</span><span data-pricing-period="annually" data-i18n="plan.pricePeriodAnnual" hidden>/ year</span></li>
-          <li><span data-i18n="plan.regionAmericas">Americas</span>: <span data-pricing-rate="usd10">$10</span> <span data-pricing-period="monthly" data-i18n="plan.pricePeriod">/ month</span><span data-pricing-period="annually" data-i18n="plan.pricePeriodAnnual" hidden>/ year</span></li>
-          <li><span data-i18n="plan.regionEurope">Europe</span>: <span data-pricing-rate="usd11">$11</span> <span data-pricing-period="monthly" data-i18n="plan.pricePeriod">/ month</span><span data-pricing-period="annually" data-i18n="plan.pricePeriodAnnual" hidden>/ year</span></li>
+          <li data-pricing-rate-item="ngn" class="is-active"><span data-i18n="plan.regionNigeria">Nigeria</span>: <span data-pricing-rate="ngn">₦5,000</span> <span data-pricing-period="monthly" data-i18n="plan.pricePeriod">/ month</span><span data-pricing-period="annually" data-i18n="plan.pricePeriodAnnual" hidden>/ year</span></li>
+          <li data-pricing-rate-item="usd10"><span data-i18n="plan.regionAmericas">Americas</span>: <span data-pricing-rate="usd10">$10</span> <span data-pricing-period="monthly" data-i18n="plan.pricePeriod">/ month</span><span data-pricing-period="annually" data-i18n="plan.pricePeriodAnnual" hidden>/ year</span></li>
+          <li data-pricing-rate-item="usd11"><span data-i18n="plan.regionEurope">Europe</span>: <span data-pricing-rate="usd11">$11</span> <span data-pricing-period="monthly" data-i18n="plan.pricePeriod">/ month</span><span data-pricing-period="annually" data-i18n="plan.pricePeriodAnnual" hidden>/ year</span></li>
         </ul>
         <ul class="plan-limits">
           <li data-i18n="plan.limitDevices">3 devices</li>
@@ -117,16 +139,41 @@
         </details>
         <details class="pricing-faq-item">
           <summary data-i18n="faq.q2">How is my regional price chosen?</summary>
-          <p data-i18n="faq.a2">Regional pricing is matched to your workspace billing country so you see the rate for your region, and the workspace owner can update the billing region anytime in the Account Portal.</p>
+          <p data-i18n="faq.a2">Regional pricing is matched to your billing country: Nigeria is billed in NGN, Europe is billed at the $11 USD tier, and the Americas and all other countries default to the $10 USD international tier. You can preview any region above and update your workspace billing region anytime in the Account Portal.</p>
         </details>
         <details class="pricing-faq-item">
           <summary data-i18n="faq.q3">Can I cancel anytime?</summary>
           <p data-i18n="faq.a3">Yes. You can cancel your subscription at any time from your workspace billing settings, and you retain Pro access until the end of your current billing period.</p>
         </details>
+        <details class="pricing-faq-item">
+          <summary data-i18n="faq.q4">What is your refund policy?</summary>
+          <p data-i18n="faq.a4">Initial Emberstage Pro subscription charges are eligible for a full refund within 7 days of payment. To request a refund, email <a href="mailto:support@emberstage.live">support@emberstage.live</a> from your workspace owner email with your workspace name and billing date; approved refunds are returned to the original payment method within 5 to 10 business days. Renewal charges are non-refundable once processed unless required by applicable law.</p>
+        </details>
+        <details class="pricing-faq-item">
+          <summary data-i18n="faq.q5">What payment methods are accepted?</summary>
+          <p data-i18n="faq.a5">We accept major debit and credit cards (Visa and Mastercard worldwide, plus Verve cards and supported local bank or mobile payment methods in Nigeria depending on your billing currency). All payments are processed securely by our payment processor, and Emberstage does not store full card numbers.</p>
+        </details>
+        <details class="pricing-faq-item">
+          <summary data-i18n="faq.q6">What happens to my devices, destinations, and settings if I downgrade to Starter Free?</summary>
+          <p data-i18n="faq.a6">Nothing is deleted. When your Pro trial ends or a cancelled Pro subscription finishes its billing period, your workspace moves to Starter Free while keeping your paired devices, connected destinations, clips, and saved settings. Starter Free limits (1 active device, 1 active destination, 30-minute broadcasts, and 30 min / mo speech transcription) apply until you upgrade again.</p>
+        </details>
       </div>
     </section>
     <p class="pricing-note" data-i18n="plan.note">These plans are for the managed streaming service, not a Desk purchase or license. Regional billing is set in the Account Portal.</p>
   </main>
-  <footer class="site-footer" aria-label="Emberstage links" data-i18n-aria-label="footer.ariaLabel"><a href="/privacy" data-i18n="footer.privacy">Privacy</a><a href="/terms" data-i18n="footer.terms">Terms</a><nav class="locale-switcher" aria-label="Language" data-i18n-aria-label="footer.languageAriaLabel"><a data-locale-switcher hreflang="en" lang="en" href="/pricing">English</a><a data-locale-switcher hreflang="es" lang="es" href="/es/pricing">Español</a><a data-locale-switcher hreflang="fr" lang="fr" href="/fr/pricing">Français</a><a data-locale-switcher hreflang="pt" lang="pt" href="/pt/pricing">Português</a><a data-locale-switcher hreflang="de" lang="de" href="/de/pricing">Deutsch</a><a data-locale-switcher hreflang="ar" lang="ar" dir="rtl" href="/ar/pricing">العربية</a><a data-locale-switcher hreflang="ha" lang="ha" href="/ha/pricing">Hausa</a><a data-locale-switcher hreflang="ig" lang="ig" href="/ig/pricing">Igbo</a><a data-locale-switcher hreflang="yo" lang="yo" href="/yo/pricing">Yorùbá</a></nav></footer>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note" data-i18n="footer.note">Emberstage — live streaming and production for streamers. Built first for churches.</p>
+      <nav class="footer-links" aria-label="Footer" data-i18n-aria-label="footer.ariaLabel">
+        <a href="/docs" data-i18n="footer.docs">Docs</a>
+        <a href="/docs/troubleshooting" data-i18n="footer.troubleshooting">Troubleshooting</a>
+        <a href="/downloads" data-i18n="footer.downloads">Downloads</a>
+        <a href="mailto:support@emberstage.live" data-i18n="footer.support">Support</a>
+        <a href="/privacy" data-i18n="footer.privacy">Privacy</a>
+        <a href="/terms" data-i18n="footer.terms">Terms</a>
+      </nav>
+      <nav class="locale-switcher" aria-label="Language" data-i18n-aria-label="footer.languageAriaLabel"><a data-locale-switcher hreflang="en" lang="en" href="/pricing">English</a><a data-locale-switcher hreflang="es" lang="es" href="/es/pricing">Español</a><a data-locale-switcher hreflang="fr" lang="fr" href="/fr/pricing">Français</a><a data-locale-switcher hreflang="pt" lang="pt" href="/pt/pricing">Português</a><a data-locale-switcher hreflang="de" lang="de" href="/de/pricing">Deutsch</a><a data-locale-switcher hreflang="ar" lang="ar" dir="rtl" href="/ar/pricing">العربية</a><a data-locale-switcher hreflang="ha" lang="ha" href="/ha/pricing">Hausa</a><a data-locale-switcher hreflang="ig" lang="ig" href="/ig/pricing">Igbo</a><a data-locale-switcher hreflang="yo" lang="yo" href="/yo/pricing">Yorùbá</a></nav>
+    </div>
+  </footer>
 </body>
 </html>

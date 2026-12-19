@@ -227,12 +227,35 @@ for (const lang of derivedLangs) {
 assert.match(pricingCss, /\.pricing-table-wrap:focus-visible[^{]*\{[^}]*outline:/, 'pricing.css must define :focus-visible outline for .pricing-table-wrap');
 for (const pricingPage of ['pricing', ...derivedLangs.map(l => `${l}/pricing`)]) {
   const pricingHtml = readFileSync(`public/${pricingPage}.html`, 'utf8');
+  const langPrefix = pricingPage.includes('/') ? `/${pricingPage.split('/')[0]}` : '';
   assert.match(
     pricingHtml,
     /<div class="pricing-table-wrap" tabindex="0" role="region" aria-labelledby="compare-plans-heading">/,
     `${pricingPage}: .pricing-table-wrap must be a keyboard-focusable labeled region`,
   );
   assert.match(pricingHtml, /<h2 id="compare-plans-heading"/, `${pricingPage}: missing #compare-plans-heading`);
+  // Unified primary header (Pricing with aria-current="page", Docs, Account, Download Desk)
+  const navBlock = pricingHtml.match(/<nav class="primary-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? '';
+  assert(navBlock, `${pricingPage}: must ship unified <nav class="primary-nav">`);
+  assert.match(navBlock, new RegExp(`href="${langPrefix}/pricing"[^>]*aria-current="page"`), `${pricingPage}: Pricing nav link must carry aria-current="page"`);
+  assert.match(navBlock, new RegExp(`href="${langPrefix}/docs"`), `${pricingPage}: primary nav must link Docs`);
+  assert.match(navBlock, /href="https:\/\/account\.emberstage\.live\/app"/, `${pricingPage}: primary nav must link Account`);
+  assert.match(navBlock, new RegExp(`class="nav-cta"[^>]*href="${langPrefix}/downloads"`), `${pricingPage}: primary nav must link Download Desk CTA`);
+  // Full footer (Docs, Troubleshooting, Downloads, Support, Privacy, Terms)
+  const footerBlock = pricingHtml.match(/<nav class="footer-links"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? '';
+  assert(footerBlock, `${pricingPage}: must ship unified <nav class="footer-links">`);
+  for (const href of [`${langPrefix}/docs`, `${langPrefix}/docs/troubleshooting`, `${langPrefix}/downloads`, 'mailto:support@emberstage.live', `${langPrefix}/privacy`, `${langPrefix}/terms`]) {
+    assert(footerBlock.includes(`href="${href}"`), `${pricingPage}: footer must link ${href}`);
+  }
+  // Region switcher, active region label, and expanded Billing FAQ
+  assert.match(pricingHtml, /<nav class="billing-switcher region-switcher"[^>]*data-pricing-region-switcher/, `${pricingPage}: must include region switcher`);
+  for (const regionKey of ['ngn', 'usd10', 'usd11']) {
+    assert.match(pricingHtml, new RegExp(`data-pricing-region="${regionKey}"`), `${pricingPage}: region switcher missing ${regionKey}`);
+    assert.match(pricingHtml, new RegExp(`data-pricing-region-label="${regionKey}"`), `${pricingPage}: active region label missing ${regionKey}`);
+    assert.match(pricingHtml, new RegExp(`data-pricing-rate-item="${regionKey}"`), `${pricingPage}: regional rate item missing ${regionKey}`);
+  }
+  const faqCount = (pricingHtml.match(/<details class="pricing-faq-item">/g) || []).length;
+  assert.equal(faqCount, 6, `${pricingPage}: expected 6 Billing FAQ items, found ${faqCount}`);
 }
 // WCAG 2.2 SC 1.3.1: semantic <th scope="row"> row headers in docs tables.
 assert.match(docsCss, /\.doc-table thead th\s*\{\s*background:\s*var\(--card\);\s*\}/, 'docs.css must scope card background to .doc-table thead th');

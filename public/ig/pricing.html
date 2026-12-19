@@ -22,17 +22,34 @@
 </head>
 <body class="destination-page">
   <a class="skip-link" href="#main">Wụli elu gaa ọdịnaya</a>
-  <header class="destination-header">
-    <div class="brand"><img src="/emberstage-mark.svg" width="28" height="28" alt=""><span>Emberstage</span></div>
-    <a class="back-link" href="/">Laghachi na ntuziaka</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Ụlọ Emberstage">
+        <img src="/emberstage-mark.svg" width="28" height="28" alt="">
+        <span>Emberstage</span>
+      </a>
+      <nav class="primary-nav" aria-label="Isi">
+        <a href="/ig/pricing" aria-current="page">Ọnụ ahịa</a>
+        <a href="/ig/docs">Ntuziaka</a>
+        <a href="https://account.emberstage.live/app">Akaụntụ</a>
+        <a class="nav-cta" href="/ig/downloads">Budata Desk</a>
+      </nav>
+    </div>
   </header>
   <main id="main" class="destination-content pricing-page" tabindex="-1">
     <p class="eyebrow">Mgbasa a na-achịkwa</p>
     <h1>Ọnụ ahịa</h1>
-    <nav class="billing-switcher" aria-label="Oge ịkwụ ụgwọ" data-pricing-switcher>
-      <a class="billing-switcher-link is-active" href="?interval=monthly" aria-current="page" data-pricing-interval="monthly">Kwa ọnwa</a>
-      <a class="billing-switcher-link" href="?interval=annually" data-pricing-interval="annually">Kwa afọ · Chekwaa 17%</a>
-    </nav>
+    <div class="pricing-controls">
+      <nav class="billing-switcher" aria-label="Oge ịkwụ ụgwọ" data-pricing-switcher>
+        <a class="billing-switcher-link is-active" href="?interval=monthly&amp;region=ngn" aria-current="page" data-pricing-interval="monthly">Kwa ọnwa</a>
+        <a class="billing-switcher-link" href="?interval=annually&amp;region=ngn" data-pricing-interval="annually">Kwa afọ · Chekwaa 17%</a>
+      </nav>
+      <nav class="billing-switcher region-switcher" aria-label="Mpaghara na ego" data-pricing-region-switcher>
+        <a class="billing-switcher-link is-active" href="?region=ngn&amp;interval=monthly" aria-current="page" data-pricing-region="ngn">Naịjirịa (NGN)</a>
+        <a class="billing-switcher-link" href="?region=usd10&amp;interval=monthly" data-pricing-region="usd10">Amerịka na Ụwa (USD)</a>
+        <a class="billing-switcher-link" href="?region=usd11&amp;interval=monthly" data-pricing-region="usd11">Yụrọpụ (USD)</a>
+      </nav>
+    </div>
     <div class="pricing-grid">
       <section class="pricing-card" aria-labelledby="starter-plan-name">
         <h2 id="starter-plan-name">Starter Free</h2>
@@ -49,14 +66,19 @@
       <section class="pricing-card pricing-card-pro" aria-labelledby="plan-name">
         <h2 id="plan-name">Emberstage Pro</h2>
         <div class="plan-price-block">
+          <p class="plan-active-region" data-pricing-active-region>
+            <span data-pricing-region-label="ngn">Na-egosi Naịjirịa · NGN</span>
+            <span data-pricing-region-label="usd10" hidden>Na-egosi Amerịka na Ụwa · USD</span>
+            <span data-pricing-region-label="usd11" hidden>Na-egosi Yụrọpụ · USD</span>
+          </p>
           <p class="plan-price"><span data-pricing-amount>₦5,000</span> <span data-pricing-period="monthly">/ ọnwa</span><span data-pricing-period="annually" hidden>/ afọ</span></p>
           <p class="plan-price-sub" data-pricing-sub-wrap hidden><span data-pricing-monthly-equiv>₦4,167</span> <span>/ ọnwa a na-akwụ kwa afọ</span></p>
         </div>
         <p class="plan-trial">Gụnyere nnwale Pro n'efu ụbọchị 14 maka ebe ọrụ ọhụrụ — achọghị kaadị akwụmụgwọ.</p>
         <ul class="plan-regional-rates" data-pricing-rates>
-          <li><span>Naịjirịa</span>: <span data-pricing-rate="ngn">₦5,000</span> <span data-pricing-period="monthly">/ ọnwa</span><span data-pricing-period="annually" hidden>/ afọ</span></li>
-          <li><span>Amerịka</span>: <span data-pricing-rate="usd10">$10</span> <span data-pricing-period="monthly">/ ọnwa</span><span data-pricing-period="annually" hidden>/ afọ</span></li>
-          <li><span>Yuropu</span>: <span data-pricing-rate="usd11">$11</span> <span data-pricing-period="monthly">/ ọnwa</span><span data-pricing-period="annually" hidden>/ afọ</span></li>
+          <li data-pricing-rate-item="ngn" class="is-active"><span>Naịjirịa</span>: <span data-pricing-rate="ngn">₦5,000</span> <span data-pricing-period="monthly">/ ọnwa</span><span data-pricing-period="annually" hidden>/ afọ</span></li>
+          <li data-pricing-rate-item="usd10"><span>Amerịka</span>: <span data-pricing-rate="usd10">$10</span> <span data-pricing-period="monthly">/ ọnwa</span><span data-pricing-period="annually" hidden>/ afọ</span></li>
+          <li data-pricing-rate-item="usd11"><span>Yuropu</span>: <span data-pricing-rate="usd11">$11</span> <span data-pricing-period="monthly">/ ọnwa</span><span data-pricing-period="annually" hidden>/ afọ</span></li>
         </ul>
         <ul class="plan-limits">
           <li>Ngwaọrụ 3</li>
@@ -117,16 +139,41 @@
         </details>
         <details class="pricing-faq-item">
           <summary>Kedu ka e si ahọrọ ọnụ ahịa mpaghara m?</summary>
-          <p>Ọnụ ahịa mpaghara na-adabere na obodo ịkwụ ụgwọ nke ebe ọrụ gị ka ị wee hụ ọnụ ahịa mpaghara gị, onye nwe ebe ọrụ nwekwara ike ịgbanwe mpaghara ịkwụ ụgwọ oge ọ bụla na Account Portal.</p>
+          <p>A na-ejikọ ọnụahịa mpaghara na obodo ịkwụ ụgwọ gị: a na-akwụ Naịjirịa na NGN, Yụrọpụ nọ na $11 USD, ebe Amerịka na mba ndị ọzọ niile na-eji ọnụahịa mba ụwa $10 USD. Ị nwere ike ilele mpaghara ọ bụla n’elu ma gbanwee mpaghara ịkwụ ụgwọ gị n’oge ọ bụla na Portal Akaụntụ.</p>
         </details>
         <details class="pricing-faq-item">
           <summary>Enwere m ike ịkagbu oge ọ bụla?</summary>
           <p>Ee. Ị nwere ike ịkagbu ndebanye aha gị oge ọ bụla site na ntọala ịkwụ ụgwọ nke ebe ọrụ gị, ị ga-ejidekwa ohere Pro ruo na njedebe oge ịkwụ ụgwọ gị dị ugbu a.</p>
         </details>
+        <details class="pricing-faq-item">
+          <summary>Gịnị bụ usoro nkwụghachi ego unu?</summary>
+          <p>Ụgwọ mbụ nke ndenye aha Emberstage Pro ruru eru maka nkwụghachi ego zuru ezu n’ime ụbọchị 7 mgbe a kwụchara ụgwọ. Iji rịọ nkwụghachi, zitere ozi-e na <a href="mailto:support@emberstage.live">support@emberstage.live</a> site na ozi-e onye nwe ebe ọrụ gị yana aha ebe ọrụ na ụbọchị ịkwụ ụgwọ; a na-eweghachi ego a kwadoro n’ụzọ ịkwụ ụgwọ mbụ n’ime ụbọchị ọrụ 5 ruo 10. A naghị akwụghachi ụgwọ mmeghari ahụ mgbe a rụchara ya ma e wezụga ma iwu chọrọ ya.</p>
+        </details>
+        <details class="pricing-faq-item">
+          <summary>Kedu ụzọ ịkwụ ụgwọ a na-anabata?</summary>
+          <p>Anyị na-anabata kaadị debit na credit ndị bụ isi (Visa na Mastercard n’ụwa niile, yana kaadị Verve na ụzọ ịkwụ ụgwọ ụlọ akụ ma ọ bụ ekwentị mpaghara a kwadoro na Naịjirịa dabere na ego ịkwụ ụgwọ gị). Onye na-ahazi ịkwụ ụgwọ anyị na-ahazi ụgwọ niile n’enweghị nsogbu, Emberstage anaghịkwa echekwa nọmba kaadị zuru ezu.</p>
+        </details>
+        <details class="pricing-faq-item">
+          <summary>Gịnị na-eme ngwaọrụ m, ebe mgbasa ozi m, na ntọala m ma m laghachi na Starter Free?</summary>
+          <p>A naghị ehichapụ ihe ọ bụla. Mgbe ule Pro gị gwụrụ ma ọ bụ ndenye aha a kagburu gwụchara oge ya, ebe ọrụ gị na-aga na Starter Free ka ọ na-echekwa ngwaọrụ ejikọtara, ebe mgbasa ozi ejikọtara, klip, na ntọala echekwara. Oke Starter Free (ngwaọrụ 1 na-arụ ọrụ, ebe mgbasa ozi 1 na-arụ ọrụ, mgbasa ozi nkeji 30, na nkeji 30 kwa ọnwa maka idepụta okwu) ga-adị ruo mgbe ị kwalitere ọzọ.</p>
+        </details>
       </div>
     </section>
     <p class="pricing-note">Atụmatụ ndị a bụ maka ọrụ mgbasa a na-achịkwa, ọ bụghị ịzụta Desk ma ọ bụ ikike. A na-ahọrọ mpaghara ịkwụ ụgwọ na Account Portal.</p>
   </main>
-  <footer class="site-footer" aria-label="Njikọ Emberstage"><a href="/ig/privacy">Nzuzo</a><a href="/ig/terms">Usoro</a><nav class="locale-switcher" aria-label="Asụsụ"><a hreflang="en" lang="en" href="/pricing">English</a><a hreflang="es" lang="es" href="/es/pricing">Español</a><a hreflang="fr" lang="fr" href="/fr/pricing">Français</a><a hreflang="pt" lang="pt" href="/pt/pricing">Português</a><a hreflang="de" lang="de" href="/de/pricing">Deutsch</a><a hreflang="ar" lang="ar" dir="rtl" href="/ar/pricing">العربية</a><a hreflang="ha" lang="ha" href="/ha/pricing">Hausa</a><a hreflang="ig" lang="ig" href="/ig/pricing">Igbo</a><a hreflang="yo" lang="yo" href="/yo/pricing">Yorùbá</a></nav></footer>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">Emberstage — mgbasa dị ndụ na mmepụta maka ndị na-agbasa. A wuru ya buru ụzọ maka ụka.</p>
+      <nav class="footer-links" aria-label="Ụkwụ">
+        <a href="/ig/docs">Ntuziaka</a>
+        <a href="/ig/docs/troubleshooting">Nhazi nsogbu</a>
+        <a href="/ig/downloads">Budata</a>
+        <a href="mailto:support@emberstage.live">Nkwado</a>
+        <a href="/ig/privacy">Nzuzo</a>
+        <a href="/ig/terms">Usoro</a>
+      </nav>
+      <nav class="locale-switcher" aria-label="Asụsụ"><a hreflang="en" lang="en" href="/pricing">English</a><a hreflang="es" lang="es" href="/es/pricing">Español</a><a hreflang="fr" lang="fr" href="/fr/pricing">Français</a><a hreflang="pt" lang="pt" href="/pt/pricing">Português</a><a hreflang="de" lang="de" href="/de/pricing">Deutsch</a><a hreflang="ar" lang="ar" dir="rtl" href="/ar/pricing">العربية</a><a hreflang="ha" lang="ha" href="/ha/pricing">Hausa</a><a hreflang="ig" lang="ig" href="/ig/pricing">Igbo</a><a hreflang="yo" lang="yo" href="/yo/pricing">Yorùbá</a></nav>
+    </div>
+  </footer>
 </body>
 </html>
