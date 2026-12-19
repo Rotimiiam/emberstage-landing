@@ -189,7 +189,7 @@ for(const rel of ['docs/desk-quickstart.html',...localeLangs.map(lang=>`${lang}/
  assert(!staleDeskCopy.test(qsHtml),`public/${rel} must not claim all Desk installers are unpublished`);
  assert.match(qsHtml,/Emberstage Desk v0\.2\.0/,`public/${rel} must reference published Windows v0.2.0 Desk build`);
 }
-// WCAG 2.2 SC 1.3.1 / SC 2.1.1 / SC 2.4.7: docs tables must stay display: table inside a focusable scroll region.
+// WCAG 2.2 SC 1.3.1 / SC 1.4.10 / SC 2.1.1 / SC 2.4.7: docs tables must stay display: table inside a focusable scroll region.
 {
  const docsCss=read('docs.css');
  assert.match(docsCss,/\.doc-table-wrap\s*\{[^}]*overflow-x:\s*auto\b/,`public/docs.css must define .doc-table-wrap with overflow-x: auto`);
@@ -198,6 +198,9 @@ for(const rel of ['docs/desk-quickstart.html',...localeLangs.map(lang=>`${lang}/
  for(const [docRel,sectionId,headingId] of [
   ['docs/desk-quickstart.html','settings-map','settings-map-heading'],
   ['docs/portal-guide.html','members-roles','members-roles-heading'],
+  ['docs/migration-guide.html','concept-mapping','concept-mapping-heading'],
+  ['docs/troubleshooting.html','quick-index','quick-index-heading'],
+  ['docs/obs-plugin-guide.html','installers','installers-heading'],
  ]){
   for(const rel of [docRel,...localeLangs.map(lang=>`${lang}/${docRel}`)]){
    const docHtml=read(rel);
@@ -205,8 +208,23 @@ for(const rel of ['docs/desk-quickstart.html',...localeLangs.map(lang=>`${lang}/
    assert(tableCount>0,`public/${rel} must contain at least one .doc-table`);
    const wrappedCount=(docHtml.match(new RegExp(`<div class="doc-table-wrap" tabindex="0" role="region" aria-labelledby="${headingId}">\\s*<table class="doc-table">[\\s\\S]*?<\\/table>\\s*<\\/div>`,'g'))||[]).length;
    assert.equal(wrappedCount,tableCount,`public/${rel} must wrap every .doc-table in <div class="doc-table-wrap" tabindex="0" role="region" aria-labelledby="${headingId}">`);
-   assert.match(docHtml,new RegExp(`<section class="doc-section" id="${sectionId}">`),`public/${rel} must preserve section id="${sectionId}" for TOC links`);
+   assert.match(docHtml,new RegExp(`<section class="doc-section" id="${sectionId}"[\\s>]`),`public/${rel} must preserve section id="${sectionId}" for TOC links`);
    assert.match(docHtml,new RegExp(`<h2 id="${headingId}"[\\s>]`),`public/${rel} must define <h2 id="${headingId}"> matching aria-labelledby`);
+  }
+ }
+ // Dynamic guard: every .doc-table across all docs pages and all locales must sit in a focusable .doc-table-wrap region whose aria-labelledby matches an element id in the same file.
+ for(const spec of localePageSpecs.filter(s=>s.canonical.startsWith('docs'))){
+  for(const rel of [spec.source,...localeLangs.map(lang=>`${lang}/${spec.out}`)]){
+   const docHtml=read(rel);
+   const tableCount=(docHtml.match(/<table\b[^>]*\bclass="[^"]*\bdoc-table\b[^"]*"[^>]*>/g)||[]).length;
+   if(tableCount===0)continue;
+   const wrappedMatches=[...docHtml.matchAll(/<div class="doc-table-wrap" tabindex="0" role="region" aria-labelledby="([^"]+)">\s*<table\b[^>]*\bclass="[^"]*\bdoc-table\b[^"]*"[^>]*>[\s\S]*?<\/table>\s*<\/div>/g)];
+   assert.equal(wrappedMatches.length,tableCount,`public/${rel} must wrap every .doc-table in a focusable .doc-table-wrap region`);
+   for(const match of wrappedMatches){
+    const labelId=match[1];
+    const escapedId=labelId.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    assert.match(docHtml,new RegExp(`<[a-z][a-z0-9]*\\b[^>]*\\bid="${escapedId}"[\\s>]`,'i'),`public/${rel} aria-labelledby="${labelId}" must reference an element id in the same file`);
+   }
   }
  }
 }
