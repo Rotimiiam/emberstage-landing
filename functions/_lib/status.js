@@ -49,8 +49,9 @@ export function formatUtcTimestamp(ms) {
 
 export async function probeEndpoint({ url, fetchImpl, timeoutMs = FETCH_TIMEOUT_MS, nowFn = Date.now }) {
   const started = nowFn();
+  let response = null;
   try {
-    const response = await fetchImpl(url, {
+    response = await fetchImpl(url, {
       method: 'GET',
       headers: { Accept: 'application/json, text/html;q=0.9, */*;q=0.8' },
       redirect: 'follow',
@@ -76,6 +77,12 @@ export async function probeEndpoint({ url, fetchImpl, timeoutMs = FETCH_TIMEOUT_
       latencyMs,
       error: isTimeout ? 'timeout' : 'unreachable'
     };
+  } finally {
+    try {
+      await response?.body?.cancel?.();
+    } catch {
+      // Ignore stream cancellation errors so valid probes still resolve cleanly.
+    }
   }
 }
 
