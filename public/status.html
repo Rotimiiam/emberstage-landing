@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title data-i18n-title="meta.title">Platform Status — Emberstage</title>
+  <meta name="description" data-i18n-meta="meta.description" content="Live edge-probed status for Emberstage Account Portal, Billing API, Landing and Downloads, plus honest reporting on Managed Relay checks.">
+  <link rel="canonical" href="https://emberstage.live/status">
+  <link rel="alternate" hreflang="en" href="https://emberstage.live/status">
+  <link rel="alternate" hreflang="es" href="https://emberstage.live/es/status">
+  <link rel="alternate" hreflang="fr" href="https://emberstage.live/fr/status">
+  <link rel="alternate" hreflang="pt" href="https://emberstage.live/pt/status">
+  <link rel="alternate" hreflang="de" href="https://emberstage.live/de/status">
+  <link rel="alternate" hreflang="ar" href="https://emberstage.live/ar/status">
+  <link rel="alternate" hreflang="ha" href="https://emberstage.live/ha/status">
+  <link rel="alternate" hreflang="ig" href="https://emberstage.live/ig/status">
+  <link rel="alternate" hreflang="yo" href="https://emberstage.live/yo/status">
+  <link rel="alternate" hreflang="x-default" href="https://emberstage.live/status">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="IBMPlexSans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css?v=20261217-docs-search">
+  <link rel="stylesheet" href="status-support.css?v=20261218-status-support">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Emberstage home" data-i18n-aria-label="brand.homeAriaLabel">
+        <img src="emberstage-mark.svg" width="28" height="28" alt="">
+        <span>Emberstage</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary" data-i18n-aria-label="nav.ariaLabel">
+        <a href="/pricing" data-i18n="nav.pricing">Pricing</a>
+        <a href="/docs" data-i18n="nav.docs">Docs</a>
+        <a href="https://account.emberstage.live/app" data-i18n="nav.account">Account</a>
+        <a class="nav-cta" href="/downloads" data-i18n="nav.downloadDesk">Download Desk</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="eyebrow">Platform status</p>
+      <h1 data-i18n="heading">Emberstage system status</h1>
+      <p class="lead" data-i18n="lead">Live edge reachability checks for public Emberstage endpoints, rendered on the server so this page works even with JavaScript disabled.</p>
+
+      <section class="status-incident" data-status-incident data-incident-severity="degraded" hidden aria-labelledby="incident-heading">
+        <p class="callout-label" data-i18n="incident.label">Active notice</p>
+        <h2 id="incident-heading" data-incident-title>Service notice</h2>
+        <p data-incident-message></p>
+      </section>
+
+      <section class="status-banner" data-status-overall="unknown" aria-labelledby="overall-status-heading">
+        <div>
+          <h2 id="overall-status-heading" class="status-banner-title">
+            <span data-overall-label="operational" hidden data-i18n="overall.operational">All monitored public services are operational</span>
+            <span data-overall-label="degraded" hidden data-i18n="overall.degraded">Some public services are experiencing degraded performance</span>
+            <span data-overall-label="outage" hidden data-i18n="overall.outage">One or more public services are currently unreachable</span>
+            <span data-overall-label="unknown" data-i18n="overall.unknown">Live status checks run on each edge request</span>
+          </h2>
+          <p class="status-banner-meta">
+            <span data-i18n="checked.label">Last checked (UTC):</span>
+            <time data-status-checked-at datetime="">—</time>
+          </p>
+        </div>
+        <div class="status-banner-actions">
+          <a class="btn" href="/status" data-i18n="actions.refresh">Refresh status</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="components-heading">
+        <div class="section-row">
+          <h2 class="section-title" id="components-heading" data-i18n="components.heading">Monitored components</h2>
+          <p class="section-note" data-i18n="components.note">Probed from the Cloudflare edge with short timeouts and 45-second caching.</p>
+        </div>
+        <ul class="status-list">
+          <li class="status-row" data-status-row="portal" data-status-state="unknown">
+            <div class="status-row-main">
+              <h3 class="status-row-name" data-i18n="component.portal.name">Account Portal</h3>
+              <p class="status-row-desc" data-i18n="component.portal.desc">Sign-in, workspace management, paired devices, and channel settings.</p>
+              <p class="status-row-endpoint"><code>GET https://account.emberstage.live/app</code> · <code>GET /api/auth/config</code></p>
+            </div>
+            <div class="status-row-state">
+              <span class="status-pill status-pill-ok" data-status-badge="portal:operational" hidden data-i18n="state.operational">Operational</span>
+              <span class="status-pill status-pill-degraded" data-status-badge="portal:degraded" hidden data-i18n="state.degraded">Degraded</span>
+              <span class="status-pill status-pill-outage" data-status-badge="portal:outage" hidden data-i18n="state.outage">Outage</span>
+              <span class="status-pill" data-status-badge="portal:unknown" data-i18n="state.unknown">Unverified</span>
+              <span class="status-metric" data-status-metric="portal">—</span>
+            </div>
+          </li>
+          <li class="status-row" data-status-row="billing" data-status-state="unknown">
+            <div class="status-row-main">
+              <h3 class="status-row-name" data-i18n="component.billing.name">Billing API</h3>
+              <p class="status-row-desc" data-i18n="component.billing.desc">Regional Pro plan pricing and subscription plan metadata.</p>
+              <p class="status-row-endpoint"><code>GET https://account.emberstage.live/api/billing/plan</code></p>
+            </div>
+            <div class="status-row-state">
+              <span class="status-pill status-pill-ok" data-status-badge="billing:operational" hidden data-i18n="state.operational">Operational</span>
+              <span class="status-pill status-pill-degraded" data-status-badge="billing:degraded" hidden data-i18n="state.degraded">Degraded</span>
+              <span class="status-pill status-pill-outage" data-status-badge="billing:outage" hidden data-i18n="state.outage">Outage</span>
+              <span class="status-pill" data-status-badge="billing:unknown" data-i18n="state.unknown">Unverified</span>
+              <span class="status-metric" data-status-metric="billing">—</span>
+            </div>
+          </li>
+          <li class="status-row" data-status-row="landing" data-status-state="unknown">
+            <div class="status-row-main">
+              <h3 class="status-row-name" data-i18n="component.landing.name">Landing &amp; Downloads</h3>
+              <p class="status-row-desc" data-i18n="component.landing.desc">Marketing site, documentation, localized pages, and release build manifest.</p>
+              <p class="status-row-endpoint"><code>GET https://emberstage.live/version.json</code></p>
+            </div>
+            <div class="status-row-state">
+              <span class="status-pill status-pill-ok" data-status-badge="landing:operational" hidden data-i18n="state.operational">Operational</span>
+              <span class="status-pill status-pill-degraded" data-status-badge="landing:degraded" hidden data-i18n="state.degraded">Degraded</span>
+              <span class="status-pill status-pill-outage" data-status-badge="landing:outage" hidden data-i18n="state.outage">Outage</span>
+              <span class="status-pill" data-status-badge="landing:unknown" data-i18n="state.unknown">Unverified</span>
+              <span class="status-metric" data-status-metric="landing">—</span>
+            </div>
+          </li>
+          <li class="status-row" data-status-row="relay" data-status-state="unmonitored">
+            <div class="status-row-main">
+              <h3 class="status-row-name" data-i18n="component.relay.name">Managed Relay</h3>
+              <p class="status-row-desc" data-i18n="component.relay.desc">The relay agent health endpoint binds to loopback (<code>127.0.0.1:8787/health</code>) for internal bearer-token checks only, so live relay ingest is not probed from the public edge. Confirmed relay incidents are posted in the notice banner above.</p>
+            </div>
+            <div class="status-row-state">
+              <span class="status-pill status-pill-unmonitored" data-i18n="state.unmonitored">Internal check only</span>
+            </div>
+          </li>
+        </ul>
+        <p class="status-footnote" data-i18n="components.footnote">If all public services show Operational while your stream is dropping, the issue is usually local uplink, encoder settings, or destination authorization.</p>
+      </section>
+
+      <section class="cards-2" aria-labelledby="next-steps-heading">
+        <h2 id="next-steps-heading" class="sr-only" data-i18n="nextSteps.ariaLabel">Next steps</h2>
+        <div class="help-card">
+          <div>
+            <h3 data-i18n="nextSteps.troubleshootingTitle">Troubleshoot a stream issue</h3>
+            <p data-i18n="nextSteps.troubleshootingBody">Step-by-step fixes for dropped frames, RTMP/YouTube destination errors, OBS pairing, and audio meters.</p>
+          </div>
+          <p><a class="arrow-link" href="/docs/troubleshooting" data-i18n="nextSteps.troubleshootingLink">Open Troubleshooting <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div class="help-card">
+          <div>
+            <h3 data-i18n="nextSteps.supportTitle">Need to escalate to support?</h3>
+            <p data-i18n="nextSteps.supportBody">Use the guided diagnostic builder to prepare a complete report without exposing stream keys or passwords.</p>
+          </div>
+          <p><a class="arrow-link" href="/support" data-i18n="nextSteps.supportLink">Open Support hub <span aria-hidden="true">→</span></a></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note" data-i18n="footer.note">Emberstage — live streaming and production for streamers. Built first for churches.</p>
+      <nav class="footer-links" aria-label="Footer" data-i18n-aria-label="footer.ariaLabel">
+        <a href="/docs" data-i18n="footer.docs">Docs</a>
+        <a href="/downloads" data-i18n="footer.downloads">Downloads</a>
+        <a href="/status" aria-current="page" data-i18n="footer.status">Status</a>
+        <a href="/support" data-i18n="footer.support">Support</a>
+        <a href="/privacy" data-i18n="footer.privacy">Privacy</a>
+        <a href="/terms" data-i18n="footer.terms">Terms</a>
+      </nav>
+      <nav class="locale-switcher" aria-label="Language" data-i18n-aria-label="footer.languageAriaLabel"><a data-locale-switcher hreflang="en" lang="en" href="/status">English</a><a data-locale-switcher hreflang="es" lang="es" href="/es/status">Español</a><a data-locale-switcher hreflang="fr" lang="fr" href="/fr/status">Français</a><a data-locale-switcher hreflang="pt" lang="pt" href="/pt/status">Português</a><a data-locale-switcher hreflang="de" lang="de" href="/de/status">Deutsch</a><a data-locale-switcher hreflang="ar" lang="ar" dir="rtl" href="/ar/status">العربية</a><a data-locale-switcher hreflang="ha" lang="ha" href="/ha/status">Hausa</a><a data-locale-switcher hreflang="ig" lang="ig" href="/ig/status">Igbo</a><a data-locale-switcher hreflang="yo" lang="yo" href="/yo/status">Yorùbá</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

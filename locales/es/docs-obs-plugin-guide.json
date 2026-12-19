@@ -77,5 +77,6 @@
   "footer.support": "Soporte",
   "footer.privacy": "Privacidad",
   "footer.terms": "Términos",
-  "footer.languageAriaLabel": "Idioma"
+  "footer.languageAriaLabel": "Idioma",
+  "footer.status": "Estado"
 }

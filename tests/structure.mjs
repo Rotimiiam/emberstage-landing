@@ -9,7 +9,7 @@ for (const file of files) {
 }
 // Derived from locales/<lang>/meta.json presence (W5a generalization).
 const derivedLangs = readdirSync('locales', {withFileTypes: true}).filter(e => e.isDirectory() && e.name !== 'en' && existsSync(`locales/${e.name}/meta.json`)).map(e => e.name);
-const localePages = derivedLangs.flatMap(lang => [`${lang}/pricing`, `${lang}/downloads`, `${lang}/docs/index`, `${lang}/docs/desk-quickstart`, `${lang}/docs/portal-guide`, `${lang}/docs/migration-guide`, `${lang}/docs/obs-plugin-guide`, `${lang}/docs/troubleshooting`, `${lang}/privacy`, `${lang}/terms`]);
+const localePages = derivedLangs.flatMap(lang => [`${lang}/pricing`, `${lang}/downloads`, `${lang}/docs/index`, `${lang}/docs/desk-quickstart`, `${lang}/docs/portal-guide`, `${lang}/docs/migration-guide`, `${lang}/docs/obs-plugin-guide`, `${lang}/docs/troubleshooting`, `${lang}/status`, `${lang}/support`, `${lang}/privacy`, `${lang}/terms`]);
 function assertLocalResource(rawUrl, dir, page) {
   const url = rawUrl.split(/[?#]/)[0];
   if (!url || /^(https?:|mailto:|tel:|\/\/)/.test(url)) return;
@@ -21,7 +21,7 @@ function assertLocalResource(rawUrl, dir, page) {
   const local = parts.join('/') || 'index.html';
   assert(files.includes(local) || files.includes(`${local}.html`) || files.includes(`${local}/index.html`), `${page}: missing local resource ${url}`);
 }
-for (const page of ['privacy', 'terms', 'pricing', 'downloads', 'docs/index', 'docs/desk-quickstart', 'docs/portal-guide', 'docs/migration-guide', 'docs/obs-plugin-guide', 'docs/troubleshooting', ...localePages]) {
+for (const page of ['privacy', 'terms', 'pricing', 'downloads', 'status', 'support', 'docs/index', 'docs/desk-quickstart', 'docs/portal-guide', 'docs/migration-guide', 'docs/obs-plugin-guide', 'docs/troubleshooting', ...localePages]) {
   const text = readFileSync(`public/${page}.html`, 'utf8');
   assert.match(text, /<!doctype html>/i);
   assert.match(text, /<h1\b/i);
@@ -202,7 +202,7 @@ for (const [index, [, cardInner]] of pluginCards.entries()) {
   assert(refs.includes(headingId), `store-site/index.html: #${linkId} aria-labelledby must reference heading #${headingId}`);
   for (const ref of refs) assert(storeIds.has(ref), `store-site/index.html: #${linkId} aria-labelledby references missing id #${ref}`);
 }
-for (const page of ['privacy', 'terms', 'pricing', 'downloads', 'docs/index', 'docs/desk-quickstart', 'docs/portal-guide', 'docs/migration-guide', 'docs/obs-plugin-guide', 'docs/troubleshooting', ...localePages]) {
+for (const page of ['privacy', 'terms', 'pricing', 'downloads', 'status', 'support', 'docs/index', 'docs/desk-quickstart', 'docs/portal-guide', 'docs/migration-guide', 'docs/obs-plugin-guide', 'docs/troubleshooting', ...localePages]) {
   const text = readFileSync(`public/${page}.html`, 'utf8');
   const navMatch = text.match(/<nav class="locale-switcher" aria-label="([^"]+)"[^>]*>([\s\S]*?)<\/nav>/);
   assert(navMatch, `${page}: must wrap locale links in <nav class="locale-switcher" aria-label="...">`);
@@ -273,10 +273,10 @@ for (const pricingPage of ['pricing', ...derivedLangs.map(l => `${l}/pricing`)])
   assert.match(navBlock, new RegExp(`href="${langPrefix}/docs"`), `${pricingPage}: primary nav must link Docs`);
   assert.match(navBlock, /href="https:\/\/account\.emberstage\.live\/app"/, `${pricingPage}: primary nav must link Account`);
   assert.match(navBlock, new RegExp(`class="nav-cta"[^>]*href="${langPrefix}/downloads"`), `${pricingPage}: primary nav must link Download Desk CTA`);
-  // Full footer (Docs, Troubleshooting, Downloads, Support, Privacy, Terms)
+  // Full footer (Docs, Troubleshooting, Downloads, Status, Support, Privacy, Terms)
   const footerBlock = pricingHtml.match(/<nav class="footer-links"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? '';
   assert(footerBlock, `${pricingPage}: must ship unified <nav class="footer-links">`);
-  for (const href of [`${langPrefix}/docs`, `${langPrefix}/docs/troubleshooting`, `${langPrefix}/downloads`, 'mailto:support@emberstage.live', `${langPrefix}/privacy`, `${langPrefix}/terms`]) {
+  for (const href of [`${langPrefix}/docs`, `${langPrefix}/docs/troubleshooting`, `${langPrefix}/downloads`, `${langPrefix}/status`, `${langPrefix}/support`, `${langPrefix}/privacy`, `${langPrefix}/terms`]) {
     assert(footerBlock.includes(`href="${href}"`), `${pricingPage}: footer must link ${href}`);
   }
   // Region switcher, active region label, and expanded Billing FAQ
@@ -330,5 +330,14 @@ for (const legalPage of ['privacy', 'terms', ...derivedLangs.flatMap(l => [`${l}
   const bodyTag = legalHtml.match(/<div\b[^>]*class="[^"]*\bdocument-body\b[^"]*"[^>]*>/)?.[0] ?? '';
   assert(bodyTag, `${legalPage}: missing div.document-body`);
   assert(!/\baria-label=/.test(bodyTag), `${legalPage}: generic div.document-body must not set aria-label`);
+}
+// Unified footers: every English and localized page must link Status and Support.
+for (const page of ['index', 'privacy', 'terms', 'pricing', 'downloads', 'status', 'support', 'docs/index', 'docs/desk-quickstart', 'docs/portal-guide', 'docs/migration-guide', 'docs/obs-plugin-guide', 'docs/troubleshooting', ...localePages]) {
+  const text = readFileSync(`public/${page}.html`, 'utf8');
+  const footer = text.match(/<footer class="site-footer"[^>]*>([\s\S]*?)<\/footer>/)?.[1] ?? '';
+  assert(footer, `${page}: missing <footer class="site-footer">`);
+  const langPrefix = page.includes('/') && derivedLangs.includes(page.split('/')[0]) ? `/${page.split('/')[0]}` : '';
+  assert(footer.includes(`href="${langPrefix}/status"`), `${page}: footer must link ${langPrefix}/status`);
+  assert(footer.includes(`href="${langPrefix}/support"`), `${page}: footer must link ${langPrefix}/support`);
 }
 console.log('Complete asset inventory, legal/availability links and approved mobile navigation structure checks passed (source only, not rendered geometry).');

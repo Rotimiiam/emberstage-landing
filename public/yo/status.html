@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="yo" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Ipò Pẹpẹ — Emberstage</title>
+  <meta name="description" content="Àyẹ̀wò ipò lọ́wọ́lọ́wọ́ fún Account Portal Emberstage, Billing API, àti ìgbàsílẹ̀, pẹ̀lú àlàyé òtítọ́ nípa Managed Relay.">
+  <link rel="canonical" href="https://emberstage.live/yo/status">
+  <link rel="alternate" hreflang="en" href="https://emberstage.live/status">
+  <link rel="alternate" hreflang="es" href="https://emberstage.live/es/status">
+  <link rel="alternate" hreflang="fr" href="https://emberstage.live/fr/status">
+  <link rel="alternate" hreflang="pt" href="https://emberstage.live/pt/status">
+  <link rel="alternate" hreflang="de" href="https://emberstage.live/de/status">
+  <link rel="alternate" hreflang="ar" href="https://emberstage.live/ar/status">
+  <link rel="alternate" hreflang="ha" href="https://emberstage.live/ha/status">
+  <link rel="alternate" hreflang="ig" href="https://emberstage.live/ig/status">
+  <link rel="alternate" hreflang="yo" href="https://emberstage.live/yo/status">
+  <link rel="alternate" hreflang="x-default" href="https://emberstage.live/status">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/IBMPlexSans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/docs.css?v=20261217-docs-search">
+  <link rel="stylesheet" href="/status-support.css?v=20261218-status-support">
+</head>
+<body>
+  <a class="skip-link" href="#main">Fò sí àkóónú</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Ilé Emberstage">
+        <img src="/emberstage-mark.svg" width="28" height="28" alt="">
+        <span>Emberstage</span>
+      </a>
+      <nav class="primary-nav" aria-label="Ìtọ́sọ́nà àkọ́kọ́">
+        <a href="/yo/pricing">Ìdíyelé</a>
+        <a href="/yo/docs">Awọn itọnisọna</a>
+        <a href="https://account.emberstage.live/app">Àkọọ́lẹ̀</a>
+        <a class="nav-cta" href="/yo/downloads">Gba Desk</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <p class="eyebrow">Ipò pẹpẹ</p>
+      <h1>Ipò ètò Emberstage</h1>
+      <p class="lead">Àyẹ̀wò wíwàlẹ̀ lọ́wọ́lọ́wọ́ fún àwọn iṣẹ́ gbogbogbò Emberstage, tí a ṣe lórí olupin kí ojú-ewé yìí lè ṣiṣẹ́ kódà láìsí JavaScript.</p>
+
+      <section class="status-incident" data-status-incident data-incident-severity="degraded" hidden aria-labelledby="incident-heading">
+        <p class="callout-label">Ìkìlọ̀ lọ́wọ́lọ́wọ́</p>
+        <h2 id="incident-heading" data-incident-title>Service notice</h2>
+        <p data-incident-message></p>
+      </section>
+
+      <section class="status-banner" data-status-overall="unknown" aria-labelledby="overall-status-heading">
+        <div>
+          <h2 id="overall-status-heading" class="status-banner-title">
+            <span data-overall-label="operational" hidden>Gbogbo àwọn iṣẹ́ gbogbogbò tí a ń ṣọ́ ń ṣiṣẹ́ dáadáa</span>
+            <span data-overall-label="degraded" hidden>Àwọn iṣẹ́ gbogbogbò kan ń ní ìdínkù iṣẹ́</span>
+            <span data-overall-label="outage" hidden>Iṣẹ́ gbogbogbò kan tàbí jù bẹ́ẹ̀ lọ kò ṣeé dé lọ́wọ́lọ́wọ́</span>
+            <span data-overall-label="unknown">Àyẹ̀wò ipò lọ́wọ́lọ́wọ́ ń ṣiṣẹ́ lórí ìbéèrè kọ̀ọ̀kan</span>
+          </h2>
+          <p class="status-banner-meta">
+            <span>Àyẹ̀wò ìkẹyìn (UTC):</span>
+            <time data-status-checked-at datetime="">—</time>
+          </p>
+        </div>
+        <div class="status-banner-actions">
+          <a class="btn" href="/yo/status">Sọ ipò di tuntun</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="components-heading">
+        <div class="section-row">
+          <h2 class="section-title" id="components-heading">Àwọn ẹ̀yà tí a ń ṣọ́</h2>
+          <p class="section-note">A ṣàyẹ̀wò rẹ̀ láti Cloudflare edge pẹ̀lú àkókò kúkúrú àti ìpamọ́ ìṣẹ́jú-àáyá 45.</p>
+        </div>
+        <ul class="status-list">
+          <li class="status-row" data-status-row="portal" data-status-state="unknown">
+            <div class="status-row-main">
+              <h3 class="status-row-name">Account Portal</h3>
+              <p class="status-row-desc">Wíwọlé, ìṣàkóso ibi iṣẹ́, àwọn ẹ̀rọ tí a so pọ̀, àti ètò ikanni.</p>
+              <p class="status-row-endpoint"><code>GET https://account.emberstage.live/app</code> · <code>GET /api/auth/config</code></p>
+            </div>
+            <div class="status-row-state">
+              <span class="status-pill status-pill-ok" data-status-badge="portal:operational" hidden>Ń ṣiṣẹ́</span>
+              <span class="status-pill status-pill-degraded" data-status-badge="portal:degraded" hidden>Ìdínkù iṣẹ́</span>
+              <span class="status-pill status-pill-outage" data-status-badge="portal:outage" hidden>Ìdádúró</span>
+              <span class="status-pill" data-status-badge="portal:unknown">A kò tíì fìdí múlẹ̀</span>
+              <span class="status-metric" data-status-metric="portal">—</span>
+            </div>
+          </li>
+          <li class="status-row" data-status-row="billing" data-status-state="unknown">
+            <div class="status-row-main">
+              <h3 class="status-row-name">Billing API</h3>
+              <p class="status-row-desc">Ìdíyelé agbègbè fún ètò Pro àti àlàyé ìforúkọsílẹ̀.</p>
+              <p class="status-row-endpoint"><code>GET https://account.emberstage.live/api/billing/plan</code></p>
+            </div>
+            <div class="status-row-state">
+              <span class="status-pill status-pill-ok" data-status-badge="billing:operational" hidden>Ń ṣiṣẹ́</span>
+              <span class="status-pill status-pill-degraded" data-status-badge="billing:degraded" hidden>Ìdínkù iṣẹ́</span>
+              <span class="status-pill status-pill-outage" data-status-badge="billing:outage" hidden>Ìdádúró</span>
+              <span class="status-pill" data-status-badge="billing:unknown">A kò tíì fìdí múlẹ̀</span>
+              <span class="status-metric" data-status-metric="billing">—</span>
+            </div>
+          </li>
+          <li class="status-row" data-status-row="landing" data-status-state="unknown">
+            <div class="status-row-main">
+              <h3 class="status-row-name">Ojú-ewé àti Ìgbàsílẹ̀</h3>
+              <p class="status-row-desc">Ojú-ewé àkọ́kọ́, àwọn ìtọ́nisọ́nà, ojú-ewé èdè, àti àtòjọ ìtúsílẹ̀.</p>
+              <p class="status-row-endpoint"><code>GET https://emberstage.live/version.json</code></p>
+            </div>
+            <div class="status-row-state">
+              <span class="status-pill status-pill-ok" data-status-badge="landing:operational" hidden>Ń ṣiṣẹ́</span>
+              <span class="status-pill status-pill-degraded" data-status-badge="landing:degraded" hidden>Ìdínkù iṣẹ́</span>
+              <span class="status-pill status-pill-outage" data-status-badge="landing:outage" hidden>Ìdádúró</span>
+              <span class="status-pill" data-status-badge="landing:unknown">A kò tíì fìdí múlẹ̀</span>
+              <span class="status-metric" data-status-metric="landing">—</span>
+            </div>
+          </li>
+          <li class="status-row" data-status-row="relay" data-status-state="unmonitored">
+            <div class="status-row-main">
+              <h3 class="status-row-name">Managed Relay</h3>
+              <p class="status-row-desc">Oju-ọ̀nà àyẹ̀wò relay ń ṣiṣẹ́ lórí loopback nìkan (<code>127.0.0.1:8787/health</code>) fún àyẹ̀wò inú ilé, nítorí náà a kì í dán an wò láti òde. A ó fi ìṣòro relay tí a fìdí múlẹ̀ hàn ní ìkìlọ̀ òkè.</p>
+            </div>
+            <div class="status-row-state">
+              <span class="status-pill status-pill-unmonitored">Àyẹ̀wò inú nìkan</span>
+            </div>
+          </li>
+        </ul>
+        <p class="status-footnote">Tí gbogbo iṣẹ́ gbogbogbò bá fi hàn pé Ń ṣiṣẹ́ nígbà tí ìfihàn rẹ ń já, ìṣòro náà sábà máa ń wà lórí intanẹ́ẹ̀tì agbègbè, encoder, tàbí àṣẹ ibi ìfihàn.</p>
+      </section>
+
+      <section class="cards-2" aria-labelledby="next-steps-heading">
+        <h2 id="next-steps-heading" class="sr-only">Àwọn ìgbésẹ̀ tókàn</h2>
+        <div class="help-card">
+          <div>
+            <h3>Tún ìṣòro ìfihàn ṣe</h3>
+            <p>Àwọn ìtọ́nisọ́nà ìgbésẹ̀-ní-ìgbésẹ̀ fún àwọn fírẹ́ẹ̀mù tí ó já, àṣìṣe RTMP/YouTube, ìsopọ̀ OBS, àti mita ohùn.</p>
+          </div>
+          <p><a class="arrow-link" href="/yo/docs/troubleshooting">Ṣí Ìtúnṣe ìṣòro <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div class="help-card">
+          <div>
+            <h3>Ṣé o nílò láti kàn sí ìrànlọ́wọ́?</h3>
+            <p>Lo olùkọ́ ìròyìn àyẹ̀wò láti pèsè ìròyìn pípé láìfi bọtini ìfihàn tàbí ọ̀rọ̀ aṣínà hàn.</p>
+          </div>
+          <p><a class="arrow-link" href="/yo/support">Ṣí ibùdó ìrànlọ́wọ́ <span aria-hidden="true">→</span></a></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">Emberstage — sisọja laaye àti ìṣẹ̀dá fún àwọn oníṣẹ́ orí ẹ̀rọ. A kọ́ ọ ní àkọ́kọ́ fún àwọn ìjọ.</p>
+      <nav class="footer-links" aria-label="Ìsàlẹ̀ ojú-ewé">
+        <a href="/yo/docs">Awọn itọnisọna</a>
+        <a href="/yo/downloads">Awọn igbasilẹ</a>
+        <a href="/yo/status" aria-current="page">Ipò</a>
+        <a href="/yo/support">Ìrànlọ́wọ́</a>
+        <a href="/yo/privacy">Ìpamọ́</a>
+        <a href="/yo/terms">Àwọn òfin</a>
+      </nav>
+      <nav class="locale-switcher" aria-label="Èdè"><a hreflang="en" lang="en" href="/status">English</a><a hreflang="es" lang="es" href="/es/status">Español</a><a hreflang="fr" lang="fr" href="/fr/status">Français</a><a hreflang="pt" lang="pt" href="/pt/status">Português</a><a hreflang="de" lang="de" href="/de/status">Deutsch</a><a hreflang="ar" lang="ar" dir="rtl" href="/ar/status">العربية</a><a hreflang="ha" lang="ha" href="/ha/status">Hausa</a><a hreflang="ig" lang="ig" href="/ig/status">Igbo</a><a hreflang="yo" lang="yo" href="/yo/status">Yorùbá</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -105,5 +105,6 @@
   "search.statusLoading": "جارٍ تحميل فهرس البحث...",
   "search.statusError": "فهرس البحث غير متاح",
   "footer.troubleshooting": "استكشاف الأخطاء",
-  "footer.support": "الدعم"
+  "footer.support": "الدعم",
+  "footer.status": "الحالة"
 }

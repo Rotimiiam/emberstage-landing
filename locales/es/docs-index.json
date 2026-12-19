@@ -84,5 +84,6 @@
   "guides.troubleshooting.toc6": "Emparejamiento y claves de OBS",
   "guides.troubleshooting.cta": "Abrir Solución de problemas {arrow}",
   "footer.troubleshooting": "Solución de problemas",
-  "footer.support": "Soporte"
+  "footer.support": "Soporte",
+  "footer.status": "Estado"
 }

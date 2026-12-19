@@ -67,6 +67,8 @@ const PAGES = [
   {dict: 'docs-migration-guide', source: 'docs/migration-guide.html', canonical: 'docs/migration-guide', sourceDir: ['docs']},
   {dict: 'docs-obs-plugin-guide', source: 'docs/obs-plugin-guide.html', canonical: 'docs/obs-plugin-guide', sourceDir: ['docs']},
   {dict: 'docs-troubleshooting', source: 'docs/troubleshooting.html', canonical: 'docs/troubleshooting', sourceDir: ['docs']},
+  {dict: 'status', source: 'status.html', canonical: 'status', sourceDir: []},
+  {dict: 'support', source: 'support.html', canonical: 'support', sourceDir: []},
   {dict: 'privacy', source: 'privacy.html', canonical: 'privacy', sourceDir: []},
   {dict: 'terms', source: 'terms.html', canonical: 'terms', sourceDir: []},
 ];
@@ -295,9 +297,11 @@ export function generate({page, lang, meta, source, langDict, enDict}) {
 
   const scriptCheckHtml = page.dict === 'downloads'
     ? html.replace(/<script src="\/downloads\.js\?v=[a-zA-Z0-9._-]+" defer><\/script>/, '')
-    : page.canonical.startsWith('docs')
-      ? html.replace(/<script src="\/docs-search\.js\?v=[a-zA-Z0-9._-]+" defer><\/script>/, '')
-      : html;
+    : page.dict === 'support'
+      ? html.replace(/<script src="\/support\.js\?v=[a-zA-Z0-9._-]+" defer><\/script>/, '')
+      : page.canonical.startsWith('docs')
+        ? html.replace(/<script src="\/docs-search\.js\?v=[a-zA-Z0-9._-]+" defer><\/script>/, '')
+        : html;
   if (/<script\b|<form\b/i.test(scriptCheckHtml)) throw new Error(`${where}: generated page must stay script/form-free`);
   if (/data-i18n/.test(html)) throw new Error(`${where}: data-i18n attribute leaked into output`);
   if (!html.includes(`<html lang="${lang}"`)) throw new Error(`${where}: lang attribute missing`);

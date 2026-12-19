@@ -50,9 +50,9 @@
   "help.docsTitle": "Lire la documentation",
   "help.docsBody": "Les guides Desk et Portail vous accompagnent du premier lancement à la mise en direct.",
   "help.docsLink": "Ouvrir /docs {arrow}",
-  "help.supportTitle": "Assistance",
-  "help.supportBody": "Des questions ou un problème avec un téléchargement ?",
-  "help.supportLink": "Écrire à support@emberstage.live",
+  "help.supportTitle": "Assistance et statut",
+  "help.supportBody": "Des questions ou un problème de téléchargement ? Vérifiez le statut en direct de la plateforme, ouvrez le centre d’assistance guidé ou écrivez à {link}support@emberstage.live{endlink}.",
+  "help.supportLink": "Ouvrir l’assistance {arrow}",
   "android.title": "Emberstage Camera pour Android — un produit distinct",
   "android.note": "Caméra téléphonique compagnon pour Desk.",
   "android.platform": "Android",
@@ -68,5 +68,8 @@
   "footer.privacy": "Confidentialité",
   "footer.terms": "Conditions",
   "footer.languageAriaLabel": "Langue",
-  "obs.guideLink": "Lire le Guide du plugin OBS {arrow}"
+  "obs.guideLink": "Lire le Guide du plugin OBS {arrow}",
+  "help.statusLink": "Voir le statut {arrow}",
+  "footer.status": "Statut",
+  "footer.support": "Assistance"
 }

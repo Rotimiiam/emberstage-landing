@@ -50,9 +50,9 @@
   "help.docsTitle": "Gụọ ntuziaka",
   "help.docsBody": "Ntuziaka maka Desk na Portal ga-edu gị site na mmalite mbụ ruo ịga dị ndụ.",
   "help.docsLink": "Meghee /docs {arrow}",
-  "help.supportTitle": "Nkwado",
-  "help.supportBody": "Ajụjụ ma ọ bụ nsogbu na budata?",
-  "help.supportLink": "Zipu email na support@emberstage.live",
+  "help.supportTitle": "Nkwado na Ọnọdụ",
+  "help.supportBody": "Ị nwere ajụjụ ma ọ bụ nsogbu na nbudata? Lelee ọnọdụ ikpo okwu dị ndụ, mepee ebe nkwado, ma ọ bụ zitere ozi-e na {link}support@emberstage.live{endlink}.",
+  "help.supportLink": "Mepee ebe nkwado {arrow}",
   "android.title": "Emberstage Camera maka Android — ngwaahịa dị iche",
   "android.note": "Onye mmụọkụ igwefoto ekwentị maka Desk.",
   "android.platform": "Android",
@@ -68,5 +68,8 @@
   "footer.privacy": "Nzuzo",
   "footer.terms": "Usoro",
   "footer.languageAriaLabel": "Asụsụ",
-  "obs.guideLink": "Gụọ Nduzi OBS Plugin {arrow}"
+  "obs.guideLink": "Gụọ Nduzi OBS Plugin {arrow}",
+  "help.statusLink": "Lelee ọnọdụ {arrow}",
+  "footer.status": "Ọnọdụ",
+  "footer.support": "Nkwado"
 }

@@ -62,6 +62,7 @@
   "footer.docs": "Docs",
   "footer.troubleshooting": "Troubleshooting",
   "footer.downloads": "Downloads",
+  "footer.status": "Status",
   "footer.support": "Support",
   "regionSwitcher.ariaLabel": "Region and currency",
   "regionSwitcher.ngn": "Nigeria (NGN)",

@@ -92,5 +92,6 @@
   "footer.support": "الدعم",
   "footer.privacy": "الخصوصية",
   "footer.terms": "الشروط",
-  "footer.languageAriaLabel": "اللغة"
+  "footer.languageAriaLabel": "اللغة",
+  "footer.status": "الحالة"
 }

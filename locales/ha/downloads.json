@@ -50,9 +50,9 @@
   "help.docsTitle": "Karanta jagorori",
   "help.docsBody": "Jagororin Desk da Portal za su kai ka daga ƙaddamarwa ta farko zuwa watsawa kai tsaye.",
   "help.docsLink": "Buɗe /docs {arrow}",
-  "help.supportTitle": "Taimako",
-  "help.supportBody": "Tambayoyi ko matsaloli da saukewa?",
-  "help.supportLink": "Aika imel zuwa support@emberstage.live",
+  "help.supportTitle": "Tallafi da Matsayi",
+  "help.supportBody": "Kana da tambaya ko matsala wajen saukewa? Duba matsayin dandali kai tsaye, buɗe cibiyar tallafi, ko aika imel zuwa {link}support@emberstage.live{endlink}.",
+  "help.supportLink": "Buɗe cibiyar tallafi {arrow}",
   "android.title": "Emberstage Camera don Android — samfur na daban",
   "android.note": "Abokin kyamarar waya don Desk.",
   "android.platform": "Android",
@@ -68,5 +68,8 @@
   "footer.privacy": "Sirri",
   "footer.terms": "Sharuɗɗa",
   "footer.languageAriaLabel": "Harshe",
-  "obs.guideLink": "Karanta Jagorar OBS Plugin {arrow}"
+  "obs.guideLink": "Karanta Jagorar OBS Plugin {arrow}",
+  "help.statusLink": "Duba matsayi {arrow}",
+  "footer.status": "Matsayi",
+  "footer.support": "Tallafi"
 }

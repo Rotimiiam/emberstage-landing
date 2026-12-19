@@ -84,5 +84,6 @@
   "guides.troubleshooting.toc6": "Appairage OBS et clés",
   "guides.troubleshooting.cta": "Ouvrir le Dépannage {arrow}",
   "footer.troubleshooting": "Dépannage",
-  "footer.support": "Assistance"
+  "footer.support": "Assistance",
+  "footer.status": "Statut"
 }

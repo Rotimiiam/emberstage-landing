@@ -84,5 +84,6 @@
   "guides.troubleshooting.toc6": "اقتران إضافة OBS والمفاتيح",
   "guides.troubleshooting.cta": "افتح استكشاف الأخطاء {arrow}",
   "footer.troubleshooting": "استكشاف الأخطاء",
-  "footer.support": "الدعم"
+  "footer.support": "الدعم",
+  "footer.status": "الحالة"
 }

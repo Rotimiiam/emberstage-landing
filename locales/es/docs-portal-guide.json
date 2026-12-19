@@ -105,5 +105,6 @@
   "search.statusLoading": "Cargando índice de búsqueda...",
   "search.statusError": "Índice de búsqueda no disponible",
   "footer.troubleshooting": "Solución de problemas",
-  "footer.support": "Soporte"
+  "footer.support": "Soporte",
+  "footer.status": "Estado"
 }

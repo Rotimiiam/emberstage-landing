@@ -84,5 +84,6 @@
   "guides.troubleshooting.toc6": "OBS-Kopplung & Schlüssel",
   "guides.troubleshooting.cta": "Fehlerbehebung öffnen {arrow}",
   "footer.troubleshooting": "Fehlerbehebung",
-  "footer.support": "Support"
+  "footer.support": "Support",
+  "footer.status": "Status"
 }
