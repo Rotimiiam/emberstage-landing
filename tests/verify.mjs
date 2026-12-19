@@ -346,7 +346,10 @@ for(const rel of ['docs/desk-quickstart.html',...localeLangs.map(lang=>`${lang}/
  assert(totalIndexBytes<=385_000,`All 9 docs search indexes combined (${totalIndexBytes} B) exceed 385,000 B budget`);
  const enIndex=JSON.parse(read('docs/search-index.json'));
  const makeEl=tag=>{
-  const el={tag,className:'',id:'',textContent:'',innerHTML:'',hidden:false,value:'',attrs:{},children:[],listeners:{},
+  let htmlVal='';
+  const el={tag,className:'',id:'',textContent:'',hidden:false,value:'',attrs:{},children:[],listeners:{},
+   get innerHTML(){return htmlVal;},
+   set innerHTML(v){htmlVal=String(v);if(htmlVal==='')this.children=[];},
    setAttribute(k,v){this.attrs[k]=String(v);},
    getAttribute(k){return this.attrs[k]??null;},
    removeAttribute(k){delete this.attrs[k];},
@@ -362,10 +365,15 @@ for(const rel of ['docs/desk-quickstart.html',...localeLangs.map(lang=>`${lang}/
  const msgNodes=[
   ['count','{count} matching sections'],['one','1 matching section'],['empty','No matching sections'],['loading','Loading search index...'],['error','Search index unavailable']
  ].map(([k,t])=>{const s=makeEl('span');s.setAttribute('data-search-msg',k);s.textContent=t;return s;});
+ const insideNode=makeEl('div');
+ const outsideNode=makeEl('a');
  const widget={
+  listeners:{},
   querySelector:sel=>sel==='.docs-search-input'?input:sel==='.docs-search-results'?list:sel==='.docs-search-status'?status:null,
   querySelectorAll:sel=>sel==='[data-search-msg]'?msgNodes:[],
-  contains:()=>true,
+  contains:node=>node===input||node===list||node===status||node===insideNode||list.children.includes(node),
+  addEventListener(type,fn){(this.listeners[type]??=[]).push(fn);},
+  emit(type,ev={}){const e={defaultPrevented:false,preventDefault(){this.defaultPrevented=true;},...ev};for(const fn of this.listeners[type]??[])fn(e);return e;},
  };
  let fetchCalls=[];
  const doc={
@@ -384,6 +392,7 @@ for(const rel of ['docs/desk-quickstart.html',...localeLangs.map(lang=>`${lang}/
  const searchCtx=vm.createContext(win);
  vm.runInContext(docsSearchJs,searchCtx);
  assert.equal(fetchCalls.length,0,'docs-search.js must load index on demand, not eagerly on script load');
+ assert.equal(list.getAttribute('tabindex'),'-1','Results listbox must set tabindex="-1" so scrollable overflow is not tab-focusable');
  const {searchIndex,resolveIndexUrl,prepareIndex,makeSnippet}=win.__emberstageDocsSearch;
  assert.equal(typeof prepareIndex,'function','docs-search.js must expose prepareIndex on __emberstageDocsSearch');
  assert.equal(resolveIndexUrl({documentElement:{lang:'ar'}},{pathname:'/ar/docs'}),'/ar/docs/search-index.json');
@@ -446,6 +455,7 @@ for(const rel of ['docs/desk-quickstart.html',...localeLangs.map(lang=>`${lang}/
   assert.equal(thirdHits.length,1);
   assert.equal(fieldReads,readsAfterPrepare,'searchIndex must not re-read or re-normalize prepared entries on repeated queries');
  }
+ const hasAnchorDescendant=node=>node.tag==='a'||(node.children||[]).some(hasAnchorDescendant);
  input.value='dropped frames';
  input.emit('input');
  await new Promise(r=>setTimeout(r,10));
@@ -453,6 +463,13 @@ for(const rel of ['docs/desk-quickstart.html',...localeLangs.map(lang=>`${lang}/
  assert.equal(list.hidden,false,'Results list must open on matching query');
  assert.equal(input.getAttribute('aria-expanded'),'true');
  assert.match(status.textContent,/matching section/,'Live region status must announce result count');
+ assert(list.children.length>0,'Results list must render option items');
+ for(const opt of list.children){
+  assert.equal(opt.getAttribute('role'),'option','Rendered list item must have role="option"');
+  assert.equal(hasAnchorDescendant(opt),false,'role="option" must not contain nested <a> elements');
+  assert.equal(opt.children[0]?.tag,'span','Option wrapper must be a presentational <span>');
+  assert.equal(opt.children[0]?.className,'docs-search-link','Option wrapper must keep .docs-search-link class');
+ }
  const topEntry=searchIndex(enIndex.entries,'dropped frames')[0];
  const renderedSnippet=list.children[0].children[0].children[2].textContent;
  assert.equal(renderedSnippet,makeSnippet(topEntry.text,180),'Rendered snippet must be computed from entry.text when entry.snippet is omitted');
@@ -464,6 +481,42 @@ for(const rel of ['docs/desk-quickstart.html',...localeLangs.map(lang=>`${lang}/
  assert.equal(navigated[0],'/docs/troubleshooting#dropped-frames','Enter must navigate to active result anchor');
  input.emit('keydown',{key:'Escape'});
  assert.equal(list.hidden,true,'Escape must close search results');
+ assert.equal(input.getAttribute('aria-expanded'),'false');
+ // Pointer click navigation with multiple results (mousedown prevents blur, click navigates to clicked option).
+ input.value='scene';
+ input.emit('input');
+ await new Promise(r=>setTimeout(r,10));
+ assert(list.children.length>=2,'Query "scene" must render multiple results to verify per-option click binding');
+ const sceneHits=searchIndex(enIndex.entries,'scene');
+ const mdEvent=list.children[0].emit('mousedown');
+ assert.equal(mdEvent.defaultPrevented,true,'Option mousedown must call preventDefault so blur does not close listbox before click');
+ list.children[0].emit('click');
+ assert.equal(navigated[1],sceneHits[0].url,'Option click must navigate to the clicked option URL');
+ assert.equal(list.hidden,true,'Option click must close search results');
+ assert.equal(input.getAttribute('aria-expanded'),'false');
+ // Tab closes listbox without preventing default focus movement.
+ input.value='dropped frames';
+ input.emit('input');
+ await new Promise(r=>setTimeout(r,10));
+ assert.equal(list.hidden,false,'Results list must reopen before Tab check');
+ const tabEvent=input.emit('keydown',{key:'Tab'});
+ assert.equal(tabEvent.defaultPrevented,false,'Tab must not call preventDefault');
+ assert.equal(list.hidden,true,'Tab must close search results');
+ assert.equal(input.getAttribute('aria-expanded'),'false');
+ // Focusout inside container keeps listbox open; focusout outside or to null closes it.
+ input.emit('input');
+ await new Promise(r=>setTimeout(r,10));
+ assert.equal(list.hidden,false,'Results list must reopen before focusout check');
+ widget.emit('focusout',{relatedTarget:insideNode});
+ assert.equal(list.hidden,false,'Focusout staying inside container must keep search results open');
+ assert.equal(input.getAttribute('aria-expanded'),'true');
+ widget.emit('focusout',{relatedTarget:outsideNode});
+ assert.equal(list.hidden,true,'Focusout leaving container must close search results');
+ assert.equal(input.getAttribute('aria-expanded'),'false');
+ input.emit('input');
+ await new Promise(r=>setTimeout(r,10));
+ widget.emit('focusout',{relatedTarget:null});
+ assert.equal(list.hidden,true,'Focusout with null relatedTarget must close search results');
  assert.equal(input.getAttribute('aria-expanded'),'false');
  // Backward compatibility: cached pre-deploy index entries carrying explicit snippet still render it.
  {
