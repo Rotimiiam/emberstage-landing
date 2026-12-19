@@ -17,6 +17,34 @@ export async function inventory(directory, prefix = '') {
 assert.equal(new Set(files).size, files.length, 'Duplicate asset');
 assert(files.every(name => /^[a-zA-Z0-9_.\/-]+$/.test(name) && !name.startsWith('/') && !name.split('/').includes('..')), 'Unsafe asset path');
 assert.deepEqual(await inventory('public'), [...files].sort(), 'Update assets.json deliberately when adding or removing public files');
+function resolveLocalHref(name, href) {
+  if (href.startsWith('/')) return href.slice(1);
+  const dir = name.includes('/') ? name.slice(0, name.lastIndexOf('/')).split('/') : [];
+  const parts = [...dir];
+  for (const seg of href.split('/')) {
+    if (seg === '..') parts.pop();
+    else if (seg && seg !== '.') parts.push(seg);
+  }
+  return parts.join('/');
+}
+
+function assertFontPreload(name, text, {localized = false} = {}) {
+  const head = text.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1];
+  assert(head, `${name} missing <head>`);
+  const preloads = [...head.matchAll(/<link\b[^>]*\brel="preload"[^>]*>/gi)];
+  assert.equal(preloads.length, 1, `${name} must declare exactly one font preload link`);
+  const tag = preloads[0][0];
+  const href = tag.match(/\bhref="([^"]+)"/i)?.[1] ?? '';
+  assert.equal(resolveLocalHref(name, href), 'IBMPlexSans.woff2', `${name} preload must target IBMPlexSans.woff2`);
+  if (localized) assert.equal(href, '/IBMPlexSans.woff2', `${name} localized preload href must be /IBMPlexSans.woff2`);
+  assert(/\bas="font"/i.test(tag), `${name} font preload missing as="font"`);
+  assert(/\btype="font\/woff2"/i.test(tag), `${name} font preload missing type="font/woff2"`);
+  assert(/\bcrossorigin(?:\s*=\s*"(?:|anonymous)")?(?=[\s>])/i.test(tag), `${name} font preload missing crossorigin`);
+  const stylesheetIndex = head.search(/<link\b[^>]*\brel="stylesheet"[^>]*>/i);
+  assert(stylesheetIndex !== -1, `${name} missing stylesheet link`);
+  assert(preloads[0].index < stylesheetIndex, `${name} font preload must appear before stylesheet link`);
+}
+
 // Derived from locales/<lang>/meta.json presence (W5a generalization).
 const derivedLangs = [];
 for (const entry of await readdir('locales', {withFileTypes: true})) {
@@ -41,7 +69,12 @@ for (const lang of derivedLangs) {
     assert(!/data-i18n/.test(text), `${name} must not ship data-i18n attributes`);
     assert(text.includes(`<html lang="${lang}"`), `${name} missing lang="${lang}"`);
     assert(text.includes(`dir="${meta.dir}"`), `${name} missing dir="${meta.dir}" from locales/${lang}/meta.json`);
+    assertFontPreload(name, text, {localized: true});
   }
+}
+for (const name of files) {
+  if (!name.endsWith('.html') || derivedLangs.some(lang => name.startsWith(`${lang}/`))) continue;
+  assertFontPreload(name, await readFile(path.join('public', name), 'utf8'));
 }
 assert(!(await lstat('public')).isSymbolicLink());
 await rm('dist', {recursive: true, force: true});
