@@ -18,7 +18,7 @@
   <link rel="alternate" hreflang="yo" href="https://emberstage.live/yo/docs/obs-plugin-guide">
   <link rel="alternate" hreflang="x-default" href="https://emberstage.live/docs/obs-plugin-guide">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/IBMPlexSans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/NotoSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/docs.css?v=20261217-docs-search">
   <script src="/docs-search.js?v=20261218-search-index" defer></script>
 </head>
@@ -75,35 +75,35 @@
           <a class="back-to-docs" href="/ar/docs">← كل الوثائق</a>
           <p class="eyebrow">Emberstage for OBS</p>
           <h1>Emberstage for OBS: التثبيت والاقتران</h1>
-          <p>Emberstage for OBS is a separate plugin product for OBS Studio. It pairs your existing OBS Studio setup with your Emberstage Account Portal workspace so you can relay to YouTube, Facebook, Twitch, and custom RTMP destinations without juggling individual stream keys in OBS.</p>
+          <p>تُعدّ إضافة Emberstage for OBS منتجًا منفصلًا لبرنامج OBS Studio. وهي تقرن إعداد OBS Studio الحالي بمساحة عملك في بوابة حساب Emberstage لتتمكن من البث إلى YouTube وFacebook وTwitch ووجهات RTMP المخصّصة دون إدارة مفاتيح بث منفصلة داخل OBS.</p>
 
           <section class="doc-section" id="installers">
             <h2 id="installers-heading"><span class="index">01</span> المثبتات المدعومة</h2>
-            <p>Download the matching <code>v0.1.0-beta.8</code> package from the <a href="/ar/downloads#obs-heading">Downloads page</a> before you start. Close OBS Studio completely before installing or upgrading the plugin.</p>
+            <p>نزّل حزمة <code>v0.1.0-beta.8</code> المطابقة من <a href="/ar/downloads#obs-heading">صفحة التنزيلات</a> قبل البدء. أغلق OBS Studio بالكامل قبل تثبيت الإضافة أو ترقيتها.</p>
             <div class="doc-table-wrap" tabindex="0" role="region" aria-labelledby="installers-heading">
               <table class="doc-table">
                 <thead>
                   <tr>
-                    <th scope="col">Platform</th>
-                    <th scope="col">Installer package</th>
-                    <th scope="col">Install method</th>
+                    <th scope="col">المنصة</th>
+                    <th scope="col">حزمة التثبيت</th>
+                    <th scope="col">طريقة التثبيت</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <th scope="row">Windows</th>
                     <td><code>Emberstage-Setup.exe</code></td>
-                    <td>Guided installer into the OBS Studio plugins folder</td>
+                    <td>مثبّت موجّه داخل مجلد إضافات OBS Studio</td>
                   </tr>
                   <tr>
                     <th scope="row">macOS</th>
                     <td><code>Emberstage-macOS.dmg</code></td>
-                    <td>Disk image package for OBS Studio on macOS</td>
+                    <td>حزمة صورة قرص لبرنامج OBS Studio على macOS</td>
                   </tr>
                   <tr>
                     <th scope="row">Linux</th>
                     <td><code>Emberstage-Linux.tar.gz</code></td>
-                    <td>Archive extracted into your OBS Studio plugins directory</td>
+                    <td>أرشيف يُستخرج داخل دليل إضافات OBS Studio</td>
                   </tr>
                 </tbody>
               </table>
@@ -113,53 +113,53 @@
           <section class="doc-section" id="install-windows">
             <h2><span class="index">02</span> التثبيت على Windows</h2>
             <ol class="doc-steps">
-              <li><p>Quit OBS Studio so no plugin files are locked in memory.</p></li>
-              <li><p>Run <code>Emberstage-Setup.exe</code> and complete the installer prompts using your OBS Studio installation directory.</p></li>
-              <li><p>Launch OBS Studio and open <strong>Docks &gt; Emberstage</strong> from the top menu bar.</p></li>
+              <li><p>أغلق OBS Studio حتى لا تبقى أي ملفات إضافة مقفلة في الذاكرة.</p></li>
+              <li><p>شغّل <code>Emberstage-Setup.exe</code> وأكمل خطوات المثبّت باستخدام مجلد تثبيت OBS Studio لديك.</p></li>
+              <li><p>افتح OBS Studio واختر <strong>Docks &gt; Emberstage</strong> من شريط القوائم العلوي.</p></li>
             </ol>
           </section>
 
           <section class="doc-section" id="install-macos">
             <h2><span class="index">03</span> التثبيت على macOS</h2>
             <ol class="doc-steps">
-              <li><p>Quit OBS Studio completely (<code>Cmd+Q</code>).</p></li>
-              <li><p>Open <code>Emberstage-macOS.dmg</code> and run the installer or copy the plugin bundle into <code>~/Library/Application Support/obs-studio/plugins/</code>.</p></li>
-              <li><p>Reopen OBS Studio and enable <strong>Docks &gt; Emberstage</strong>. If macOS Gatekeeper prompts about the plugin bundle, allow it in <strong>System Settings &gt; Privacy &amp; Security</strong> and restart OBS.</p></li>
+              <li><p>أغلق OBS Studio بالكامل (<code>Cmd+Q</code>).</p></li>
+              <li><p>افتح <code>Emberstage-macOS.dmg</code> وشغّل المثبّت أو انسخ حزمة الإضافة إلى <code>~/Library/Application Support/obs-studio/plugins/</code>.</p></li>
+              <li><p>أعد فتح OBS Studio وفعّل <strong>Docks &gt; Emberstage</strong>. إذا أظهر Gatekeeper في macOS تنبيهًا حول حزمة الإضافة، اسمح بها من <strong>System Settings &gt; Privacy &amp; Security</strong> ثم أعد تشغيل OBS.</p></li>
             </ol>
           </section>
 
           <section class="doc-section" id="install-linux">
             <h2><span class="index">04</span> التثبيت على Linux</h2>
             <ol class="doc-steps">
-              <li><p>Close OBS Studio before extracting the archive.</p></li>
-              <li><p>Extract <code>Emberstage-Linux.tar.gz</code> into <code>~/.config/obs-studio/plugins/</code> (for native packages) or your Flatpak OBS plugins directory.</p></li>
-              <li><p>Start OBS Studio and open <strong>Docks &gt; Emberstage</strong> to verify the plugin loaded.</p></li>
+              <li><p>أغلق OBS Studio قبل استخراج الأرشيف.</p></li>
+              <li><p>استخرج <code>Emberstage-Linux.tar.gz</code> في <code>~/.config/obs-studio/plugins/</code> (للحزم الأصلية) أو في مجلد إضافات OBS الخاص بـ Flatpak.</p></li>
+              <li><p>شغّل OBS Studio وافتح <strong>Docks &gt; Emberstage</strong> للتحقق من تحميل الإضافة.</p></li>
             </ol>
           </section>
 
           <section class="doc-section" id="pairing">
             <h2><span class="index">05</span> الاقتران مع بوابة الحساب</h2>
-            <p>Pairing links your OBS Studio booth machine to your Emberstage workspace without exposing your account password on the booth computer.</p>
+            <p>يربط الاقتران جهاز OBS Studio في غرفة البث بمساحة عمل Emberstage دون كشف كلمة مرور حسابك على حاسوب غرفة البث.</p>
             <ol class="doc-steps">
-              <li><p>Sign in to the <a href="https://account.emberstage.live/app">Account Portal</a> and open <strong>Devices</strong>.</p></li>
-              <li><p>Generate a single-use pairing code (valid for 10 minutes). Until paired, the device row shows <strong>Pending</strong> and <strong>Set up OBS</strong>.</p></li>
-              <li><p>Paste the pairing code into the Emberstage dock inside OBS Studio and confirm pairing.</p></li>
-              <li><p>Return to Portal <strong>Devices</strong> to confirm the machine is paired and its reusable contribution key is configured.</p></li>
+              <li><p>سجّل الدخول إلى <a href="https://account.emberstage.live/app">بوابة الحساب</a> وافتح <strong>Devices</strong>.</p></li>
+              <li><p>أنشئ رمز اقتران لمرة واحدة (صالح لمدة 10 دقائق). وقبل إتمام الاقتران، يعرض صف الجهاز <strong>Pending</strong> و<strong>Set up OBS</strong>.</p></li>
+              <li><p>الصق رمز الاقتران في لوحة Emberstage داخل OBS Studio وأكّد الاقتران.</p></li>
+              <li><p>عُد إلى <strong>Devices</strong> في البوابة لتأكيد اقتران الجهاز وإعداد مفتاح الإدخال القابل لإعادة الاستخدام.</p></li>
             </ol>
             <div class="callout callout-warning">
-              <p class="callout-label">Warning</p>
-              <p>Treat your OBS contribution key like a password. Never share it in chats or screenshots, and use <strong>Rotate key</strong> in Portal Devices immediately if it may have been exposed.</p>
+              <p class="callout-label">تحذير</p>
+              <p>تعامل مع مفتاح إدخال OBS كما تتعامل مع كلمة المرور. لا تشاركه أبدًا في المحادثات أو لقطات الشاشة، واستخدم <strong>Rotate key</strong> في Devices داخل البوابة فورًا إذا اشتبهت في انكشافه.</p>
             </div>
           </section>
 
           <section class="doc-section" id="go-live">
             <h2><span class="index">06</span> البث المباشر وإدارة المفاتيح</h2>
-            <p>Once paired, configure your broadcast destinations under <strong>Channels</strong> in the <a href="/ar/docs/portal-guide">Portal Guide</a>:</p>
+            <p>بعد الاقتران، اضبط وجهات البث تحت <strong>Channels</strong> وفق <a href="/ar/docs/portal-guide">دليل البوابة</a>:</p>
             <ul>
-              <li><strong>Check destination readiness:</strong> confirm YouTube has a selected broadcast, Facebook privacy is set as intended, and enabled Channel cards read <strong>Standby</strong>.</li>
-              <li><strong>Start streaming from OBS Studio:</strong> the portal never starts your encoder remotely — press <strong>Start Streaming</strong> in OBS Studio when you are ready.</li>
-              <li><strong>Monitor Incoming Preview and Channel cards:</strong> verify frames arrive in Incoming Preview and confirm each Channel card transitions to <strong>Live</strong>.</li>
-              <li><strong>Recover quickly:</strong> if the dock does not appear, a pairing code expires, or a destination fails to connect, follow the <a href="/ar/docs/troubleshooting">Troubleshooting guide</a>.</li>
+              <li><strong>تحقّق من جاهزية الوجهات:</strong> تأكّد من اختيار بث على YouTube، وضبط خصوصية Facebook كما تريد، وظهور <strong>Standby</strong> على بطاقات القنوات المفعّلة.</li>
+              <li><strong>ابدأ البث من OBS Studio:</strong> لا تبدأ البوابة المُرمّز عن بُعد أبدًا — اضغط <strong>Start Streaming</strong> في OBS Studio عندما تكون جاهزًا.</li>
+              <li><strong>راقب Incoming Preview وبطاقات القنوات:</strong> تحقّق من وصول الإطارات إلى Incoming Preview وتأكّد من تحوّل كل بطاقة قناة إلى <strong>Live</strong>.</li>
+              <li><strong>استعد بسرعة عند أي عطل:</strong> إذا لم تظهر اللوحة أو انتهت صلاحية رمز الاقتران أو فشل اتصال وجهة، فاتبع <a href="/ar/docs/troubleshooting">دليل استكشاف الأخطاء</a>.</li>
             </ul>
           </section>
 

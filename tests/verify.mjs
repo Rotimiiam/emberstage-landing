@@ -147,6 +147,7 @@ for(const spec of localePageSpecs){
   assert.equal(meta.beta,true,`${lang} stays beta (AI draft) until native review`);
   // RTL wave (intentional flip): ar is RTL, every other locale stays LTR.
    assert.equal(meta.dir,lang==='ar'?'rtl':'ltr',`${lang} layout direction from meta.json`);
+   assert.equal(meta.preloadFont??'IBMPlexSans.woff2',lang==='ar'?'NotoSansArabic-Regular.woff2':'IBMPlexSans.woff2',`${lang} primary preload font from meta.json`);
   const dict=JSON.parse(fs.readFileSync(path.join(localeBase,lang,`${page}.json`),'utf8'));
   assert.deepEqual(Object.keys(dict).sort(),Object.keys(enDict).sort(),`${lang}/${page}: key parity with en`);
   for(const key of Object.keys(enDict)){
@@ -1299,15 +1300,25 @@ function perfHarness(source,{reduced=false,hash='',width=1440,height=900,withCan
  }
  assert.equal(rules.size,8,'dist/_headers must contain only the eight expected cache rules');
 }
-// Font preload check: every HTML page in assets.json must preload IBMPlexSans.woff2
+// Font preload check: every HTML page in assets.json must preload its locale's
+// primary font (IBMPlexSans.woff2 by default; NotoSansArabic-Regular.woff2 for ar)
 // with as="font", type="font/woff2", and crossorigin before its stylesheet link.
 {
  const repoRoot=path.resolve(base,'..');
  const assetFiles=JSON.parse(fs.readFileSync(path.join(repoRoot,'assets.json'),'utf8'));
- assert(fs.existsSync(path.join(base,'IBMPlexSans.woff2')),'Missing public/IBMPlexSans.woff2 on disk');
+ const defaultPreloadFont='IBMPlexSans.woff2';
+ assert(fs.existsSync(path.join(base,defaultPreloadFont)),`Missing public/${defaultPreloadFont} on disk`);
  const derivedLangs=fs.readdirSync(path.join(repoRoot,'locales'),{withFileTypes:true})
   .filter(e=>e.isDirectory()&&e.name!=='en'&&fs.existsSync(path.join(repoRoot,'locales',e.name,'meta.json')))
   .map(e=>e.name);
+ const localePreloadFont=new Map();
+ for(const lang of derivedLangs){
+  const meta=JSON.parse(fs.readFileSync(path.join(repoRoot,'locales',lang,'meta.json'),'utf8'));
+  const font=(meta.preloadFont||defaultPreloadFont).replace(/^\/+/,'');
+  assert(fs.existsSync(path.join(base,font)),`Missing public/${font} on disk for locale ${lang}`);
+  localePreloadFont.set(lang,font);
+ }
+ assert.equal(localePreloadFont.get('ar'),'NotoSansArabic-Regular.woff2','Arabic locale must preload NotoSansArabic-Regular.woff2');
  const resolveLocalHref=(name,href)=>{
   if(href.startsWith('/'))return href.slice(1);
   const parts=name.includes('/')?name.slice(0,name.lastIndexOf('/')).split('/'):[];
@@ -1317,15 +1328,16 @@ function perfHarness(source,{reduced=false,hash='',width=1440,height=900,withCan
   }
   return parts.join('/');
  };
- const assertFontPreload=(name,text,{localized=false}={})=>{
+ const assertFontPreload=(name,text,{localized=false,preloadFont=defaultPreloadFont}={})=>{
+  const expectedFont=preloadFont.replace(/^\/+/,'');
   const head=text.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1];
   assert(head,`${name}: missing <head>`);
   const preloads=[...head.matchAll(/<link\b[^>]*\brel="preload"[^>]*>/gi)];
   assert.equal(preloads.length,1,`${name}: expected exactly one font preload link, found ${preloads.length}`);
   const tag=preloads[0][0];
   const href=tag.match(/\bhref="([^"]+)"/i)?.[1]??'';
-  assert.equal(resolveLocalHref(name,href),'IBMPlexSans.woff2',`${name}: preload must target IBMPlexSans.woff2, got "${href}"`);
-  if(localized)assert.equal(href,'/IBMPlexSans.woff2',`${name}: localized preload href must be "/IBMPlexSans.woff2", got "${href}"`);
+  assert.equal(resolveLocalHref(name,href),expectedFont,`${name}: preload must target ${expectedFont}, got "${href}"`);
+  if(localized)assert.equal(href,`/${expectedFont}`,`${name}: localized preload href must be "/${expectedFont}", got "${href}"`);
   assert(/\bas="font"/i.test(tag),`${name}: font preload missing as="font"`);
   assert(/\btype="font\/woff2"/i.test(tag),`${name}: font preload missing type="font/woff2"`);
   assert(/\bcrossorigin(?:\s*=\s*"(?:|anonymous)")?(?=[\s>])/i.test(tag),`${name}: font preload missing crossorigin`);
@@ -1336,14 +1348,19 @@ function perfHarness(source,{reduced=false,hash='',width=1440,height=900,withCan
  const htmlFiles=assetFiles.filter(name=>name.endsWith('.html'));
  assert(htmlFiles.length>=91,`Expected at least 91 HTML pages in assets.json, found ${htmlFiles.length}`);
  for(const name of htmlFiles){
-  const localized=derivedLangs.some(lang=>name.startsWith(`${lang}/`));
-  assertFontPreload(name,fs.readFileSync(path.join(base,name),'utf8'),{localized});
+  const lang=derivedLangs.find(code=>name.startsWith(`${code}/`));
+  const localized=Boolean(lang);
+  const preloadFont=lang?localePreloadFont.get(lang):defaultPreloadFont;
+  assertFontPreload(name,fs.readFileSync(path.join(base,name),'utf8'),{localized,preloadFont});
  }
  const sampleIndex=fs.readFileSync(path.join(base,'index.html'),'utf8');
  const samplePricing=fs.readFileSync(path.join(base,'pricing.html'),'utf8');
+ const sampleArPricing=fs.readFileSync(path.join(base,'ar/pricing.html'),'utf8');
  assert.throws(()=>assertFontPreload('index.html',sampleIndex.replace(/<link\b[^>]*\brel="preload"[^>]*>/i,'')),/preload/);
  assert.throws(()=>assertFontPreload('index.html',sampleIndex.replace(/\bcrossorigin\b/i,'')),/crossorigin/);
  assert.throws(()=>assertFontPreload('pricing.html',samplePricing.replace(/(<link\b[^>]*\brel="preload"[^>]*>)\s*(<link\b[^>]*\brel="stylesheet"[^>]*>)/i,'$2\n  $1')),/precede stylesheet/);
  assert.throws(()=>assertFontPreload('es/pricing.html',samplePricing,{localized:true}),/\/IBMPlexSans\.woff2/);
+ assert.throws(()=>assertFontPreload('ar/pricing.html',sampleArPricing.replace('/NotoSansArabic-Regular.woff2','/IBMPlexSans.woff2'),{localized:true,preloadFont:'NotoSansArabic-Regular.woff2'}),/NotoSansArabic-Regular\.woff2/);
+ assert.throws(()=>assertFontPreload('es/pricing.html',sampleArPricing,{localized:true}),/IBMPlexSans\.woff2/);
 }
 console.log('PASS: production metadata/assets/cache paths; mobile intro CTA fade/Tab exclusion, focused autoplay/scroll hold, reverse seek/resize/deep-link/static entry; no review section/bottom row; 5s intro +0.5x one clock; native boost/reverse/quiet/cap; persistent focus/hold; hidden/offscreen/reduced resume; keyboard static entry and all six normal/reduced chapters; original CUT/Start/OFF AIR/planned-song/telemetry; idle rAF stop/resume, zero per-frame layout reads, dirty-checked dataset writes, single scroll paint. Browser pixels, actual keyboard/scroll and accessibility conformance are not verified.');

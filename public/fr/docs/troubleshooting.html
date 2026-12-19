@@ -77,7 +77,7 @@
           <a class="back-to-docs" href="/fr/docs">← Toute la documentation</a>
           <p class="eyebrow">Résolution d’incidents</p>
           <h1>Récupération d’erreurs en direct et FAQ</h1>
-          <p>Use this recovery guide during rehearsal or live service to fix dropped frames, missing device permissions, destination connection failures, audio meter issues, and OBS plugin pairing errors.</p>
+          <p>Utilisez ce guide de dépannage pendant une répétition ou un culte en direct pour corriger les images perdues, les autorisations d'appareils manquantes, les échecs de connexion aux destinations, les problèmes de vumètres audio et les erreurs d'appairage du plugin OBS.</p>
 
           <section class="doc-section" id="quick-index">
             <h2 id="quick-index-heading"><span class="index">01</span> Index rapide des symptômes</h2>
@@ -85,36 +85,36 @@
               <table class="doc-table">
                 <thead>
                   <tr>
-                    <th scope="col">Symptom</th>
-                    <th scope="col">Most likely cause</th>
-                    <th scope="col">First recovery step</th>
+                    <th scope="col">Symptôme</th>
+                    <th scope="col">Cause la plus probable</th>
+                    <th scope="col">Première étape de récupération</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <th scope="row">Dropped frames or stream stuttering</th>
-                    <td>Upload congestion, Wi-Fi jitter, or bitrate above link headroom</td>
-                    <td>Switch to wired Ethernet and lower video bitrate in <a href="#dropped-frames">Dropped frames</a>.</td>
+                    <th scope="row">Images perdues ou diffusion saccadée</th>
+                    <td>Congestion en envoi, instabilité Wi-Fi ou débit supérieur à la marge de la ligne</td>
+                    <td>Passez en Ethernet filaire et réduisez le débit vidéo dans <a href="#dropped-frames">Images perdues</a>.</td>
                   </tr>
                   <tr>
-                    <th scope="row">Camera, mic, or screen shows black or blocked</th>
-                    <td>OS capture permission denied or source not explicitly connected</td>
-                    <td>Open <strong>Settings &gt; Privacy &amp; Permissions</strong> in <a href="#permissions">Permissions</a>.</td>
+                    <th scope="row">Caméra, micro ou écran noir ou bloqué</th>
+                    <td>Autorisation de capture système refusée ou source non connectée explicitement</td>
+                    <td>Ouvrez <strong>Settings &gt; Privacy &amp; Permissions</strong> dans <a href="#permissions">Autorisations</a>.</td>
                   </tr>
                   <tr>
-                    <th scope="row">Destination stuck on Standby or failed</th>
-                    <td>Unselected YouTube broadcast, expired OAuth token, or RTMP/RTMPS mismatch</td>
-                    <td>Check each Channel card in <a href="#destination-connection">Destination errors</a>.</td>
+                    <th scope="row">Destination bloquée sur Standby ou en échec</th>
+                    <td>Diffusion YouTube non sélectionnée, jeton OAuth expiré ou incompatibilité RTMP/RTMPS</td>
+                    <td>Vérifiez chaque carte Channel dans <a href="#destination-connection">Erreurs de destination</a>.</td>
                   </tr>
                   <tr>
-                    <th scope="row">Audio meter reads <code>n/a</code> or no headphone sound</th>
-                    <td>No audio channel connected yet, or headphone Monitor is off by default</td>
-                    <td>Connect input in Audio settings in <a href="#audio-issues">Audio issues</a>.</td>
+                    <th scope="row">Le vumètre audio affiche <code>n/a</code> ou aucun son dans le casque</th>
+                    <td>Aucun canal audio encore connecté, ou l'écoute au casque Monitor est désactivée par défaut</td>
+                    <td>Connectez l'entrée dans les paramètres Audio sous <a href="#audio-issues">Problèmes audio</a>.</td>
                   </tr>
                   <tr>
-                    <th scope="row">OBS pairing rejected or dock missing</th>
-                    <td>10-minute pairing code expired or OBS stayed open during install</td>
-                    <td>Generate a fresh code in <a href="#obs-pairing">OBS pairing</a>.</td>
+                    <th scope="row">Appairage OBS refusé ou dock absent</th>
+                    <td>Code d'appairage de 10 minutes expiré ou OBS resté ouvert pendant l'installation</td>
+                    <td>Générez un nouveau code dans <a href="#obs-pairing">Appairage OBS</a>.</td>
                   </tr>
                 </tbody>
               </table>
@@ -123,69 +123,69 @@
 
           <section class="doc-section" id="dropped-frames">
             <h2><span class="index">02</span> Images perdues et mise en mémoire tampon</h2>
-            <p>Dropped frames happen when your booth connection cannot sustain the configured upload bitrate or when the encoder falls behind.</p>
+            <p>Les images perdues surviennent lorsque la connexion de la régie ne peut pas soutenir le débit d'envoi configuré ou lorsque l'encodeur prend du retard.</p>
             <ol class="doc-steps">
-              <li><p><strong>Use wired Ethernet:</strong> move the streaming computer off church Wi-Fi onto a wired LAN port so congregation devices do not starve upload bandwidth.</p></li>
-              <li><p><strong>Leave upload headroom:</strong> keep total video + audio bitrate under 50% of your measured sustained upload speed in <strong>Settings &gt; Output &amp; Encoding</strong>.</p></li>
-              <li><p><strong>Check stream status:</strong> open <strong>Settings &gt; Stream</strong> and press <strong>Check stream status</strong> to confirm whether your managed session is still admitted.</p></li>
-              <li><p><strong>Reduce encoder load:</strong> close background browser tabs, screen recorders, or cloud-sync tools competing for CPU/GPU during the service.</p></li>
+              <li><p><strong>Utilisez Ethernet filaire :</strong> basculez l'ordinateur de diffusion du Wi-Fi de l'église vers un port LAN filaire afin que les appareils de l'assemblée ne saturent pas la bande passante montante.</p></li>
+              <li><p><strong>Gardez une marge en envoi :</strong> maintenez le débit total vidéo + audio sous 50 % de votre débit montant soutenu mesuré dans <strong>Settings &gt; Output &amp; Encoding</strong>.</p></li>
+              <li><p><strong>Vérifiez l'état du flux :</strong> ouvrez <strong>Settings &gt; Stream</strong> et cliquez sur <strong>Check stream status</strong> pour confirmer que votre session gérée est toujours admise.</p></li>
+              <li><p><strong>Réduisez la charge d'encodage :</strong> fermez les onglets de navigateur en arrière-plan, les enregistreurs d'écran ou les outils de synchronisation cloud qui sollicitent le CPU/GPU pendant le culte.</p></li>
             </ol>
           </section>
 
           <section class="doc-section" id="permissions">
             <h2><span class="index">03</span> Autorisations caméra, micro et écran</h2>
-            <p>Desk never activates a camera, microphone, or screen capture automatically when opening a saved desk. If a source fails to start or stays black:</p>
+            <p>Desk n'active jamais automatiquement une caméra, un micro ou une capture d'écran lors de l'ouverture d'un bureau enregistré. Si une source ne démarre pas ou reste noire :</p>
             <ol class="doc-steps">
-              <li><p>Open <strong>Settings &gt; Privacy &amp; Permissions</strong> — the single central recovery surface — and check whether Camera, Microphone, and Screen show <strong>Granted</strong>.</p></li>
-              <li><p>If a permission was denied or revoked, click <strong>Open OS Privacy Settings</strong>, enable access for Emberstage Desk, and return to Desk.</p></li>
-              <li><p>Press <strong>Connect</strong> explicitly on the source (sources that failed due to missing permission retry once granted; other saved sources stay paused until connected).</p></li>
-              <li><p>On Linux Wayland sessions, approve the screen-sharing portal prompt when initiating display capture.</p></li>
+              <li><p>Ouvrez <strong>Settings &gt; Privacy &amp; Permissions</strong> — l'écran central unique de récupération — et vérifiez si Camera, Microphone et Screen affichent <strong>Granted</strong>.</p></li>
+              <li><p>Si une autorisation a été refusée ou révoquée, cliquez sur <strong>Open OS Privacy Settings</strong>, activez l'accès pour Emberstage Desk puis revenez dans Desk.</p></li>
+              <li><p>Cliquez explicitement sur <strong>Connect</strong> sur la source (les sources en échec par manque d'autorisation réessaient une fois l'accès accordé ; les autres sources enregistrées restent en pause jusqu'à leur connexion).</p></li>
+              <li><p>Sur les sessions Linux Wayland, approuvez la demande du portail de partage d'écran lors du démarrage de la capture d'affichage.</p></li>
             </ol>
           </section>
 
           <section class="doc-section" id="destination-connection">
             <h2><span class="index">04</span> Erreurs de connexion aux destinations</h2>
-            <p>Each Channel card in the Account Portal reports three separate signals: <strong>relay state</strong>, <strong>receiving state</strong>, and <strong>broadcast status</strong>. Read all three before restarting your encoder.</p>
+            <p>Chaque carte Channel dans le Portail de compte rapporte trois signaux distincts : <strong>l'état du relais</strong>, <strong>l'état de réception</strong> et <strong>le statut de diffusion</strong>. Consultez les trois avant de redémarrer votre encodeur.</p>
             <ul>
-              <li><strong>Program Go vs START STREAM:</strong> pressing local Program Go in Desk does not start a published stream. Press <strong>START STREAM</strong> in Desk (or Start Streaming in OBS Studio) to send video to the portal.</li>
-              <li><strong>YouTube “Choose a broadcast” or setup-required:</strong> open Portal <strong>Channels</strong> and select or create the target YouTube broadcast before going live.</li>
-              <li><strong>Facebook viewers cannot see the stream:</strong> personal-profile broadcasts default to <strong>Only Me</strong> until changed on Facebook itself.</li>
-              <li><strong>“Connection needs attention”:</strong> reconnect the OAuth channel from Portal <strong>Channels</strong> to refresh expired provider tokens.</li>
-              <li><strong>Custom RTMP / RTMPS failures:</strong> verify the server URL and stream key. Verified RTMPS checks TLS certificates strictly and never falls back to plaintext RTMP on a bad or mismatched certificate.</li>
+              <li><strong>Program Go contre START STREAM :</strong> appuyer sur Program Go localement dans Desk ne démarre pas une diffusion publiée. Appuyez sur <strong>START STREAM</strong> dans Desk (ou Start Streaming dans OBS Studio) pour envoyer la vidéo vers le portail.</li>
+              <li><strong>YouTube « Choose a broadcast » ou configuration requise :</strong> ouvrez <strong>Channels</strong> dans le portail et sélectionnez ou créez la diffusion YouTube cible avant de passer en direct.</li>
+              <li><strong>Les spectateurs Facebook ne voient pas le direct :</strong> les diffusions sur profil personnel sont réglées par défaut sur <strong>Only Me</strong> tant que vous ne modifiez pas ce réglage sur Facebook.</li>
+              <li><strong>« Connection needs attention » :</strong> reconnectez le canal OAuth depuis <strong>Channels</strong> dans le portail pour renouveler les jetons expirés du fournisseur.</li>
+              <li><strong>Échecs RTMP / RTMPS personnalisé :</strong> vérifiez l'URL du serveur et la clé de flux. RTMPS vérifié contrôle strictement les certificats TLS et ne bascule jamais vers RTMP en clair en cas de certificat invalide ou non concordant.</li>
             </ul>
             <div class="callout">
-              <p class="callout-label">Tip</p>
-              <p>Seeing video in Portal <strong>Incoming Preview</strong> confirms the portal receives your encoder feed, but it does not mean YouTube or Facebook is live. Always verify the Channel cards.</p>
+              <p class="callout-label">Astuce</p>
+              <p>Voir la vidéo dans <strong>Incoming Preview</strong> du portail confirme que le portail reçoit le flux de votre encodeur, mais ne signifie pas que YouTube ou Facebook est en direct. Vérifiez toujours les cartes Channel.</p>
             </div>
           </section>
 
           <section class="doc-section" id="audio-issues">
             <h2><span class="index">05</span> Vu-mètres audio et écoute</h2>
             <ul>
-              <li><strong>Meter reads <code>n/a</code>:</strong> this means no audio channel is connected there yet — it is normal, not a fault. Add microphones in the Audio dock or <strong>Settings &gt; Audio</strong>, not in video Sources.</li>
-              <li><strong>No headphone audio in the booth:</strong> headphone monitoring is off by default. Click the explicit headphone <strong>Monitor</strong> button on the channel you want to hear.</li>
-              <li><strong>Audience hears silence while meters move:</strong> check whether <strong>Mute</strong> is active or another channel has <strong>Solo</strong> enabled.</li>
-              <li><strong>Echo on stream:</strong> disable duplicate camera audio taps if your console mix already feeds the main microphone input.</li>
+              <li><strong>Le vumètre affiche <code>n/a</code> :</strong> cela indique qu'aucun canal audio n'est encore connecté ici — c'est normal, pas une panne. Ajoutez les microphones dans le dock Audio ou <strong>Settings &gt; Audio</strong>, jamais dans Sources vidéo.</li>
+              <li><strong>Aucun son au casque en régie :</strong> l'écoute au casque est désactivée par défaut. Cliquez sur le bouton casque explicite <strong>Monitor</strong> sur le canal que vous souhaitez écouter.</li>
+              <li><strong>L'audience n'entend rien alors que les vumètres bougent :</strong> vérifiez si <strong>Mute</strong> est actif ou si un autre canal a <strong>Solo</strong> activé.</li>
+              <li><strong>Écho dans la diffusion :</strong> désactivez les pistes audio dupliquées de la caméra si votre mixage console alimente déjà l'entrée micro principale.</li>
             </ul>
           </section>
 
           <section class="doc-section" id="obs-pairing">
             <h2><span class="index">06</span> Appairage OBS et clés</h2>
             <ul>
-              <li><strong>Pairing code rejected:</strong> pairing codes are single-use and expire after 10 minutes. Generate a new code in Portal <strong>Devices</strong> and enter it in the OBS Emberstage dock.</li>
-              <li><strong>Device stays Pending (“Not set yet”):</strong> finish pairing from the OBS dock, or click <strong>Set up OBS</strong> in Portal Devices.</li>
-              <li><strong>Stream rejected after key rotation:</strong> rotating a contribution key immediately invalidates the previous key. Reconnect the paired device with the newly issued key.</li>
-              <li><strong>Emberstage dock missing in OBS:</strong> close OBS completely, reinstall the matching package from the <a href="/fr/docs/obs-plugin-guide">OBS Plugin Guide</a>, and enable <strong>Docks &gt; Emberstage</strong>.</li>
+              <li><strong>Code d'appairage refusé :</strong> les codes d'appairage sont à usage unique et expirent après 10 minutes. Générez un nouveau code dans <strong>Devices</strong> du portail et saisissez-le dans le dock Emberstage d'OBS.</li>
+              <li><strong>L'appareil reste sur Pending (« Not set yet ») :</strong> terminez l'appairage depuis le dock OBS ou cliquez sur <strong>Set up OBS</strong> dans Devices du portail.</li>
+              <li><strong>Flux refusé après rotation de clé :</strong> la rotation d'une clé de contribution invalide immédiatement la clé précédente. Reconnectez l'appareil appairé avec la nouvelle clé générée.</li>
+              <li><strong>Dock Emberstage absent dans OBS :</strong> fermez complètement OBS, réinstallez le paquet correspondant depuis le <a href="/fr/docs/obs-plugin-guide">Guide du plugin OBS</a> et activez <strong>Docks &gt; Emberstage</strong>.</li>
             </ul>
           </section>
 
           <section class="doc-section" id="slides-scripture">
             <h2><span class="index">07</span> Diapositives, Écritures et Auto Verse</h2>
             <ul>
-              <li><strong>TAKE LIVE refuses a Scripture reference:</strong> if you edited the query text without resolving a verse, Desk refuses TAKE LIVE instead of flashing a stale verse. Resolve the reference to Preview first.</li>
-              <li><strong>Translation shows not loaded:</strong> KJV is bundled; other translations require importing an authorised local dataset before manual or automatic matching can resolve them.</li>
-              <li><strong>Auto Verse opens Audio settings:</strong> Auto Verse requires an explicitly bound microphone and stays off by default until you connect one.</li>
-              <li><strong>Slide deck fails to open or warns about fonts:</strong> Desk accepts static PDF and PPTX decks up to 80 pages and fails closed with a message on unsupported content. Export slides with embedded fonts or as PDF to avoid font substitution.</li>
+              <li><strong>TAKE LIVE refuse une référence biblique :</strong> si vous avez modifié le texte de recherche sans résoudre un verset, Desk refuse TAKE LIVE plutôt que d'afficher un verset périmé. Résolvez d'abord la référence vers Preview.</li>
+              <li><strong>La traduction apparaît comme non chargée :</strong> KJV est intégrée ; les autres traductions nécessitent l'import d'un jeu de données local autorisé avant toute résolution manuelle ou automatique.</li>
+              <li><strong>Auto Verse ouvre les paramètres Audio :</strong> Auto Verse requiert un microphone explicitement associé et reste désactivé par défaut tant que vous n'en connectez pas un.</li>
+              <li><strong>Un diaporama ne s'ouvre pas ou signale des polices :</strong> Desk accepte les présentations statiques PDF et PPTX jusqu'à 80 pages et refuse avec un message tout contenu non pris en charge. Exportez vos diapositives avec polices incorporées ou en PDF pour éviter la substitution de polices.</li>
             </ul>
           </section>
 
@@ -193,8 +193,8 @@
             <h2><span class="index">08</span> Contacter l’assistance</h2>
             <p>Toujours bloqué avant ou après un direct ? Vérifiez d’abord le <a href="/fr/status">Statut de la plateforme</a>, puis utilisez le <a href="/fr/support">centre d’assistance</a> pour préparer un rapport de diagnostic structuré — ou écrivez directement à <a href="mailto:support@emberstage.live">support@emberstage.live</a> avec votre système d’exploitation, la version d’Emberstage Desk ou du plugin OBS, le symptôme observé et le texte d’état exact affiché dans Desk ou le Portail de compte.</p>
             <div class="callout callout-warning">
-              <p class="callout-label">Security note</p>
-              <p>Never include your device contribution key, RTMP stream keys, or account password in support emails. If a key was ever shared, rotate it immediately in Portal Devices.</p>
+              <p class="callout-label">Note de sécurité</p>
+              <p>N'incluez jamais votre clé de contribution d'appareil, vos clés de flux RTMP ni le mot de passe de votre compte dans vos e-mails au support. Si une clé a déjà été partagée, faites-la pivoter immédiatement dans Devices du portail.</p>
             </div>
           </section>
 

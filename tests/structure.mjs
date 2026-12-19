@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync, lstatSync, readdirSync} from 'node:fs';
-import {tagUntranslatedSections} from '../scripts/build-locales.mjs';
+import {tagUntranslatedSections, findUntranslatedKeys, isAllowlistedUntranslated} from '../scripts/build-locales.mjs';
 const files = JSON.parse(readFileSync('assets.json'));
 assert.equal(new Set(files).size, files.length);
 for (const file of files) {
@@ -239,6 +239,31 @@ for (const page of ['privacy', 'terms', 'pricing', 'downloads', 'status', 'suppo
     /^<section id="dmca">/,
     'build-locales: partially translated section must not receive lang="en"',
   );
+  // Untranslated key check unit tests: flags verbatim English prose, allows OS/proper nouns & locale cognates.
+  assert.equal(isAllowlistedUntranslated('es', 'Windows'), true, 'Windows OS name must be allowlisted');
+  assert.equal(isAllowlistedUntranslated('ar', 'macOS'), true, 'macOS OS name must be allowlisted');
+  assert.equal(isAllowlistedUntranslated('fr', 'Linux'), true, 'Linux OS name must be allowlisted');
+  assert.equal(isAllowlistedUntranslated('de', 'Downloads'), true, 'German cognate Downloads must be allowlisted');
+  assert.equal(isAllowlistedUntranslated('ar', 'Downloads'), false, 'Arabic Downloads must not be allowlisted');
+  const untranslatedHits = findUntranslatedKeys({
+    lang: 'es',
+    dict: 'docs-troubleshooting',
+    enDict: {
+      'installers.row1.platform': 'Windows',
+      'intro.p1': 'Use this recovery guide during rehearsal.',
+      'heading': 'Live stream error recovery',
+    },
+    langDict: {
+      'installers.row1.platform': 'Windows',
+      'intro.p1': 'Use this recovery guide during rehearsal.',
+      'heading': 'Recuperación de errores en directo',
+    },
+  });
+  assert.deepEqual(
+    untranslatedHits.map(hit => `${hit.lang}/${hit.dict}:${hit.key}`),
+    ['es/docs-troubleshooting:intro.p1'],
+    'findUntranslatedKeys must flag non-allowlisted verbatim English strings and ignore allowlisted/translated ones',
+  );
 }
 const enTermsDict = JSON.parse(readFileSync('locales/en/terms.json', 'utf8'));
 const dmcaKeys = ['dmca.title', 'dmca.p1', 'dmca.p2', 'dmca.p3', 'dmca.p4'];
@@ -288,6 +313,14 @@ for (const pricingPage of ['pricing', ...derivedLangs.map(l => `${l}/pricing`)])
   }
   const faqCount = (pricingHtml.match(/<details class="pricing-faq-item">/g) || []).length;
   assert.equal(faqCount, 6, `${pricingPage}: expected 6 Billing FAQ items, found ${faqCount}`);
+  // Visible Pro auto-renewal disclosure directly on the Pro card (outside <details>) linking /terms#services.
+  const proCard = pricingHtml.match(/<section class="pricing-card pricing-card-pro"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
+  assert(proCard, `${pricingPage}: missing .pricing-card-pro section`);
+  assert(!/<details\b/i.test(proCard), `${pricingPage}: .pricing-card-pro must not hide renewal terms inside <details>`);
+  const renewalBlock = proCard.match(/<p class="plan-renewal-terms"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '';
+  assert(renewalBlock, `${pricingPage}: .pricing-card-pro must render .plan-renewal-terms`);
+  assert(renewalBlock.replace(/<[^>]+>/g, '').trim().length > 0, `${pricingPage}: .plan-renewal-terms must have non-empty text`);
+  assert(renewalBlock.includes(`href="${langPrefix}/terms#services"`), `${pricingPage}: .plan-renewal-terms must link to ${langPrefix}/terms#services`);
 }
 // WCAG 2.2 SC 1.3.1: semantic <th scope="row"> row headers in docs tables.
 assert.match(docsCss, /\.doc-table thead th\s*\{\s*background:\s*var\(--card\);\s*\}/, 'docs.css must scope card background to .doc-table thead th');
