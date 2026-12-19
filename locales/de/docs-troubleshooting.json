@@ -86,7 +86,7 @@
   "slidesScripture.li3": "{strong1}Auto Verse opens Audio settings:{endstrong1} Auto Verse requires an explicitly bound microphone and stays off by default until you connect one.",
   "slidesScripture.li4": "{strong1}Slide deck fails to open or warns about fonts:{endstrong1} Desk accepts static PDF and PPTX decks up to 80 pages and fails closed with a message on unsupported content. Export slides with embedded fonts or as PDF to avoid font substitution.",
   "contactSupport.title": "{span1}08{endspan1} Support kontaktieren",
-  "contactSupport.p1": "Still stuck before or after a service? Email {link}support@emberstage.live{endlink} with your operating system, Emberstage Desk or OBS plugin version, the symptom you saw, and the exact status text from Desk or the Account Portal.",
+  "contactSupport.p1": "Vor oder nach einem Stream noch blockiert? Prüfe zuerst den {link1}Plattformstatus{endlink1}, nutze dann den {link2}Support-Hub{endlink2} für einen strukturierten Diagnosebericht — oder schreibe direkt an {link3}support@emberstage.live{endlink3} mit Betriebssystem, Emberstage-Desk- oder OBS-Plugin-Version, beobachtetem Symptom und dem genauen Statustext aus Desk oder dem Kontoportal.",
   "contactSupport.callout.label": "Security note",
   "contactSupport.callout.body": "Never include your device contribution key, RTMP stream keys, or account password in support emails. If a key was ever shared, rotate it immediately in Portal Devices.",
   "guideNav.ariaLabel": "Anleitungsnavigation",
@@ -101,5 +101,6 @@
   "footer.support": "Support",
   "footer.privacy": "Datenschutz",
   "footer.terms": "Bedingungen",
-  "footer.languageAriaLabel": "Sprache"
+  "footer.languageAriaLabel": "Sprache",
+  "footer.status": "Status"
 }

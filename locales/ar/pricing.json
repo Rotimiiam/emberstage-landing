@@ -52,5 +52,9 @@
   "footer.ariaLabel": "روابط Emberstage",
   "footer.privacy": "الخصوصية",
   "footer.terms": "الشروط",
-  "footer.languageAriaLabel": "اللغة"
+  "footer.languageAriaLabel": "اللغة",
+  "footer.docs": "الوثائق",
+  "footer.downloads": "التنزيلات",
+  "footer.status": "الحالة",
+  "footer.support": "الدعم"
 }

@@ -105,5 +105,6 @@
   "search.statusLoading": "Suchindex wird geladen...",
   "search.statusError": "Suchindex nicht verfügbar",
   "footer.troubleshooting": "Fehlerbehebung",
-  "footer.support": "Support"
+  "footer.support": "Support",
+  "footer.status": "Status"
 }

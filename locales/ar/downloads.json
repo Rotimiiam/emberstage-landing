@@ -48,9 +48,9 @@
   "help.docsTitle": "اقرأ الوثائق",
   "help.docsBody": "ترافقك أدلة Desk والبوابة من أول تشغيل إلى البث المباشر.",
   "help.docsLink": "افتح /docs {arrow}",
-  "help.supportTitle": "الدعم",
-  "help.supportBody": "أسئلة أو مشكلات في تنزيل؟",
-  "help.supportLink": "راسل support@emberstage.live",
+  "help.supportTitle": "الدعم والحالة",
+  "help.supportBody": "هل لديك أسئلة أو مشكلات في التنزيل؟ تحقّق من حالة المنصّة المباشرة أو افتح مركز الدعم الموجّه أو راسل {link}support@emberstage.live{endlink}.",
+  "help.supportLink": "فتح مركز الدعم {arrow}",
   "android.title": "Emberstage Camera لـ Android — منتج منفصل",
   "android.note": "كاميرا هاتف مرافقة لـ Desk.",
   "android.platform": "Android",
@@ -66,5 +66,8 @@
   "footer.privacy": "الخصوصية",
   "footer.terms": "الشروط",
   "footer.languageAriaLabel": "اللغة",
-  "obs.guideLink": "اقرأ دليل إضافة OBS {arrow}"
+  "obs.guideLink": "اقرأ دليل إضافة OBS {arrow}",
+  "help.statusLink": "التحقّق من الحالة {arrow}",
+  "footer.status": "الحالة",
+  "footer.support": "الدعم"
 }

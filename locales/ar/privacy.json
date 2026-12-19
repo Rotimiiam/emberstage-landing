@@ -44,5 +44,7 @@
   "footer.privacy": "الخصوصية",
   "footer.terms": "الشروط",
   "footer.contact": "تواصل",
-  "footer.languageAriaLabel": "اللغة"
+  "footer.languageAriaLabel": "اللغة",
+  "footer.status": "الحالة",
+  "footer.support": "الدعم"
 }

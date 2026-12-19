@@ -105,5 +105,6 @@
   "search.statusLoading": "Na-ebu ndepụta ọchụchọ...",
   "search.statusError": "Ndepụta ọchụchọ adịghị",
   "footer.troubleshooting": "Nhazi nsogbu",
-  "footer.support": "Nkwado"
+  "footer.support": "Nkwado",
+  "footer.status": "Ọnọdụ"
 }

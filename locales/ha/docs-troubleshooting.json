@@ -86,7 +86,7 @@
   "slidesScripture.li3": "{strong1}Auto Verse opens Audio settings:{endstrong1} Auto Verse requires an explicitly bound microphone and stays off by default until you connect one.",
   "slidesScripture.li4": "{strong1}Slide deck fails to open or warns about fonts:{endstrong1} Desk accepts static PDF and PPTX decks up to 80 pages and fails closed with a message on unsupported content. Export slides with embedded fonts or as PDF to avoid font substitution.",
   "contactSupport.title": "{span1}08{endspan1} Tuntuɓi tallafi",
-  "contactSupport.p1": "Still stuck before or after a service? Email {link}support@emberstage.live{endlink} with your operating system, Emberstage Desk or OBS plugin version, the symptom you saw, and the exact status text from Desk or the Account Portal.",
+  "contactSupport.p1": "Har yanzu kana fuskantar matsala kafin ko bayan watsawa? Fara duba {link1}Matsayin dandali{endlink1}, sannan ka yi amfani da {link2}cibiyar tallafi{endlink2} don shirya rahoton bincike — ko aika imel kai tsaye zuwa {link3}support@emberstage.live{endlink3} tare da tsarin aiki, sigar Emberstage Desk ko plugin na OBS, alamar matsalar, da ainihin rubutun matsayin daga Desk ko Account Portal.",
   "contactSupport.callout.label": "Security note",
   "contactSupport.callout.body": "Never include your device contribution key, RTMP stream keys, or account password in support emails. If a key was ever shared, rotate it immediately in Portal Devices.",
   "guideNav.ariaLabel": "Kewayawar jagora",
@@ -101,5 +101,6 @@
   "footer.support": "Tallafi",
   "footer.privacy": "Sirri",
   "footer.terms": "Sharuɗɗa",
-  "footer.languageAriaLabel": "Harshe"
+  "footer.languageAriaLabel": "Harshe",
+  "footer.status": "Matsayi"
 }

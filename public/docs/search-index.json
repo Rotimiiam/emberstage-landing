@@ -349,8 +349,8 @@
       "eyebrow": "Troubleshooting",
       "heading": "Contact support",
       "url": "/docs/troubleshooting#contact-support",
-      "snippet": "Still stuck before or after a service? Email support@emberstage.live with your operating system, Emberstage Desk or OBS plugin version, the symptom you saw, and the exact status...",
-      "text": "Still stuck before or after a service? Email support@emberstage.live with your operating system, Emberstage Desk or OBS plugin version, the symptom you saw, and the exact status text from Desk or the Account Portal. Security note Never include your device contribution key, RTMP stream keys, or account password in support emails. If a key was ever shared, rotate it immediately in Portal Devices."
+      "snippet": "Still stuck before or after a service? Check Platform Status first, then use the Support hub to prepare a structured diagnostic report — or email support@emberstage.live directly...",
+      "text": "Still stuck before or after a service? Check Platform Status first, then use the Support hub to prepare a structured diagnostic report — or email support@emberstage.live directly with your operating system, Emberstage Desk or OBS plugin version, the symptom you saw, and the exact status text from Desk or the Account Portal. Security note Never include your device contribution key, RTMP stream keys, or account password in support emails. If a key was ever shared, rotate it immediately in Portal Devices."
     }
   ]
 }

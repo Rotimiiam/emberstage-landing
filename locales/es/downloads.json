@@ -48,9 +48,9 @@
   "help.docsTitle": "Leer la documentación",
   "help.docsBody": "Las guías de Desk y del Portal te llevan desde el primer inicio hasta salir en vivo.",
   "help.docsLink": "Abrir /docs {arrow}",
-  "help.supportTitle": "Soporte",
-  "help.supportBody": "¿Preguntas o problemas con una descarga?",
-  "help.supportLink": "Escribir a support@emberstage.live",
+  "help.supportTitle": "Soporte y estado",
+  "help.supportBody": "¿Tienes preguntas o problemas con una descarga? Consulta el estado en vivo de la plataforma, abre el centro de soporte guiado o escribe a {link}support@emberstage.live{endlink}.",
+  "help.supportLink": "Abrir centro de soporte {arrow}",
   "android.title": "Emberstage Camera para Android — un producto independiente",
   "android.note": "Compañero de cámara del teléfono para Desk.",
   "android.platform": "Android",
@@ -66,5 +66,8 @@
   "footer.privacy": "Privacidad",
   "footer.terms": "Términos",
   "footer.languageAriaLabel": "Idioma",
-  "obs.guideLink": "Leer la Guía del plugin de OBS {arrow}"
+  "obs.guideLink": "Leer la Guía del plugin de OBS {arrow}",
+  "help.statusLink": "Ver estado {arrow}",
+  "footer.status": "Estado",
+  "footer.support": "Soporte"
 }

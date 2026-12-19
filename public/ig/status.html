@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ig" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Ọnọdụ Ikpo Okwu — Emberstage</title>
+  <meta name="description" content="Nnyocha ọnọdụ dị ndụ maka Account Portal nke Emberstage, Billing API, na ibe nbudata, gbakwunyere nkọwa eziokwu maka Managed Relay.">
+  <link rel="canonical" href="https://emberstage.live/ig/status">
+  <link rel="alternate" hreflang="en" href="https://emberstage.live/status">
+  <link rel="alternate" hreflang="es" href="https://emberstage.live/es/status">
+  <link rel="alternate" hreflang="fr" href="https://emberstage.live/fr/status">
+  <link rel="alternate" hreflang="pt" href="https://emberstage.live/pt/status">
+  <link rel="alternate" hreflang="de" href="https://emberstage.live/de/status">
+  <link rel="alternate" hreflang="ar" href="https://emberstage.live/ar/status">
+  <link rel="alternate" hreflang="ha" href="https://emberstage.live/ha/status">
+  <link rel="alternate" hreflang="ig" href="https://emberstage.live/ig/status">
+  <link rel="alternate" hreflang="yo" href="https://emberstage.live/yo/status">
+  <link rel="alternate" hreflang="x-default" href="https://emberstage.live/status">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs.css?v=20261217-docs-search">
+  <link rel="stylesheet" href="/status-support.css?v=20261218-status-support">
+</head>
+<body>
+  <a class="skip-link" href="#main">Gaa na ọdịnaya</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Ụlọ Emberstage">
+        <img src="/emberstage-mark.svg" width="28" height="28" alt="">
+        <span>Emberstage</span>
+      </a>
+      <nav class="primary-nav" aria-label="Isi njem">
+        <a href="/ig/pricing">Ọnụahịa</a>
+        <a href="/ig/docs">Ntuziaka</a>
+        <a href="https://account.emberstage.live/app">Akaụntụ</a>
+        <a class="nav-cta" href="/ig/downloads">Budata Desk</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <p class="eyebrow">Ọnọdụ ikpo okwu</p>
+      <h1>Ọnọdụ sistemụ Emberstage</h1>
+      <p class="lead">Nnyocha nnweta dị ndụ maka ọrụ ọha nke Emberstage, nke e nyere na sava ka ibe a rụọ ọrụ ọbụlagodi na-enweghị JavaScript.</p>
+
+      <section class="status-incident" data-status-incident data-incident-severity="degraded" hidden aria-labelledby="incident-heading">
+        <p class="callout-label">Ọkwa dị irè</p>
+        <h2 id="incident-heading" data-incident-title>Service notice</h2>
+        <p data-incident-message></p>
+      </section>
+
+      <section class="status-banner" data-status-overall="unknown" aria-labelledby="overall-status-heading">
+        <div>
+          <h2 id="overall-status-heading" class="status-banner-title">
+            <span data-overall-label="operational" hidden>Ọrụ ọha niile a na-eleba anya na-arụ ọrụ nke ọma</span>
+            <span data-overall-label="degraded" hidden>Ụfọdụ ọrụ ọha na-enwe mbelata arụmọrụ</span>
+            <span data-overall-label="outage" hidden>Otu ma ọ bụ karịa ọrụ ọha anaghị eru ugbu a</span>
+            <span data-overall-label="unknown">A na-eme nnyocha ọnọdụ dị ndụ na arịrịọ ọ bụla</span>
+          </h2>
+          <p class="status-banner-meta">
+            <span>Nnyocha ikpeazụ (UTC):</span>
+            <time data-status-checked-at datetime="">—</time>
+          </p>
+        </div>
+        <div class="status-banner-actions">
+          <a class="btn" href="/ig/status">Melite ọnọdụ</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="components-heading">
+        <div class="section-row">
+          <h2 class="section-title" id="components-heading">Akụkụ a na-eleba anya</h2>
+          <p class="section-note">A na-enyocha ya site na Cloudflare edge na oge nchere dị mkpirikpi na nchekwa sekọnd 45.</p>
+        </div>
+        <ul class="status-list">
+          <li class="status-row" data-status-row="portal" data-status-state="unknown">
+            <div class="status-row-main">
+              <h3 class="status-row-name">Account Portal</h3>
+              <p class="status-row-desc">Nbanye, njikwa oghere ọrụ, ngwaọrụ ejikọtara, na ntọala ọwa.</p>
+              <p class="status-row-endpoint"><code>GET https://account.emberstage.live/app</code> · <code>GET /api/auth/config</code></p>
+            </div>
+            <div class="status-row-state">
+              <span class="status-pill status-pill-ok" data-status-badge="portal:operational" hidden>Na-arụ ọrụ</span>
+              <span class="status-pill status-pill-degraded" data-status-badge="portal:degraded" hidden>Mbelata arụmọrụ</span>
+              <span class="status-pill status-pill-outage" data-status-badge="portal:outage" hidden>Nkwụsị</span>
+              <span class="status-pill" data-status-badge="portal:unknown">Enyochabeghị</span>
+              <span class="status-metric" data-status-metric="portal">—</span>
+            </div>
+          </li>
+          <li class="status-row" data-status-row="billing" data-status-state="unknown">
+            <div class="status-row-main">
+              <h3 class="status-row-name">Billing API</h3>
+              <p class="status-row-desc">Ọnụahịa mpaghara nke atụmatụ Pro na data ndebanye aha.</p>
+              <p class="status-row-endpoint"><code>GET https://account.emberstage.live/api/billing/plan</code></p>
+            </div>
+            <div class="status-row-state">
+              <span class="status-pill status-pill-ok" data-status-badge="billing:operational" hidden>Na-arụ ọrụ</span>
+              <span class="status-pill status-pill-degraded" data-status-badge="billing:degraded" hidden>Mbelata arụmọrụ</span>
+              <span class="status-pill status-pill-outage" data-status-badge="billing:outage" hidden>Nkwụsị</span>
+              <span class="status-pill" data-status-badge="billing:unknown">Enyochabeghị</span>
+              <span class="status-metric" data-status-metric="billing">—</span>
+            </div>
+          </li>
+          <li class="status-row" data-status-row="landing" data-status-state="unknown">
+            <div class="status-row-main">
+              <h3 class="status-row-name">Ibe mbụ na Nbudata</h3>
+              <p class="status-row-desc">Weebụsaịtị, ntuziaka, ibe asụsụ dị iche iche, na ndepụta ntọhapụ.</p>
+              <p class="status-row-endpoint"><code>GET https://emberstage.live/version.json</code></p>
+            </div>
+            <div class="status-row-state">
+              <span class="status-pill status-pill-ok" data-status-badge="landing:operational" hidden>Na-arụ ọrụ</span>
+              <span class="status-pill status-pill-degraded" data-status-badge="landing:degraded" hidden>Mbelata arụmọrụ</span>
+              <span class="status-pill status-pill-outage" data-status-badge="landing:outage" hidden>Nkwụsị</span>
+              <span class="status-pill" data-status-badge="landing:unknown">Enyochabeghị</span>
+              <span class="status-metric" data-status-metric="landing">—</span>
+            </div>
+          </li>
+          <li class="status-row" data-status-row="relay" data-status-state="unmonitored">
+            <div class="status-row-main">
+              <h3 class="status-row-name">Managed Relay</h3>
+              <p class="status-row-desc">Ebe nnyocha ahụike relay na-ejikọta naanị na loopback (<code>127.0.0.1:8787/health</code>) maka nnyocha ime ụlọ, ya mere anaghị enyocha ya n’èzí. A ga-ebipụta nsogbu ọ bụla ekwenyere n’ọkwa dị n’elu.</p>
+            </div>
+            <div class="status-row-state">
+              <span class="status-pill status-pill-unmonitored">Nnyocha ime ụlọ naanị</span>
+            </div>
+          </li>
+        </ul>
+        <p class="status-footnote">Ọ bụrụ na ọrụ ọha niile na-egosi Na-arụ ọrụ mgbe mgbasa ozi gị na-akwụsị, nsogbu na-abụkarị njikọ ịntanetị gị, ntọala encoder, ma ọ bụ ikike ebe ị na-eziga.</p>
+      </section>
+
+      <section class="cards-2" aria-labelledby="next-steps-heading">
+        <h2 id="next-steps-heading" class="sr-only">Nzọụkwụ ndị ọzọ</h2>
+        <div class="help-card">
+          <div>
+            <h3>Dozie nsogbu mgbasa ozi</h3>
+            <p>Ndozi nzọụkwụ site na nzọụkwụ maka frames furu efu, njehie RTMP/YouTube, njikọta OBS, na mita ụda.</p>
+          </div>
+          <p><a class="arrow-link" href="/ig/docs/troubleshooting">Mepee Nhazi nsogbu <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div class="help-card">
+          <div>
+            <h3>Ị chọrọ izigara ndị nkwado?</h3>
+            <p>Jiri onye na-ewu akụkọ nyocha kwadebe akụkọ zuru ezu n’ekpugheghị igodo mgbasa ozi ma ọ bụ paswọọdụ.</p>
+          </div>
+          <p><a class="arrow-link" href="/ig/support">Mepee ebe nkwado <span aria-hidden="true">→</span></a></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">Emberstage — mgbasa dị ndụ na mmepụta maka ndị na-agbasa. A wuru ya buru ụzọ maka ụka.</p>
+      <nav class="footer-links" aria-label="Ụkwụ ibe">
+        <a href="/ig/docs">Ntuziaka</a>
+        <a href="/ig/downloads">Budata</a>
+        <a href="/ig/status" aria-current="page">Ọnọdụ</a>
+        <a href="/ig/support">Nkwado</a>
+        <a href="/ig/privacy">Nzuzo</a>
+        <a href="/ig/terms">Usoro</a>
+      </nav>
+      <nav class="locale-switcher" aria-label="Asụsụ"><a hreflang="en" lang="en" href="/status">English</a><a hreflang="es" lang="es" href="/es/status">Español</a><a hreflang="fr" lang="fr" href="/fr/status">Français</a><a hreflang="pt" lang="pt" href="/pt/status">Português</a><a hreflang="de" lang="de" href="/de/status">Deutsch</a><a hreflang="ar" lang="ar" dir="rtl" href="/ar/status">العربية</a><a hreflang="ha" lang="ha" href="/ha/status">Hausa</a><a hreflang="ig" lang="ig" href="/ig/status">Igbo</a><a hreflang="yo" lang="yo" href="/yo/status">Yorùbá</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

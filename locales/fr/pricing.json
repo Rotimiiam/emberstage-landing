@@ -52,5 +52,9 @@
   "footer.ariaLabel": "Liens Emberstage",
   "footer.privacy": "Confidentialité",
   "footer.terms": "Conditions",
-  "footer.languageAriaLabel": "Langue"
+  "footer.languageAriaLabel": "Langue",
+  "footer.docs": "Documentation",
+  "footer.downloads": "Téléchargements",
+  "footer.status": "Statut",
+  "footer.support": "Assistance"
 }

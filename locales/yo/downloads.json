@@ -48,9 +48,9 @@
   "help.docsTitle": "Kà àwọn itọnisọna",
   "help.docsBody": "Àwọn itọnisọna fún Desk àti Portal máa mú ọ láti ìgbà àkọ́kọ́ tí o ṣí i sí ìgbà tí o bá ń lọ ní laaye.",
   "help.docsLink": "Ṣí /docs {arrow}",
-  "help.supportTitle": "Ìfowósowọ́pọ̀",
-  "help.supportBody": "Ìbéèrè tàbí ìṣòro nípa ìgbasilẹ?",
-  "help.supportLink": "Fi ìméèlì ránṣẹ́ sí support@emberstage.live",
+  "help.supportTitle": "Ìrànlọ́wọ́ àti Ipò",
+  "help.supportBody": "Ṣé o ní ìbéèrè tàbí ìṣòro pẹ̀lú ìgbàsílẹ̀? Ṣàyẹ̀wò ipò pẹpẹ lọ́wọ́lọ́wọ́, ṣí ibùdó ìrànlọ́wọ́, tàbí fi ìmẹ́èlì ránṣẹ́ sí {link}support@emberstage.live{endlink}.",
+  "help.supportLink": "Ṣí ibùdó ìrànlọ́wọ́ {arrow}",
   "android.title": "Emberstage Camera fún Android — ọjà ọ̀tọ̀",
   "android.note": "Ẹgbẹ́ kamẹra fóònù fún Desk.",
   "android.platform": "Android",
@@ -66,5 +66,8 @@
   "footer.privacy": "Ìpamọ́",
   "footer.terms": "Àwọn òfin",
   "footer.languageAriaLabel": "Èdè",
-  "obs.guideLink": "Ka Ìtọ́sọ́nà OBS Plugin {arrow}"
+  "obs.guideLink": "Ka Ìtọ́sọ́nà OBS Plugin {arrow}",
+  "help.statusLink": "Ṣàyẹ̀wò ipò {arrow}",
+  "footer.status": "Ipò",
+  "footer.support": "Ìrànlọ́wọ́"
 }

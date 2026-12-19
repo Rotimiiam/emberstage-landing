@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/verify.mjs && node tests/structure.mjs && node tests/pricing-edge.mjs",
+    "test": "node tests/verify.mjs && node tests/structure.mjs && node tests/pricing-edge.mjs && node tests/status-edge.mjs",
     "build": "node scripts/build.mjs"
   },
   "engines": { "node": ">=24" },

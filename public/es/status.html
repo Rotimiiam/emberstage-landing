@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Estado de la plataforma — Emberstage</title>
+  <meta name="description" content="Estado en vivo desde el borde para el Portal de cuentas de Emberstage, la API de facturación y la web de descargas, además de información transparente sobre el relé gestionado.">
+  <link rel="canonical" href="https://emberstage.live/es/status">
+  <link rel="alternate" hreflang="en" href="https://emberstage.live/status">
+  <link rel="alternate" hreflang="es" href="https://emberstage.live/es/status">
+  <link rel="alternate" hreflang="fr" href="https://emberstage.live/fr/status">
+  <link rel="alternate" hreflang="pt" href="https://emberstage.live/pt/status">
+  <link rel="alternate" hreflang="de" href="https://emberstage.live/de/status">
+  <link rel="alternate" hreflang="ar" href="https://emberstage.live/ar/status">
+  <link rel="alternate" hreflang="ha" href="https://emberstage.live/ha/status">
+  <link rel="alternate" hreflang="ig" href="https://emberstage.live/ig/status">
+  <link rel="alternate" hreflang="yo" href="https://emberstage.live/yo/status">
+  <link rel="alternate" hreflang="x-default" href="https://emberstage.live/status">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs.css?v=20261217-docs-search">
+  <link rel="stylesheet" href="/status-support.css?v=20261218-status-support">
+</head>
+<body>
+  <a class="skip-link" href="#main">Ir al contenido</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Inicio de Emberstage">
+        <img src="/emberstage-mark.svg" width="28" height="28" alt="">
+        <span>Emberstage</span>
+      </a>
+      <nav class="primary-nav" aria-label="Navegación principal">
+        <a href="/es/pricing">Precios</a>
+        <a href="/es/docs">Documentación</a>
+        <a href="https://account.emberstage.live/app">Cuenta</a>
+        <a class="nav-cta" href="/es/downloads">Descargar Desk</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <p class="eyebrow">Estado de la plataforma</p>
+      <h1>Estado del sistema de Emberstage</h1>
+      <p class="lead">Comprobaciones de disponibilidad en vivo desde el borde para los servicios públicos de Emberstage, renderizadas en el servidor para funcionar incluso sin JavaScript.</p>
+
+      <section class="status-incident" data-status-incident data-incident-severity="degraded" hidden aria-labelledby="incident-heading">
+        <p class="callout-label">Aviso activo</p>
+        <h2 id="incident-heading" data-incident-title>Service notice</h2>
+        <p data-incident-message></p>
+      </section>
+
+      <section class="status-banner" data-status-overall="unknown" aria-labelledby="overall-status-heading">
+        <div>
+          <h2 id="overall-status-heading" class="status-banner-title">
+            <span data-overall-label="operational" hidden>Todos los servicios públicos supervisados están operativos</span>
+            <span data-overall-label="degraded" hidden>Algunos servicios públicos presentan rendimiento degradado</span>
+            <span data-overall-label="outage" hidden>Uno o más servicios públicos no están disponibles actualmente</span>
+            <span data-overall-label="unknown">Las comprobaciones de estado en vivo se ejecutan en cada solicitud del borde</span>
+          </h2>
+          <p class="status-banner-meta">
+            <span>Última comprobación (UTC):</span>
+            <time data-status-checked-at datetime="">—</time>
+          </p>
+        </div>
+        <div class="status-banner-actions">
+          <a class="btn" href="/es/status">Actualizar estado</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="components-heading">
+        <div class="section-row">
+          <h2 class="section-title" id="components-heading">Componentes supervisados</h2>
+          <p class="section-note">Comprobados desde el borde de Cloudflare con tiempos de espera cortos y caché de 45 segundos.</p>
+        </div>
+        <ul class="status-list">
+          <li class="status-row" data-status-row="portal" data-status-state="unknown">
+            <div class="status-row-main">
+              <h3 class="status-row-name">Portal de cuentas</h3>
+              <p class="status-row-desc">Inicio de sesión, gestión de espacios de trabajo, dispositivos vinculados y canales.</p>
+              <p class="status-row-endpoint"><code>GET https://account.emberstage.live/app</code> · <code>GET /api/auth/config</code></p>
+            </div>
+            <div class="status-row-state">
+              <span class="status-pill status-pill-ok" data-status-badge="portal:operational" hidden>Operativo</span>
+              <span class="status-pill status-pill-degraded" data-status-badge="portal:degraded" hidden>Degradado</span>
+              <span class="status-pill status-pill-outage" data-status-badge="portal:outage" hidden>Interrupción</span>
+              <span class="status-pill" data-status-badge="portal:unknown">Sin verificar</span>
+              <span class="status-metric" data-status-metric="portal">—</span>
+            </div>
+          </li>
+          <li class="status-row" data-status-row="billing" data-status-state="unknown">
+            <div class="status-row-main">
+              <h3 class="status-row-name">API de facturación</h3>
+              <p class="status-row-desc">Precios regionales del plan Pro y metadatos de suscripción.</p>
+              <p class="status-row-endpoint"><code>GET https://account.emberstage.live/api/billing/plan</code></p>
+            </div>
+            <div class="status-row-state">
+              <span class="status-pill status-pill-ok" data-status-badge="billing:operational" hidden>Operativo</span>
+              <span class="status-pill status-pill-degraded" data-status-badge="billing:degraded" hidden>Degradado</span>
+              <span class="status-pill status-pill-outage" data-status-badge="billing:outage" hidden>Interrupción</span>
+              <span class="status-pill" data-status-badge="billing:unknown">Sin verificar</span>
+              <span class="status-metric" data-status-metric="billing">—</span>
+            </div>
+          </li>
+          <li class="status-row" data-status-row="landing" data-status-state="unknown">
+            <div class="status-row-main">
+              <h3 class="status-row-name">Web principal y descargas</h3>
+              <p class="status-row-desc">Sitio web, documentación, páginas localizadas y manifiesto de compilación.</p>
+              <p class="status-row-endpoint"><code>GET https://emberstage.live/version.json</code></p>
+            </div>
+            <div class="status-row-state">
+              <span class="status-pill status-pill-ok" data-status-badge="landing:operational" hidden>Operativo</span>
+              <span class="status-pill status-pill-degraded" data-status-badge="landing:degraded" hidden>Degradado</span>
+              <span class="status-pill status-pill-outage" data-status-badge="landing:outage" hidden>Interrupción</span>
+              <span class="status-pill" data-status-badge="landing:unknown">Sin verificar</span>
+              <span class="status-metric" data-status-metric="landing">—</span>
+            </div>
+          </li>
+          <li class="status-row" data-status-row="relay" data-status-state="unmonitored">
+            <div class="status-row-main">
+              <h3 class="status-row-name">Relé gestionado</h3>
+              <p class="status-row-desc">El endpoint de salud del agente de relé escucha solo en loopback (<code>127.0.0.1:8787/health</code>) con token interno, por lo que no se sondea desde el borde público. Cualquier incidente confirmado se publica en el aviso superior.</p>
+            </div>
+            <div class="status-row-state">
+              <span class="status-pill status-pill-unmonitored">Solo verificación interna</span>
+            </div>
+          </li>
+        </ul>
+        <p class="status-footnote">Si todos los servicios públicos figuran como Operativos mientras tu transmisión cae, el problema suele estar en la conexión local, el codificador o la autorización del destino.</p>
+      </section>
+
+      <section class="cards-2" aria-labelledby="next-steps-heading">
+        <h2 id="next-steps-heading" class="sr-only">Siguientes pasos</h2>
+        <div class="help-card">
+          <div>
+            <h3>Solucionar un problema de transmisión</h3>
+            <p>Guías paso a paso para fotogramas perdidos, errores de RTMP/YouTube, vinculación de OBS y medidores de audio.</p>
+          </div>
+          <p><a class="arrow-link" href="/es/docs/troubleshooting">Abrir Solución de problemas <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div class="help-card">
+          <div>
+            <h3>¿Necesitas escalar a soporte?</h3>
+            <p>Usa el generador guiado de diagnóstico para preparar un informe completo sin exponer claves de transmisión ni contraseñas.</p>
+          </div>
+          <p><a class="arrow-link" href="/es/support">Abrir centro de soporte <span aria-hidden="true">→</span></a></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">Emberstage — transmisión y producción en vivo para streamers. Creada primero para iglesias.</p>
+      <nav class="footer-links" aria-label="Pie de página">
+        <a href="/es/docs">Documentación</a>
+        <a href="/es/downloads">Descargas</a>
+        <a href="/es/status" aria-current="page">Estado</a>
+        <a href="/es/support">Soporte</a>
+        <a href="/es/privacy">Privacidad</a>
+        <a href="/es/terms">Términos</a>
+      </nav>
+      <nav class="locale-switcher" aria-label="Idioma"><a hreflang="en" lang="en" href="/status">English</a><a hreflang="es" lang="es" href="/es/status">Español</a><a hreflang="fr" lang="fr" href="/fr/status">Français</a><a hreflang="pt" lang="pt" href="/pt/status">Português</a><a hreflang="de" lang="de" href="/de/status">Deutsch</a><a hreflang="ar" lang="ar" dir="rtl" href="/ar/status">العربية</a><a hreflang="ha" lang="ha" href="/ha/status">Hausa</a><a hreflang="ig" lang="ig" href="/ig/status">Igbo</a><a hreflang="yo" lang="yo" href="/yo/status">Yorùbá</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

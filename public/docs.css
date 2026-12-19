@@ -177,6 +177,7 @@ h1 { font-size: 44px; line-height: 52px; letter-spacing: -.025em; font-weight: 7
 .help-card { display: flex; flex-direction: column; justify-content: space-between; padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
 .help-card h3 { margin: 0 0 8px; font-size: 20px; line-height: 28px; font-weight: 600; }
 .help-card p { margin: 0 0 16px; color: var(--muted); }
+.help-card .help-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin: 0; }
 
 /* Docs search (logical properties for LTR + RTL Arabic) */
 .docs-search { position: relative; }

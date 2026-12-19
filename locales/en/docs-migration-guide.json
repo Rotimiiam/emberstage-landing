@@ -92,5 +92,6 @@
   "footer.support": "Support",
   "footer.privacy": "Privacy",
   "footer.terms": "Terms",
-  "footer.languageAriaLabel": "Language"
+  "footer.languageAriaLabel": "Language",
+  "footer.status": "Status"
 }

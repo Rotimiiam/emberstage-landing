@@ -105,5 +105,6 @@
   "search.statusLoading": "Ana loda ma’anar bincike...",
   "search.statusError": "Bincike bai samu ba",
   "footer.troubleshooting": "Warware matsala",
-  "footer.support": "Tallafi"
+  "footer.support": "Tallafi",
+  "footer.status": "Matsayi"
 }

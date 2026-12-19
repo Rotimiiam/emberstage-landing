@@ -52,5 +52,9 @@
   "footer.ariaLabel": "Emberstage-Links",
   "footer.privacy": "Datenschutz",
   "footer.terms": "Bedingungen",
-  "footer.languageAriaLabel": "Sprache"
+  "footer.languageAriaLabel": "Sprache",
+  "footer.docs": "Dokumentation",
+  "footer.downloads": "Downloads",
+  "footer.status": "Status",
+  "footer.support": "Support"
 }

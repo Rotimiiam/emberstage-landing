@@ -44,5 +44,7 @@
   "footer.privacy": "Privacidad",
   "footer.terms": "Términos",
   "footer.contact": "Contacto",
-  "footer.languageAriaLabel": "Idioma"
+  "footer.languageAriaLabel": "Idioma",
+  "footer.status": "Estado",
+  "footer.support": "Soporte"
 }

@@ -49,9 +49,9 @@
   "help.docsTitle": "Read the docs",
   "help.docsBody": "Guides for Desk and the Portal take you from first launch to going live.",
   "help.docsLink": "Open /docs {arrow}",
-  "help.supportTitle": "Support",
-  "help.supportBody": "Questions or problems with a download?",
-  "help.supportLink": "Email support@emberstage.live",
+  "help.supportTitle": "Support & Status",
+  "help.supportBody": "Questions or problems with a download? Check live platform status, open the guided support hub, or email {link}support@emberstage.live{endlink}.",
+  "help.supportLink": "Open Support hub {arrow}",
   "android.title": "Emberstage Camera for Android — a separate product",
   "android.note": "Phone camera companion for Desk.",
   "android.platform": "Android",
@@ -66,5 +66,8 @@
   "footer.downloads": "Downloads",
   "footer.privacy": "Privacy",
   "footer.terms": "Terms",
-  "footer.languageAriaLabel": "Language"
+  "footer.languageAriaLabel": "Language",
+  "help.statusLink": "Check Status {arrow}",
+  "footer.status": "Status",
+  "footer.support": "Support"
 }

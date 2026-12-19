@@ -35,7 +35,7 @@ assert.equal((html.match(/class="monitor-plane"/g)||[]).length,1);
 assert.match(css,/left:180.5px;top:145.5px;width:127px;height:77.5px/);
 assert.match(css,/font:600 76px\/78px "IBM Plex Sans"/);
 assert.match(html,/<\/main><\/div><footer class="site-footer"/,'Only legitimate footer follows film');
-assert.match(html,/href="\/pricing"/);assert.match(html,/href="\/downloads"/);assert.match(html,/href="\/docs"/);
+assert.match(html,/href="\/pricing"/);assert.match(html,/href="\/downloads"/);assert.match(html,/href="\/docs"/);assert.match(html,/href="\/status"/);assert.match(html,/href="\/support"/);
 const pricing=read('pricing.html');assert(!/<script\b|<form\b|releases\/download|checkout\//i.test(pricing));
 assert.match(pricing,/href="pricing\.css\?v=20261217-pricing-css"/,'Pricing page must link dedicated pricing.css');
 assert(!/film\.css/.test(pricing),'Pricing page must not reference film.css');
@@ -70,6 +70,8 @@ assert.equal((downloads.match(/OBS Studio 31\+/g)||[]).length,3,'All three OBS p
 assert.deepEqual([...downloads.matchAll(/data-copy-sha256="([0-9a-f]{64})"/g)].map(match=>match[1]),expectedSha256,'Desk Windows and all three OBS rows must expose verified SHA-256 copy buttons');
 for(const hash of expectedSha256)assert.ok(downloads.includes(`<code class="sha256-value">${hash}</code>`),`Downloads page must render SHA-256 ${hash} in <code>`);
 assert.match(downloads,/href="mailto:support@emberstage\.live"/,'Verified support alias must ship on Downloads');
+assert.match(downloads,/href="\/status"/,'Downloads page must link to /status');
+assert.match(downloads,/href="\/support"/,'Downloads page must link to /support');
 assert.match(downloads,/href="\/docs\/obs-plugin-guide"/,'Downloads OBS panel must link to /docs/obs-plugin-guide');
 assert.match(downloads,/href="docs\.css\?v=20261217-docs-search"/,'Downloads page stylesheet');
 for(const guide of ['docs/index.html','docs/desk-quickstart.html','docs/portal-guide.html','docs/migration-guide.html','docs/obs-plugin-guide.html','docs/troubleshooting.html']){
@@ -77,9 +79,22 @@ for(const guide of ['docs/index.html','docs/desk-quickstart.html','docs/portal-g
  assert.match(page,/<script src="\/docs-search\.js" defer><\/script>/,`${guide} must load deferred /docs-search.js`);
  assert(!/<script\b|<form\b/i.test(page.replace(/<script src="\/docs-search\.js" defer><\/script>/,'')),`${guide} must not ship inline/extra scripts or forms`);
  assert.match(page,/href="\/docs\/troubleshooting"/,`${guide} footer must link to /docs/troubleshooting`);
- assert.match(page,/href="mailto:support@emberstage\.live"/,`${guide} footer must include mailto:support@emberstage.live`);
+ assert.match(page,/href="\/status"/,`${guide} footer must link to /status`);
+ assert.match(page,/href="\/support"/,`${guide} footer must link to /support`);
  assert.match(page,/href="(?:\.\.\/)?docs\.css\?v=20261217-docs-search"/,`${guide} stylesheet`);
 }
+assert.match(read('docs/troubleshooting.html'),/href="mailto:support@emberstage\.live"/,'Troubleshooting #contact-support must retain mailto:support@emberstage.live fallback');
+const statusPage=read('status.html');
+assert(!/<script\b|<form\b/i.test(statusPage),'Status page must stay script/form-free');
+assert.match(statusPage,/127\.0\.0\.1:8787\/health/,'Status page must explain internal-only Managed Relay check');
+assert.match(statusPage,/href="\/docs\/troubleshooting"/,'Status page must link /docs/troubleshooting');
+assert.match(statusPage,/href="\/support"/,'Status page must link /support');
+const supportPage=read('support.html');
+assert.match(supportPage,/<script src="support\.js\?v=20261218-support" defer><\/script>/,'Support page must load deferred versioned support.js');
+assert(!/<script\b|<form\b/i.test(supportPage.replace(/<script src="support\.js\?v=20261218-support" defer><\/script>/,'')),'Support page must not ship inline/extra scripts or <form>');
+assert.match(supportPage,/href="\/status"/,'Support page must link /status');
+assert.match(supportPage,/href="\/docs\/troubleshooting#dropped-frames"/,'Support page must link top troubleshooting anchors');
+assert.match(supportPage,/Never include your device contribution key/,'Support page must include security redaction warning');
 assert.match(read('docs/desk-quickstart.html'),/href="\/docs\/migration-guide"/,'Desk Quickstart must link to /docs/migration-guide');
 // Localization W1/W2 + RTL wave: generated locale trees (AI-draft beta;
 // ar ships dir="rtl", all other locales dir="ltr"; EN sources carry no dir
@@ -100,10 +115,12 @@ const localePageSpecs=[
  {dict:'docs-migration-guide',source:'docs/migration-guide.html',canonical:'docs/migration-guide',out:'docs/migration-guide.html'},
  {dict:'docs-obs-plugin-guide',source:'docs/obs-plugin-guide.html',canonical:'docs/obs-plugin-guide',out:'docs/obs-plugin-guide.html'},
  {dict:'docs-troubleshooting',source:'docs/troubleshooting.html',canonical:'docs/troubleshooting',out:'docs/troubleshooting.html'},
+ {dict:'status',source:'status.html',canonical:'status',out:'status.html'},
+ {dict:'support',source:'support.html',canonical:'support',out:'support.html'},
  {dict:'privacy',source:'privacy.html',canonical:'privacy',out:'privacy.html'},
  {dict:'terms',source:'terms.html',canonical:'terms',out:'terms.html'},
 ];
-const legalCognates=new Set(['mobileMenu.summary','nav.downloads','footer.contact','contact.title']);
+const legalCognates=new Set(['mobileMenu.summary','nav.downloads','footer.contact','footer.status','footer.support','contact.title']);
 for(const spec of localePageSpecs){
  const page=spec.dict;
  const enDict=JSON.parse(fs.readFileSync(path.join(localeBase,'en',`${page}.json`),'utf8'));
@@ -134,11 +151,16 @@ for(const spec of localePageSpecs){
    assert.match(text,/<script src="\/downloads\.js\?v=20261217-cache-headers" defer><\/script>/,`${lang}/${page} must load versioned external /downloads.js with defer`);
    assert(!/<script\b|<form\b/i.test(text.replace(/<script src="\/downloads\.js\?v=20261217-cache-headers" defer><\/script>/,'')),`${lang}/${page} must not ship inline/extra scripts or forms`);
    assert.match(text,new RegExp(`href="/${lang}/docs/obs-plugin-guide"`),`${lang}/${page} must link localized OBS Plugin Guide`);
+  }else if(spec.dict==='support'){
+   assert.match(text,/<script src="\/support\.js\?v=20261218-support" defer><\/script>/,`${lang}/${page} must load versioned external /support.js with defer`);
+   assert(!/<script\b|<form\b/i.test(text.replace(/<script src="\/support\.js\?v=20261218-support" defer><\/script>/,'')),`${lang}/${page} must not ship inline/extra scripts or forms`);
+   assert.match(text,new RegExp(`href="/${lang}/status"`),`${lang}/${page} must link localized /status`);
   }else if(spec.canonical.startsWith('docs')){
    assert.match(text,/<script src="\/docs-search\.js" defer><\/script>/,`${lang}/${page} must load deferred /docs-search.js`);
    assert(!/<script\b|<form\b/i.test(text.replace(/<script src="\/docs-search\.js" defer><\/script>/,'')),`${lang}/${page} must not ship inline/extra scripts or forms`);
    assert.match(text,new RegExp(`href="/${lang}/docs/troubleshooting"`),`${lang}/${page} footer must link localized Troubleshooting`);
-   assert.match(text,/href="mailto:support@emberstage\.live"/,`${lang}/${page} footer must include mailto:support@emberstage.live`);
+   assert.match(text,new RegExp(`href="/${lang}/status"`),`${lang}/${page} footer must link localized Status`);
+   assert.match(text,new RegExp(`href="/${lang}/support"`),`${lang}/${page} footer must link localized Support`);
   }else{
    assert(!/<script\b|<form\b/i.test(text),`${lang}/${page} must stay script/form-free`);
   }
@@ -404,12 +426,82 @@ for(const rel of ['docs/desk-quickstart.html',...localeLangs.map(lang=>`${lang}/
  assert.equal(list.hidden,true,'Escape must close search results');
  assert.equal(input.getAttribute('aria-expanded'),'false');
 }
+// Support guided diagnostic builder checks (ASCII-only + mock DOM via vm).
+{
+ const supportJs=read('support.js');
+ assert(!/[^\x00-\x7F]/.test(supportJs),'public/support.js must remain strictly ASCII');
+ const makeCtrl=(initial='')=>{
+  const listeners={};
+  const attrs={};
+  const classes=new Set();
+  return{
+   value:initial,textContent:'',hidden:false,attrs,classes,
+   addEventListener(t,fn){(listeners[t]??=[]).push(fn);},
+   emit(t){for(const fn of listeners[t]??[])fn({});},
+   setAttribute(k,v){attrs[k]=String(v);},
+   getAttribute(k){return attrs[k]??null;},
+   classList:{add:c=>classes.add(c),remove:c=>classes.delete(c),contains:c=>classes.has(c)},
+   querySelector(){return null;},
+  };
+ };
+ const osEl=makeCtrl('Windows 11');
+ const versionEl=makeCtrl('Desk v0.2.0');
+ const symptomEl=makeCtrl('Stream dropped or failed to connect');
+ const detailsEl=makeCtrl('Status: Reconnecting (code 1006)');
+ const warningEl=makeCtrl();warningEl.hidden=true;
+ const previewEl=makeCtrl();
+ const mailtoEl=makeCtrl();
+ const copyLabel=makeCtrl();
+ const copiedLabel=makeCtrl();copiedLabel.hidden=true;
+ const copyBtn=makeCtrl();
+ copyBtn.querySelector=sel=>sel==='[data-copy-label]'?copyLabel:sel==='[data-copied-label]'?copiedLabel:null;
+ const rootEl={
+  querySelector:sel=>({
+   '[data-field="os"]':osEl,
+   '[data-field="version"]':versionEl,
+   '[data-field="symptom"]':symptomEl,
+   '[data-field="details"]':detailsEl,
+   '[data-secret-warning]':warningEl,
+   '[data-support-preview]':previewEl,
+   '[data-support-mailto]':mailtoEl,
+   '[data-support-copy]':copyBtn,
+  })[sel]??null,
+ };
+ const copied=[];
+ const timers=[];
+ const win={
+  document:{querySelectorAll:sel=>sel==='[data-support-builder]'?[rootEl]:[]},
+  navigator:{clipboard:{writeText:val=>{copied.push(val);}}},
+  setTimeout:(fn,ms)=>{timers.push({fn,ms});return timers.length;},
+  clearTimeout:()=>{},
+ };
+ win.window=win;
+ vm.createContext(win);
+ vm.runInContext(supportJs,win);
+ assert.match(previewEl.textContent,/Operating system: Windows 11/);
+ assert.match(previewEl.textContent,/App version: Desk v0\.2\.0/);
+ assert.match(previewEl.textContent,/Symptom category: Stream dropped or failed to connect/);
+ assert.match(previewEl.textContent,/Status: Reconnecting \(code 1006\)/);
+ assert.equal(warningEl.hidden,true,'Clean status text must not trigger secret warning');
+ assert.match(mailtoEl.getAttribute('href'),/^mailto:support@emberstage\.live\?subject=Emberstage%20Support/);
+ detailsEl.value='rtmps://live.youtube.com/live2/abcd-1234-secret-key';
+ detailsEl.emit('input');
+ assert.equal(warningEl.hidden,false,'RTMP URL with stream key must trigger secret redaction warning');
+ detailsEl.value='Status: Auth expired';
+ detailsEl.emit('input');
+ assert.equal(warningEl.hidden,true,'Removing secret must clear warning');
+ copyBtn.emit('click');
+ assert.equal(copied.length,1,'Copy button must copy structured diagnostic report');
+ assert.equal(copiedLabel.hidden,false,'Copied label shows after copy');
+ timers[0].fn();
+ assert.equal(copyLabel.hidden,false,'Copy label restores after timeout');
+}
 // First-visit redirect lives only in the index film code and is beta-gated.
 assert.match(filmSource,/BETA_LOCALES/);
 assert.match(filmSource,/es_lang=/);
 assert.match(filmSource,/location\.pathname !== '\/'/);
 assert.match(filmSource,/location\.replace\(`\/\$\{detected\}\/`\)/);
-const links=new Set(['/pricing','/downloads','/docs','/privacy','/terms','https://account.emberstage.live/app','https://emberstage.live/']);
+const links=new Set(['/pricing','/downloads','/docs','/status','/support','/privacy','/terms','https://account.emberstage.live/app','https://emberstage.live/']);
 const resources=[...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(m=>m[1]).filter(x=>!links.has(x));
 const srcsetUrls=text=>[...text.matchAll(/\bsrcset="([^"]+)"/g)].flatMap(m=>m[1].split(',').map(entry=>entry.trim().split(/\s+/)[0]).filter(Boolean));
 resources.push(...srcsetUrls(html),...srcsetUrls(filmSource),...[...css.matchAll(/url\("([^"#]+)"\)/g)].map(m=>m[1]),...[...filmSource.matchAll(/src="([^"]+)"/g)].map(m=>m[1]));

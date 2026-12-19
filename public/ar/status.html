@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>حالة المنصّة — Emberstage</title>
+  <meta name="description" content="فحوصات حالة مباشرة من الحافة لبوابة حساب Emberstage وواجهة الفوترة وصفحة التنزيلات، مع توضيح شفاف لفحص المرحّل المُدار.">
+  <link rel="canonical" href="https://emberstage.live/ar/status">
+  <link rel="alternate" hreflang="en" href="https://emberstage.live/status">
+  <link rel="alternate" hreflang="es" href="https://emberstage.live/es/status">
+  <link rel="alternate" hreflang="fr" href="https://emberstage.live/fr/status">
+  <link rel="alternate" hreflang="pt" href="https://emberstage.live/pt/status">
+  <link rel="alternate" hreflang="de" href="https://emberstage.live/de/status">
+  <link rel="alternate" hreflang="ar" href="https://emberstage.live/ar/status">
+  <link rel="alternate" hreflang="ha" href="https://emberstage.live/ha/status">
+  <link rel="alternate" hreflang="ig" href="https://emberstage.live/ig/status">
+  <link rel="alternate" hreflang="yo" href="https://emberstage.live/yo/status">
+  <link rel="alternate" hreflang="x-default" href="https://emberstage.live/status">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs.css?v=20261217-docs-search">
+  <link rel="stylesheet" href="/status-support.css?v=20261218-status-support">
+</head>
+<body>
+  <a class="skip-link" href="#main">الانتقال إلى المحتوى</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="الصفحة الرئيسية لـ Emberstage">
+        <img src="/emberstage-mark.svg" width="28" height="28" alt="">
+        <span>Emberstage</span>
+      </a>
+      <nav class="primary-nav" aria-label="التنقّل الرئيسي">
+        <a href="/ar/pricing">الأسعار</a>
+        <a href="/ar/docs">الوثائق</a>
+        <a href="https://account.emberstage.live/app">الحساب</a>
+        <a class="nav-cta" href="/ar/downloads">تنزيل Desk</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <p class="eyebrow">حالة المنصّة</p>
+      <h1>حالة نظام Emberstage</h1>
+      <p class="lead">فحوصات وصول مباشرة لنقاط نهاية Emberstage العامّة، تُعرض من الخادم لتعمل هذه الصفحة حتى عند تعطيل JavaScript.</p>
+
+      <section class="status-incident" data-status-incident data-incident-severity="degraded" hidden aria-labelledby="incident-heading">
+        <p class="callout-label">إشعار نشط</p>
+        <h2 id="incident-heading" data-incident-title>Service notice</h2>
+        <p data-incident-message></p>
+      </section>
+
+      <section class="status-banner" data-status-overall="unknown" aria-labelledby="overall-status-heading">
+        <div>
+          <h2 id="overall-status-heading" class="status-banner-title">
+            <span data-overall-label="operational" hidden>جميع الخدمات العامّة المراقَبة تعمل بشكل طبيعي</span>
+            <span data-overall-label="degraded" hidden>بعض الخدمات العامّة تعاني من أداء منخفض</span>
+            <span data-overall-label="outage" hidden>تعذّر الوصول إلى خدمة عامّة واحدة أو أكثر حاليًا</span>
+            <span data-overall-label="unknown">تُجرى فحوصات الحالة المباشرة عند كل طلب</span>
+          </h2>
+          <p class="status-banner-meta">
+            <span>آخر فحص (UTC):</span>
+            <time data-status-checked-at datetime="">—</time>
+          </p>
+        </div>
+        <div class="status-banner-actions">
+          <a class="btn" href="/ar/status">تحديث الحالة</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="components-heading">
+        <div class="section-row">
+          <h2 class="section-title" id="components-heading">المكوّنات المراقَبة</h2>
+          <p class="section-note">يُفحص من حافة Cloudflare بمهل قصيرة وتخزين مؤقّت لمدّة 45 ثانية.</p>
+        </div>
+        <ul class="status-list">
+          <li class="status-row" data-status-row="portal" data-status-state="unknown">
+            <div class="status-row-main">
+              <h3 class="status-row-name">بوابة الحساب</h3>
+              <p class="status-row-desc">تسجيل الدخول وإدارة مساحة العمل والأجهزة المقترنة وإعدادات القنوات.</p>
+              <p class="status-row-endpoint"><code>GET https://account.emberstage.live/app</code> · <code>GET /api/auth/config</code></p>
+            </div>
+            <div class="status-row-state">
+              <span class="status-pill status-pill-ok" data-status-badge="portal:operational" hidden>يعمل</span>
+              <span class="status-pill status-pill-degraded" data-status-badge="portal:degraded" hidden>أداء منخفض</span>
+              <span class="status-pill status-pill-outage" data-status-badge="portal:outage" hidden>انقطاع</span>
+              <span class="status-pill" data-status-badge="portal:unknown">غير محقّق</span>
+              <span class="status-metric" data-status-metric="portal">—</span>
+            </div>
+          </li>
+          <li class="status-row" data-status-row="billing" data-status-state="unknown">
+            <div class="status-row-main">
+              <h3 class="status-row-name">واجهة الفوترة</h3>
+              <p class="status-row-desc">أسعار خطّة Pro الإقليمية وبيانات خطط الاشتراك.</p>
+              <p class="status-row-endpoint"><code>GET https://account.emberstage.live/api/billing/plan</code></p>
+            </div>
+            <div class="status-row-state">
+              <span class="status-pill status-pill-ok" data-status-badge="billing:operational" hidden>يعمل</span>
+              <span class="status-pill status-pill-degraded" data-status-badge="billing:degraded" hidden>أداء منخفض</span>
+              <span class="status-pill status-pill-outage" data-status-badge="billing:outage" hidden>انقطاع</span>
+              <span class="status-pill" data-status-badge="billing:unknown">غير محقّق</span>
+              <span class="status-metric" data-status-metric="billing">—</span>
+            </div>
+          </li>
+          <li class="status-row" data-status-row="landing" data-status-state="unknown">
+            <div class="status-row-main">
+              <h3 class="status-row-name">الموقع والتنزيلات</h3>
+              <p class="status-row-desc">الموقع التعريفي والوثائق والصفحات المترجمة وبيان الإصدار.</p>
+              <p class="status-row-endpoint"><code>GET https://emberstage.live/version.json</code></p>
+            </div>
+            <div class="status-row-state">
+              <span class="status-pill status-pill-ok" data-status-badge="landing:operational" hidden>يعمل</span>
+              <span class="status-pill status-pill-degraded" data-status-badge="landing:degraded" hidden>أداء منخفض</span>
+              <span class="status-pill status-pill-outage" data-status-badge="landing:outage" hidden>انقطاع</span>
+              <span class="status-pill" data-status-badge="landing:unknown">غير محقّق</span>
+              <span class="status-metric" data-status-metric="landing">—</span>
+            </div>
+          </li>
+          <li class="status-row" data-status-row="relay" data-status-state="unmonitored">
+            <div class="status-row-main">
+              <h3 class="status-row-name">المرحّل المُدار</h3>
+              <p class="status-row-desc">يرتبط مسار صحّة وكيل المرحّل بعنوان الحلقة المحلّية (<code>127.0.0.1:8787/health</code>) للفحص الداخلي فقط، لذا لا يُفحص من الحافة العامّة. تُنشر أي أعطال مؤكّدة في شريط الإشعارات أعلاه.</p>
+            </div>
+            <div class="status-row-state">
+              <span class="status-pill status-pill-unmonitored">فحص داخلي فقط</span>
+            </div>
+          </li>
+        </ul>
+        <p class="status-footnote">إذا ظهرت جميع الخدمات العامّة بحالة «يعمل» بينما ينقطع البث لديك، فعادةً ما تكون المشكلة في سرعة الرفع المحلّية أو إعدادات الترميز أو تفويض الوجهة.</p>
+      </section>
+
+      <section class="cards-2" aria-labelledby="next-steps-heading">
+        <h2 id="next-steps-heading" class="sr-only">الخطوات التالية</h2>
+        <div class="help-card">
+          <div>
+            <h3>استكشاف مشكلة البث</h3>
+            <p>حلول خطوة بخطوة لتساقط الإطارات وأخطاء RTMP وYouTube واقتران OBS ومؤشّرات الصوت.</p>
+          </div>
+          <p><a class="arrow-link" href="/ar/docs/troubleshooting">فتح استكشاف الأخطاء <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div class="help-card">
+          <div>
+            <h3>هل تحتاج إلى تصعيد المشكلة للدعم؟</h3>
+            <p>استخدم أداة التشخيص الموجّهة لإعداد تقرير كامل دون كشف مفاتيح البث أو كلمات المرور.</p>
+          </div>
+          <p><a class="arrow-link" href="/ar/support">فتح مركز الدعم <span aria-hidden="true">→</span></a></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">Emberstage — بثّ مباشر وإنتاج للبثّ المباشر. بُني أولًا للكنائس.</p>
+      <nav class="footer-links" aria-label="التذييل">
+        <a href="/ar/docs">الوثائق</a>
+        <a href="/ar/downloads">التنزيلات</a>
+        <a href="/ar/status" aria-current="page">الحالة</a>
+        <a href="/ar/support">الدعم</a>
+        <a href="/ar/privacy">الخصوصية</a>
+        <a href="/ar/terms">الشروط</a>
+      </nav>
+      <nav class="locale-switcher" aria-label="اللغة"><a hreflang="en" lang="en" href="/status">English</a><a hreflang="es" lang="es" href="/es/status">Español</a><a hreflang="fr" lang="fr" href="/fr/status">Français</a><a hreflang="pt" lang="pt" href="/pt/status">Português</a><a hreflang="de" lang="de" href="/de/status">Deutsch</a><a hreflang="ar" lang="ar" dir="rtl" href="/ar/status">العربية</a><a hreflang="ha" lang="ha" href="/ha/status">Hausa</a><a hreflang="ig" lang="ig" href="/ig/status">Igbo</a><a hreflang="yo" lang="yo" href="/yo/status">Yorùbá</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
