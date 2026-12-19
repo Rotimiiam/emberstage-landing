@@ -253,9 +253,11 @@ for(const rel of ['docs/desk-quickstart.html',...localeLangs.map(lang=>`${lang}/
    assert.equal(node.badge.hidden,!shouldMatch,`downloads.js badge visibility mismatch for ${JSON.stringify(nav)} on ${node.os}`);
   }
  }
- // Copy-button behavior: clipboard write + label toggle + fallback selection.
+ // Copy-button behavior: clipboard write + label toggle + status live region + fallback selection.
  function runDownloadsCopy(clipboardMock){
   const hash='d0b5036b4d5a1c87e2b1c4b696a73d121521f0d01e776cba16f005d33c6e1a6d';
+  const copiedMsg='SHA-256 checksum copied to clipboard.';
+  const selectedMsg='SHA-256 checksum selected. Press Ctrl+C or Cmd+C to copy.';
   const copyLabel={hidden:false};
   const copiedLabel={hidden:true};
   const classes=new Set();
@@ -268,12 +270,25 @@ for(const rel of ['docs/desk-quickstart.html',...localeLangs.map(lang=>`${lang}/
    classList:{add:c=>classes.add(c),remove:c=>classes.delete(c),contains:c=>classes.has(c)},
   };
   const childSpan={closest:sel=>sel==='[data-copy-sha256]'?btn:null};
+  const statusWrites=[];
+  let statusText='';
+  const statusEl={
+   get textContent(){return statusText;},
+   set textContent(v){statusText=String(v);statusWrites.push(statusText);},
+  };
+  const msgNodes={
+   '[data-copy-msg="copied"]':{textContent:copiedMsg},
+   '[data-copy-msg="selected"]':{textContent:selectedMsg},
+   '[data-copy-status]':statusEl,
+  };
   const listeners={};
   let selectedNode=null;
   const ranges=[];
   const selection={removeAllRanges(){ranges.length=0;},addRange(r){ranges.push(r);}};
   const timers=[];
+  let nextTimerId=1;
   const document={
+   querySelector:sel=>msgNodes[sel]??null,
    querySelectorAll:()=>[],
    addEventListener:(type,fn)=>(listeners[type]??=[]).push(fn),
    createRange:()=>({selectNodeContents(n){selectedNode=n;}}),
@@ -283,20 +298,21 @@ for(const rel of ['docs/desk-quickstart.html',...localeLangs.map(lang=>`${lang}/
    document,
    window:win,
    navigator:clipboardMock?{clipboard:clipboardMock}:{},
-   setTimeout:(fn,ms)=>{timers.push({fn,ms});return timers.length;},
-   clearTimeout:()=>{},
+   setTimeout:(fn,ms)=>{const entry={id:nextTimerId++,fn,ms,cleared:false};timers.push(entry);return entry.id;},
+   clearTimeout:id=>{const entry=timers.find(t=>t.id===id);if(entry)entry.cleared=true;},
   };
   vm.createContext(ctx);
   vm.runInContext(downloadsJs,ctx);
   return {
    click(){for(const fn of listeners.click??[])fn({target:childSpan});},
-   copyLabel,copiedLabel,classes,timers,
+   flushTimers(ms){for(const t of [...timers]){if(!t.cleared&&t.ms===ms){t.cleared=true;t.fn();}}},
+   copyLabel,copiedLabel,classes,timers,statusEl,statusWrites,copiedMsg,selectedMsg,
    getSelectedNode:()=>selectedNode,
    getRangeCount:()=>ranges.length,
    codeNode,hash,
   };
  }
- // 1. Sync/Promise clipboard write toggles localized labels and resets on timer.
+ // 1. Sync clipboard write announces status, toggles labels, and resets visually without re-announcing.
  {
   const written=[];
   const syncCopy=runDownloadsCopy({writeText:val=>{written.push(val);}});
@@ -305,19 +321,55 @@ for(const rel of ['docs/desk-quickstart.html',...localeLangs.map(lang=>`${lang}/
   assert.equal(syncCopy.copyLabel.hidden,true,'Copy label hides after copy');
   assert.equal(syncCopy.copiedLabel.hidden,false,'Copied label shows after copy');
   assert.equal(syncCopy.classes.has('is-copied'),true,'Button receives is-copied class');
-  assert.equal(syncCopy.timers.length,1,'Reset timer scheduled');
-  syncCopy.timers[0].fn();
+  assert.equal(syncCopy.statusEl.textContent,'','Status region clears before async announcement');
+  syncCopy.flushTimers(0);
+  assert.equal(syncCopy.statusEl.textContent,syncCopy.copiedMsg,'Status region announces localized copied message');
+  const writesBeforeReset=syncCopy.statusWrites.length;
+  syncCopy.flushTimers(2000);
   assert.equal(syncCopy.copyLabel.hidden,false,'Copy label restores after timeout');
   assert.equal(syncCopy.copiedLabel.hidden,true,'Copied label hides after timeout');
   assert.equal(syncCopy.classes.has('is-copied'),false,'is-copied class removed after timeout');
+  assert.equal(syncCopy.statusWrites.length,writesBeforeReset,'2000ms visual reset must not write to status region');
+  // Repeated copy clears and re-announces reliably.
+  syncCopy.click();
+  assert.equal(syncCopy.statusEl.textContent,'','Repeated copy clears status region before re-announcing');
+  syncCopy.flushTimers(0);
+  assert.equal(syncCopy.statusEl.textContent,syncCopy.copiedMsg,'Repeated copy re-announces copied message');
  }
- // 2. Fallback selects sibling <code> when navigator.clipboard is unavailable.
+ // 2. Async Promise clipboard resolve announces status and resets silently.
+ {
+  const written=[];
+  const asyncCopy=runDownloadsCopy({writeText:val=>{written.push(val);return Promise.resolve();}});
+  asyncCopy.click();
+  await Promise.resolve();
+  assert.deepEqual(written,[asyncCopy.hash],'Async copy writes hash to clipboard');
+  asyncCopy.flushTimers(0);
+  assert.equal(asyncCopy.statusEl.textContent,asyncCopy.copiedMsg,'Async clipboard success announces copied message');
+  const writesBeforeReset=asyncCopy.statusWrites.length;
+  asyncCopy.flushTimers(2000);
+  assert.equal(asyncCopy.copyLabel.hidden,false,'Async copy label restores after timeout');
+  assert.equal(asyncCopy.statusWrites.length,writesBeforeReset,'Async 2000ms visual reset must remain silent');
+ }
+ // 3. Rejected clipboard Promise falls back to selecting <code> and announces fallback status.
+ {
+  const rejectedCopy=runDownloadsCopy({writeText:()=>Promise.reject(new Error('denied'))});
+  rejectedCopy.click();
+  await Promise.resolve();
+  assert.equal(rejectedCopy.getSelectedNode(),rejectedCopy.codeNode,'Rejected clipboard selects sibling <code>');
+  assert.equal(rejectedCopy.getRangeCount(),1,'Rejected clipboard adds selection range');
+  assert.equal(rejectedCopy.copyLabel.hidden,false,'Copy label stays visible on clipboard rejection');
+  rejectedCopy.flushTimers(0);
+  assert.equal(rejectedCopy.statusEl.textContent,rejectedCopy.selectedMsg,'Clipboard rejection announces localized fallback message');
+ }
+ // 4. Fallback selects sibling <code> and announces fallback status when navigator.clipboard is unavailable.
  {
   const noClipboard=runDownloadsCopy(null);
   noClipboard.click();
   assert.equal(noClipboard.getSelectedNode(),noClipboard.codeNode,'Fallback selects sibling <code> text when clipboard is unavailable');
   assert.equal(noClipboard.getRangeCount(),1,'Fallback adds selection range');
   assert.equal(noClipboard.copyLabel.hidden,false,'Copy label stays visible on fallback');
+  noClipboard.flushTimers(0);
+  assert.equal(noClipboard.statusEl.textContent,noClipboard.selectedMsg,'Missing clipboard API announces localized fallback message');
  }
 }
 // Docs build-time search index and deferred client search checks (all 9 locales + mock DOM via vm).
