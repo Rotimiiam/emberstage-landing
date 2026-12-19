@@ -76,7 +76,122 @@ const outRel = (page, lang) => path.join(lang, ...page.source.split('/'));
 const LOCALIZED_PATHS = new Set(PAGES.map(page => page.canonical));
 const BASE = 'https://emberstage.live';
 const strict = process.argv.includes('--strict') || process.env.LOCALES_STRICT === '1';
+const checkUntranslated = process.argv.includes('--check-untranslated') || process.env.LOCALES_CHECK_UNTRANSLATED === '1';
 const warnings = [];
+
+// Proper nouns, OS names, product/plan names, and documented English UI literals
+// that legitimately match locales/en/*.json verbatim in any locale.
+const UNTRANSLATED_ALLOWLIST_GLOBAL = new Set([
+  'Windows',
+  'Windows 10',
+  'Windows 11',
+  'macOS',
+  'Linux',
+  'Android',
+  'Desk',
+  'Emberstage for OBS',
+  'Starter Free',
+  'Emberstage Pro',
+  'SHA-256',
+  'OBS Studio 31+',
+  'v0.2.0 · Windows 10/11 · 608 MB',
+  // Literal English Desk settings section names & Portal role names (see locales/README.md).
+  'General',
+  'Stream',
+  'Output & Encoding',
+  'Audio',
+  'Video & Canvas',
+  'Hotkeys',
+  'Capture & PTZ',
+  'Privacy & Permissions',
+  'Church & Presentation',
+  'Songs',
+  'Open docks',
+  'Owner',
+  'Operator',
+  'Finance',
+]);
+
+// Verified short cognates and loanwords scoped per locale.
+const UNTRANSLATED_ALLOWLIST_BY_LANG = {
+  de: new Set([
+    'Audio',
+    '{span1}06{endspan1} Audio',
+    'Downloads',
+    'Downloads — Emberstage',
+    'Managed Relay',
+    'Nigeria',
+    'Nigeria (NGN)',
+    'Songs',
+    'Status',
+    'Support',
+    'Support — Emberstage',
+    'Support & Status',
+    'Symptom',
+    'Version',
+  ]),
+  es: new Set([
+    'Audio',
+    '{span1}06{endspan1} Audio',
+    'Nigeria',
+    'Nigeria (NGN)',
+  ]),
+  fr: new Set([
+    '1 destination',
+    '3 destinations',
+    'Audio',
+    '{span1}06{endspan1} Audio',
+    'Contact',
+    '{span1}07.{endspan1} Contact',
+    '{span1}08.{endspan1} Contact',
+    'Destinations',
+    'Europe',
+    'Europe (USD)',
+    'Menu',
+    'Nigeria',
+    'Nigeria (NGN)',
+    'Version',
+  ]),
+  pt: new Set([
+    'Downloads',
+    'Downloads — Emberstage',
+    'Menu',
+    'Status',
+  ]),
+  ha: new Set([
+    'Account Portal',
+    'Billing API',
+    'Managed Relay',
+    'Menu',
+  ]),
+  ig: new Set([
+    'Account Portal',
+    'Billing API',
+    'Managed Relay',
+    'Menu',
+  ]),
+  yo: new Set([
+    'Account Portal',
+    'Billing API',
+    'Managed Relay',
+  ]),
+};
+
+export function isAllowlistedUntranslated(lang, value) {
+  if (UNTRANSLATED_ALLOWLIST_GLOBAL.has(value)) return true;
+  return UNTRANSLATED_ALLOWLIST_BY_LANG[lang]?.has(value) ?? false;
+}
+
+export function findUntranslatedKeys({lang, dict, langDict, enDict}) {
+  const found = [];
+  for (const [key, enVal] of Object.entries(enDict)) {
+    const localVal = langDict[key];
+    if (localVal === undefined || localVal !== enVal) continue;
+    if (isAllowlistedUntranslated(lang, enVal)) continue;
+    found.push({lang, dict, key, value: enVal});
+  }
+  return found;
+}
 
 const readJson = async rel => JSON.parse(await readFile(path.join(root, rel), 'utf8'));
 const exists = async rel => { try { await access(path.join(root, rel)); return true; } catch { return false; } };
@@ -330,6 +445,11 @@ async function main() {
     for (const lang of langs) {
       const meta = await readJson(`locales/${lang}/meta.json`);
       const langDict = await readJson(`locales/${lang}/${page.dict}.json`);
+      if (checkUntranslated) {
+        for (const item of findUntranslatedKeys({lang, dict: page.dict, langDict, enDict})) {
+          warnings.push(`${item.lang}/${item.dict}.json: key "${item.key}" matches English verbatim (untranslated)`);
+        }
+      }
       const html = generate({page, lang, meta, source, langDict, enDict});
       const out = path.join(root, 'public', outRel(page, lang));
       await mkdir(path.dirname(out), {recursive: true});

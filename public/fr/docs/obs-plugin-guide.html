@@ -75,35 +75,35 @@
           <a class="back-to-docs" href="/fr/docs">← Toute la documentation</a>
           <p class="eyebrow">Emberstage for OBS</p>
           <h1>Emberstage for OBS : installation et appairage</h1>
-          <p>Emberstage for OBS is a separate plugin product for OBS Studio. It pairs your existing OBS Studio setup with your Emberstage Account Portal workspace so you can relay to YouTube, Facebook, Twitch, and custom RTMP destinations without juggling individual stream keys in OBS.</p>
+          <p>Emberstage for OBS est un plugin dédié à OBS Studio. Il appaire votre installation OBS Studio existante à votre espace de travail du Portail de compte Emberstage afin de relayer vers YouTube, Facebook, Twitch et des destinations RTMP personnalisées sans jongler avec des clés de flux individuelles dans OBS.</p>
 
           <section class="doc-section" id="installers">
             <h2 id="installers-heading"><span class="index">01</span> Installateurs pris en charge</h2>
-            <p>Download the matching <code>v0.1.0-beta.8</code> package from the <a href="/fr/downloads#obs-heading">Downloads page</a> before you start. Close OBS Studio completely before installing or upgrading the plugin.</p>
+            <p>Téléchargez le paquet <code>v0.1.0-beta.8</code> correspondant depuis la <a href="/fr/downloads#obs-heading">page Téléchargements</a> avant de commencer. Fermez complètement OBS Studio avant d'installer ou de mettre à jour le plugin.</p>
             <div class="doc-table-wrap" tabindex="0" role="region" aria-labelledby="installers-heading">
               <table class="doc-table">
                 <thead>
                   <tr>
-                    <th scope="col">Platform</th>
-                    <th scope="col">Installer package</th>
-                    <th scope="col">Install method</th>
+                    <th scope="col">Plateforme</th>
+                    <th scope="col">Paquet d'installation</th>
+                    <th scope="col">Méthode d'installation</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <th scope="row">Windows</th>
                     <td><code>Emberstage-Setup.exe</code></td>
-                    <td>Guided installer into the OBS Studio plugins folder</td>
+                    <td>Installeur guidé dans le dossier des plugins OBS Studio</td>
                   </tr>
                   <tr>
                     <th scope="row">macOS</th>
                     <td><code>Emberstage-macOS.dmg</code></td>
-                    <td>Disk image package for OBS Studio on macOS</td>
+                    <td>Image disque pour OBS Studio sur macOS</td>
                   </tr>
                   <tr>
                     <th scope="row">Linux</th>
                     <td><code>Emberstage-Linux.tar.gz</code></td>
-                    <td>Archive extracted into your OBS Studio plugins directory</td>
+                    <td>Archive extraite dans votre répertoire de plugins OBS Studio</td>
                   </tr>
                 </tbody>
               </table>
@@ -113,53 +113,53 @@
           <section class="doc-section" id="install-windows">
             <h2><span class="index">02</span> Installer sur Windows</h2>
             <ol class="doc-steps">
-              <li><p>Quit OBS Studio so no plugin files are locked in memory.</p></li>
-              <li><p>Run <code>Emberstage-Setup.exe</code> and complete the installer prompts using your OBS Studio installation directory.</p></li>
-              <li><p>Launch OBS Studio and open <strong>Docks &gt; Emberstage</strong> from the top menu bar.</p></li>
+              <li><p>Quittez OBS Studio afin qu'aucun fichier du plugin ne reste verrouillé en mémoire.</p></li>
+              <li><p>Exécutez <code>Emberstage-Setup.exe</code> et suivez l'assistant d'installation en pointant vers votre dossier d'installation OBS Studio.</p></li>
+              <li><p>Lancez OBS Studio et ouvrez <strong>Docks &gt; Emberstage</strong> depuis la barre de menus supérieure.</p></li>
             </ol>
           </section>
 
           <section class="doc-section" id="install-macos">
             <h2><span class="index">03</span> Installer sur macOS</h2>
             <ol class="doc-steps">
-              <li><p>Quit OBS Studio completely (<code>Cmd+Q</code>).</p></li>
-              <li><p>Open <code>Emberstage-macOS.dmg</code> and run the installer or copy the plugin bundle into <code>~/Library/Application Support/obs-studio/plugins/</code>.</p></li>
-              <li><p>Reopen OBS Studio and enable <strong>Docks &gt; Emberstage</strong>. If macOS Gatekeeper prompts about the plugin bundle, allow it in <strong>System Settings &gt; Privacy &amp; Security</strong> and restart OBS.</p></li>
+              <li><p>Quittez complètement OBS Studio (<code>Cmd+Q</code>).</p></li>
+              <li><p>Ouvrez <code>Emberstage-macOS.dmg</code> et lancez l'installeur ou copiez le paquet du plugin dans <code>~/Library/Application Support/obs-studio/plugins/</code>.</p></li>
+              <li><p>Rouvrez OBS Studio et activez <strong>Docks &gt; Emberstage</strong>. Si macOS Gatekeeper affiche une alerte sur le paquet du plugin, autorisez-le dans <strong>System Settings &gt; Privacy &amp; Security</strong> puis redémarrez OBS.</p></li>
             </ol>
           </section>
 
           <section class="doc-section" id="install-linux">
             <h2><span class="index">04</span> Installer sur Linux</h2>
             <ol class="doc-steps">
-              <li><p>Close OBS Studio before extracting the archive.</p></li>
-              <li><p>Extract <code>Emberstage-Linux.tar.gz</code> into <code>~/.config/obs-studio/plugins/</code> (for native packages) or your Flatpak OBS plugins directory.</p></li>
-              <li><p>Start OBS Studio and open <strong>Docks &gt; Emberstage</strong> to verify the plugin loaded.</p></li>
+              <li><p>Fermez OBS Studio avant d'extraire l'archive.</p></li>
+              <li><p>Extrayez <code>Emberstage-Linux.tar.gz</code> dans <code>~/.config/obs-studio/plugins/</code> (pour les paquets natifs) ou dans votre répertoire de plugins OBS Flatpak.</p></li>
+              <li><p>Démarrez OBS Studio et ouvrez <strong>Docks &gt; Emberstage</strong> pour vérifier que le plugin est bien chargé.</p></li>
             </ol>
           </section>
 
           <section class="doc-section" id="pairing">
             <h2><span class="index">05</span> Appairer avec le Portail</h2>
-            <p>Pairing links your OBS Studio booth machine to your Emberstage workspace without exposing your account password on the booth computer.</p>
+            <p>L'appairage relie l'ordinateur OBS Studio de votre régie à votre espace de travail Emberstage sans exposer le mot de passe de votre compte sur la machine de régie.</p>
             <ol class="doc-steps">
-              <li><p>Sign in to the <a href="https://account.emberstage.live/app">Account Portal</a> and open <strong>Devices</strong>.</p></li>
-              <li><p>Generate a single-use pairing code (valid for 10 minutes). Until paired, the device row shows <strong>Pending</strong> and <strong>Set up OBS</strong>.</p></li>
-              <li><p>Paste the pairing code into the Emberstage dock inside OBS Studio and confirm pairing.</p></li>
-              <li><p>Return to Portal <strong>Devices</strong> to confirm the machine is paired and its reusable contribution key is configured.</p></li>
+              <li><p>Connectez-vous au <a href="https://account.emberstage.live/app">Portail de compte</a> et ouvrez <strong>Devices</strong>.</p></li>
+              <li><p>Générez un code d'appairage à usage unique (valable 10 minutes). Tant que l'appairage n'est pas terminé, la ligne de l'appareil affiche <strong>Pending</strong> et <strong>Set up OBS</strong>.</p></li>
+              <li><p>Collez le code d'appairage dans le dock Emberstage d'OBS Studio et confirmez l'appairage.</p></li>
+              <li><p>Revenez dans <strong>Devices</strong> sur le portail pour confirmer que la machine est appairée et que sa clé de contribution réutilisable est configurée.</p></li>
             </ol>
             <div class="callout callout-warning">
-              <p class="callout-label">Warning</p>
-              <p>Treat your OBS contribution key like a password. Never share it in chats or screenshots, and use <strong>Rotate key</strong> in Portal Devices immediately if it may have been exposed.</p>
+              <p class="callout-label">Avertissement</p>
+              <p>Traitez votre clé de contribution OBS comme un mot de passe. Ne la partagez jamais dans une discussion ou une capture d'écran, et utilisez <strong>Rotate key</strong> dans Devices du portail immédiatement si elle a pu être exposée.</p>
             </div>
           </section>
 
           <section class="doc-section" id="go-live">
             <h2><span class="index">06</span> Diffuser et gérer les clés</h2>
-            <p>Once paired, configure your broadcast destinations under <strong>Channels</strong> in the <a href="/fr/docs/portal-guide">Portal Guide</a>:</p>
+            <p>Une fois l'appairage effectué, configurez vos destinations de diffusion sous <strong>Channels</strong> dans le <a href="/fr/docs/portal-guide">Guide du portail</a> :</p>
             <ul>
-              <li><strong>Check destination readiness:</strong> confirm YouTube has a selected broadcast, Facebook privacy is set as intended, and enabled Channel cards read <strong>Standby</strong>.</li>
-              <li><strong>Start streaming from OBS Studio:</strong> the portal never starts your encoder remotely — press <strong>Start Streaming</strong> in OBS Studio when you are ready.</li>
-              <li><strong>Monitor Incoming Preview and Channel cards:</strong> verify frames arrive in Incoming Preview and confirm each Channel card transitions to <strong>Live</strong>.</li>
-              <li><strong>Recover quickly:</strong> if the dock does not appear, a pairing code expires, or a destination fails to connect, follow the <a href="/fr/docs/troubleshooting">Troubleshooting guide</a>.</li>
+              <li><strong>Vérifiez l'état des destinations :</strong> confirmez que YouTube dispose d'une diffusion sélectionnée, que la confidentialité Facebook est correctement réglée et que les cartes Channel activées affichent <strong>Standby</strong>.</li>
+              <li><strong>Démarrez la diffusion depuis OBS Studio :</strong> le portail ne lance jamais votre encodeur à distance — cliquez sur <strong>Start Streaming</strong> dans OBS Studio lorsque vous êtes prêt.</li>
+              <li><strong>Surveillez Incoming Preview et les cartes Channel :</strong> vérifiez l'arrivée des images dans Incoming Preview et confirmez que chaque carte Channel passe à <strong>Live</strong>.</li>
+              <li><strong>Dépannez rapidement :</strong> si le dock n'apparaît pas, qu'un code d'appairage expire ou qu'une destination échoue à se connecter, suivez le <a href="/fr/docs/troubleshooting">Guide de dépannage</a>.</li>
             </ul>
           </section>
 

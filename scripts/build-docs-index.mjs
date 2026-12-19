@@ -43,6 +43,15 @@ export function stripHtml(html) {
     .trim();
 }
 
+export function truncateUtf8(text, maxChars = 1200, maxBytes = 1280) {
+  let out = String(text || '').slice(0, maxChars);
+  if (Buffer.byteLength(out, 'utf8') <= maxBytes) return out;
+  while (out.length > 0 && Buffer.byteLength(out, 'utf8') > maxBytes) {
+    out = out.slice(0, Math.max(0, out.length - 16));
+  }
+  return out.replace(/\s+\S*$/, '').trim() || out;
+}
+
 export function extractGuideEntries(html, slug, lang) {
   const article = html.match(/<article\b[^>]*class="article-main"[^>]*>([\s\S]*?)<\/article>/i)?.[1] ?? html;
   const pageTitle = stripHtml(article.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? slug);
@@ -63,7 +72,7 @@ export function extractGuideEntries(html, slug, lang) {
       eyebrow,
       heading,
       url: `${pageUrl}#${id}`,
-      text: plainText.slice(0, 1200),
+      text: truncateUtf8(plainText),
     });
   }
   return entries;
