@@ -7,6 +7,37 @@
     return String(value || '').toLowerCase().replace(/\s+/g, ' ').trim();
   }
 
+  function isPreparedEntry(entry) {
+    return !!(entry && entry.__prepared === true && entry.raw);
+  }
+
+  function prepareEntry(entry) {
+    if (isPreparedEntry(entry)) return entry;
+    var raw = entry || {};
+    var heading = normalizeText(raw.heading);
+    var pageTitle = normalizeText(raw.pageTitle);
+    var eyebrow = normalizeText(raw.eyebrow);
+    var body = normalizeText(raw.text || raw.snippet);
+    return {
+      __prepared: true,
+      raw: raw,
+      heading: heading,
+      pageTitle: pageTitle,
+      eyebrow: eyebrow,
+      body: body,
+      combined: heading + ' ' + pageTitle + ' ' + eyebrow + ' ' + body
+    };
+  }
+
+  function prepareIndex(entries) {
+    if (!Array.isArray(entries)) return [];
+    var prepared = new Array(entries.length);
+    for (var i = 0; i < entries.length; i++) {
+      prepared[i] = prepareEntry(entries[i]);
+    }
+    return prepared;
+  }
+
   function tokenize(query) {
     var clean = normalizeText(query);
     if (!clean) return [];
@@ -33,11 +64,12 @@
   }
 
   function scoreEntry(entry, phrase, tokens) {
-    var heading = normalizeText(entry.heading);
-    var pageTitle = normalizeText(entry.pageTitle);
-    var eyebrow = normalizeText(entry.eyebrow);
-    var body = normalizeText(entry.text || entry.snippet);
-    var combined = heading + ' ' + pageTitle + ' ' + eyebrow + ' ' + body;
+    var prepared = isPreparedEntry(entry) ? entry : prepareEntry(entry);
+    var heading = prepared.heading;
+    var pageTitle = prepared.pageTitle;
+    var eyebrow = prepared.eyebrow;
+    var body = prepared.body;
+    var combined = prepared.combined;
 
     for (var i = 0; i < tokens.length; i++) {
       if (combined.indexOf(tokens[i]) === -1) return 0;
@@ -76,7 +108,7 @@
     for (var i = 0; i < entries.length; i++) {
       var item = entries[i];
       var score = scoreEntry(item, phrase, tokens);
-      if (score > 0) scored.push({entry: item, score: score, order: i});
+      if (score > 0) scored.push({entry: isPreparedEntry(item) ? item.raw : item, score: score, order: i});
     }
     scored.sort(function (a, b) {
       if (b.score !== a.score) return b.score - a.score;
@@ -217,7 +249,7 @@
         if (!response || !response.ok) throw new Error('HTTP ' + (response ? response.status : 'error'));
         return response.json();
       }).then(function (data) {
-        entries = Array.isArray(data && data.entries) ? data.entries : [];
+        entries = prepareIndex(Array.isArray(data && data.entries) ? data.entries : []);
         return entries;
       }).catch(function () {
         loadPromise = null;
@@ -298,6 +330,7 @@
   if (typeof window !== 'undefined') {
     window.__emberstageDocsSearch = {
       resolveIndexUrl: resolveIndexUrl,
+      prepareIndex: prepareIndex,
       searchIndex: searchIndex,
       makeSnippet: makeSnippet,
       initSearchWidget: initSearchWidget
