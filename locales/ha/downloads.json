@@ -32,6 +32,8 @@
   "meta.sha256": "SHA-256",
   "meta.copy": "Kwafa",
   "meta.copied": "An kwafa",
+  "meta.sha256Copied": "An kwafa lambar tantancewa ta SHA-256 zuwa allo na kwafi.",
+  "meta.sha256Selected": "An zaɓi lambar tantancewa ta SHA-256. Danna Ctrl+C ko Cmd+C don kwafawa.",
   "meta.size": "Girma",
   "meta.requirements": "Buƙatu",
   "meta.unpublished": "— (za a nuna idan an buga)",

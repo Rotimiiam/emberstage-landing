@@ -32,6 +32,8 @@
   "meta.sha256": "SHA-256",
   "meta.copy": "Copier",
   "meta.copied": "Copié",
+  "meta.sha256Copied": "Somme de contrôle SHA-256 copiée dans le presse-papiers.",
+  "meta.sha256Selected": "Somme de contrôle SHA-256 sélectionnée. Appuyez sur Ctrl+C ou Cmd+C pour copier.",
   "meta.size": "Taille",
   "meta.requirements": "Configuration requise",
   "meta.unpublished": "— (affiché une fois publié)",

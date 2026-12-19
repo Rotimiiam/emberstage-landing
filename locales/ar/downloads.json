@@ -32,6 +32,8 @@
   "meta.sha256": "SHA-256",
   "meta.copy": "نسخ",
   "meta.copied": "تم النسخ",
+  "meta.sha256Copied": "تم نسخ قيمة التحقق SHA-256 إلى الحافظة.",
+  "meta.sha256Selected": "تم تحديد قيمة التحقق SHA-256. اضغط Ctrl+C أو Cmd+C للنسخ.",
   "meta.size": "الحجم",
   "meta.requirements": "المتطلبات",
   "meta.unpublished": "— (يُعرض بعد النشر)",

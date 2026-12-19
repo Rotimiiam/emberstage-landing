@@ -193,7 +193,7 @@ h1 { font-size: 44px; line-height: 52px; letter-spacing: -.025em; font-weight: 7
 .docs-search-results { position: relative; z-index: 20; margin: 8px 0 0; padding: 4px; list-style: none; background: var(--card-high); border: 1px solid var(--line-high); border-radius: 4px; max-height: 360px; overflow-y: auto; }
 .docs-search-results[hidden] { display: none; }
 .docs-search-item + .docs-search-item { border-top: 1px solid var(--line); }
-.docs-search-link { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 44px; padding-block: 10px; padding-inline: 12px; border-inline-start: 2px solid transparent; border-radius: 2px; text-decoration: none; text-align: start; color: var(--paper); }
+.docs-search-link { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 44px; padding-block: 10px; padding-inline: 12px; border-inline-start: 2px solid transparent; border-radius: 2px; text-decoration: none; text-align: start; color: var(--paper); cursor: pointer; }
 .docs-search-link:hover, .docs-search-item[aria-selected="true"] .docs-search-link { background: var(--card); border-inline-start-color: var(--ember); color: var(--paper); }
 .docs-search-link:focus-visible { outline: 2px solid var(--ember); outline-offset: -2px; }
 .docs-search-item-title { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--paper); }
