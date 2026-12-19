@@ -206,6 +206,62 @@ assert.match(privacyHtml,/Desk Settings → General → Updates/,'public/privacy
 assert.match(privacyHtml,/Paystack/,'public/privacy.html must disclose Paystack as the active payment sub-processor');
 assert.match(privacyHtml,/scrubbed panic crash reports/i,'public/privacy.html must disclose scrubbed panic crash reports for Desk diagnostics');
 assert(!/shares redacted diagnostic markers only/i.test(privacyHtml),'public/privacy.html must not claim Desk shares redacted diagnostic markers only');
+assert.match(privacyHtml,/Art\. 6\(1\)/,'public/privacy.html must cite GDPR Art. 6(1) lawful bases');
+assert.match(privacyHtml,/Standard Contractual Clauses/,'public/privacy.html must disclose Standard Contractual Clauses for international transfers');
+assert.match(privacyHtml,/withdraw consent/i,'public/privacy.html must disclose the right to withdraw consent');
+assert.match(privacyHtml,/restriction of processing/i,'public/privacy.html must disclose the right to restriction of processing');
+assert.match(privacyHtml,/object to processing/i,'public/privacy.html must disclose the right to object to processing');
+assert.match(privacyHtml,/lodge a complaint with .*supervisory authority/i,'public/privacy.html must disclose the right to lodge a complaint with a supervisory authority');
+// Active subprocessor registry (must stay aligned with emberstage/server/src runtime integrations).
+const ACTIVE_SUBPROCESSORS=[
+ {name:'Amazon Web Services',sections:['sharing']},
+ {name:'UpCloud',sections:['sharing']},
+ {name:'Cloudflare',sections:['sharing']},
+ {name:'Sentry',sections:['sharing']},
+ {name:'Paystack',sections:['sharing']},
+ {name:'Google/YouTube',sections:['sharing']},
+ {name:'Microsoft Azure (Azure OpenAI Whisper)',sections:['data','sharing']},
+];
+const GDPR_ART13_PRIVACY_KEYS=[
+ 'lawfulBases.title',
+ 'lawfulBases.p1',
+ 'lawfulBases.li1',
+ 'lawfulBases.li2',
+ 'lawfulBases.li3',
+ 'lawfulBases.li4',
+ 'lawfulBases.li5',
+ 'sharing.p4',
+ 'retention.p3',
+];
+const sectionOf=(html,id)=>{
+ const m=html.match(new RegExp(`<section id="${id}">[\\s\\S]*?<\\/section>`));
+ return m?m[0]:'';
+};
+for(const lang of ['en',...localeLangs]){
+ const privacyDict=JSON.parse(fs.readFileSync(path.join(localeBase,lang,'privacy.json'),'utf8'));
+ for(const key of GDPR_ART13_PRIVACY_KEYS){
+  assert(typeof privacyDict[key]==='string'&&privacyDict[key].trim().length>0,`locales/${lang}/privacy.json must define non-empty GDPR Art. 13 key ${key}`);
+ }
+}
+for(const rel of ['privacy.html',...localeLangs.map(lang=>`${lang}/privacy.html`)]){
+ const html=read(rel);
+ assert.match(html,/<time datetime="2026-12-19">/,`public/${rel} must show updated timestamp 2026-12-19`);
+ const lawfulSection=sectionOf(html,'lawful-bases');
+ assert(lawfulSection.length>0,`public/${rel} must include #lawful-bases section`);
+ assert.equal((lawfulSection.match(/<li\b/g)||[]).length,5,`public/${rel} #lawful-bases must list all 5 processing categories`);
+ const sharingSection=sectionOf(html,'sharing');
+ assert(sharingSection.length>0,`public/${rel} must include #sharing section`);
+ assert.equal((sharingSection.match(/<p\b/g)||[]).length,4,`public/${rel} #sharing must include international transfer notice (sharing.p4)`);
+ const retentionSection=sectionOf(html,'retention');
+ assert(retentionSection.length>0,`public/${rel} must include #retention section`);
+ assert.equal((retentionSection.match(/<p\b/g)||[]).length,3,`public/${rel} #retention must include GDPR Art. 13 rights notice (retention.p3)`);
+ for(const sub of ACTIVE_SUBPROCESSORS){
+  for(const secId of sub.sections){
+   const secHtml=sectionOf(html,secId);
+   assert(secHtml.includes(sub.name),`public/${rel} #${secId} must disclose active subprocessor ${sub.name}`);
+  }
+ }
+}
 const staleTimingClaim=/basic request timing|توقيت الطلبات الأساسي|grundlegende Anfragezeiten|tiempos básicos de solicitud|temps de requête de base|lokacin buƙata na asali|oge arịrịọ bụ isi|tempos básicos de solicitação|àkókò ìbéèrè ìpìlẹ̀/i;
 for(const lang of localeLangs){
  const localizedPrivacy=read(`${lang}/privacy.html`);
