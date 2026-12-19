@@ -102,6 +102,7 @@
     var list = container.querySelector('.docs-search-results');
     var status = container.querySelector('.docs-search-status');
     if (!input || !list || !status) return;
+    if (typeof list.setAttribute === 'function') list.setAttribute('tabindex', '-1');
 
     var messages = readMessages(container);
     var indexUrl = resolveIndexUrl(doc, win && win.location);
@@ -146,6 +147,23 @@
       }
     }
 
+    function navigateTo(url) {
+      if (!url || !win || !win.location) return;
+      if (typeof win.location.assign === 'function') win.location.assign(url);
+      else win.location.href = url;
+    }
+
+    function bindOptionEvents(li, url) {
+      if (typeof li.addEventListener !== 'function') return;
+      li.addEventListener('mousedown', function (event) {
+        if (event && typeof event.preventDefault === 'function') event.preventDefault();
+      });
+      li.addEventListener('click', function () {
+        clearResults(true);
+        navigateTo(url);
+      });
+    }
+
     function renderResults(matches) {
       renderedItems = [];
       activeIndex = -1;
@@ -167,10 +185,8 @@
         li.setAttribute('role', 'option');
         li.setAttribute('aria-selected', 'false');
 
-        var link = doc.createElement('a');
+        var link = doc.createElement('span');
         link.className = 'docs-search-link';
-        link.setAttribute('href', item.url);
-        link.setAttribute('tabindex', '-1');
 
         var meta = doc.createElement('span');
         meta.className = 'docs-search-item-meta';
@@ -188,6 +204,7 @@
         link.appendChild(title);
         link.appendChild(snippet);
         li.appendChild(link);
+        bindOptionEvents(li, item.url);
         list.appendChild(li);
         renderedItems.push({li: li, link: link, url: item.url});
       }
@@ -253,9 +270,10 @@
         if (!renderedItems.length) return;
         event.preventDefault();
         var target = renderedItems[activeIndex >= 0 ? activeIndex : 0];
-        if (target && win && win.location) {
-          if (typeof win.location.assign === 'function') win.location.assign(target.url);
-          else win.location.href = target.url;
+        if (target) navigateTo(target.url);
+      } else if (event.key === 'Tab') {
+        if (!list.hidden) {
+          clearResults(true);
         }
       } else if (event.key === 'Escape') {
         event.preventDefault();
@@ -267,6 +285,15 @@
         }
       }
     });
+
+    if (typeof container.addEventListener === 'function') {
+      container.addEventListener('focusout', function (event) {
+        var nextTarget = event && event.relatedTarget;
+        if (!nextTarget || typeof container.contains !== 'function' || !container.contains(nextTarget)) {
+          clearResults(true);
+        }
+      });
+    }
 
     if (doc && typeof doc.addEventListener === 'function') {
       doc.addEventListener('click', function (event) {
