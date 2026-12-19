@@ -34,6 +34,9 @@
 .plan-regional-rates li.is-active{color:var(--paper);font-weight:600}
 .pricing-card .destination-actions{margin-top:auto}
 .pricing-card .destination-actions a.cta-pro{border-color:#f0b88d;background:#f0b88d22;color:var(--paper);font-weight:600}
+.pricing-card .plan-renewal-terms{margin:12px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
+.plan-renewal-terms a{color:#f3cfa4;text-underline-offset:3px}
+.plan-renewal-terms a:hover{color:var(--paper)}
 .destination-content .pricing-section-heading{margin:48px 0 16px;font-size:18px;font-weight:600;line-height:1.3;color:var(--paper)}
 .pricing-table-wrap{overflow-x:auto;border:1px solid #fff9ef20;border-radius:8px;background:#ffffff04}
 .pricing-table{width:100%;border-collapse:collapse;text-align:start;font-size:14px;line-height:1.45}
