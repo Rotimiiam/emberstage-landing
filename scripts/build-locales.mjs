@@ -143,7 +143,7 @@ const UNTRANSLATED_ALLOWLIST_BY_LANG = {
     '{span1}06{endspan1} Audio',
     'Contact',
     '{span1}07.{endspan1} Contact',
-    '{span1}08.{endspan1} Contact',
+    '{span1}09.{endspan1} Contact',
     'Destinations',
     'Europe',
     'Europe (USD)',
