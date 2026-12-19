@@ -32,6 +32,8 @@
   "meta.sha256": "SHA-256",
   "meta.copy": "Copy",
   "meta.copied": "Copied",
+  "meta.sha256Copied": "SHA-256 checksum copied to clipboard.",
+  "meta.sha256Selected": "SHA-256 checksum selected. Press Ctrl+C or Cmd+C to copy.",
   "meta.size": "Size",
   "meta.requirements": "Requirements",
   "meta.unpublished": "— (shown once published)",

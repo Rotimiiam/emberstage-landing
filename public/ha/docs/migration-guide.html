@@ -20,7 +20,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/IBMPlexSans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/docs.css?v=20261217-docs-search">
-  <script src="/docs-search.js" defer></script>
+  <script src="/docs-search.js?v=20261218-search-index" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Tsallake zuwa abun ciki</a>
@@ -77,54 +77,56 @@
           <p>Emberstage combines live switching, Scripture, songs, slides, audio, and multi-destination streaming into one desk and account portal. Because Desk has no scene model, teams coming from OBS Studio, Restream, or ProPresenter move faster when they map existing workflows to looks, profiles, and Portal destinations first.</p>
 
           <section class="doc-section" id="concept-mapping">
-            <h2><span class="index">01</span> Kwatanta ra’ayoyi</h2>
+            <h2 id="concept-mapping-heading"><span class="index">01</span> Kwatanta ra’ayoyi</h2>
             <p>Use this table to translate familiar terms from OBS Studio, Restream, and ProPresenter into Emberstage Desk and the Account Portal.</p>
-            <table class="doc-table">
-              <thead>
-                <tr>
-                  <th scope="col">Previous tool concept</th>
-                  <th scope="col">Emberstage equivalent</th>
-                  <th scope="col">Key difference</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">OBS Studio scenes</th>
-                  <td>Preview / Program canvas + Church looks</td>
-                  <td>Desk has no scene model. Stage sources on Preview and Cut or Fade to Program; a church look saves only a Scripture reference + Text pair.</td>
-                </tr>
-                <tr>
-                  <th scope="row">OBS Studio Mode</th>
-                  <td>Always-on Preview &amp; Program</td>
-                  <td>Preview is always off-air and operator-only; nothing reaches Program until you Cut, Fade, or press TAKE LIVE.</td>
-                </tr>
-                <tr>
-                  <th scope="row">OBS Scene Collections / Profiles</th>
-                  <td>Desk Profiles (dock layouts)</td>
-                  <td>Profiles store window and dock arrangements only. Cameras, mics, and streams never auto-start when loading a saved desk.</td>
-                </tr>
-                <tr>
-                  <th scope="row">OBS Audio Sources</th>
-                  <td>Audio dock channels</td>
-                  <td>Microphones are added in the Audio dock / Audio settings, never in the video Sources list. Unconnected channels display <code>n/a</code>.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Restream Channels &amp; RTMP targets</th>
-                  <td>Portal Channels &amp; Destinations</td>
-                  <td>Connect YouTube, Facebook, Twitch, or custom RTMP once in the Account Portal. Pair Desk or OBS Studio with a single contribution key.</td>
-                </tr>
-                <tr>
-                  <th scope="row">ProPresenter Playlists &amp; Slides</th>
-                  <td>Scripture cue deck, Songs &amp; PDF/PPTX slides</td>
-                  <td>Stage verses, imported song lyrics, and up to 80-page PDF/PPTX slide decks directly on Preview without switching apps.</td>
-                </tr>
-                <tr>
-                  <th scope="row">ProPresenter Audience Screen</th>
-                  <td>Projector / presentation output</td>
-                  <td>Sends the composed Program output (including Scripture, songs, PiP, and captions) to a selected external display.</td>
-                </tr>
-              </tbody>
-            </table>
+            <div class="doc-table-wrap" tabindex="0" role="region" aria-labelledby="concept-mapping-heading">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Previous tool concept</th>
+                    <th scope="col">Emberstage equivalent</th>
+                    <th scope="col">Key difference</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">OBS Studio scenes</th>
+                    <td>Preview / Program canvas + Church looks</td>
+                    <td>Desk has no scene model. Stage sources on Preview and Cut or Fade to Program; a church look saves only a Scripture reference + Text pair.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">OBS Studio Mode</th>
+                    <td>Always-on Preview &amp; Program</td>
+                    <td>Preview is always off-air and operator-only; nothing reaches Program until you Cut, Fade, or press TAKE LIVE.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">OBS Scene Collections / Profiles</th>
+                    <td>Desk Profiles (dock layouts)</td>
+                    <td>Profiles store window and dock arrangements only. Cameras, mics, and streams never auto-start when loading a saved desk.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">OBS Audio Sources</th>
+                    <td>Audio dock channels</td>
+                    <td>Microphones are added in the Audio dock / Audio settings, never in the video Sources list. Unconnected channels display <code>n/a</code>.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Restream Channels &amp; RTMP targets</th>
+                    <td>Portal Channels &amp; Destinations</td>
+                    <td>Connect YouTube, Facebook, Twitch, or custom RTMP once in the Account Portal. Pair Desk or OBS Studio with a single contribution key.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">ProPresenter Playlists &amp; Slides</th>
+                    <td>Scripture cue deck, Songs &amp; PDF/PPTX slides</td>
+                    <td>Stage verses, imported song lyrics, and up to 80-page PDF/PPTX slide decks directly on Preview without switching apps.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">ProPresenter Audience Screen</th>
+                    <td>Projector / presentation output</td>
+                    <td>Sends the composed Program output (including Scripture, songs, PiP, and captions) to a selected external display.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </section>
 
           <section class="doc-section" id="from-obs">

@@ -43,14 +43,6 @@ export function stripHtml(html) {
     .trim();
 }
 
-function makeSnippet(text, maxLength = 180) {
-  if (text.length <= maxLength) return text;
-  const sliced = text.slice(0, maxLength);
-  const boundary = sliced.lastIndexOf(' ');
-  const trimmed = boundary > 80 ? sliced.slice(0, boundary) : sliced;
-  return trimmed.replace(/[,:;.\-\s]+$/, '') + '...';
-}
-
 export function extractGuideEntries(html, slug, lang) {
   const article = html.match(/<article\b[^>]*class="article-main"[^>]*>([\s\S]*?)<\/article>/i)?.[1] ?? html;
   const pageTitle = stripHtml(article.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? slug);
@@ -67,12 +59,10 @@ export function extractGuideEntries(html, slug, lang) {
     const withoutHeading = bodyHtml.replace(/<h2\b[^>]*>[\s\S]*?<\/h2>/i, ' ');
     const plainText = stripHtml(withoutHeading);
     entries.push({
-      id,
       pageTitle,
       eyebrow,
       heading,
       url: `${pageUrl}#${id}`,
-      snippet: makeSnippet(plainText, 180),
       text: plainText.slice(0, 1200),
     });
   }
@@ -100,7 +90,7 @@ async function buildLocaleIndex(lang) {
   }
   const payload = {lang, entries};
   const outPath = path.join(dir, 'search-index.json');
-  await writeFile(outPath, JSON.stringify(payload, null, 2) + '\n');
+  await writeFile(outPath, JSON.stringify(payload));
   return {lang, count: entries.length, outPath: path.relative(root, outPath)};
 }
 

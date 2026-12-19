@@ -20,7 +20,7 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../IBMPlexSans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../docs.css?v=20261217-docs-search">
-  <script src="/docs-search.js" defer></script>
+  <script src="/docs-search.js?v=20261218-search-index" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
@@ -77,54 +77,56 @@
           <p data-i18n="intro.p1">Emberstage combines live switching, Scripture, songs, slides, audio, and multi-destination streaming into one desk and account portal. Because Desk has no scene model, teams coming from OBS Studio, Restream, or ProPresenter move faster when they map existing workflows to looks, profiles, and Portal destinations first.</p>
 
           <section class="doc-section" id="concept-mapping">
-            <h2 data-i18n="conceptMapping.title"><span class="index">01</span> Side-by-side concept mapping</h2>
+            <h2 id="concept-mapping-heading" data-i18n="conceptMapping.title"><span class="index">01</span> Side-by-side concept mapping</h2>
             <p data-i18n="conceptMapping.p1">Use this table to translate familiar terms from OBS Studio, Restream, and ProPresenter into Emberstage Desk and the Account Portal.</p>
-            <table class="doc-table">
-              <thead>
-                <tr>
-                  <th scope="col" data-i18n="conceptMapping.col1">Previous tool concept</th>
-                  <th scope="col" data-i18n="conceptMapping.col2">Emberstage equivalent</th>
-                  <th scope="col" data-i18n="conceptMapping.col3">Key difference</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row" data-i18n="conceptMapping.row1.term">OBS Studio scenes</th>
-                  <td data-i18n="conceptMapping.row1.equiv">Preview / Program canvas + Church looks</td>
-                  <td data-i18n="conceptMapping.row1.diff">Desk has no scene model. Stage sources on Preview and Cut or Fade to Program; a church look saves only a Scripture reference + Text pair.</td>
-                </tr>
-                <tr>
-                  <th scope="row" data-i18n="conceptMapping.row2.term">OBS Studio Mode</th>
-                  <td data-i18n="conceptMapping.row2.equiv">Always-on Preview &amp; Program</td>
-                  <td data-i18n="conceptMapping.row2.diff">Preview is always off-air and operator-only; nothing reaches Program until you Cut, Fade, or press TAKE LIVE.</td>
-                </tr>
-                <tr>
-                  <th scope="row" data-i18n="conceptMapping.row3.term">OBS Scene Collections / Profiles</th>
-                  <td data-i18n="conceptMapping.row3.equiv">Desk Profiles (dock layouts)</td>
-                  <td data-i18n="conceptMapping.row3.diff">Profiles store window and dock arrangements only. Cameras, mics, and streams never auto-start when loading a saved desk.</td>
-                </tr>
-                <tr>
-                  <th scope="row" data-i18n="conceptMapping.row4.term">OBS Audio Sources</th>
-                  <td data-i18n="conceptMapping.row4.equiv">Audio dock channels</td>
-                  <td data-i18n="conceptMapping.row4.diff">Microphones are added in the Audio dock / Audio settings, never in the video Sources list. Unconnected channels display <code>n/a</code>.</td>
-                </tr>
-                <tr>
-                  <th scope="row" data-i18n="conceptMapping.row5.term">Restream Channels &amp; RTMP targets</th>
-                  <td data-i18n="conceptMapping.row5.equiv">Portal Channels &amp; Destinations</td>
-                  <td data-i18n="conceptMapping.row5.diff">Connect YouTube, Facebook, Twitch, or custom RTMP once in the Account Portal. Pair Desk or OBS Studio with a single contribution key.</td>
-                </tr>
-                <tr>
-                  <th scope="row" data-i18n="conceptMapping.row6.term">ProPresenter Playlists &amp; Slides</th>
-                  <td data-i18n="conceptMapping.row6.equiv">Scripture cue deck, Songs &amp; PDF/PPTX slides</td>
-                  <td data-i18n="conceptMapping.row6.diff">Stage verses, imported song lyrics, and up to 80-page PDF/PPTX slide decks directly on Preview without switching apps.</td>
-                </tr>
-                <tr>
-                  <th scope="row" data-i18n="conceptMapping.row7.term">ProPresenter Audience Screen</th>
-                  <td data-i18n="conceptMapping.row7.equiv">Projector / presentation output</td>
-                  <td data-i18n="conceptMapping.row7.diff">Sends the composed Program output (including Scripture, songs, PiP, and captions) to a selected external display.</td>
-                </tr>
-              </tbody>
-            </table>
+            <div class="doc-table-wrap" tabindex="0" role="region" aria-labelledby="concept-mapping-heading">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="conceptMapping.col1">Previous tool concept</th>
+                    <th scope="col" data-i18n="conceptMapping.col2">Emberstage equivalent</th>
+                    <th scope="col" data-i18n="conceptMapping.col3">Key difference</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row" data-i18n="conceptMapping.row1.term">OBS Studio scenes</th>
+                    <td data-i18n="conceptMapping.row1.equiv">Preview / Program canvas + Church looks</td>
+                    <td data-i18n="conceptMapping.row1.diff">Desk has no scene model. Stage sources on Preview and Cut or Fade to Program; a church look saves only a Scripture reference + Text pair.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="conceptMapping.row2.term">OBS Studio Mode</th>
+                    <td data-i18n="conceptMapping.row2.equiv">Always-on Preview &amp; Program</td>
+                    <td data-i18n="conceptMapping.row2.diff">Preview is always off-air and operator-only; nothing reaches Program until you Cut, Fade, or press TAKE LIVE.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="conceptMapping.row3.term">OBS Scene Collections / Profiles</th>
+                    <td data-i18n="conceptMapping.row3.equiv">Desk Profiles (dock layouts)</td>
+                    <td data-i18n="conceptMapping.row3.diff">Profiles store window and dock arrangements only. Cameras, mics, and streams never auto-start when loading a saved desk.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="conceptMapping.row4.term">OBS Audio Sources</th>
+                    <td data-i18n="conceptMapping.row4.equiv">Audio dock channels</td>
+                    <td data-i18n="conceptMapping.row4.diff">Microphones are added in the Audio dock / Audio settings, never in the video Sources list. Unconnected channels display <code>n/a</code>.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="conceptMapping.row5.term">Restream Channels &amp; RTMP targets</th>
+                    <td data-i18n="conceptMapping.row5.equiv">Portal Channels &amp; Destinations</td>
+                    <td data-i18n="conceptMapping.row5.diff">Connect YouTube, Facebook, Twitch, or custom RTMP once in the Account Portal. Pair Desk or OBS Studio with a single contribution key.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="conceptMapping.row6.term">ProPresenter Playlists &amp; Slides</th>
+                    <td data-i18n="conceptMapping.row6.equiv">Scripture cue deck, Songs &amp; PDF/PPTX slides</td>
+                    <td data-i18n="conceptMapping.row6.diff">Stage verses, imported song lyrics, and up to 80-page PDF/PPTX slide decks directly on Preview without switching apps.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="conceptMapping.row7.term">ProPresenter Audience Screen</th>
+                    <td data-i18n="conceptMapping.row7.equiv">Projector / presentation output</td>
+                    <td data-i18n="conceptMapping.row7.diff">Sends the composed Program output (including Scripture, songs, PiP, and captions) to a selected external display.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </section>
 
           <section class="doc-section" id="from-obs">

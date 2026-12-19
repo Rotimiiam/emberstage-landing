@@ -32,6 +32,8 @@
   "meta.sha256": "SHA-256",
   "meta.copy": "Dà àwòkọ",
   "meta.copied": "Ti dà àwòkọ",
+  "meta.sha256Copied": "Ti dà àwòkọ àmì ìṣàyẹ̀wò SHA-256 sí àtẹ ìdàkọ.",
+  "meta.sha256Selected": "Ti yan àmì ìṣàyẹ̀wò SHA-256. Tẹ Ctrl+C tàbí Cmd+C láti dà àwòkọ.",
   "meta.size": "Ìwọ̀n",
   "meta.requirements": "Ohun tí a béèrè",
   "meta.unpublished": "— (a ó fi hàn nígbà tí a bá fi jáde)",

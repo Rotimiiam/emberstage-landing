@@ -20,7 +20,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/IBMPlexSans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/docs.css?v=20261217-docs-search">
-  <script src="/docs-search.js" defer></script>
+  <script src="/docs-search.js?v=20261218-search-index" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Wụli elu gaa ọdịnaya</a>
@@ -80,43 +80,45 @@
           <p>Use this recovery guide during rehearsal or live service to fix dropped frames, missing device permissions, destination connection failures, audio meter issues, and OBS plugin pairing errors.</p>
 
           <section class="doc-section" id="quick-index">
-            <h2><span class="index">01</span> Ndepụta mgbaàmà ngwa ngwa</h2>
-            <table class="doc-table">
-              <thead>
-                <tr>
-                  <th scope="col">Symptom</th>
-                  <th scope="col">Most likely cause</th>
-                  <th scope="col">First recovery step</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Dropped frames or stream stuttering</th>
-                  <td>Upload congestion, Wi-Fi jitter, or bitrate above link headroom</td>
-                  <td>Switch to wired Ethernet and lower video bitrate in <a href="#dropped-frames">Dropped frames</a>.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Camera, mic, or screen shows black or blocked</th>
-                  <td>OS capture permission denied or source not explicitly connected</td>
-                  <td>Open <strong>Settings &gt; Privacy &amp; Permissions</strong> in <a href="#permissions">Permissions</a>.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Destination stuck on Standby or failed</th>
-                  <td>Unselected YouTube broadcast, expired OAuth token, or RTMP/RTMPS mismatch</td>
-                  <td>Check each Channel card in <a href="#destination-connection">Destination errors</a>.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Audio meter reads <code>n/a</code> or no headphone sound</th>
-                  <td>No audio channel connected yet, or headphone Monitor is off by default</td>
-                  <td>Connect input in Audio settings in <a href="#audio-issues">Audio issues</a>.</td>
-                </tr>
-                <tr>
-                  <th scope="row">OBS pairing rejected or dock missing</th>
-                  <td>10-minute pairing code expired or OBS stayed open during install</td>
-                  <td>Generate a fresh code in <a href="#obs-pairing">OBS pairing</a>.</td>
-                </tr>
-              </tbody>
-            </table>
+            <h2 id="quick-index-heading"><span class="index">01</span> Ndepụta mgbaàmà ngwa ngwa</h2>
+            <div class="doc-table-wrap" tabindex="0" role="region" aria-labelledby="quick-index-heading">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Symptom</th>
+                    <th scope="col">Most likely cause</th>
+                    <th scope="col">First recovery step</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Dropped frames or stream stuttering</th>
+                    <td>Upload congestion, Wi-Fi jitter, or bitrate above link headroom</td>
+                    <td>Switch to wired Ethernet and lower video bitrate in <a href="#dropped-frames">Dropped frames</a>.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Camera, mic, or screen shows black or blocked</th>
+                    <td>OS capture permission denied or source not explicitly connected</td>
+                    <td>Open <strong>Settings &gt; Privacy &amp; Permissions</strong> in <a href="#permissions">Permissions</a>.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Destination stuck on Standby or failed</th>
+                    <td>Unselected YouTube broadcast, expired OAuth token, or RTMP/RTMPS mismatch</td>
+                    <td>Check each Channel card in <a href="#destination-connection">Destination errors</a>.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Audio meter reads <code>n/a</code> or no headphone sound</th>
+                    <td>No audio channel connected yet, or headphone Monitor is off by default</td>
+                    <td>Connect input in Audio settings in <a href="#audio-issues">Audio issues</a>.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">OBS pairing rejected or dock missing</th>
+                    <td>10-minute pairing code expired or OBS stayed open during install</td>
+                    <td>Generate a fresh code in <a href="#obs-pairing">OBS pairing</a>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </section>
 
           <section class="doc-section" id="dropped-frames">
